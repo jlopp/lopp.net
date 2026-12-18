@@ -1,0 +1,536 @@
+We actually got hit first. The attackers came for Bitcoin first because it's a valuable bearer
+asset. I've been working basically seven days a week for the past three months, really ever since
+the cold card incident. And so this is really, this is the new arms race that has been going on
+for the past three months. Somewhat ironically, I would say cold card today is in the strongest
+position it's ever been in because of how much scrutiny it has received. So just like watching
+the bodies float by the river as I'm standing here being like, well, I mean, I told you that
+this is going to happen. Until really recently, I was like, it's Bitcoin in self-custody and that's
+it. There's no other option. You know, if I get hit by a truck, is anybody going to actually be
+able to recover my funds? Casa gets shut down. U.S. government steps in. Then what happens?
+G'day legends. Today, I'm joined by Jameson Lopp, co-founder and chief security officer at Casa.
+Jameson spends years building Bitcoin infrastructure and helping people secure their own keys. Today,
+I want to find out where a service like Casa helps, what risk still sits with you and whether your family
+could actually recover your Bitcoin if you weren't around. Jameson, pleasure to have you on today.
+Welcome to the show.
+G'day.
+G'day, mate. For someone new to Bitcoin or Bitcoin self-custody in general, what is Casa and how would
+you explain multi-sig or assisted multi-sig in your instance?
+So I would say Casa is really my answer to the question of how can a normal Bitcoin user achieve
+better than bank grade level security? This has always been the promise of Bitcoin being your own
+bank, but being your own bank comes with a great deal of responsibility. And there's just a lot of
+foot guns and pitfalls and decisions that you can make or unintentionally not make if you're just not
+aware of them that can result in catastrophic loss. You know, this is a very unforgiving asset in the
+sense that if you screw up, there's no one who can help you get it back in most cases. So Casa is, it's a
+culmination of both intuitive software design and really baking a lot of the best practices that we've
+learned over the past 15 years into the software to help guide you so that you don't have to read
+mountains and mountains of technical security information to understand all of the consequences.
+And then finally, pairing that with just a high level of support and consulting services, especially at the
+higher tiers, you get a lot more hands-on advice where you're directly getting on calls with your personal
+client advisor and talking through any concerns you have or really any decisions that you need to make, because
+ultimately everybody's life is different and we have different sets of trade-offs that we're willing to
+make. And so we can't really just say here, this is the one and only self custody solution. Rather, it needs
+to be tailored to your personal situation.
+I like that. And for full transparency, everyone that follows along regularly knows, but until really
+recently, I was like, it's Bitcoin in self custody and that's it. There's no other option. If you do anything
+else, if anyone's holding your keys, if you just sort of go outside that purview, you're not doing Bitcoin
+right or whatever. And I've realized like, hey, there's more than one way to be able to do Bitcoin. And there's
+also stages of that Bitcoin journey. One of the, maybe not complaints, probably that's the wrong word. But one of the
+things that I hear about Castro is Castro only makes like a couple of million dollars a year. And some people
+may be like holding millions or hundreds of millions, whatever it is, but like more Bitcoin than what you guys are
+making as profit. And they're trying to say that sort of to discredit that because, because the profits not
+comparable to like the assets that are being held using your services, you're not incentivized enough to
+be able to protect users funds as much as the user would if they learn to learn and go out and just do
+multisig themselves, figure it out or get mentoring without using like the institutional. Like, I guess what would be
+the retort back, back to that?
+Well, I would say that's true for any service, whether it's a self-custody consulting service or a full
+custody provider that's actually charging you BIPs on whatever you're storing, you know, in, in those cases,
+I think normally you're seeing for full custody rates at the institutional level, anywhere from like 10 to 20 or 25 BIPs.
+So kind of same thing if you're using an ETF, they're taking a cut on that and you're never going to get that back.
+And it's, it's generally it's Bitcoin denominated writers as a percentage of your total holdings.
+So, uh, I mean, we, as a business are incentivized to give our customers what they want so that, you know, we remain in business and we, we've been in business for nine years now.
+Um, and I think that like the, one of the objections that we heard a lot early on as well, you know, you're a startup.
+How do I know you're going to even exist in a while?
+And, uh, and one of the most important things that I would say, you know, regarding that or any objection of, you know, what if Casa ceases to exist or turns evil or whatever is that our entire architecture is set up so that it eliminates single points of failure.
+And that includes us as a company.
+So, you know, Casa as a company, as an infrastructure provider, as a software provider can cease to exist overnight.
+And you're still going to be able to access your money.
+Uh, we, we are.
+Compliant with the, uh, standards that are used for multisig.
+And so you're not locked into Casa.
+You can recreate your wallet and a variety of other software and, and bring your keys and your hardware and still be able to recover.
+That's, um, I'm glad you addressed it.
+Cause I just got a question and something I've been thinking about.
+How's that like work in reality if somebody created a key on the phone and then you guys have a key and then they've got the hardware key because it's sort of almost like Casa has two out of the three keys.
+And in the worst case scenario, if you were to be able to shut down, I'd think, well, you've just taken two keys with you.
+They've only got one left.
+Uh, so the most important thing, uh, is that you have your, your wallet descriptor, which is basically all of the public information that describes exactly how your wallet generates addresses.
+And that's everything from the extended public keys, the derivation pass to the script types.
+Um, you know, before wallet descriptors existed, it was actually a lot more complicated.
+And we had to, uh, have fairly lengthy support articles explaining how to recreate the wallets, but now it's just as a copy paste, you can actually scan it as a QR code or as a pretty concise, JSON format.
+But, um, yeah, so the, the point there being with like the number of keys and the threshold and how they're distributed is important.
+Uh, the most important thing from our perspective is that we never have the ability to unilaterally spend funds or to unilaterally prevent you from spending your funds.
+So, um, you know, we, we offer a number of setups, whether that's a two of three, three of five, three of six.
+And, and really the devil is always in the details with how these keys are distributed.
+And now obviously a two of three is going to be weaker than a three of five.
+And even within a two of three, it depends on how the keys are set up.
+So one, one complaint that we've had, uh, with the, what I would call the more user friendly two of three setup, where you have a mobile key, one hardware device, and then Casa has one key.
+So that's the, the simplest to get set up, uh, for a user because they only need to have one specialized hardware device.
+Uh, but.
+If you want to be adversarial, if you're thinking, okay, well, what if Casa turns malicious and they try to steal the mobile key and then they also have the Casa recovery key.
+That's why we also offer the ability to not have the mobile key and to have two separate hardware devices where you have generated those keys completely offline.
+And you're a hundred percent sure that Casa doesn't have them.
+Now I can tell you within our own software, the mobile keys are generated and set up so that they only exist on your device.
+And then there's a really cool two of two encrypted split setup for the cloud backup.
+But even then, uh, Casa doesn't actually have control of your mobile key.
+We, as a part of that cloud backup will hold a decryption key to the encrypted blob of your mobile key that's stored within your cloud, uh, backup, whether it's Apple, Google, or whatever.
+Um, and, and so even if Casa got compromised in that case, once again, we don't actually have the key material.
+We just have something that is useful for you if you still have your original encrypted backup, but it gets fairly complicated.
+And if you want to assume the worst, then the, the way that you can be completely sure that Casa can never have the key is to just literally never have it on an internet connected device in the first place.
+Really quick PSA. If you own Bitcoin, the most important thing that one can do is learn to take proper self custody because when this is done right, there's no government, there's no bank corporation or individual that can simply freeze, seize, or take away the Bitcoin.
+It's an asset designed to resist confiscation debasement. When this is done right, you get true financial ownership and financial sovereignty.
+But that freedom, it does come with responsibility. If you don't control your private keys, you don't control the Bitcoin self custody.
+It's about more than just buying a hardware wallet. It's about secure backups, knowing how to recover your Bitcoin and ensuring importantly, your family, loved ones can access it.
+If something happens to you, that's why partnered with trusted Bitcoin security educators who can guide you through the entire process.
+All you need to do is head over to getabitcoin.com/selfcustody to learn more and book a free call.
+Freedom awaits. Now back to the show.
+Yep. Hey, I've been having a couple of conversations. It's fascinating. Like my whole world, I guess, got shaken up after the cold card mark three.
+And soon as one of those like hardcore Bitcoin maxis and really bought that line, like, you know, as cold card was, was the you beaut greatest thing.
+And like, that was the way to be able to do it. Obviously, Chuck a passphrase on top.
+But like, if any of those steps were missed, it's scary as but thanks so much for going over that.
+And that's sort of the conclusion that I came to was two hardware wallets just mitigates all the risk and it makes it easy as someone because Cass has been, you're saying Cass has been around for nine years.
+And you've been into Bitcoin like really, really early, if my research is correct.
+And I followed you since the start of my journey.
+I was here since 2019.
+You've just been a staple sort of the whole way through.
+Thanks so much for all the podcasts, all the information getting out there.
+Why this model like you've been in the space for so long.
+You're smart as heck.
+You care obviously about people securing the Bitcoin.
+Why this institutional multi-sig set up as a service out of anything you could have chosen?
+Yeah, well, it was originally because I wanted a better system for myself.
+So been in Bitcoin since 2012.
+I would say from 2012 to 2015, I basically used Bitcoin Core as my wallet.
+So, you know, those keys were on the laptop that I was running Bitcoin Core on there.
+There were no hardware devices back then.
+It was like late 2014, I think, when Trezor came out as the first hardware device.
+And I think I started using it probably within a year or so after that.
+And, you know, that was certainly better because I got my keys off of the internet connected device.
+And, you know, that protects you from like 99% of the types of attacks that we commonly see in this space.
+But it was still a single point of failure.
+And actually, it was around 2015 or 2016 when I started thinking about inheritance issues of basically like, you know, if I get hit by a truck,
+is anybody going to actually be able to recover my funds?
+And I actually created my own inheritance, call it a treasure map or plan back then.
+This is something that we see fairly commonly from clients who are joining us is that, you know,
+they have some convoluted scheme that is mostly security through obscurity because it's just hard to find and figure out in the first place.
+And then they will generally have a list of instructions for how you actually go through and recover the funds.
+But as is the case, I think with most people who do that, they often don't even do a dry run, you know, with the beneficiaries or the executors to see whether or not their instructions are good enough.
+And that's unfortunate because there's a high likelihood that there's something missing or just some misunderstanding that would cause the executor to not be able to get all the way through those instructions and actually recover the funds.
+So I wanted a, you know, a more robust setup that was also simple enough that a normal person could be able to follow an inheritance protocol and kind of getting at something that you mentioned earlier, where like, you know, anybody can do self custody.
+That, that is definitely the case.
+But as I spent a lot of time over the years doing my own self custody setups, seeing a variety of other people and their self custody setups.
+I started realizing that, you know, there's this mantra we have in the space, you know, virus in numerous, which is, you know, strength and numbers.
+And a lot of people use that to refer to the fact that large numbers and cryptography are one of the important things that underpin the Bitcoin protocol.
+But I would say that that's true for almost every aspect of security.
+It's also true for the software itself that we run, like the reason why a Bitcoin core is so robust is because many people use it.
+Many people look at the code, many people work on the code.
+And that's, you know, once again, strength and numbers, like the number of eyes looking at code and trying to break it actually end up making the code stronger.
+But even stepping back a little bit from that is your self custody setup, the particular architecture that you have for it is also going to follow this same type of rule where.
+If you are the only one who has architected your self custody setup, it's just a lot likelier that you've missed something.
+But if you're using a self custody setup that a million other people are using, then it's far more likely that any of the problems, any of the edge cases in that architecture have been found by someone one way or another.
+Whether it's because they hit the problem and they lost their money and it got reported and people fixed it or just because they're a security researcher and they look at this stuff and they contribute back to the ecosystem.
+So really the point that I'm getting at is if you want a robust self custody setup, you should be using something that a lot of other people are using just because it just gets you a higher level of confidence that any of the rough edges have been figured out.
+And so at Casa, we started off just with a three or five set up doing super high security.
+And then a few years later, we did our first version of inheritance and it actually didn't work out that well.
+Like we learned a lot from it because of all of the problems that people had with it.
+And one of the problems that people had with it was that it was actually jurisdictional specific and it got lawyers involved and it was doing like the legal aspects of inheritance as well.
+And so we ended up saying, you know what, we'll just throw that all out.
+And our inheritance set up will be pure Bitcoin protocol and game theory and just not worry at all about identity and legal rules within your jurisdiction.
+And so now we have a much simpler and well tested version of the inheritance set up that's been out there for, I want to say, three years now where you can onboard your executors and your additional key holders as simple as basically doing a QR code transfer.
+And, and, and, and you know, that actually results in you like transferring encrypted material, like encrypted mobile keys and, and gets them in with this set of game theory, such that you can onboard people to basically be your executors.
+And they only really, and they only really have the power to do two things.
+Uh, one is that they can activate a claim that you have died and that we should kick off the inheritance, uh, recovery scenario.
+If that happens, we start contacting you and you have the ability to reject that claim.
+And basically there's a six month waiting period.
+Uh, after that waiting period is over, then the, uh, executor has the ability to actually unlock the encrypted key that you have shared with them beforehand.
+And they can initiate a transaction.
+They can actually fully complete it.
+And then they can, uh, request that Casa get involved and we will go through and verify everything that we can within that account.
+And eventually, uh, add a signature to be able to move the funds to, you know, wherever they need to get going.
+Coming back to worst case scenario, saying, say I passed away and that process is ongoing.
+We're about month four.
+We haven't gotten up to the six months.
+Casa get shut down.
+U.S.
+Government steps in.
+Then what happens?
+Well, so then it'll just depend on how the rest of the key material in your setup has been distributed.
+Uh, if there's enough key material amongst your executors, then they should be able to follow what we call the sovereign recovery process, uh, to be able to actually, uh, put those keys into completely different stages.
+And spend the funds.
+Otherwise, if there was not, then some, I've, I've gamed this out is that, you know, in a scenario where there are still clients out there that need for whatever reason, uh, access to the Casa keys.
+Um, there's, uh, a variety of mechanisms that we could use to still be able to kind of stealthily release those keys, uh, to the users.
+But, you know, that's, that's a happy case.
+I think it would be possible at least to do so anonymously.
+Um, you know, with, with enough cryptographic magic, we can, you know, create other services where you would be able to attest to, you know, holding the keys within your Casa setup and be able to get the corresponding Casa key released.
+Interesting.
+Um, who I, I think you touched on earlier and you're saying like you created this, this service for somebody like you, because you had a problem.
+Who's the target demographic?
+Is it new people into the space or it's people that it's been here for a little while that want to distribute some of their funds or who's the main person coming to you, Jameson?
+And why?
+Uh, I mean, really, I would say we are built for anyone who has a significant amount of their portfolio in Bitcoin.
+If you have enough Bitcoin that it would hurt for you to lose, then that's when you need to start thinking about a more complex distributed setup.
+You know, this is, it's different for different people, right?
+If, if you're a billionaire and you only, and you have a few Bitcoin, you, you may not care.
+Um, but I, I, I generally say like, if you're a whole coiner, that's when it starts to make sense to at least do a two of three setup.
+You know, we don't charge bips.
+We it's a very, it's a flat fee.
+Our, uh, our kind of do it yourself tier is, is basically the cost of a Netflix subscription.
+So, um, you know, if, if you have over $50,000 worth, if you have, you know, a Bitcoin at today's rates, then I think it starts to make sense to be paying some small portion, a few hundred dollars a year to make sure that that is kept safe.
+Yeah.
+Yeah.
+I agree.
+One of my biggest, um, shocks, I guess, after this whole cold card incident was, I just hammered relentlessly, get Bitcoin into self custody, get into self custody.
+And then I got to the point where like, I actually, there's a lot of things that go, that can go wrong.
+And if somebody new has come into the space and they just hear get Bitcoin self custody and they race out, maybe they buy ledger from crypto billers and it's got the wifi chip in there, you know, and then they put all their Bitcoin in 10 grand or whatever.
+They've saved up and fear dollars into Bitcoin, put it on into self custody.
+Cause that's what they need to do.
+And then it's lost straight away or they all their home data or whatever gets leaked and they get wrench attacked or whatever it is.
+And I was like, Oh, actually it's a little bit more nuanced than that.
+And I reckon people can go out there, all the information is free.
+It's all on the internet, everything.
+It just may be a hundred hours to sit there and go through and sort it and triangulate it and find a good setup for whoever that individual is, which is one option.
+Otherwise another option is to use the service like Casa or use a service like the Bitcoin way.
+And I was like really torn cause I was just like, get, you have to get Bitcoin self custody.
+Otherwise there's no freedom technology.
+If it's like, if you're just holding it for number go up.
+But after this incident, long story short, it's just like, Oh, the only way that I can really recommend someone gets Bitcoin self custody is if they're paying for a service, either something like Casa or they're paying mentors like the Bitcoin way to be able to learn.
+But it doesn't make sense if it's only like 0.1 Bitcoin or 0.05 Bitcoin because there's a cost to it.
+But around that, like the 50,000, 100,000 in Australia, that's half a Bitcoin to one Bitcoin.
+I was just like, Oh, everyone just get half a Bitcoin, one Bitcoin and then pay to learn how to be able to secure it.
+Happy days.
+But what are your thoughts after like all of that cold card stuff?
+You know, there's ways to be able to mitigate it.
+You guys weren't at, at, at risk, but it was a huge thing in the space and people were using cold cards as one of the hardware devices, wallets with Casas.
+So what happens for you guys back in August when she'd hit the fan basically?
+Yeah.
+So we were basically going through, we were informing our clients of, of what had happened.
+And you know, we were prioritizing people who had not followed our advice and who had more than one, a cold card in their setup.
+So what is our advice at a, at a very high level?
+Well, our advice is to distribute your keys in such a way that each key has a variety of different properties.
+And this is how you can essentially use the magic of additive security where you assume that anything can go wrong and will go wrong.
+And so you, you kind of, you slice up your concerns and distribute them across your different keys so that if X goes wrong, it only screws up one of your keys.
+If Y goes wrong, it only screws up one of your keys.
+Whereas in a single key or single signature setup, if X, Y or Z go wrong, then it's game over, you know, catastrophic loss.
+So what happened with us, we basically just told all of our clients, if you have a cold card, then all you need to do is you go into the Casa app, you mark that key as compromised.
+And then you either, you know, wipe your cold card and generate a new key on it or go get a new hardware device, generate a new key on it, plug it in and, you know, follow within our app, what we call the key rotation procedure.
+Which is basically you just create a transaction that rolls your funds over to the new key set.
+That is mostly the same keys from the old key set, except for whichever one you have rotated out there.
+And thankfully, even the clients of ours who had like all cold cards, we managed to help them get their funds migrated before any of the attackers started looking at all of like the different multi-sig combinations of the compromised keys.
+So long story short, no clients lost any funds as a result of the cold card compromise.
+Let's go.
+There's one thing better than Bitcoin and that is free Bitcoin.
+Now, AMBRAP have come up with a special deal.
+If you download their app, you sign up, you deposit only $100 AUD, and you use the code GITTOBITCOIN, which I've put below for you.
+They'll give you $21 in free Bitcoin.
+AMBRAP, they're safe, they're trusted, they're reliable.
+They are the world's first Bitcoin DCA app, which is pretty cool.
+More sats per dollar, automated withdrawals, zero fees.
+It's pretty incredible.
+So if you head over to getabitcoin.com/buy, you'll be able to find out and learn more over there.
+Let's get back to the show, hey?
+Nice to hear.
+Well, it's just such a crazy time.
+And then in regards to hardware wallets, because I was an advocate of cold card, I was never paid or sponsored or never talked to anyone on the team.
+But it was something that I used myself and I highly recommended people would look into it.
+And then now there's just, I just feel like there is absolutely nothing.
+All I see, and I should have clicked earlier, is these are signing devices and they're not like a hardware wallet.
+But would you, do you recommend any in the slides?
+Like I'm just so trigger shy now, maybe like seed signer, you know, like I'm happy, go out, build your own seed signer.
+But as for the nerds out there, it's not everyone.
+Some people like these devices.
+This is a question that people have been asking me for a decade.
+And I have always answered the same, which is that, you know, any of the big names that you hear frequently are good, but none of them are perfect.
+They all have trade offs.
+And this is why I, I've never gone around and say everybody buy a treasure, everybody buy a ledger, everybody buy a cold card because they all have strengths and weaknesses.
+And I'm not going around telling people not to use cold card now.
+Um, somewhat ironically, I would say cold card today is in the strongest position it's ever been in because of how much scrutiny.
+I'd have to agree on popular opinion.
+Yeah.
+And, and look, I like cold card.
+I'm going to keep using cold cards.
+I had an article I wrote three or four years ago, uh, entitled like how to securely generate a seed phrase.
+And I basically told people, you know, buy a cold card and buy some casino grade dice and use the, the dice rolling function in the cold card.
+Like that's cold card has a lot of really cool features.
+Now it is more of an advanced user type of setup, but, but nonetheless, this is why I think it's good to have once again, a variety of different vendors and supply chains and software and hardware so that you can get, you can get like the strengths of, of the cold card while still not having to worry about it.
+Uh, you know, is there an entropy weakness or some other weakness and any number, any of these companies can and will have weaknesses.
+And so you just make sure you put yourself in a position where it's fine.
+You can recover from failure.
+This is, this is something that I don't know.
+I just, I find it weird that, you know, more people.
+don't talk about this because it is such a, potentially, uh, important or catastrophic issue.
+But, you know, this is one of the craziest things that I've seen over the past decade or so is that we keep making the same mistakes.
+I mean, it's not, it's not that history repeats, but history certainly rhymes quite a bit.
+We, we keep making very, very similar mistakes, you know, in, in different projects and different organizations and different software, but it's like the same, same old, same old.
+Um, and it's unfortunate that, you know, as, as I see all of these different failures happening across the ecosystem, I'm just standing here and being like, well, this is the failure that we've had listed in our security model for the past eight years and how we protect against it.
+Uh, you know, almost feel like a Cassandra type of, of person at this point.
+Uh, just like washing the, the body is, you know, float by the river as I'm standing here being like, well, I mean, I told you that this is going to happen.
+That's, um, that, that's funny.
+Uh, no, not really.
+It's a little bit too serious to, to be funny.
+I just want to address one point.
+Cold card was an amazing device and it still is an amazing device.
+They just fucked up the one thing they really had to get right for the average person, but also best practice was to be able to bring your own entropy.
+I think this is the way that I see like right or wrong, like totally fucked up.
+Like my heart absolutely breaks and it really mess with me mentally for really the last three months, but humans grow and evolve and learn from mistakes.
+And they don't necessarily need to be our mistakes, but something like that, something so catastrophic.
+I believe it's horrible, but we all stepped up as a space that, Hey, actually like bring your own entropy.
+Don't just be able to trust these devices and don't trust verify.
+And then at least for me, it's opened up that there are different options for different people.
+And, you know, uh, institutional multi-sig was something that I probably wouldn't have even entertained.
+It's just like blindsided.
+It's just like this one way.
+They're like, Oh, actually there's many different people and we all approach the world differently.
+And let's learn, let's share these lessons and keep going.
+AI is, AI is interesting.
+Like Whitney Webb a couple of months ago was sort of warning that the banks were going to get AI cyber attacks.
+Maybe even talking about the airplanes, everything like that.
+Just warning that there'd be like more and more wide scale cyber attacks.
+And it looks like we're seeing them like the FAA grounded all the planes in America.
+Banks are being shut, blank blood banks.
+Uh, their freezes have been turned up to like real high temperatures or just turned off.
+And in general, I'm sure placed around the world, power grid, essential services and stuff.
+I've been tagged with store outlook.
+How do you think that affects like the conversation in regards to, to Bitcoin being digital money or electronic form of, of money?
+Well, we actually got hit first.
+Uh, you know, what's happening today across the, the rest of, you know, internet connected, uh, services is what was happening to Bitcoin in August and September is.
+And, and of course, you know, the attackers came for Bitcoin first because it's a valuable bearer assets and, um, you know, breaking into other services to try to get things like sensitive data or, you know, fiat digital money.
+It's just, um, it's a lot more precarious and it requires additional steps to, to take that and turn it, you know, to launder it or turn it into something else of value if you're an attacker.
+But if you, you take Bitcoin, that's the hard part.
+You you're done.
+And now you can figure out, you know, how you want to actually move your money around after that point to get it, you know, turned into other things of value.
+So, uh, I've been working basically seven days a week for the past three months, uh, really ever since the cold card incident, that was, I was a pivotal turning point because, uh, it basically kicked off.
+The, the new age of uncensored open weight models that have greatly empowered both malicious attackers and cybersecurity defenders.
+And so this is really, this is the new arms race that has been going on for the past three months.
+And we have been hardening everything at every level of the technology stack, uh, all the way down from like the Linux kernel to the many, many different software library dependencies that are used throughout our application.
+Uh, to, the, the, the actual code of our application itself to, you know, all of the network configuration rules for our infrastructure.
+It's the entire thing, um, which, which AI has been made it a lot easier to, you know, shed a light on and find weaknesses that were previously difficult to find.
+Also just from a security best practices perspective, the game has changed in the sense that it used to be that, you know, you would do like one annual security audit per year for your organization.
+Uh, and that's, that's still the, like, you know, sock to compliance minimum requirement.
+But now you basically need to be doing a full AI, uh, code audit to review of your system pretty much in real time.
+Like as you're developing the code, you can no longer, you know, kind of rest on your laurels and figure, you know, if we ship some bad code, it's fine.
+It won't be found immediately.
+We can wait for the security audit to find it later and we'll clean it up.
+So, uh, it's really just the pace of the attackers and the defenders and the development within really any software, uh, ecosystem now that is, is just orders of magnitude faster.
+Uh, where, you know, if you want to stay ahead of the attackers, you need to be adopting these tools into your daily processes.
+Cause they're going to be used against you if you don't use them for yourself.
+Yep.
+And, one thing, I've got so many questions, but are these like Chinese models that, that you guys are using over like the U S models and traffic chat GPT.
+And why is that?
+Yeah.
+Well, so, um, first of all, the, the standard Western models that they give you, uh, have guardrails and they will refuse to do a lot of things.
+Especially if you're asking them to do, uh, cybersecurity related research.
+In many cases, they will just flat out refuse to, to, to comply with whatever you're asking.
+The Western companies have privileged access to their less censored models, uh, their, their cybersecurity models.
+And, and we do have access to those.
+We've gone through their, uh, compliance programs and, and basically done AML KYC with these Western providers.
+So that they give us access to the more sensitive, uh, and more capable stuff.
+But even then it's kind of ridiculous because it's just insanely expensive.
+Um, I can, I can get pretty much the same level of functionality out of one of the, the, the more recent open weight models for often less than 5% of the cost of using the Western frontier models.
+And so like, even if it's not, even if it's only 90% as good, the fact that it's, you know, 20 times cheaper just means like, okay, I'll just throw a bunch more agents at it and have them all argue with, with each other to, you know, try to get the quality control back up.
+Yeah.
+Yeah.
+And, uh, are you plugging these models into a harness and like, is it a publicly available harness or something that you've custom built?
+Well, for our internal security code auditing stuff, it's highly customized.
+This is something that thankfully we had already started working on back in March.
+Uh, and then we really accelerated, uh, the amount of time and resources we were putting into it.
+And so if I recall correctly back in July, it would take our pin test harness something like three or four hours and costs maybe $1,500 to, to do a full security scan of our code base.
+And, you know, over the next couple of months, I kept working on, uh, improving the performance and efficiency and testing a variety of different models with it and got it down to basically can, you know, do a code audit of our entire system in under an hour for $50.
+Wow.
+So, so like, that's, that's the level, like I said, you, you want to be doing this almost continuously in real time.
+So like, that's the level of, of budget and performance really need to be going for like, preferably, preferably you can, you do a code audit of your entire code base every day, if not on like every pull request, you know, every code change that you're making to your system.
+Yeah.
+Yeah.
+And what's your security budget look like?
+Cause I guess that would be one of the most important aspects of CASA just in general from the outside looking and I'm, I'm assuming.
+I mean, the security budget is what, whatever we deem necessary.
+Right.
+So, um, it's, it's.
+So there's no compromise on it.
+You'll just do whatever needs to be done at that moment.
+Yeah.
+And it's been all over the place.
+So like, I, I, there was, there was one month in the summer where we spent over $50,000 just on LLM tokens alone.
+Uh, but we we've done, we've, we've come a long way and we've greatly optimized that.
+And, you know, I think, I think we're pretty sure we're under $10,000 a month right now, but still we have, you know, we have bursts where, you know, the average day where we're, we're able to, to stick to most of the cheaper open weight models.
+We're probably only spending like $50 to $100, but then sometimes some big task will come around, spend over a thousand dollars on one big thing with a Western model.
+So, um, it's still a learning process and these models are evolving.
+Basically every month we have new models coming out.
+And so then basically you have to start over from scratch.
+Uh, you have to figure out, okay, are these new models performing better?
+And if so, what is the cost and really what that's, that's what a lot of this comes down to is what is the best performance we can get for the cost.
+And, and it's, it's been interesting cause it's certainly con it's convenient to throw a lot of money at one of the, the newest frontier models and it'll do some really cool stuff.
+But kind of like what I alluded to earlier there, that's not the only way to do it.
+If you can, if you can find a model that's like one or 2% of the cost.
+And even if it's not as capable, but you're patient and you're willing to like run a more complex orchestration harness to have a bunch of these cheaper, less capable models working with each other and just have them running around the clock.
+Even while you're sleeping, you know, you can achieve the same, if not greater, uh, levels of quality.
+So it's, it's, it's an exciting time from that perspective, just like people are experimenting with a wide variety of ways, trying to figure out like what's, what's the best way to actually use.
+These large language models and a effective and cost effective fashion.
+Please take this as the compliments that it's intended to be.
+And I was just thinking, you know, that phrase out of the Bible, the meat will inherit the earth.
+And I was just thinking the nerds are going to inherit the earth.
+And it's not a bad thing to, to be a nerd to understand all of this total compliment.
+I used to get, Sean, you're so nerdy.
+Cause I'd read a lot of books.
+I'm like, actually, that's a good thing.
+I wish it was more nerdy.
+Um, in regards to these attacks on Bitcoin earlier, and just tracking back a little bit, you were saying that they started with Bitcoin first, obviously great form of money.
+That's why we're here, but it's irreversible.
+And the hardest thing is getting the Bitcoin.
+Once they've got that, nobody can really stop them.
+Do you think because of that incentivize and they started there that the worst is sort of behind us now?
+And like they, they sort of did the worst amounts of damage because we're all unprepared.
+And now what Cass is doing and every other Bitcoin company out there is doing is really being like, Hey, we can't let anything like this ever happen again.
+Yeah.
+They go for the low hanging fruit, right?
+So, um, you know, I don't think that we're going to see another, you know, single compromise of like a single open source repository that results in hundreds of millions of dollars being lost.
+If you've been paying attention to the more recent hacks, at least in Bitcoin, it's, uh, a lot of it has, has transitioned to more of the layer two stuff.
+So, uh, you know, lightning has really been taking the brunt of a lot of the, um, exploits, I would say over the past month or so.
+And, and that's, that's rough, you know, lightning has always had a weaker security model.
+You're, you're essentially engaging in, uh, you know, two of two hot wallets where the keys are all internet connected.
+Um, and, and so, you know, the total losses from that, you know, they're not nothing.
+Um, but we're not talking hundreds of millions of dollars in, in, in most cases, you know, people may have a few hundred or a few thousand dollars on their lightning node.
+And, uh, and so, you know, attackers of course still want to get at that, but that wasn't the first target that they were going after.
+Cool.
+And I guess a, a fun question.
+I noticed the Bitcoin number plate behind you on the Bitcoin shield is the C on that painting.
+Is that for Casa or for something else?
+Uh, yeah, yeah.
+So that was the original Casa logo one over there.
+I actually designed when I was at BitGo, it's the BitGo shield, uh, their icon.
+We created a real shield out of that.
+And then of course, the, uh, the Bitcoin license plates, uh, in North Carolina that I had on my Lotus.
+For a number of years, which, I got rid of, uh, no longer have, you know, the, the super fancy, uh, cars that attract attention with a Bitcoin license plate.
+Yeah.
+Yeah.
+Yeah.
+Totally undercover.
+Thank you for the answer.
+That is just picks, picks my brain.
+I've seen that C there the whole time.
+What are you most excited about?
+Like we've talked about some things that are pretty heavy.
+Bitcoin's under attack.
+You guys are working very hard to make sure that that doesn't happen.
+All your clients are safe, looked after, but what are you most excited about within Bitcoin?
+Cause it is pretty fascinating technology that's come into the world and still only 18 years.
+Yeah.
+Um, who, well, we could spend hours talking about this.
+Um, but you know, related to all of the AI stuff over the past couple of months.
+Uh, I have come back around to my dozen or so side projects in Bitcoin.
+Uh, my first one goes all the way back to 2014 where I forked Bitcoin core and added a bunch of metrics and instrumentation.
+And, and basically I've overhauled all of them.
+A lot of them, a lot of them I hadn't touched in many years.
+It was just a matter.
+It's a time thing, time commitment.
+Uh, I also really hate doing C plus plus development.
+So I hate doing that.
+The Bitcoin core fork stuff, but now, um, you know, agentic coding has just made that so much easier that I, I'm not really writing code anymore.
+I'm, I'm doing more, I would say product management and, and, and that is quite fulfilling.
+Like the actual act of writing, testing and running code, like you, you have to be a real glutton for punishment.
+You know, it's, uh, it's not fun because the computer does what you tell it to.
+But, in many cases, like a programming language, it's not always obvious exactly what you're telling the computer to do, unless you've spent a lot of time learning all the intricacies of that programming language.
+And so, so now, one thing that I've actually said is, you know, what we've really done with LLMs lately is.
+We have actually successfully abstracted away every programming languages, syntax and semantics.
+And we have turned our regular language, our natural human language.
+Now we have this translation layer and the, the LLM is translating our natural language into the programming language.
+Now, of course there's still intricacies there, like you still have to know a thing or two about what you're trying to build.
+But just the fact that you can put on more of a product manager hat and just start spewing your ideas out and have them turned into software in a matter of minutes or hours is, uh, is quite empowering.
+And, and, and, and this is, as you were saying, you know, with the nerds inheriting the earth, like for a long time, I always said the geek shall inherit the earth.
+And the reason that I said that is because.
+I have seen software as a leverage, it's a way for me to encode something about myself, you know, something that I want to see happen.
+And to basically like project my will out into the world by encoding things that I want to happen and then have them run on hardware, uh, all over the world and have other people be able to, to interact with them.
+And if you think about it, that's what Bitcoin is, right?
+Bitcoin is all of us saying we think money should be like blah.
+And then if we agree upon what that set of rules is, we encode it.
+And then we, we run it, we throw it out there on machines to basically automate the hard work of, you know, doing all of the checking of like, this is what money should be like.
+This is what money should be like.
+So, so actually, if you think about it, running a Bitcoin node has always been like running your own agent, your own accountant that is checking all of the rules of the Bitcoin system.
+And so now it's just with, with LLMs, we have the ability to run agents to do any number of other arbitrarily complex tasks.
+And so this, this like concept of just orchestrating swarms of cheap agents to do all types of stuff, to allow me to, you know, project my will out upon the world and to be better, like knowledgeable, uh, to, you know, find things for me and bring things to my attention.
+I think this is an amazing time.
+We're on the cusp of like the ability to have an even greater level of leverage than ever before.
+But of course, this is only the case.
+If you choose to go down that path, you know, there's a million other things that could happen.
+Uh, you know, there will certainly be plenty of dystopian things that happen or, or people who, instead of using this technology to empower themselves, they basically use it to entrap themselves within a prison of their own making.
+I certainly see, you know, some people refer to the, basically like, uh, AI psychosis, you know, weird things are going to happen.
+I think, uh, because people get too tied up in this or, or they maybe go down the path of entertainment.
+Like I expect entertainment is going to get even crazier and more personalized.
+And, and that some people will get completely, uh, sucked into, you know, personalized generative worlds and, and, and potentially not come out of them.
+But nonetheless, still exciting times.
+Like the only thing that I'm really sure of is that the world is going to continue becoming a weirder place.
+That's awesome.
+I like that.
+Um, that's, that is absolutely awesome.
+That's probably a really good way to be able to, um, wrap it up unless there's something personal that I didn't ask you or lead you into that maybe the audience should know.
+Is there anything you feel like that we've missed in this conversation?
+I think the, the, the, the main takeaway and the one thing that I've been saying my entire life is that, uh, the important thing is just you, you continue approaching the world with, uh, an open mind.
+Uh, an open mind and a mindset of the perpetual learner.
+Um, it's as a technologist, one thing I've always been worried about is that eventually, uh, you know, I'll be the boomer and like the, the, the next generation is going to pick up on technology and, and run away with it.
+And I won't be able to keep up anymore.
+Uh, so, you know, I, I, I'm basically just spending a lot of my time trying to keep up, uh, because like I said, the world's going to keep getting weirder.
+Things are going to keep accelerating.
+It's not even going to be possible for us, at least at a human level to continue keeping up with everything though.
+You know, at least if we, if we take advantage of these new agentic technologies, hopefully we can have it do some of the heavy lifting for us, you know, filter out, uh, more of the signal from the noise.
+Yep.
+I, I, I use AI all day.
+Well, I use it every day and nearly all day.
+It's just, uh, it's a life hack.
+One last thing actually that I'd be really curious on because you've been in here for so long and you are providing a Bitcoin self custody service.
+So to be able to get Bitcoin off the exchanges, what do you think about the Bitcoin ETFs and these Bitcoin treasury companies and stuff here?
+Happy they're here.
+You're indifferently here, or you think that they, um, like nasty for the space or in that negative?
+Uh, I mean, I think it was always, uh, going to happen.
+I mean, we've been talking about ETFs since 2014 when the, the Winklevi first started trying to get an ETF launched.
+And, you know, to their great chagrin, I think they, they were not even the first out of the gate, even though they were the first to try by many, many years.
+And so, you know, pros and cons, I mean, it's good from like an institutional money perspective, uh, to have more money be able to flow in.
+But, you know, it's bad because people choose convenience at the expense of almost everything else.
+Uh, and so I expect that a lot of people will choose that convenience.
+So, you know, paper Bitcoin, uh, and we'll not even, even have the ability, you know, to a draw to self custody.
+They'll never even think about it because it's not even option, uh, because they're not even on an exchange.
+They're just on one of these trad fi platforms.
+And, um, you know, it's, it's fine.
+I like, I'm, I'm not going to cry about it too much.
+Uh, but I will continue watching, you know, how much Bitcoin is in the hands of a handful of centralized parties and, you know, mainly Coinbase, I think serving almost all of the ETFs.
+Uh, I just, I don't like to see the levels of centralization that make me worry about a systemic risk.
+Yeah.
+Yeah.
+Awesome.
+Pretty much approach it from the same mindset and still, still refine it.
+I was antagonistic towards them being here.
+And then I came to the realization it is what it is.
+And I'm just happy.
+They exist or sort of indifferent that they exist, but hopefully people get Bitcoin into self custody.
+And if you're in Australia, I think you've got about six to 12 months left.
+And then it gets really fricking hard very, very quickly with some crazy laws.
+So I, um, I, I work with Finn Kryden with Bitcoin successful.
+He's come into my mastermind to help people with self custody.
+If people want to set up, um, through Casa, he'll help with people like that.
+I also work with the Bitcoin way.
+Um, that, that do it different ways, but I'm so glad there's people like you, Jameson, in the space, providing options for people, making it really easy.
+I have not, um, and, uh, nearly seven years come December of been Bitcoin heard anything bad about you guys.
+So Testament to, and especially through, through the cold card incident.
+I know a lot of people that ended up using your services and they're very, very happy with it.
+So thank you.
+And I just wanted to get you on to be able to learn more.
+And there's really around that biggest thing is like, what happens if you guys go down to the person that's holding the Bitcoin?
+And it's just easy to be able to get around those, just to have two hardware wallets, if I'm correct.
+And it mitigates really all the risk that comes with Casa.
+And it seems like there's more upside than downside in that situation.
+Yeah.
+If you're going with the two of three, if you're going with the three of five setup, it's already, uh, sufficiently spread out so that the mobile key isn't an issue at all.
+Cool.
+And there we go.
+You guys have thought of everything, which is why you're still here doing good stuff.
+No, thank you very much for everyone else out there.
+If you haven't already, and we vibe hit subscribe, go out, do something nice yourself for somebody else.
+Be blessed.
+Peace.
