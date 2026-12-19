@@ -1,0 +1,335 @@
+If Bitcoin's cryptography stops being safe, what happens to coins whose owners can't move them?
+Jameson Lopp explains why proposals to freeze vulnerable coins raise a property rights question,
+and why he's thinking about AI as well as quantum computing. Here's Jameson.
+Hello, this is Toby Lewis, and this is Machine Money. And I'm here speaking with Jameson Lopp.
+And it's been quite a week in Bitcoin, Jameson, and incredibly excited to have you on the show
+to discuss everything that's been going on. I mean, you mentioned that the past week's
+been unfortunate. And you also sort of seem to be playing quite a leadership role in the Bitcoin
+community in terms of, I guess, articulating what should be done. So welcome to the show. I'd love
+to hear what you're thinking about at the moment. Yeah, good to be here. I don't know, the past week
+has mostly just been ridiculous, because I've never seen this level of fear and panic from basically
+nothing. At least in terms of, you know, security disclosures, really a nothing burger, you know,
+all rumors and whispers and no evidence whatsoever to back any of the claims of the people who are saying
+that we should panic and make a bunch of changes. So it's, it's just a really weird time where,
+like, it was already weird for the past three months, because of all the AI stuff. But at least
+with the AI stuff, you can actually see what's going on. And you can say, yes, you know, this is a
+problem. And this is how we fix it. But, you know, when someone comes to me with a claim of a
+vulnerability, but they provide no evidence, no way for me to verify it, no way for me to know the
+details of what actually needs to be fixed. And then a bunch of other people come to me saying,
+well, you know, what should I do as a response to these new claims? I'm like, well, you really
+shouldn't do anything as a response to a claim that is given without any evidence. So here we are,
+we'll continue moving forward as best we can.
+So, so, so clearly, I guess there's just that fear and uncertainty about the chain
+being ready for AI and ready for quantum. Obviously, I mean, I think you've been one of the major proponents
+of sort of actually preparing the chain and, and, and obviously very deeply involved with lots of
+different proposals and, and be making great comments and talking about your BIP 361 and
+and other things. Like what, what, I mean, what, what do you think the evidence says we should be
+concerned about and, and what are your near-term worries?
+So, I mean, it is kind of interesting that I've spent the past two to two and a half years talking
+about quantum preparations. And, you know, I started talking about it just because once I
+started thinking about the quantum problem, I realized that there was many different problems
+that are rolled into one that just makes it a really gnarly ball of complexity where we don't really have
+a precedent for a case where we've had to address a number of issues like this simultaneously or really
+a security issue of this magnitude. But of course, this is all still theoretical. And it was mostly
+interesting to me because we don't know what the timeline is. If we, if we knew what the timeline was,
+then it would be so much more straightforward to, you know, get people corralled together and
+focused on working on the problem. And now it's, it's, it's just funny that all of these concerns have,
+I guess, come more to the foreground, though, not a result of quantum, but a result of AI, you know,
+posing a similar type of threat, just in terms of a classical break of elliptic curve cryptography.
+So ultimately the concerns end up being pretty much the same, regardless of whether or not it's
+the advent of a cryptographically relevant quantum computer that can break the public keys,
+or if it's some sort of fundamental improvement of our understanding of math that allows an attacker to
+break elliptic curves. So either way, I think it's just good for us to continue preparing and hardening
+and give us more optionality going forward for how we're securing these coins and just making sure that
+as we approach whatever sort of threat that we already have the pieces of the puzzle in place,
+rather than, you know, find ourselves scrambling at the last minute. I think that some people may
+be under the assumption that we're currently scrambling at the last minute. But once again,
+even with all of these latest rumors, there's just not enough concrete information to actually say,
+oh, we have this many months or this many years before the elliptic curve cryptography behind Bitcoin
+is practically broken. All of these whispers and rumors and stuff seem to be of a weakening. And we don't
+even know what order of magnitude of weakening is, but a weakening could still mean that your keys are so
+strong that it would take, you know, longer than your human lifetime for an attacker to ever possibly crack them.
+Yeah. And that's the strange thing. I mean, there's many different facets to this. I mean,
+I guess you've become at least a proponent of isolating the Satoshi wallets and the old wallets.
+And at the same time, though, each one of those, like there's several 2000 or something from from
+memory, 2100, I think it is from memory of like, with 50 Bitcoin in them each. And from my understanding,
+like, like, almost you would need to hack a lot of those individually, right, to find the private keys.
+So like, obviously, there would probably be a major worry and concern if one of those wallets
+ever did get sort of hacked and moved through a proven event, right? I could see that being very
+worrying for Bitcoiners. But like, I guess, firstly, in the question, I think a lot of people don't fully
+understand that the Satoshi coins are so widely spread. And secondly, obviously, you and others
+are arguing that perhaps that there needs to be a fork to even address that possibility. So I'd love to
+sort of dive in a bit more to that area of should we be concerned about it? And B,
+is is is the solution that you've been proposing positive or not?
+So well, so I think a lot of people like to focus on this issue of calling it the Satoshi coins, but it's a
+much bigger issue than that. And the first thing I push back on is like, no one is specifically proposing
+targeting any sort of coins based upon the supposed identity of the owner of the coins. Rather, what we're
+looking at is what are these security properties of the UTXOs that are holding various Bitcoin. And you also
+hear that figure often that, you know, the coins are spread out across many addresses, yada, yada, yada.
+But they're not evenly distributed. As it stands today, there are a number of addresses that are
+vulnerable that are actually cold storage addresses of exchanges, where there's over 100,000 coins in
+one address. So, you know, an attacker, whether it's through quantum or through a classical mathematical
+break, would only need to crack a handful of addresses to be able to get away with hundreds of thousands
+of Bitcoin, if that happened today. You know, this is a very complex multivariable problem.
+And you can make any number of assumptions about a scenario at a given point in time, if like X,
+Y and Z have happened. And so the scenario that I am more focused on is a future in which we have
+implemented new cryptography and it's been an opt-in migration for some period of time, whether that's
+months, years, who knows. And when we've observed the entire ecosystem slowly migrating to this new
+cryptography, what happens once we reach, you know, some sort of saturation point? And then what's left over?
+And even in the best case scenario, if we get as many people to migrate their funds as we expect,
+still are able to, then there's likely going to be well over 2 million Bitcoin that are still just
+sitting out there, you know, vulnerable and will probably never move because they haven't moved in,
+you know, 15 years or so. So, you know, what happens then? And then there's all of these
+questions around the game theory of, you know, how bad would that be for Bitcoin to either, you know,
+let them be swept by someone who can crack the keys or by, you know, enforcing some sort of migration plan
+that requires you to present additional cryptographic proof if you want to spend those keys after a certain
+point in time, or in some cases, you're not able to create that proof. And ultimately, the funds
+essentially end up getting frozen. So, you know, this creates a whole bunch of different philosophical
+and economic dilemmas. And it's, it's a nasty problem in general, like, I would say there is no
+solution that will make everyone happy. And that's another one of the reasons why I started getting so
+interested in this issue years ago. Because my ultimate conclusion was, we should focus on this
+as a security issue and as a property rights issue. And my goal with BIP 361 is how can we try to minimize
+property rights violations as much as possible? Because I think one way or another, whether you do
+something or you do nothing, property rights are going to get violated. And so what's, what's the least bad
+option is basically the question that I've been asking this entire time. And so, you know, there's
+three or four possibilities that have been proposed. There's, of course, the default of do nothing and
+then just, you know, let the chips fall where they may. And what happens as a result of that? And I've
+speculated widely across many different possibilities, some of them better than others. But ultimately,
+I think a lot of people are kind of hoping that the possibility of what would happen if the cryptography
+gets cracked would be good, in the sense that like, it would be a quote, unquote, good, benevolent actor
+that sweeps those funds and does something that's not completely terrible with them. But unfortunately,
+we have no idea. And so it's just an assumption. Then there are our proposals to essentially throttle
+the rate at which these vulnerable coins could be spent. These are generally called like hourglass
+proposals. And, you know, that essentially tries to diminish the economic damage, or at least the rate of
+potential economic damage to something that's more predictable. But there's still property rights
+issues there. So I would say the unfortunate aspect of those proposals is, from my perspective,
+they basically seem to be blessing the theft of coins, by someone who's able to crack those keys,
+and saying, well, it's okay, as long as we're, we're setting, you know, a lower economic
+value threshold at which it can harm people. And the additional issue is that it would ultimately redirect
+a decent portion of that fund to miners themselves. I would say on one hand, that can create some kind
+of perverse incentives, because then miners would basically be given the power to bless which of these
+transactions get confirmed. And the plus side is that, you know, perhaps that would somewhat alleviate our
+concerns around thermodynamic security and, you know, paying for the miners, since that would result
+in higher fees by whoever is cracking these keys, because they would be willing to pay the miners pretty
+handsomely, I would say, in order to get those funds. And then finally, there's my proposal with BIP361,
+which is, you know, how do we can can we set a more predictable migration timeline to give people like a
+concrete deadline, because we know that people tend to be basically slow to do anything, they tend to
+put things off and procrastinate. And and then also, can we create other recovery paths, so that as many
+people as possible who fail to meet that deadline can still recover their coins, but by posting other
+cryptographic proofs to show that, you know, they are the true owner of those coins and not an attacker that
+just happens to reverse engineer the key. And then, you know, the final aspect being, you know, what happens with
+the coins, where it's not even possible to create some other proof. And that could either result in
+permanent freezing, or you could also still implement an hourglass type proposal, but only for those other
+coins. There's many different possibilities here. And like I said, none of them are going to make everybody
+happy. So thankfully, I think that we still have a lot of time to continue debating this stuff.
+Though, you know, people get very upset and have knee jerk reactions whenever you even start
+discussing the subject. And that's kind of one of the things that we saw happen over the weekend,
+where Michael Saylor just had a quick post about this. And he was like, I expect that, you know,
+we will eventually deprecate the vulnerable cryptography in Bitcoin. And everybody was like,
+oh, you're gonna steal Satoshi's coins. And, and then other people kind of took that idea and ran with it and
+said, oh, he's, he's saying that we need to do this right now, like, as we're rolling out the new
+cryptography. And, you know, they're basically, people fill in the blanks with their own context,
+that's often incorrect. And so that created a whole storm over the weekend, which is unfortunate, though,
+you know, it did give more content for me to accumulate and, and continue to, you know, create
+and organized thoughts around all of the gnarly issues that are being debated here.
+Yeah, and I guess it's, it's fascinating in a way, because it's, it really has.
+I mean, again, Bitcoin's been sort of center stage in a discussion of, I guess, an issue that affects
+all of tech in some ways, is that that sort of is the current state of cryptography secure enough,
+which affects the internet, in fact, it affects the financial system, but, but I guess Bitcoin very
+prominently is kind of this sort of field where, where, where there's a whole sort of game theory
+around it. So sort of, I guess my take is, is possibly good in that, that, like, Bitcoin becomes
+a flashpoint for everyone in cryptography in a way, right?
+You know, there's, there's unique issues with Bitcoin, right, where I've seen a lot of people,
+well, one of the common pushbacks to even talking about quantum threats, for many years was people
+say, okay, other than the fact that there's really no evidence that a quantum computer is going to exist
+anytime soon that we have to worry about, um, was that, oh, you know, this will affect everything.
+And, you know, the entire internet will be broken. And while that's technically true,
+the real problem and the disconnect is that, you know, most of the internet is highly centralized.
+And so, uh, we've actually seen this over the past few months with all of the AI, um, acceleration of
+vulnerability discovery, you know, many, many, uh, zero day vulnerabilities, like really bad,
+critical vulnerability is getting released on almost a daily basis. Um, and I've actually been surprised
+that the fallout hasn't been worse, but my takeaway is that like the reason the fallout hasn't been worse
+is because the internet is so highly centralized that even when one of these massive, uh,
+vulnerabilities, like even in low level programming languages or databases or other, you know,
+critical infrastructure, uh, that is used by many different providers comes out, it actually gets
+patched really quickly because there's really only like a handful of organizations that need to patch,
+uh, because, you know, almost everybody's running their stuff on one of a handful of cloud providers.
+Um, and, and that can't happen in Bitcoin. Uh, you know, we, we can, we can put out a patch,
+but you can't force anybody to run it. Um, and so, yes, like the, the handful of large custodians,
+for example, will, will most likely migrate to a new, uh, cryptography standard fairly quickly,
+but, you know, everybody else who's doing self custody, they have to actually take steps themselves,
+and none of us can force them to do it. So that's why it takes years generally for a, a protocol level
+change to like matriculate out through the entire ecosystem. And maybe that will happen faster this
+time around because we're talking about a security issue as opposed to like an optional new opt-in feature
+that maybe not many people care about.
+Yeah. Fascinating. Um, and you've said before the, the AI hacking arms race has begun. Uh, who,
+who do you think is winning in that, uh, the attackers or the defendants?
+Uh, I mean, attackers have definitely been winning for the past several months. Um, and, and I,
+I felt like it took a good three months before I was no longer drowning myself, just trying to catch up
+again with all of the, the AI vulnerability discovery. Um, but you know, that's also because
+Bitcoin tends to get hit first by stuff like this because it's the biggest, um, bounty essentially for
+cybersecurity, uh, you know, vulnerability discovery. And, um, and so now that it feels like the Bitcoin
+ecosystem has, has kind of dealt with the brunt of it, the attackers have moved on to just the rest of the
+internet. So now I feel like basically the rest of internet infrastructure and service providers are
+going to have a pretty rough time probably for the next six months to a year, if not longer. Um,
+because it's, it's essentially like every, how, however old your software or your organization is,
+you have that many years worth of security debt that has accumulated and you essentially find yourself
+having to dig yourself out of a really deep hole, uh, to get to a baseline level where you can then
+maintain what you have going forward. So, you know, from a security perspective, the first thing that we
+have to do is we have to use these LLMs to find all of the existing problems in our infrastructure and in
+our software and fix them. But that's only phase one. Phase two is realizing that we are now in a
+completely new threat environment and we can no longer have security be a kind of a lagging concern
+where you do like a security audit once or twice a year, and that's good enough. Rather, you have to
+actually change your, uh, software and infrastructure development life cycles and, and maintenance
+processes to incorporate the, uh, AI driven security scans essentially in real time. You know, as you are
+making changes to your infrastructure and to your software, you're essentially red teaming yourself. You're,
+you're using these new tools, these LLMs to try to break whatever it is that you have built
+immediately because if you don't do that, someone else is going to come along and do it for you.
+Yeah. Fascinating. Um, and then the, the cold card exploit, um, drained about a thousand Bitcoin in,
+in 40 minutes, um, in 40 minutes, um, with no phishing. Um, what's that changing about wallet security?
+Well, I mean, that, that actually kind of goes back to what I said before of like having so many
+years of security debt. And so ultimately the, the cold card exploit was a problem of the, the cold card
+of the firmware having a, I think five year old bug nestled really deeply, uh, within, not just within the
+firmware, but it was like basically also within the build system of how the firmware got built, which is what
+made it get missed by so many people who were auditing that code. And so, you know, realizing that, you know,
+human auditors are going to miss a lot of stuff and that these, um, cyber security focused LLMs like
+specifically the ones that have the guardrails removed are just able to find stuff at a much
+more accurate and higher volume than, uh, human researchers that you need to be putting these tools
+to use because like I said, other people are going to be using them against you. If you aren't using them
+against yourself, then that's essentially what happened here. Yeah. And, and which brings me on
+to Casa build its own AI pen tester. Like, uh, what, what, um, can AI security tools do for firms
+today and their organizations and where do they fall short and other coders? Well, so the, you know,
+the first thing is that, you know, they are tireless and they're relentless and, and you can, you can basically
+have them running around the clock, uh, for, uh, fairly cheaply, you know, compared to an actual
+human. Um, though it really depends on which models you're using. Like there's, there's tons of room for
+optimization, um, out there. Um, I think like what a lot of people find is they, they probably start using,
+uh, one of the brand spanking new Western tier models. And they're like, oh, this is great. This can do so much
+stuff. And then they blow through whatever their subscription allows for them. And they realize that
+it's actually quite expensive if you're not getting the subsidized, uh, subscription rate.
+Uh, and, uh, and, and then perhaps that leads you to go look at some of the cheaper open weight
+models, which somewhat ironically are actually better for doing the cybersecurity stuff because
+they tend to have the guardrails removed. Uh, but you know, it's not as simple as just saying,
+okay, AI, go find all of the security problems here. Uh, I mean, you can do that and that'll find
+some stuff at the really high level, but if you, if you really want, you know, thorough and well-vetted
+analysis, you have to build a orchestration framework. You have to build a custom harness
+for whatever it is that you want your AI agents to be doing. And, you know, I've done this a couple of
+times now where I actually have a side project. That's this sort of generic code audit security scan
+project. And my goal was to, to be able to create, um, you know, agentic, uh, cybersecurity
+vulnerability scanner that could look at absolutely any code base. And it turns out that's really hard.
+Um, because we have a cybersecurity scanner that we've been iterating on since around March at CASA,
+and it's highly specific to CASA's code base and to our business. And it has just an enormous amount of
+context of how CASA as a software and infrastructure service provider works, fed into it so that it knows,
+you know, what to look for. And, and also, um, you know, AIs don't hallucinate as much today as they
+did a year ago, but they still do. And so once again, if you just like open a chat window with an AI and you
+tell it to do something, it'll spit stuff back at you, but it could be wrong. So if you want to reduce
+your like hallucination and false positive rates, you also start having to orchestrate many different
+agents that are essentially checking each other's work. So, you know, you have, uh, you know, one set
+of agents that does an initial pass on, on a code base and comes up with basically, uh, with theories.
+And then you have another set of agents that then try to test those theories and prove or disprove them
+so that you can throw out any of the hallucinations. And basically, you know, work your way kind of down a
+funnel to filter out all of the crap until you get to the end, which is, you know, highly accurate
+set of findings with actual remediations for the humans to say, okay, yes, this looks legit.
+Let's actually, you know, have another AI, uh, take this report and make the appropriate changes to
+the code for us to fix whatever that is. So there's, you know, just a lot of, uh, of optimizations required
+so that you don't end up, uh, wasting, you know, burning your tokens and then burning your human
+developers time, uh, you know, chasing after, uh, false positives. Fascinating. Um, so in, in 2017,
+you rebuilt your life around privacy. So I think you had an incident, um, um, um, what should every
+Bitcoin holder know? Like, obviously you've got to be quite careful nowadays about where who's holding
+what information, right? Well, yeah, I mean, that's another thing, um, as well that we've just seen a
+massive increase in, uh, data breaches. Um, I think, I mean, also there's, it seems like there's a data
+breach every few days. Uh, I think just yesterday, Bitkey had a data breach. It seems like, you know,
+almost every company in the space has had a data breach and that's not surprising because it's just
+incredibly hard to keep information secure. Like there's this, uh, saying or information wants to be
+free. And that basically means that, you know, it's very information is very slippery, you know? Um,
+somewhat like Bitcoin itself. Like once it gets out of your hands, you know, there's no taking it back,
+uh, and it just starts spreading. Um, and so, you know, we, we've seen, um, uh, increase in just
+number of, of scans and, and probes and like clearly agentic driven, uh, drive-bys of who knows what type
+of actors, you know, poking and prodding our own infrastructure, you know, trying to find any sort of
+of, of vulnerabilities and, you know, they're doing this against everybody. So, you know,
+they're going to do it against every finance, uh, service out there because then they'll be able to,
+you know, find targets and figure out, you know, what is the value of this target? And should we,
+should we then go after them for other types of like spear phishing and social engineering campaigns?
+Um, and, and they're going, they're going against, um, you know, every other large data store. I mean,
+we've also seen just a number of different, uh, governments and government related services that have
+massive amounts of, uh, personally identifiable information. So what was it? It was like, uh,
+Colorado's, uh, ID digital ID program got hit recently. I think Kenya, some, some big program
+they had with tens of millions of people's IDs got hit recently. Uh, was it hurts the rental car company
+that had like a hundred million, uh, us and Canadian driver's license that got hit recently? So yeah, uh,
+information, as soon as you give information to a third party, uh, it's out of your hands and you
+should basically assume that over a long enough period of time, it's going to get hacked and leaked.
+And so, uh, in terms of securing your privacy, I would say the goal is to reveal as little of your
+information to as few parties as possible to try to prevent the, uh, uh, the likelihood, reduce the
+likelihood of, uh, your information being leaked. But the only way to really be a hundred percent
+secure with that is to, you know, never give your real information to anybody, which becomes problematic,
+especially for, you know, finance and like KYC related stuff. But that's a rabbit hole that you can spend
+a lot of time and resources going down of like figuring out how to set up, uh, call it proxies, uh, for
+your, your various information so that you can still pass KYC without necessarily having to give away your home address.
+Yeah. And, and I think there's, there's clearly for a lot of this, um, podcast, we've, we've kind of,
+I guess, gone into many areas that, that, um, that, that I think kind of frightened people away
+from Bitcoin. They might be attracted to sort of almost being a bit more anonymous, a bit more
+private. Um, um, but then at the same time, like there's been so much complexity, so much worry. I
+think like what we've seen a lot in the last week, especially as that sort of people have sort of
+capitulated and gone, like, I can't handle the stress of being in Bitcoin. Right. Like, like, um,
+like what's your take, like, it feels like we've gone backwards a bit just because people are quite
+scared of, of the new future. Like, like how, where does Bitcoin go from here? Is it okay that, that,
+that some people sort of turn their back on it or what's your, what's your thinking?
+I mean, I've been building self-custody solutions for over a decade and, um, you know, the, the short
+version is that self-custody, you know, being your own bank, uh, gives you a level of financial
+sovereignty that isn't really possible with other assets. Um, and it's a, it's a great selling point,
+but I think a lot of people jump into it and get in over their heads and don't realize the level of
+responsibility that comes with that, you know, uh, self-custody bestows great power, but as we know,
+great power, uh, comes with great responsibility. And so, uh, part of that is recognizing like what the
+threat environment is looking like and what your assumptions are. It's always been true that, you
+know, using Bitcoin or any sort of cryptocurrency, you're operating under the assumption that the math
+is sound and that it won't be broken, uh, by some sort of classical or quantum attack. That's always been
+the case. It's just that I think people now are getting more easily panicked, uh, because the, the,
+the level of threat feels like it's getting closer and becoming more risk realistic. Um,
+but it also, I think people don't fully understand the incentives of a number of the actors that are
+promulgating, uh, the fear. And I would, I would say that, you know, these AI, at least the Western AI
+companies, um, they are probably fearful themselves for their, the own existence and continuation of
+their companies because they're starting to get squeezed and, uh, realizing that the competition
+is coming and their moats are evaporating and, and they're, uh, getting more desperate to basically
+remain relevant and, and, you know, keep the market's attention. I would say this has been a very AI driven
+market for, for most of this year. And I bet a lot of the companies in that industry are worried that,
+you know, they might be on the downswing from the, the highs of, of the AI driven bubble. And so, uh,
+being able to have these like vague assertions that we've done amazing things in the realm of cryptographic
+research, uh, outweighs, uh, from their perspective, uh, the, the fear, uh, that it causes for a lot of
+investors who are, you know, tying up a lot of their net worth behind this math.
+Yeah. And I mean, I think you have to decide if you are invested in Bitcoin,
+do you believe that it is anti-fragile or not? Uh, that's what I think a lot of this sort of fear
+versus confidence comes down to is that if you are confident that Bitcoin is truly anti-fragile,
+then you, you might be a little bit worried, but you also can see that as the threat landscape is
+changing, people are reacting to it. And so, um, you know, the, the anti-fragility of the network
+is a direct result of the fact that there are millions of us who are interested in this thing
+and we are incentivized to protect it and to do what it takes to ward off any threats before they
+actually become critically severe. So that's kind of the optimistic take I would have on all of this is
+that, you know, Bitcoin, although it is very difficult to change, it is not a, uh, a monolithic,
+uh, digital rock. Uh, you know, it is a living network and a living protocol and it is maintained
+by a massive group of interested and incentivized individuals and organizations. And I, I think that
+we're going to do what it takes to protect this trillion dollar asset.
+Yeah. And, and actually this, this brings up, um, something that I think has concerned me a lot in the
+last year or two, like, like, because I think like, um, it feels like we've moved back in the sort of
+decentralization debate in quite a lot of ways. Right. Just because of how powerful and fast moving the main
+centralized AI players have become. And then there's also obviously people, people just worried about
+how well they're handling their moves into decentralized money. But, but also like, I guess
+you, you've obviously talked a bit about the, the guardrails being removed in the more, um, open source,
+open weight, um, models. Um, but most people are kind of almost opting in de facto to the easy tools
+because they're more freely available, maybe have a slightly better UI, kind of a better marketed
+what happens often in an early technology race. Like, like how do we see a bit more of a swing back
+towards decentralization in, in all of tech or, or like, what, what do you think is going to happen?
+Uh, well, especially the stuff that we're seeing from like NSA and federal government over the past
+week of basically saying that they're telling the AI companies to stop doing, uh, cryptography research.
+And it, and it looks like from what I'm hearing, a lot of the, uh, the, you know, closed Western frontier
+models are refusing to do anything. If you're even asking them to, to do cryptography research,
+that's, that's a natural, uh, that's a natural change in the environment that I think will push
+people to, uh, you know, decentralize by using more of the open weight models. So,
+you know, this, this once again, comes down to the whole thing that I said earlier of information
+wants to be free. Like that applies to everything that all that also applies to the LLMs. And, um,
+it will be interesting to see if there is a push by government to try to restrict, uh, access to
+open weight LLMs. I imagine that that would result in a lot of like first amendment lawsuits in the United
+States, but who knows, uh, you know, we've, we've been through it before in the nineties with the crypto
+wars. So it may, it may very well just be the next iteration of the same old thing of the powers that
+be saying, Oh, this knowledge is just too, too dangerous for you. Normal humans to be allowed to
+have. God, um, terrifying anyway. So, so, well, James and brilliant, uh, conversation and, and, um,
+Thank you for coming on.
+Thanks for having me.
