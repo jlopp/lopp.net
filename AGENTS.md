@@ -6,7 +6,7 @@ guide exists so that AI agents (and human contributors) can find new educational
 resources, decide whether they belong on the site, and place them in the correct
 page and section.
 
-**Curation targets:** every page in `/bitcoin-information/*.html` (39 pages) and
+**Curation targets:** every page in `/bitcoin-information/*.html` (40 pages) and
 `/lightning-information.html`. Nothing else on the site is a resource list.
 
 ---
@@ -104,7 +104,7 @@ All resource pages share the same template. Follow it exactly.
 
 ---
 
-## 3. Full catalog — `/bitcoin-information/` (39 pages)
+## 3. Full catalog — `/bitcoin-information/` (40 pages)
 
 Each entry lists the page, its sections verbatim (heading text as it appears),
 and placement guidance. Section names below omit the trailing colon for
@@ -329,6 +329,18 @@ Sections: Discussion Forums.
 Guidance: Single-section page: reddit, IRC, mailing lists, Discord/Telegram,
 nOSTR communities. Lightning-specific communities → lightning page's Discussion
 Forums.
+
+**[events.html](bitcoin-information/events.html)** — Sections: Event Directories
+& Calendars; Conferences; BitDevs Socratic Seminars; North America Meetups;
+Europe Meetups; Latin America Meetups; Asia Meetups; Africa & Middle East
+Meetups; Oceania Meetups.
+Guidance: Event Directories & Calendars = global/regional aggregators, maps, and
+meetup platforms. Conferences = recurring Bitcoin conferences, summits, and
+retreats (recorded conference talk archives belong on
+`video-presentations.html`). BitDevs Socratic Seminars = technical Socratic
+seminar groups worldwide. Regional meetup sections = recurring local in-person
+Bitcoin meetup groups (permanent physical co-working spaces belong on
+`careers.html` "Physical Community Spaces").
 
 **[twitter.html](bitcoin-information/twitter.html)** — Sections: X Lists.
 Guidance: Only curated X/Twitter *lists*, not individual accounts.
