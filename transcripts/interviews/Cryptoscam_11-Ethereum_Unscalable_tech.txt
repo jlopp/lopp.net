@@ -1,143 +1,143 @@
-Welcome back to part two of this very special episode of crypto scam with another guest to continue
-our discussion of the scalability and the promises of Ethereum, uh, with us for the
-rest of this episode is going to be the famous Jameson Lopp and his uncanny beard, uh, who
-is now a systems engineer at Casa, a new startup in the space. Uh, formally he was the systems
-engineer at, uh, BitGo. And thank you very much for joining me on this episode, Jameson.
+Welcome back to part two of this very special episode of Crypto Scam with another guest to continue
+our discussion of the scalability and the promises of Ethereum. With us for the
+rest of this episode is going to be the famous Jameson Lopp and his uncanny beard, who
+is now a systems engineer at Casa, a new startup in the space. Formerly he was the systems
+engineer at BitGo. And thank you very much for joining me on this episode, Jameson.
 Pleasure to be here for the first time. Yeah, you're right. This is the first time I'm interviewing
-you and, um, we haven't seen each other lately. I haven't attended too many, uh, Bitcoin developer
-events, uh, but your name did come up this past weekend as I was purchasing my, uh, new
+you and we haven't seen each other lately. I haven't attended too many Bitcoin developer
+events, but your name did come up this past weekend as I was purchasing my new
 toy in the world of hardware and you were instrumental to them in order to actually
-stress test, uh, the crypto key stack. So you want to do a quick shout out to them and
-a word on what I'm holding? Yeah, I bought a bunch of the hardware metal, uh, storage
+stress test the crypto key stack. So you want to do a quick shout out to them and
+a word on what I'm holding? Yeah, I bought a bunch of the hardware metal storage
 devices out there and put them through the ringer, everything from like 2000 degree heat
-for a prolonged period of time to, uh, crushing with like 10 ton hydraulic press and the crypto
-key stack held up the best to all of those things and, and even more environmental hazards
-like hydrochloric acid, rusting, all kinds of stuff. So if you're going to go, uh, with
-the metal, uh, that's probably one of the best ones to do. Yeah, no, that's great. Now
+for a prolonged period of time to crushing with like 10 ton hydraulic press and the crypto
+key stack held up the best to all of those things and even more environmental hazards
+like hydrochloric acid, rusting, all kinds of stuff. So if you're going to go with
+the metal, that's probably one of the best ones to do. Yeah, no, that's great. Now
 this is not a hardware wallet. This is simply a way you can preserve your private key in
-a non-destructible way a lot better than writing it down on a piece of paper. Uh, so there
+a non-destructible way a lot better than writing it down on a piece of paper. So there
 you go. We got a little plug in there. So is that what you currently do mostly physical
-stress testing or you mostly focus on technical stress test? Uh, that was a kind of unique
+stress testing or you mostly focus on technical stress test? That was a kind of unique
 thing for me. I've never tried anything like that before, but I've read a number of reviews
-and a few stress tests of, of these metal devices and I just felt like they didn't take
-it to the extreme that it really needed. So, um, I think that, you know, I arguably, uh,
-put these into conditions that the normal user is not going to experience, but, uh,
-you know, we, we like to think adversarially in this space. Cool. So real quick, tell us
-about CASA where, um, are you, I'm assuming you are one of the co-founders of CASA as
-well. Yeah. Early, early employee, uh, you could call me a partner, I suppose. Um, and
-uh, yeah, tell us, um, what, what, what your company does or the company that you are associated
-with does, uh, what your exact role is and what is your general role in the Bitcoin ecosystem?
-So at CASA, I'm doing similar stuff to what I was doing at Bitco, which is really, uh,
+and a few stress tests of these metal devices and I just felt like they didn't take
+it to the extreme that it really needed. So I think that I arguably
+put these into conditions that the normal user is not going to experience, but
+you know, we like to think adversarially in this space. Cool. So real quick, tell us
+about Casa. Are you one of the co-founders of Casa as
+well? Yeah. Early, early employee, you could call me a partner, I suppose. And
+yeah, tell us what your company does or the company that you are associated
+with does, what your exact role is and what is your general role in the Bitcoin ecosystem?
+So at Casa, I'm doing similar stuff to what I was doing at BitGo, which is really
 helping build the infrastructure and think about all the backend systems that we need.
-Um, and then just thinking about security from another different perspectives of how
+And then just thinking about security from a different perspective of how
 can we facilitate these crypto finance transactions while minimizing the trust required. You know,
-obviously users are going to be dealing with us and our, our software that we're providing
+obviously users are going to be dealing with us and our software that we're providing
 and there will be some trust, but we want to minimize that as much as possible while
-still helping the user be sovereign in what they're doing. And specifically when we're,
-we're targeting like user sovereignty, we want to be a non-custodial solution. We want
+still helping the user be sovereign in what they're doing. And specifically when we're
+targeting user sovereignty, we want to be a non-custodial solution. We want
 the user to finally realize the promise of being your own bank in Bitcoin. And we're
-doing that by offering very user-friendly mobile app, but that is backed by the security
+doing that by offering a very user-friendly mobile app, but that is backed by the security
 that you get from hardware key management devices like Ledger, Trezor, KeepKey, what
-have you. So while you'll be using a mobile app to actually manage, uh, your wallet, see
-your balance, uh, you know, facilitate creating the transactions, the actual private keys
+have you. So while you'll be using a mobile app to actually manage your wallet, see
+your balance, facilitate creating the transactions, the actual private keys
 themselves are going to be stored on geographically separated hardware key management devices.
-So it's really like a fault product where we're trying to make your wallet robust, not
+So it's really like a fault-tolerant product where we're trying to make your wallet robust, not
 only against hackers, but against physical attackers and all types of other loss that
-can happen, uh, even due to like user negligence. So that's kind of one of the things that we're
+can happen, even due to user negligence. So that's one of the things that we're
 going for is lowering the barrier to entry, lowering the learning curve that's required
 to be your own bank. Gotcha. Thanks a lot for that background. And is it fair to call
-you, I'd say a Bitcoin Core contributor? Uh, from a technical standpoint, I mean, I've
-got three or four, um, you know, pull requests that were just trivial changes, usually stuff
+you a Bitcoin Core contributor? From a technical standpoint, I've
+got three or four pull requests that were just trivial changes, usually stuff
 that I ran into while I was working on my own fork of Bitcoin Core, which is the Satoshi
-fork. So, um, you know, don't have any major functionality that I've contributed there,
-but, uh, I am on the list of the, like, you know, 570, uh, people who have a code that's
-in the core repository. Right. And from my point of view, it's hard for me to get, you
-know, I want core developers, you know, the, our, our top 20 engineers, I, I, I'm not really
-here to interview them. I want them working. Like I need them to keep my Bitcoin safe and
-decentralized. And, uh, uh, and I know you are very well respected in the space. And
-I recently heard you on the noted podcast talking about your adventure in setting up
+fork. So don't have any major functionality that I've contributed there,
+but I am on the list of the 570 people who have code that's
+in the core repository. Right. And from my point of view, it's hard for me to get,
+I want core developers, our top 20 engineers, I'm not really
+here to interview them. I want them working. I need them to keep my Bitcoin safe and
+decentralized. And I know you are very well respected in the space. And
+I recently heard you on the Noded podcast talking about your adventure in setting up
 your Ethereum node. And I wanted to dive a little bit deeper into that specific conversation.
-So earlier in this episode, I talked with stop and decrypt who is somewhat anonymous
-in the space. Uh, and I, not many people know much about him other than he writes, uh, pretty
+So earlier in this episode, I talked with Stop and Decrypt who is somewhat anonymous
+in the space. And not many people know much about him other than he writes pretty
 detailed research articles. And lately he is, or not lately, but over the summer he
-wrote several criticizing the scaler, the technological scalability of Ethereum. Now
-as I brought stop and decrypt for this interview, I found out that he's not actually, uh, a
-developer. Uh, he's more of a researcher. So I wanted to bring you on and just for a
+wrote several criticizing the scalability, the technological scalability of Ethereum. Now
+as I brought Stop and Decrypt for this interview, I found out that he's not actually a
+developer. He's more of a researcher. So I wanted to bring you on just for a
 more developer perspective, because my developer days are long behind me. I did have a degree
 in financial engineering. I used to look at code. I used to write amazing VBA code in
 the back of Excel. I'm telling you, my VBA skills were not ones to mess with, but that's
-as far as I really wanted to go. Started learning some Python and then realized, you know, coding
-is not what I really want to do. Um, so I'm actually gonna pull up screen share and we'll
-jump right into, uh, the full topic. So, uh, the first article that he wrote, it was titled
-the Ethereum blockchain size has exceeded one terabyte. And yes, it's an issue. This was
-written back in May, uh, back at the end of May, we are now about to go into September.
-So it's been a good, what, four months? Uh, it's been a good four months since then. And
-it was a pretty lengthy and detailed article. I love the picture of, uh, Vitalik holding
-up that sign, uh, that everyone has been using. I think it's coming up there eventually. These
-are long articles guys. I read all of them. Uh, and, uh, it, it takes some time. So what
-are, um, what do you think about that? Uh, and how did, like from a general point of
-view, um, how is the Ethereum blockchain getting so many transactions and where do you think
-it's going? And then we'll pick at the details of that. Yeah. So, um, the, the one terabyte
-number is for a, what they call an archival node. Uh, within Ethereum, there's, there's more
-classes of node types and security models than, uh, you're going to find in Bitcoin.
-And, uh, that was the type though, that, uh, I was running when we were operating infrastructure
-at Bitco is this archival node. And basically that means that if you are, uh, starting off
+as far as I really wanted to go. Started learning some Python and then realized coding
+is not what I really want to do. So I'm actually going to pull up screen share and we'll
+jump right into the full topic. So the first article that he wrote, it was titled
+"The Ethereum Blockchain Size Has Exceeded One Terabyte. And Yes, It's an Issue." This was
+written back in May, back at the end of May, we are now about to go into September.
+So it's been a good four months since then. And
+it was a pretty lengthy and detailed article. I love the picture of Vitalik holding
+up that sign that everyone has been using. I think it's coming up there eventually. These
+are long articles, guys. I read all of them. And it takes some time. So what
+do you think about that? And how did, from a general point of
+view, how is the Ethereum blockchain getting so many transactions and where do you think
+it's going? And then we'll pick at the details of that. Yeah. So the one terabyte
+number is for what they call an archival node. Within Ethereum, there are more
+classes of node types and security models than you're going to find in Bitcoin.
+And that was the type though that I was running when we were operating infrastructure
+at Bitco is this archival node. And basically that means that if you are starting off
 your node and this requires using non-default parameters, by the way, the default is using
-a much more lightweight and, uh, lower security model. Um, but if you do decide to do a full
+a much more lightweight and lower security model. But if you do decide to do a full
 validating archival node where you start off from the Genesis block and you download every
 transaction that's ever happened and actually perform the calculations that do the state
-changes to the Ethereum state, then if you're lucky, you know, maybe a week or so later,
+changes to the Ethereum state, then if you're lucky, maybe a week or so later,
 if you're running decent hardware, you will catch up and you'll get to the current tip
 of the blockchain. Now you're only going to be able to do that if you're running pretty
-high end solid state disks that have a lot of disk throughput simply because the, uh,
-the calculations that are required involve reading and writing a lot of data from the
-disk. And if you get to the very end, then you'll end up with, you know, over a terabyte
+high end solid state disks that have a lot of disk throughput simply because the
+calculations that are required involve reading and writing a lot of data from the
+disk. And if you get to the very end, then you'll end up with over a terabyte
 of data. And that's because it's storing all of the different states that have ever occurred
-in Ethereum. There are, you know, other options for you to prune those away. And I think if
+in Ethereum. There are other options for you to prune those away. And I think if
 you end up doing pruning, then you'll probably end up with somewhere around 50 gigabytes
 of disk usage, but you'll still have had to do all of the reads and writes, which is what
-makes that initial sync incredibly slow. And like, you can't even do an initial sync from
+makes that initial sync incredibly slow. And you can't even do an initial sync from
 the Genesis block on Ethereum if you're using spinning disk hard drives, for example. You
-also can't do it if you're using a virtual private server that, that has a pretty low
-IOPS or, you know, disk IO set to it. So the nodes that we were running at Bicco were fairly
+also can't do it if you're using a virtual private server that has a pretty low
+IOPS or disk IO set to it. So the nodes that we were running at Bitco were fairly
 expensive to use because this disk IO on virtualized servers is incredibly expensive. But I have
-done some tests on the opposite end where I bought one of those like brand spanking
+done some tests on the opposite end where I bought one of those brand spanking
 new M.2 NVMe drives that's like a RAM drive. And I was able to do a full sync and validation
 of the Ethereum blockchain earlier in the spring, I think in a couple of hours. And
 that was with like a $2,500 computer that I built myself. So suffice to say that there
 is a lot more disk IO required to churn through the entire Ethereum blockchain in comparison
 to Bitcoin. And the way that they get around this is that on pretty much all of the Ethereum
-clients that I'm aware of, they will default to doing something called either warp, warp
+clients that I'm aware of, they will default to doing something called either warp
 syncing or fast syncing, where they're basically going out and they're getting a snapshot from
 usually like 30,000 blocks or so ago, I forget how many weeks or months that is. And then
-they will just start syncing and validating from that point in time. So, you know, you
-could call this the like ask a friend model of, you know, gives me the state from a while
-ago, and then I will assume that the proof of work that that chain is following is been
-valid up to that point, you know, that there's no invalid states before that. And we'll just
-go forward from there. And that's, you know, somewhat similar to like a Bitcoin SPV type
-of mode, though, where you do start doing more validation, you just you don't do it
-from the very beginning. So it's it's weird. It's kind of a hybrid security model. And
-then, you know, what we're going to get into, I think, talking later is about the even crazier
+they will just start syncing and validating from that point in time. So you
+could call this the ask a friend model of gives me the state from a while
+ago, and then I will assume that the proof of work that that chain is following has been
+valid up to that point, that there's no invalid states before that. And we'll just
+go forward from there. And that's somewhat similar to a Bitcoin SPV type
+of mode, though, where you do start doing more validation, you just don't do it
+from the very beginning. So it's weird. It's kind of a hybrid security model. And
+then what we're going to get into, I think, talking later is about the even crazier
 changes that are going to happen to Ethereum security model when we start talking about
 stuff like sharded proof of stake. Yeah, we're about to get into that. I'm just a little
 more curious on the costs, right? Yeah. And also, you said you did it in the spring. I
 think Ethereum has gotten a lot of transactions into their blockchain since the spring because
-now we're going into the fall. What would your expectation be on costs, time costs,
-machine costs? You know, just general, let's say on January 1st, let's say going into 2019.
-What would you say would be a reasonable price cost and time cost to download, you know,
-the full big boy Ethereum blockchain from Genesis block? Yeah, from from, you know,
-I don't keep us as close a track as I used to since I'm not operating these type of Ethereum
-nodes on a day to day basis anymore. But from what I have been seeing, it seems like the
+Now we're going into the fall. What would your expectation be on costs, time costs,
+machine costs? Just general, let's say on January 1st, let's say going into 2019.
+What would you say would be a reasonable price cost and time cost to download
+the full big boy Ethereum blockchain from Genesis block? Yeah, from
+I don't keep as close a track as I used to since I'm not operating these types of Ethereum
+nodes on a day-to-day basis anymore. But from what I have been seeing, it seems like the
 Ethereum blockchain has been basically maxed out for most of the year while on Bitcoin,
 of course, as the price declined, the activity dropped off a lot and very few blocks have
 been full on Bitcoin. But at the very least, if you're going to want to build your own
 machine that is running this, you're probably going to want to spend close to $1,000 because
-you're going to want to get, you know, really high end solid state drive and fairly high
-end CPU to be able to churn through that. And this is of course, assuming that you want
-to do the non default full validation of the entire history, it gets a lot more expensive
+you're going to want to get a really high-end solid state drive and fairly high-end
+CPU to be able to churn through that. And this is of course assuming that you want
+to do the non-default full validation of the entire history. It gets a lot more expensive
 if you're doing this in an enterprise environment, like running virtual private servers. Those
-costs are going to easily run into, you know, hundreds of dollars per month if you want
-to have sufficient disk IO to keep up with the blockchain. And what we find is that the
+costs are going to easily run into hundreds of dollars per month if you want
+to have sufficient disk I/O to keep up with the blockchain. And what we find is that the
 releases of these new Ethereum clients tend to come out with performance improvements.
 And that's mainly because I think there's a lot of pressure on the Ethereum developers
 because the enterprises are just running into issues where their nodes are falling out of
@@ -147,13 +147,13 @@ with the current state of the Ethereum blockchain.
 Gotcha. But all of those costs you have just described, actually let me drop the screen
 share. So all of those costs that you just described, they're hardware costs. What about
 bandwidth and internet speed costs? Like what minimum bandwidth do you need to download
-this thing, you know, in less than six months historically and what bandwidth speed you
-need to be paying for in order to keep up with their 12 second blocks, I believe?
-Yeah. Well, the bandwidth isn't as bad because, you know, the block size on Ethereum I think
+this thing in less than six months historically and what bandwidth speed do you
+need to be paying for in order to keep up with their 12-second blocks, I believe?
+Yeah. Well, the bandwidth isn't as bad because the block size on Ethereum I think
 equates to about 20 kilobytes. Now, of course, their block times are more like 15 seconds,
-but it's not so much the bandwidth of like downloading and uploading as it is the much
+but it's not so much the bandwidth of downloading and uploading as it is the much
 more intensive disk operations where you're having to read and write data from arbitrary
-points on the disk. Every time a transaction comes in, you know, that could be requiring
+points on the disk. Every time a transaction comes in, that could be requiring
 you to read data from a really long time ago. And that's why using spinning disks is just
 a non-starter because they take like 10 milliseconds to go even find a point on the hard drive,
 whereas solid state is a lot faster in terms of latency.
@@ -161,36 +161,36 @@ Gotcha. So what does this, like, how does this work for every single ICO that ha
 on Ethereum? And how many of these ICO companies do you think are running their full Ethereum
 nodes, processing their own transactions, or are they relying on some centralized entity
 to do it for them?
-I would suspect that very few of them are running, you know, fully validating nodes.
-It's just, you know, it's a lot more, it's costly in terms of money and time and operational
-expenses. But even beyond that, it's just, it's not the default. And really what you
+I would suspect that very few of them are running fully validating nodes.
+It's just, it's a lot more costly in terms of money and time and operational
+expenses. But even beyond that, it's just not the default. And really what you
 find in software in general is that defaults are very sticky. So even if they are running
-their own node, they're probably just downloading parity or death or whatever and running it
+their own node, they're probably just downloading Parity or Geth or whatever and running it
 with the defaults. And so that's doing fast and warp syncing and skipping over the vast
 majority of validation.
-All right. So before we move on to the next article specific to sharding and POS, like,
+All right. So before we move on to the next article specific to sharding and PoS,
 let's just say on a scale of one to 10, how would you rate Bitcoin? Bitcoin is decentralized.
 How would you rate that on a scale of one to 10? And then the same question to Ethereum,
-how would you rate the Ethereum's decentralization on a scale of one to 10?
-I actually, I hate trying to simplify it in such terms because when we talk about centralization
+how would you rate Ethereum's decentralization on a scale of one to 10?
+I actually hate trying to simplify it in such terms because when we talk about centralization
 and decentralization, there's so many different ways you can measure it. So many different
-vectors now. And when I do it, it's, you know, it's going to be mainly from technical standpoint
-of like, what is the network of nodes look like? And, you know, from that standpoint,
+vectors now. And when I do it, it's going to be mainly from a technical standpoint
+of like, what does the network of nodes look like? And from that standpoint,
 I think that there are a lot more fully validating nodes on the Bitcoin network. So it's thus
-much more decentralized than on Ethereum where the Ethereum node account, if we're looking
-at like fully validating nodes is much, much smaller. And I think it's going to continue
+much more decentralized than on Ethereum where the Ethereum node count, if we're looking
+at fully validating nodes, is much, much smaller. And I think it's going to continue
 to decrease simply because the cost of running them will continue to increase.
-Right. And that is actually my biggest, I try to look forward and that is my biggest
-thing. I never felt the need to run my own Bitcoin node until the whole user activated
+Right. And that is actually my biggest — I try to look forward and that is my biggest
+thing. I never felt the need to run my own Bitcoin node until the whole user-activated
 soft fork kind of blew up in our faces because no one expected the miners not to go along
-with something that everyone thought they should have been happy with. So the user activated
+with something that everyone thought they should have been happy with. So the user-activated
 soft fork experiment created a lot more node holders and I think made the system a little
 more decentralized. And I think that going into the future, Bitcoin is being built out,
 the technology of Bitcoin is being built out as a way to encourage more people to run their
 own validating nodes. And everything I've seen so far in Ethereum is discouraging your
-ability to create your own node, decentralize the system and process your own transactions.
+ability to create your own node, decentralize the system, and process your own transactions.
 Would you agree with that generalization? Well, yes, because it's a lot more difficult.
-It's a lot more challenging to build a system that is, you know, efficient at the base layer.
+It's a lot more challenging to build a system that is efficient at the base layer.
 Whereas there are a number of tendencies that push various people and developers and companies
 within these ecosystems to want to centralize different aspects of it because centralization
 is tantalizingly easy because you can get such greater performance gains by centralizing
@@ -198,23 +198,23 @@ different aspects of the system. Gotcha. All right. So let's jump over to how Et
 plans to scale. And Ethereum has two things on their roadmap and everyone is debating
 which one should happen first. And of course, they're going to meet in the middle and try
 to do both of them at the same time, which is probably going to create an even bigger
-disaster. So one of them is, of course, moving to a proof of stake system. And the other
+disaster. So one of them is, of course, moving to a proof-of-stake system. And the other
 one is moving over to sharding. So I don't know which one would you rather start with.
 If we start with sharding, please define sharding for us.
 Yeah, from reading over stuff, they seem to want to tie them together because I think
 it will be simpler for them to do that, kind of like do one big transition all at once
 rather than try to figure out how to do multiple different transitions.
-All right. This is what the Bitcoin core developers attempted to do with segregated witness and
+All right. This is what the Bitcoin Core developers attempted to do with Segregated Witness and
 ran into a bit of a problem. And if those pieces were going to be done one at a time,
 maybe one of them would have created the big problem. So in hindsight, it's hard to say
 if that was the right way to do it or not. But now it's hindsight. And I think the way
-it was done was absolutely it needed to be done.
-Yeah. Yeah. So sharding in general technical terms is a fairly old concept. I actually
+it was done was absolutely the way it needed to be done.
+Yeah. So sharding in general technical terms is a fairly old concept. I actually
 first experienced sharding 10 years ago when I was working on a web application that was
-on the LAMP stack. So Linux, Apache, MySQL, PHP. And we had a MySQL database and the
+on the LAMP stack: Linux, Apache, MySQL, PHP. And we had a MySQL database and the
 company grew to the point that it just wasn't possible for that single server with that
 single MySQL database to continue to be able to process the load of our increasing number
-of customers. So what did we do? We sharded it. And by sharding, basically that meant
+of customers. So what did we do? We sharded it. And by sharding, that meant
 that we created a bunch of new machines that had their own MySQL databases. And then there
 were just little pointers in a master database. And whenever a customer started doing stuff
 with our web app, we would say, okay, this user has been assigned to this shard. So just
@@ -222,7 +222,7 @@ send them over and do all the regular database operations, but do it on this one
 rather than on a single huge instance. And so it's a fairly straightforward way of doing
 quote unquote horizontal scaling, where you can just buy more machines, you throw more
 machines at the problem. That ends up being a lot more cost efficient than vertical scaling,
-which means you still have like one machine or a few machines and you just buy increasingly
+which means you still have one machine or a few machines and you just buy increasingly
 more powerful ones, but they become exponentially more expensive to do so. Now in a decentralized
 environment, this still makes sense from a performance standpoint, because you're basically
 spreading out the load more widely across a larger number of machines. But the trick,
@@ -249,24 +249,24 @@ fair amount of time, probably at least six hours so far reading through the vari
 posts and FAQs, both on F3 search and Vitalik's blog and Twitter and whatnot.
 Yeah. I'm sorry about that, James. I didn't mean to kill some of your brain cells. I really
 need them to continue programming Bitcoin.
-No, no, this is good. I mean, you know, learning is always good. But what I would say is that
-at least, you know, six or so hours into it so far, I'm not sure that anyone really
+No, no, this is good. I mean, learning is always good. But what I would say is that
+At least six or so hours into it so far, I'm not sure that anyone really
 understands the proof of stake and sharding in Ethereum because I don't think it's done.
-And the reason why I say that is you actually go to the FAQ for sharding on F3 search website.
-And there is a note near the bottom that says, you know, this is only about 70% done. And
+And the reason why I say that is you actually go to the FAQ for sharding on the F3 search website.
+And there is a note near the bottom that says this is only about 70% done. And
 then it lists a lot of things that have not yet been fully finalized. And that includes
-a fair amount of the game theory around like how they're going to penalize bad actors or
+a fair amount of the game theory around how they're going to penalize bad actors or
 even find bad actors in the system. And so suffice to say that within Ethereum moving
 to this proof of stake model, they're implementing a ton of new game theory. That's not necessarily
-bad. I mean, you could make an argument that Lightning Network is implementing a ton of
+bad. You could make an argument that Lightning Network is implementing a ton of
 new game theory. But they're also introducing just an enormous level of complexity at the
-base layer. And there are things and there's a lot of unanswered questions of, you know,
+base layer. And there are things and there's a lot of unanswered questions of
 how are you going to have good guarantees mainly or what I'm worried about is the cross
-shard communication of like how do you guarantee or at least have some sort of probabilistic
+shard communication of how do you guarantee or at least have some sort of probabilistic
 guarantee that transactions and data that occur on one shard correctly make it over
-to another shard. And they're trying to do that by using a lot of like pseudo random
-sampling from the validator set to say, okay, you know, each shard has 150 validators and
-they're randomly assigned. So it's hard to gain the system. But there's still, I think,
+to another shard. And they're trying to do that by using a lot of pseudo random
+sampling from the validator set to say, okay, each shard has 150 validators and
+they're randomly assigned. So it's hard to game the system. But there's still, I think,
 deeper level issues in how they're going to do the actual load balancing of the data across
 the shards. And so there's a number of things that could go wrong. Like if the activity
 on one shard got really out of whack, really high, and another shard was really low, you
@@ -289,26 +289,26 @@ is the current Ethereum blockchain, but then the beacon chain and all of the sha
 which I'm also seeing conflicting information about, but it seems like they're currently
 targeting 1,024 shards. So 1,024 instances of the Ethereum virtual machine potentially
 doing 15 transactions per second. So say throughput max is out around 15,000 transactions per
-second. You're going to need a CraigWrite-level node, a $20,000-something-odd node in order
+second. You're going to need a Craig Wright-level node, a $20,000-something-odd node in order
 to be able to validate all of that stuff yourself. And I think almost nobody is going to be doing
 that.
-Well, we both know CraigWrite might do it. But no, but it's really funny that you mention
-that because I finally met CraigWrite for the first time. This was recently, probably
+Well, we both know Craig Wright might do it. But no, it's really funny that you mention
+that because I finally met Craig Wright for the first time. This was recently, probably
 a couple of months ago when I was in London. I was visiting London. Some of the guys put
-together a dinner because I was in town. They invited CraigWrite for fun and he said yes.
+together a dinner because I was in town. They invited Craig Wright for fun and he said yes.
 And as funny as that conversation went, I was sitting next to him all throughout the
 dinner of like 10, 15 people at the table. Him and I agreed on everything except what
 is Bitcoin. We can sit there across the table from each other and talk shit about Ethereum
 all day. He hates this thing as much as I do, or many other Bitcoin maximalists do.
 So there is some commonality even with, if you ever do end up sitting at a table with
-CraigWrite and you want to find some commonality, start talking about some of these altcoins
-and it can be a pretty enjoyable conversation to say the least. I know people are still
+Craig Wright and you want to find some commonality, start talking about some of these altcoins
+and it can be a pretty enjoyable conversation, to say the least. I know people are still
 mad at me for saying this, but it was fun. While listening to him talk about how bad
 Ethereum is, it was actually pretty interesting. The other thing I was going to say is, I remember
 I was actually at the very first scaling event in Montreal. I believe it was in 2015. If
 you were there, I don't believe you were a speaker.
 That was the only one I didn't make it to. My memory is pretty good, but I don't remember
-meeting you there. That's when Vlad Zanfier introduced sharding for the first time and
+meeting you there. That's when Vlad Zamfir introduced sharding for the first time and
 spoke about it publicly on stage. That was 2015. I still remember that. I remember all
 the discussions that took place after that. Let's change gears slightly and stick with
 the proof of stake mechanism. You're not an economist and there will be an Ethereum part
@@ -332,11 +332,11 @@ any number of other financial systems. But the thing about proof of stake that i
 to people is that they can be running their system basically without requiring any sort
 of inputs, externalities, I guess, if you will. They have their fully self-enclosed
 ecosystem that nobody else can screw with. The downside is that you run into a number
-of problems of incentive. Of course, I always end up going back to Andrew Polstra's proof
+of problems of incentive. Of course, I always end up going back to Andrew Poelstra's proof
 of stake versus proof of work paper from years ago in which he was making arguments that
-long-range attacks are the primary problem that you run into within a proof of stake
+Long-range attacks are the primary problem that you run into within a proof of stake
 system. Actually, Vitalik himself has referenced this on a number of occasions. He called it
-the nobility problem. This basically means if you ever have a point in time where someone
+the nobility problem. This means if you ever have a point in time where someone
 controls an inordinate proportion of the value of the system, they can always in the future,
 even if they sell off all the value that they have, they can always do a long-range attack
 that starts from that point in time and rolls forward. This was actually a way that a number
@@ -349,7 +349,7 @@ proof of work required. What ends up happening is that you start creating this s
 Goldberg machine to deal with all of the new edge cases that come from nefarious things
 that a proof of stake attacker could do. Actually, if you look at Vitalik's tweet storm that
 I was talking about, he concedes that they ended up abandoning trying to solve the long-range
-attack problem and they rather they just introduced a new security assumption, which is that we
+attack problem and rather they just introduced a new security assumption, which is that we
 will just make it so that no client will ever accept blocks that are more than 20 or 30,000
 blocks old. We have an implicit type of checkpoint there. Maybe that's good enough. It's really
 hard to argue about this because you can't really know whether it's good enough until
@@ -376,10 +376,10 @@ Right, so I'll throw that in the video description. I don't know if I'm going to
 for their Twitter war, but please, I encourage you to go and do that. So because of all of
 these concerns, and it sounds like they're still researching this thing, does that explain
 this amazing Google search of Ethereum delays the difficulty bomb? And once again, continuously,
-because I thought that Ethereum was supposed to be on a proof of stake system a year ago,
+because I thought that Ethereum was supposed to be on a proof-of-stake system a year ago,
 and what was going to force them to get there was this difficulty bomb rendering their mining
 useless, and they continue to delay it. Any thoughts on this? Have you heard anything?
-What's the latest news? Is it going to be like the debt ceiling that gets us delayed?
+What's the latest news? Is it going to be like the debt ceiling that gets delayed?
 Exactly. It's like, what's the point in even having a debt ceiling or a difficulty bomb?
 We all know that you're not going to let your network commit suicide because you did not
 reach a technical achievement in the time that you thought was going to happen. I'm not going
@@ -398,18 +398,18 @@ even though it's down 90% or whatever, Ethereum is still like $100 to $200. I be
 mining three Ethereum every 12 to 15 seconds, whatever their blocks are. How do you just
 show up and tell a giant mining facility that's invested millions of dollars to just point
 their hardware somewhere else? I think a few things could happen. We very
-easily could end up with another Ethereum classic situation or maybe Ethereum classic
-becomes much greater and a lot of the proof of work transitions over there. Also, there's
+easily could end up with another Ethereum Classic situation or maybe Ethereum Classic
+becomes much greater and a lot of the proof-of-work transitions over there. Also, there's
 I think quite a few other altcoins that can be GPU mined and they might be able to soak
 up a lot of that demand. There was actually I think a meeting very recently in which it
 seemed like there was pretty strong consensus to decrease the mining reward in Ethereum.
-We may see a decrease there, another economic disincentive for proof of work miners to stick
+We may see a decrease there, another economic disincentive for proof-of-work miners to stick
 with Ethereum. I've always said for probably a couple of
 years now, I envision another Ethereum. We already have ETC. ETH will stay with Vitalik
-because wherever he goes, he's trademarked for ETH and I envision an ETW, Ethereum work
+because wherever he goes, he's trademarked for ETH and I envision an ETW, Ethereum Work,
 where the miners are going to try and convince all of the current ICOs to stay on the Ethereum
-proof of work chain. I think it will be a little challenging to get your ICOs to convert
-to another blockchain like an Ethereum classic, like an EOS, like a Tezos or a Waves or all
+proof-of-work chain. I think it will be a little challenging to get your ICOs to convert
+to another blockchain like an Ethereum Classic, like an EOS, like a Tezos or a Waves or all
 of them. Lately, I've been saying these ICOs that become platforms for other ICOs, like
 all the ones I just named, they're going to be totally fungible and your company's unlicensed
 security in the form of your ICO can just transition from one to the other to the other
@@ -419,22 +419,22 @@ a centralized scalable solution to run all of these ICO smart contracts because 
 of these ICO smart contracts are actually decentralized. They're centralized by the
 company creating the ICO. Wouldn't it make better business sense for Ethereum to centralize
 their product and offer their services for a fee of moving all of this stuff around,
-like all of these securities around? Maybe. I mean, so there's of course the Ethereum
+like all of these securities around? Maybe. So there's of course the Ethereum
 Enterprise Alliance could potentially create their own network for that. Really, it seems
 to me like stuff like EOS, which is even more centralized but has much greater capacity
-for throughput, could pick up a lot of this ICO slack. But kind of a counterpoint though
+for throughput, could pick up a lot of this ICO slack. But a counterpoint though
 for the incentives is that if a lot of these ICOs are holding a lot of value in Ether,
 then they could be incentivized to switch to a proof of stake system and basically Ethereum
 would become secured by the ICOs themselves. Yeah, no, that is an interesting thought to
 consider and it's also great that you said EOS is more centralized with a lot more throughput
 and that makes sense because decentralization comes at a cost. It comes at a security cost
 and it comes at scalability cost. You have to weigh those costs and Bitcoin isn't willing
-to budge on decentralization side of the equation and which is why the focus is on the lightning
-network and scaling your transactions as a second layer protocol, as long as that second
+to budge on decentralization side of the equation and which is why the focus is on the Lightning
+Network and scaling your transactions as a second layer protocol, as long as that second
 layer protocol can be just as decentralized, probably even more fungible and anonymous
 and have a lot more transaction throughput and then it's a done deal. Bitcoin can actually
 scale. Well, maybe it all just comes down to marketing. Yeah, no, that is interesting.
-Alright, any final general thoughts? I mean, you remember the DAO. I mean, I'll give the
+Alright, any final general thoughts? You remember the DAO. I'll give the
 floor to you as far as the technology and the competency of the Ethereum. I know developers
 don't like to talk bad about other developers. I once asked Eric Lombroso on a live interview
 the following question. I didn't want to put him on the spot. I said, are there any altcoin
@@ -462,12 +462,12 @@ in which of these perspectives is workable.
 All right. And one more question I forgot to ask earlier. As you read over the two articles
 by Stop and Decrypt, was there anything there you disagreed with? Was there anything there
 you felt was inaccurate?
-Well, you know, I first read it when he first published it, and I didn't know whether or
+Well, I first read it when he first published it, and I didn't know whether or
 not it was accurate, but then I went back recently and read a lot of the technical FAQs
 and stuff from Ethereum developers, and I would say that my perspective is about the
 same as his, that ultimately this new type of system creates a much smaller number of
 players who are able to actually validate the whole system, and it results in the regular
-end user having to trust the system a lot more. And also, you know, the main point that
+end user having to trust the system a lot more. And also, the main point that
 I think he was making is that, unlike in Bitcoin, if you're running one of these nodes in Ethereum,
 especially once it gets sharded, you can't reject anything that goes wrong. You just
 have to go along with what you're told. And so once again, it comes down to these very
@@ -476,8 +476,8 @@ extend them over time.
 And I'll let you go on this one. As a long time Bitcoiner, as a developer within the
 blockchain space, would you advise, would you ever build anything on top of or combined
 with Ethereum or advise anyone that it's actually a good idea?
-Something that you want to scale out, you know, to be a mainstream application. Now,
-if you actually look at one of CASA's recent blog posts, we are going to add Ethereum support,
+Something that you want to scale out to be a mainstream application. Now,
+if you actually look at one of Casa's recent blog posts, we are going to add Ethereum support,
 and that's because we have wealthy clients who will pay us to add Ethereum support. But
 we are actually in a conundrum because I spent over a year at BitGo working on Ethereum wallets
 and Ethereum infrastructure, and it was a nightmare for a number of reasons. And I wrote

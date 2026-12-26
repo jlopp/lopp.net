@@ -1,5 +1,5 @@
 So, why are we here?
-Really it's because proof of work is a fascinating phenomenon.
+Really, it's because proof of work is a fascinating phenomenon.
 And it has a variety of different applications.
 I think most of us here are familiar with using it, of course, for mining, for securing
 proof of work consensus networks.
@@ -32,7 +32,7 @@ As Satoshi said, proof of work has this really nice property that it can be rela
 untrusted middlemen.
 And so the proof of work is its own self-contained piece of integrity.
 It's great.
-It is very simple mathematical construct where you take that data, you run very simple algorithmic
+It is a very simple mathematical construct where you take that data, you run very simple algorithmic
 computation on it, and you can be ensured that it has not been tampered with and that
 someone has put a decent amount of energy and expended that effort to put the data out
 there into the world.
@@ -69,7 +69,7 @@ But as I said, it's a pretty simple mathematical formula where you can look at t
 target for a given block.
 You can know this is like the number of leading zeros in the proof that were required to be
 valid.
-You can kind of work backwards from there to say, OK, if the difficulty was this much,
+You can work backwards from there to say, OK, if the difficulty was this much,
 then we expect that somewhere around this amount of work would have to be put into it.
 And then the most important thing, I think, to take away from this is that the variable
 that goes into estimating global network hash rate, global level of work being performed,
@@ -94,14 +94,14 @@ good approximation.
 You can see here, it's pretty smooth.
 It's not too volatile.
 It looks like a pretty nice chart.
-Kraken, a couple of years ago, put out a white paper for something that they called the true
+Kraken, a couple of years ago, put out a whitepaper for something that they called the true
 hash rate.
 Unfortunately, they did not converge upon a specific algorithm that they thought would
 give you the best and most accurate hash rate.
 Rather, what they did is they took the daily 140-block estimate, and they would then use
 a 30-day rolling average of each of those daily estimates, find the standard deviation
 for that.
-And then what you see-- so that's the actual volatile chart is that daily hash rate.
+And then what you see is that the actual volatile chart is that daily hash rate.
 And then what they would do is they would find that standard deviation, which is the
 blue shaded area, and they would calculate what they considered to be the 95% confidence
 band of what the true global hash rate was.
@@ -109,9 +109,9 @@ Unfortunately, this, as you can see, is nearly like a 40% in either way potentia
 So I would say if you're calling that a confidence range, I would not be very confident about
 picking any particular number in that range.
 So what did I do?
-I basically started trying to understand this myself.
-And so one of the first things I did-- this is from a blog post that I published a few
-months ago-- is I just started writing a bunch of scripts to output many, many different
+I started trying to understand this myself.
+And so one of the first things I did — this is from a blog post that I published a few
+months ago — is I just started writing a bunch of scripts to output many, many different
 hash rate estimates across different time ranges.
 And so for simplicity and the ability to give you some nice charts that are somewhat legible,
 here we have 10-block, 50-block, 100-block, 1,000-block, and 10,000-block estimates.
@@ -148,13 +148,13 @@ I had to write a bunch of scripts to normalize the data and essentially chunk it
 And so I got this chart of what I ended up with the aggregate from all of these pools
 being.
 And really, I put that against the three-day hash rate and very quickly discovered that
-for the first year or so of this data set, it's very wrong.
+For the first year or so of this data set, it's very wrong.
 So my suspicion is that they were not collecting it from all of the mining pools.
 But we can see that after that first year, it actually starts to line up pretty well.
 So it looks like they got to the point where they, in fact, were collecting data from all
 of the public mining pools.
-So this, in particular, the blue line, this is what I have been using as my sort of baseline
-like real hash rate that I can then perform various calculations upon to try to figure
+So this, in particular, the blue line, this is what I have been using as my baseline
+real hash rate that I can then perform various calculations upon to try to figure
 out how well these purely blockchain data-based hash rate estimates are performing.
 So I started calculating things like error rates.
 And as we can see here, the one block estimate is insanely wrong.
@@ -177,7 +177,7 @@ But it's really, I think, you can see some nice striations here.
 Once we get into the 500 block range, half a week of data that we're starting to estimate,
 we can actually start to get under 10%.
 We're into single digit error rates.
-So if we just sort of plot that all out, what is the average hash rate estimate error rate
+So if we just plot that all out, what is the average hash rate estimate error rate
 for this particular year-long data set that I was working on, then it's pretty obvious,
 I think, from this chart.
 The further out you go, the better your error rate gets.
@@ -198,41 +198,41 @@ But I wondered, could we do better?
 What if we could blend the accuracy of those long range, week-long estimates with the faster
 reaction speed and volatility of the shorter range estimates?
 And so I did some initial test runs where I just wrote a script where all it did was
-blend the 100 block estimate with the 1,100 block estimate.
+blend the 100-block estimate with the 1,100-block estimate.
 And it iterated through a bunch of combinations of three different variables.
 One of those was looking at the different estimates for a number of the trailing blocks,
-the previous blocks before that block, really anywhere from 10 to 100 previous blocks worth
+the previous blocks before that block, really anywhere from 10 to 100 previous blocks' worth
 of estimates.
-And then a variable of weighting the shorter term estimate if it was higher than the long
+And then a variable of weighting the shorter-term estimate if it was higher than the long-
 term estimate.
-And a variable of weighting the shorter term estimate if it was lower than the long term
+And a variable of weighting the shorter-term estimate if it was lower than the long-term
 estimate.
-I was basically using this long term estimate as a baseline.
-So that would be the red line being the long term estimate.
-And the 100 block is the yellow line.
-And of course, blue is the quote unquote real hash rate, but that's not even used in any
+I was using this long-term estimate as a baseline.
+So that would be the red line being the long-term estimate.
+And the 100-block is the yellow line.
+And of course, blue is the quote-unquote real hash rate, but that's not even used in any
 of this.
 We can't actually rely upon that or use that as a data set.
 And since this script tries so many different permutations, it took several days to run.
 I actually parallelized it.
 And the output ended up with about 5 million different data points.
-But from each run where I was essentially looking at 10 range trailing block ranges
+But from each run where I was essentially looking at 10-range trailing block ranges
 here, I found some interesting patterns.
-Basically that weighing the short range estimate at about 20% seemed to give the most accurate
+Basically that weighting the short-range estimate at about 20% seemed to give the most accurate
 error rates and standard deviations for that given range.
 But of course, I only did up to about 100 trailing blocks for that first run.
 So we can see here, this was actually a failure.
-We're trying to beat that 1,120 block estimate, which has an average error rate of 3.8% and
-standard deviation of 2.95 exa hash.
+We're trying to beat that 1,120-block estimate, which has an average error rate of 3.8% and
+standard deviation of 2.95 exahash.
 None of these even got close to that.
 So we haven't found a strictly better algorithm yet, but we can see some trends.
 So what did I decide to do next?
 Really I said, OK, we need to do even more blending of more hash rate estimates.
-So for my next run, I blended 10 different estimates, basically 100 block, 200 block,
-300 block, all the way up to 1,000 block estimates.
+So for my next run, I blended 10 different estimates, basically 100-block, 200-block,
+300-block, all the way up to 1,000-block estimates.
 And my script was a little bit more complex.
-I basically said, if any of these estimates is more than one standard deviation away from
-the baseline 1,100 block estimate, then I would give that a 10% weight.
+I said, if any of these estimates is more than one standard deviation away from
+the baseline 1,100-block estimate, then I would give that a 10% weight.
 Otherwise, I would give 10% weight to the long-term estimate.
 I also tried setting some cutoff thresholds for these shorter-term estimates, where if
 it was lower than the baseline, I would throw them out.
@@ -244,7 +244,7 @@ So almost always, if your estimate is going down, it's almost always wrong.
 So from that, I actually ended up settling upon an algorithm that had an average error
 rate of 3.495% with a standard deviation of 2.69.
 So this was a slight improvement.
-So the takeaways here-- most websites are publishing one-day estimates, which have about
+So the takeaways here — most websites are publishing one-day estimates, which have about
 6.7% average rate in their error.
 The savvier sites are using three-day averages, which are a little better.
 The best sites should use that seven-day average, which has less than a 4% error rate.
@@ -257,7 +257,7 @@ There are, of course, some assumptions here.
 I only had one year of data to work with.
 We're assuming that those pools are honestly reporting whatever their true hash rate is.
 I would say, from looking at the data, it looks like they are fairly honest.
-It's also assuming the pools don't share hash rate basically with each other, which I think
+It's also assuming the pools don't share hash rate with each other, which I think
 is probably pretty minimal.
 Now the algorithm that I came up with is technically more computationally complex, but it's only
 about 10 times more complex, and we're still talking milliseconds, really, to calculate
@@ -275,21 +275,21 @@ And I think the real potential improvement here, this seems like the type of pro
 that should be great for machine learning, because what we're trying to do is we're trying
 to find the optimal number of different parameters and variables that we can tweak to hone in
 on what the most accurate hash rate estimate would be.
-So this is just sort of me nerding out.
+So this is just me nerding out.
 I do this a lot on all types of different aspects of Bitcoin, and welcome, really, any
 insights or questions if you want to talk about proof of work or really anything else
 related to this ecosystem.
-So my first question is, we have approximately in March of next year our next halvening.
-What do you anticipate seeing in hash rate pre and direct post halvening?
-Yeah, you know, the interesting thing about the halvening is that it's very well known,
+So my first question is, we have approximately in March of next year our next halving.
+What do you anticipate seeing in hash rate pre and direct post halving?
+Yeah, the interesting thing about the halving is that it's very well known,
 right?
 The miners are hurtling towards this full steam ahead, and we've seen over the past
 year hash rate going crazy.
 So the miners are not stupid.
 They're doing all their profitability calculations.
-They're already calculating what they expect their profitability will be after the halvening.
+They're already calculating what they expect their profitability will be after the halving.
 So I think we can definitely anticipate it's going to keep zooming upward until the point
-of the halvening.
+of the halving.
 At that point, sure, there will definitely be some of the less profitable miners that
 have to drop off the network, but I would be willing to bet it'll be fairly negligible.
 Okay, so definitely we've got some questions from nerds in the room.
@@ -304,18 +304,18 @@ What is the use case of knowing the hash rate more accurately for Bitcoin, Ether
 for Litecoin?
 Why are people using it today, for example?
 And why would it be better for it to be more exact?
-Yeah, you know, there's not necessarily, I think, a financial incentive.
-You know, if you're a miner and you're trying to understand what you're competing against,
+Yeah, there's not necessarily a financial incentive.
+If you're a miner and you're trying to understand what you're competing against,
 then you may be interested in having a little bit better accuracy.
 But one of the reasons why I started looking into this is simply because I just started
-getting annoyed by a lot of the sort of influencer accounts out there publishing stuff like,
-you know, Bitcoin network hash rate hit 500x a hash or whatever.
+getting annoyed by a lot of the influencer accounts out there publishing stuff like,
+Bitcoin network hash rate hit 500 exahash or whatever.
 Because most of the time, and this happens for many different aspects in the space, but
-you know, people will post a data point and they won't talk about how they actually achieved
+people will post a data point and they won't talk about how they actually achieved
 that or what the assumptions were around it.
 So for me, it's really just about converging upon a standard, just to try to reduce the
 noise.
-Like, when we're trying to talk about something, if we're not all operating off of the same
+When we're trying to talk about something, if we're not all operating off of the same
 assumptions, then we're going to start yelling at each other, talking past each other, and
 it's just a waste of time.
 So I primarily see this as just a way of us trying to converge on a consensus for this
@@ -333,7 +333,7 @@ I had to look in the third year.
 So I'd love to hear what you thought about that and if you had a conversation.
 Yeah.
 Yeah, a little bit.
-Like, I was lucky, and probably the fact that it was me helped.
+I was lucky, and probably the fact that it was me helped.
 From my understanding, Brains, they started collecting this just out of interest.
 They haven't really been doing much with it.
 If you go to the Brains mining pool dashboard, you can see the current real-time hash rate
@@ -343,7 +343,7 @@ So basically, they had all this data just sitting in the database, but it's curr
 not exposed in any way for the average person to consume.
 So I did have to politely ask, hey, can you give me this JSON data dump?
 And then I had to write my own tooling to better understand it.
-And so I think it was just because this was just a sort of side interest thing that they
+And so I think it was just because this was just a side interest thing that they
 weren't trying to monetize or do anything with that it was a piecemeal type of function,
 where over time, they were slowly adding more and more mining pools out there.
 And so eventually, they got to the point where they had effectively all of the hash rate.
@@ -370,21 +370,21 @@ All of my stuff was looking at aggregates.
 And when you're looking at aggregates, you're really based off of only the blocks that are
 being reported.
 There are different ways, I guess, to look at the blocks and the blockchain to look for
-the tags from the different minoring pools.
+the tags from the different mining pools.
 And that's a pretty well-understood, I think, operation.
 There's a number of different entities out there that will consume those tags and give
 you those pie charts.
-So I would say that the pool hash rate distribution is-- you can rely upon that fairly well, though
+So I would say that the pool hash rate distribution is—you can rely upon that fairly well, though
 it is subject to the same issues that I just talked about, where it's based on how many
 trailing blocks they're looking at.
 But I think usually the three-day and the seven-day are the most common for what we
 see with those pie charts.
-But yeah, I mean, I thought it was interesting when Bob showed the chart about how China
-banning Bitcoin was actually good for the sort of pollution aspect of Bitcoin.
+But yeah, I thought it was interesting when Bob showed the chart about how China
+banning Bitcoin was actually good for the pollution aspect of Bitcoin.
 It was also good for the global geographic distribution of hash rate.
 However, what we've seen is that the center of the world of hash rate has moved from China
 to America.
-So we've just sort of moved the problem over.
+So we've just moved the problem over.
 So sure, America is a somewhat less authoritarian state than China.
 You could probably argue that it's better to have more hash rate in America.
 But the optimal hash rate distribution, I believe, is for it to be distributed around
@@ -397,25 +397,25 @@ And that will be good for Bitcoin.
 So I have one final question that's more for the live stream than it is for this room,
 although it might possibly be relevant.
 You're primarily known as a Bitcoiner.
-And we're here at a proof of work summit, which includes Ethereum and which includes
+And we're here at a Proof of Work summit, which includes Ethereum and which includes
 Litecoin, one of our earliest proof of work forks.
 Do you think as someone that's prominent in this space that there is room for other proof
 of work coins besides Bitcoin and why?
-Yeah, I mean, I think that what we've seen, especially from the early days, you know,
-the first three, four or five years of like altcoin space, a lot of the innovation back
-then was literally just like changing the proof of work algorithm.
-So on one hand, I believe that like the average cryptocurrency user doesn't care at all what
+Yeah, I think that what we've seen, especially from the early days,
+the first three, four or five years of the altcoin space, a lot of the innovation back
+then was literally just changing the proof of work algorithm.
+So on one hand, I believe that the average cryptocurrency user doesn't care at all what
 the hash rate algorithm is that's securing the network.
 They don't think about it.
 It's not important to them.
 It is important to the network itself, of course.
-But what we've seen is that this is kind of a winner take all type of environment in the
+But what we've seen is that this is a winner take all type of environment in the
 context of a specific hash rate algorithm.
 There can only be one king of SHA-256.
 There can only be one king of Equihash, whatever, especially if it's the type of algorithm that
 is implemented with ASICs.
 And this is because you end up having all of these other networks that just due to the
-difficulty in bootstrapping networks and network effects, like the number two network is very
+difficulty in bootstrapping networks and network effects, the number two network is very
 rarely even half the size value and therefore computational difficulty of the number one
 network, which means all of the other networks that aren't number one for whatever their
 hash rate algorithm is are going to be perpetually at risk of 51% attack.
@@ -425,16 +425,16 @@ They're all trivially attackable.
 Really if you got a single Bitcoin mining pool that wanted to, they could just demolish
 those other things.
 Why doesn't that happen?
-That's I think an interesting question of game theory and probably the fact that it's
+That's an interesting question of game theory and probably the fact that it's
 just not even worth the time and effort for this to happen.
 But they do remain under perpetual threat.
-And we have seen stuff-- actually, I think BSV has been 51% attacked a few times.
+And we have seen stuff—actually, I think BSV has been 51% attacked a few times.
 And most people didn't even notice because nobody uses it.
 But it's an ongoing thing.
-I always see it sort of like old classic car clubs, right?
+I always see it like old classic car clubs, right?
 There's some guy with a 1954 Turkish Fiat, a Tofas, and he will keep that thing running
 four generations.
-And I sort of think the chains will never die.
+And I think the chains will never die.
 I see that there will always be some hobbyist that's got five computers at home in the basement
-and a friend in another country, and they'll keep the network going sort of thing.
+and a friend in another country, and they'll keep the network going.
 Jameson Lopp, thank you so much for the subtle branding.

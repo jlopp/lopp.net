@@ -1,8 +1,8 @@
-Okay, so we only have what 45-50 minutes to try to compress seven years of Bitcoin security
+Okay, so we only have what, 45-50 minutes to try to compress seven years of Bitcoin security
 experience.
 I'm sure this will go very well.
 But my name is Jameson Lopp.
-I have been full-time in Bitcoin since 2015 and have basically been working on various
+I have been full-time in Bitcoin since 2015 and have been working on various
 iterations of self-custody software.
 Spent three years focusing on enterprise, multi-signature wallets, trying to prevent
 a lot of the hacks from happening against exchanges and other large providers.
@@ -11,7 +11,7 @@ best practices and security to individuals.
 And so that's mostly what I'll focus on today.
 There will be some organizational level stuff, but that's what we're really going to talk
 about is best practices.
-And I will be making some assumptions that you know, some basic stuff about Bitcoin so
+And I will be making some assumptions that you know some basic stuff about Bitcoin so
 that we don't have to waste time on that.
 But if you've been in Bitcoin for more than a few minutes, then you understand that one
 of its greatest attributes is that at least if you hold your own keys, if you self-custody,
@@ -26,7 +26,7 @@ call up support and they reverse the charge.
 That's not going to happen in Bitcoin.
 You need to prevent that from happening in the first place.
 So what are we really going to be talking about?
-I mean, the fundamentals, it comes down to private keys.
+The fundamentals, it comes down to private keys.
 What is a private key?
 It's essentially a unique, randomly generated number that is then used to create a public
 key.
@@ -37,7 +37,7 @@ So the public key and everything to the right is public information.
 It's fine.
 It's what you give to other people so that you can receive money on the blockchain.
 The private key should never be shared with anyone.
-And you need to be very, very careful about how it's stored, how it's used, and make sure
+And you need to be very careful about how it's stored, how it's used, and make sure
 that it is robust and that you're not going to lose it either to an attacker or to some
 sort of disaster.
 So with great power comes great responsibility.
@@ -50,13 +50,13 @@ But this is what we are talking about.
 This is literally the keys to the kingdom.
 If you have a significant amount of money in Bitcoin, then the money is just this random
 number.
-So there's a couple of different ways that you can describe or categorize a Bitcoin wallet.
+So there are a couple of different ways that you can describe or categorize a Bitcoin wallet.
 One of those is based on the authentication that is required to move the money out of
 the wallet.
 The vast majority of people and the default for the vast majority of Bitcoin wallets is
 to use a single signature, which means one of the keys like this.
 However, like I said, what I've been working on for about seven years now is different
-types of multi signature wallets, which means you have to have two out of three or three
+types of multi-signature wallets, which means you have to have two out of three or three
 out of five, some sort of M out of N set of keys in order to be able to spend the funds.
 And this is programmatically a part of the blockchain where we're using these locking
 scripts to lock them up in an address on the blockchain.
@@ -73,7 +73,7 @@ Now we're going to throw out custodial wallets right off because it's kind of ri
 to use them in the first place.
 If you use a custodial wallet, if you leave your money on the exchange where you bought
 it, you don't even have Bitcoin.
-You have an IOU for Bitcoin and there's a million different things that can go wrong.
+You have an IOU for Bitcoin and there are a million different things that can go wrong.
 Essentially all of the same things that can go wrong in a self-custody wallet can go wrong.
 Additionally you have counterparty risk where any number of employees or other people or
 hackers that get into that company's database and get their keys can then steal your funds.
@@ -85,13 +85,13 @@ And then you're just using keys that are generated on that device.
 This is incredibly convenient.
 However it is a hot wallet.
 You have the keys on an internet connected device.
-There's still a number of things that can go wrong.
+There are still a number of things that can go wrong.
 I would say if you want to level up your game, what you want is you want dedicated hardware.
 You want these keys to be on a device that is specifically designed to do nothing but
 manage private keys.
 Examples of this, Trezor, Ledger, Coldcard.
-There's a dozen or more different companies out there and they're all good.
-Obviously if you start going really deep into it, you'll be able to find technical minutia
+There are a dozen or more different companies out there and they're all good.
+Obviously if you start going really deep into it, you'll be able to find technical minutiae
 of why one may be better than the other.
 But any of them are better than having your keys on your phone or on your computer.
 So if we look at the history of Bitcoin, these numbers are somewhat arbitrary estimates from
@@ -103,13 +103,13 @@ weren't putting a lot of effort into securing their coins.
 And we also estimate that over 2 million Bitcoin have been stolen.
 So the main thing that I would take away from this, both from a quantitative perspective
 and from my own arbitrary anecdotal perspective of working on wallets over the years, is that
-despite the fact that you probably hear about all the high profile hacks in the media, you
-know those are the great stories that sell and get clicks.
+despite the fact that you probably hear about all the high profile hacks in the media,
+those are the great stories that sell and get clicks.
 You're actually far more likely to shoot yourself in the foot and just lose access to your keys.
 So while you should be paranoid about hackers, you should be more paranoid about environmental
 disasters or just simple mistakes that could result in catastrophic failure.
 So these are most of the high level ways that you could lose your Bitcoin.
-You know this is a cat and mouse game.
+This is a cat and mouse game.
 It's a never ending battle of cybersecurity and people are always becoming more creative
 and innovative and finding new ways to get private keys.
 It's hard to really quantify which ones are the biggest to worry about.
@@ -122,13 +122,13 @@ of yet, but it's still possible.
 Brain wallets are definitely a huge problem.
 You should never, ever, ever, ever use a brain wallet because there are numerous servers
 sitting out there just listening for Bitcoin transactions that deposit into a brain wallet
-because they've already cracked billions of brain wallets and they're just, they have
-the private keys.
+because they've already cracked billions of brain wallets and they just
+have the private keys.
 They're just waiting for you to send the money in.
 Malware is a fairly big issue.
 I would say clipboard malware in particular is one that I've seen a lot.
 This is nefarious, especially if you're using a desktop wallet, especially if you're using
-a windows PC wallet where this malware will sit on your computer for years undetected
+a Windows PC wallet where this malware will sit on your computer for years undetected
 and it's just waiting for you to copy and paste a Bitcoin address.
 And if it detects a Bitcoin address going into your clipboard, it'll swap it out with
 another address that looks very, very similar, at least the first few characters, except
@@ -146,7 +146,7 @@ So we've seen tens of millions of dollars get stolen from people's exchange acco
 usually because they got sim swapped.
 The person took over their email address, their phone number, authenticated into the
 exchange account as them and then just withdrew all of their money.
-Social engineering is probably one of the last great vestiges in this cyber security
+Social engineering is probably one of the last great vestiges in this cybersecurity
 field because there is no technical solution to it.
 As we continue to improve the best practices that we're going to be talking about, as people
 become more educated, more paranoid, the last thing that attackers are really looking at
@@ -156,7 +156,7 @@ a lot of people's brains can be hacked.
 We call this social engineering, but it's really just using a different type of programming
 language, whether it's English or German or whatever, to trigger someone's organic computer
 to do the actions that they want.
-Phishing is definitely also quite prevalent and password reuse is just a basic cyber security
+Phishing is definitely also quite prevalent and password reuse is just a basic cybersecurity
 thing that you should avoid.
 Most of the stuff on the right, all the malicious stuff, it's not really as much of an issue
 unless you're out there doing shady stuff over Tor, but certainly things to be aware
@@ -263,8 +263,8 @@ One of the more manual ways, which is pretty good, is actually pictured here.
 You get some casino dice and you just start rolling.
 It does need to be casino grade dice because cheap dice tend not to be perfectly well balanced.
 There are a few different hardware wallets out there.
-I think Cold Card has support for this on the actual hardware.
-I know that Bitbox has instructions for how to use diceware.
+I think Coldcard has support for this on the actual hardware.
+I know that BitBox has instructions for how to use diceware.
 Essentially, you can just roll these dice a few dozen times to create a sufficiently
 long random number, then you can plug in and get what that 24-word seed phrase that corresponds
 to it is.
@@ -288,7 +288,7 @@ Well, you've probably seen this before.
 Here's your 24 words.
 Write it down, keep it safe.
 When I see this, I think there's a whole iceberg of security knowledge hidden under that phrase,
-keep it safe.
+"keep it safe."
 Essentially, what we're doing is we're giving toxic material, highly sensitive material
 to probably a non-technical person.
 We don't know what their level of sophistication is.
@@ -299,7 +299,7 @@ going through and cleaning things up and found a scrap piece of paper and said, 
 like junk," and they just threw it out.
 Some people think about the evil maid attack, but they don't think about the stupid maid
 attack.
-There's so many attacks out there.
+There are so many attacks out there.
 You can be like me, spend seven years thinking about attacks and still find new ones all
 the time.
 What are we doing with actually creating the wallet?
@@ -320,7 +320,7 @@ Just have to assume that your house might burn down.
 It's actually a lot more common than people tend to think.
 Once again, off-site data storage, very good so that you can recover if something does
 go wrong.
-Keeping them geographically distributed, it saves you from so many different attacks and
+Keeping them geographically distributed saves you from so many different attacks and
 losses that it's so easy just to say, "Put them in different places.
 The further apart, the better, but the further apart, the more inconvenient it is."
 That is one of the other common themes that we see throughout cybersecurity in general
@@ -334,7 +334,7 @@ be worth 10 times or 20 times as much, and you need to re-architect it because i
 hurt a lot more if that got compromised or destroyed.
 How do we actually store the keys?
 We want them to be encrypted at rest.
-That means we want a physical attacker or just a stupid maid or whatever who sees the
+That means we want a physical attacker or just a stupid maid or whoever who sees the
 keys to not be able to do anything with them.
 There are, of course, innumerable ways that you can encrypt data.
 For the average person, the best thing, once again, to do is just use one of these dedicated
@@ -347,7 +347,7 @@ to get into.
 But in practice, that's more of a theoretical thing.
 We've never heard of someone in practice who had a hardware key manager taken from them
 and then had that broken into using technical methods as opposed to simply just coercing
-and threatening the user to give up their pin to decrypt the hardware device.
+and threatening the user to give up their PIN to decrypt the hardware device.
 We want multiple backups as well.
 It's good to have one backup, but why not two?
 Why not three?
@@ -364,7 +364,7 @@ that might have some sort of physical exploit.
 They might have a way for someone to either intentionally or unintentionally come across
 that seed phrase and be able to just import it into another wallet and steal all of your
 money.
-So, it's very important that your backups themselves are physically secure.
+So it's very important that your backups themselves are physically secure.
 If you're not technically sophisticated enough to encrypt them, I will talk about a fairly
 non-technical user-friendly option that I'm a big fan of.
 But otherwise, they need to be in a highly physically secure location that you won't
@@ -380,7 +380,7 @@ And if they're on paper, of course, it's not going to survive almost any type of
 stressor.
 And another thing that people don't really know is that if you're using one of these
 paper wallets that just creates a single private key instead of a seed phrase, then there's
-a sort of unknown, not well-known usability issue in that you can load that private key
+a not well-known usability issue in that you can load that private key
 into a wallet, and if you only spend part of the funds in that wallet, then the rest
 of the funds will go to a change address, which is on a different private key and is
 not backed up.
@@ -403,7 +403,7 @@ So this is a screenshot, but seedstoragereviews.bitcoin.page, or just go to bitc
 a link to it there.
 This is the results of many, many hours and days of testing these things.
 I test them for heat up to 2000 degrees Fahrenheit, which is I think about 1100 or 1200 Celsius.
-I test them for corrosion and hydrochloric acid, and then I test them with a 20 ton hydraulic
+I test them for corrosion and hydrochloric acid, and then I test them with a 20-ton hydraulic
 shop press for deformation of, assume a building collapse or something like that.
 And so any of the devices that have straight A's across the board are great.
 The short version is, keep it simple, just get one of the devices that is just a single
@@ -442,11 +442,11 @@ or coins or whatever onto the same device.
 Keep things segregated.
 That once again limits the sort of level of catastrophic failure that could happen if
 one of them got lost, stolen, damaged, whatever.
-Key compromise, like I said, this really only applies to multi-sig wallets or multi-user
+Key compromise, like I said, this really only applies to multisig wallets or multi-user
 organizational wallets.
 You want to have a well-formulated and well-described written out plan that is essentially an inventory
 of your keys, your devices, who's responsible for what.
-The nice thing about multi-sig is that if you know who has what key, if some sort of
+The nice thing about multisig is that if you know who has what key, if some sort of
 compromise happens, you can see which keys signed the transaction.
 This really helps with forensic investigation.
 It essentially creates an audit log on the blockchain, which is great.
@@ -476,7 +476,7 @@ access to all of the servers and keys on the back end.
 We've seen a few of those where they'll steal all the money and then essentially run off
 to some non-extradition country and just live their lavish life like a king.
 The final thing of course is an audit trail.
-This is sort of basic cyber security.
+This is basic cybersecurity.
 Any internet company, really any company today that does stuff with computers should have
 good audit trails, once again just for forensic accounting purposes.
 If you're an organization, let's see, we went over the grant revoke policies, security audits.
@@ -499,17 +499,17 @@ what is the security model of this thing that I have created, the more complex i
 becomes more of a beast that is difficult to even reason about.
 The number of edge cases can grow exponentially.
 So the simpler your setup is, the easier it is to reason about what could go wrong.
-Also you're probably not only doing this for yourself.
+Also, you're probably not only doing this for yourself.
 If you have a family, you have to think about inheritance planning.
 I think one interesting aspect of this space is that the hardcore hodlers, they're looking
 at Bitcoin not as just like a new digital gold, but some of them are actually looking
-out as a multi-generational asset.
+at it as a multi-generational asset.
 This is potentially generational wealth planning for people.
 So while yes, you're worried about the problems of today and you using and accessing and not
 losing access to your wallet is very important, unfortunately you are a single point of failure.
 And there is no solution to that yet.
 I have my own optimistic beliefs about what we may be able to do with our own bodies and
-consciousness and whatever in a potential cyberpunk future, but you could walk outside
+consciousness and whatever in a potential cypherpunk future, but you could walk outside
 and get hit by a truck.
 What happens to your Bitcoin?
 That's the way that we need to be thinking about these wallets and we need to be designing
@@ -538,7 +538,7 @@ And the reason for that is so that you can eliminate this backup as a single poi
 failure.
 So what is SeedZor?
 This is actually some software that is created by CoinKite and I think they have functionality
-built into the cold card for it, but SeedZor basically can take a single signature wallet
+built into the Coldcard for it, but SeedZor basically can take a single signature wallet
 and it can take that one seed phrase and turn it into two seed phrases.
 And it's great because each of these two seed phrases on its own is a completely valid seed
 phrase.
@@ -548,7 +548,7 @@ So this adds plausible deniability because even if an attacker finds one of them
 may load it up and then they'll either get an empty wallet or you can actually put a
 little bit of money onto that one wallet that corresponds to that one partial seed phrase.
 And then if that money moves, you know that it's been compromised and you can go around
-and basically recreate your setup.
+and recreate your setup.
 But the nice thing about this is that it's essentially a two of two backup.
 So unless someone actually knows that there are two different pieces to it, then they're
 not going to get your real funds.
@@ -560,21 +560,21 @@ you need at least two sets of two backups so that you can have two, two of two.
 So this ends up being four different plates with seed phrases in them.
 It starts adding more complexity.
 I'm not a big fan of that level of complexity.
-You can make an argument that maybe a three of five multi-sig gives you better geographic
+You can make an argument that maybe a three of five multisig gives you better geographic
 distribution and is not quite as difficult to reason about.
 But these are things that you'll have to take into consideration of what you are most comfortable
 with.
 And of course you can experiment, play around with it.
 The great thing about Bitcoin is that there's test networks.
-So if you need test net Bitcoin, hit me up.
+So if you need testnet Bitcoin, hit me up.
 I have plenty and you can test out pretty much any type of wallet software or backups
-on the test network without risking any real money because test net Bitcoin has no value.
+on the test network without risking any real money because testnet Bitcoin has no value.
 So I'll give you a million dollars worth of test Bitcoin if you ask nicely.
 Now we've spent the past 40 minutes talking about keys and unfortunately that's not the
 entire story.
 You also need the template that describes your wallet.
 You will need to know derivation paths, script types.
-If it's a multi-sig setup, you need to know what M of N it is and you need to know like
+If it's a multisig setup, you need to know what M of N it is and you need to know
 all of the public keys that are involved.
 Now wallet output descriptors may be a simple solution.
 I'm hoping to see more adoption of that right now.
@@ -597,7 +597,7 @@ you're doing online.
 Assume that all of your usernames and passwords are going to get leaked.
 Don't reuse them.
 The only password that you should know is the password to your password manager and
-your password manager should be protected by a dedicated hardware device.
+Your password manager should be protected by a dedicated hardware device.
 I highly recommend getting something like a YubiKey or something where you have to physically
 tap a button.
 That once again prevents attackers over the internet from being able to get into your
@@ -650,12 +650,12 @@ You can get the Swiss one.
 For your protection, you can get the Swiss card, which they have some laws here with
 telecommunication and everything else.
 So I don't think that it's...
-Because if you have like 1 or 2 or 10 bitcoins or 100, let's say like this, not going up,
+Because if you have 1 or 2 or 10 bitcoins or 100, let's say like this, not going up,
 you will need to be a little bit secure about it.
 Not just store it in the Xapo bank and that's it.
 Because we are traveling, we are a community, and we need to buy and exchange goods and
 money.
-Yeah, I mean, this is also...
+Yeah, this is also...
 If you're using a 2FA device, you're probably using it for an online service.
 So it's probably accessing some sort of custodial account.
 Those custodial accounts, they will have some sort of level of support that may help you
@@ -693,10 +693,10 @@ They don't know anything.
 They don't even know what two-factor authentication is.
 If we want Bitcoin to be more broadly used, but also kind of a little bit safe, because
 obviously you have to compromise, what would be your suggestion as a good compromise for
-people to kind of trust Bitcoin, use it, and not worry too much about, well, the safety
+people to kind of trust Bitcoin, use it, and not worry too much about the safety
 of it?
 Yeah.
-So this is actually a good use case, I think, for like a shared custody solution.
+So this is actually a good use case, I think, for a shared custody solution.
 Another cool thing about multisig, you can split it between multiple people.
 So essentially, you know how you can create a checking account that requires cosigners?
 This is the same thing, but just at a cryptographic script level.
@@ -711,11 +711,11 @@ What's your view on Shamir?
 Well, I have a whole blog post that talks about Shamir's secret sharing shortcomings.
 My biggest problem with Shamir is that there's a number of different implementations, and
 a number of people have rolled their own and had weaknesses in it.
-I am a fan of the, I think it's slip 39, Shamir secret sharing that Trezor did, because that's
+I am a fan of the, I think it's SLIP 39, Shamir secret sharing that Trezor did, because that's
 a very precise, specific implementation, and it has been standardized, and it works on
 the hardware devices.
 So in general, I'm more favorable of that.
-I would still recommend that blog post, though, because one of -- there are still some weaknesses.
+I would still recommend that blog post, though, because there are still some weaknesses.
 One of them is that if your wallet is compromised, with Shamir secret sharing, you can't tell
 which of the shards were used to reconstitute it.
 So you have less of an audit trail.
@@ -723,9 +723,9 @@ It's harder to do the forensic analysis on a compromised one.
 But it's still definitely better than just having a single clear text backup.
 Thanks, James, for this excellent presentation.
 Do you have any recommendations on what kind of desktop software to use?
-Does it make any difference if you use like Core or Electrum or something else or a mobile
+Does it make any difference if you use Core or Electrum or something else or a mobile
 wallet?
-I mean, I'm asking that because sometimes, you know, you have very good wallet software,
+I'm asking that because sometimes you have very good wallet software,
 but there's only like one developer or two developers, and then you install it on a computer,
 like you say, which has many attack factors, or in the end, doesn't it matter, because
 your private key is on this dedicated hardware, so it doesn't matter, take whatever wallet
@@ -733,52 +733,52 @@ you want, or what's your view on that?
 So if you're using a desktop software and you're keeping the keys on separate dedicated
 hardware, then you don't have to worry as much about the funds being stolen, because
 you're verifying the details separately.
-The bigger consideration comes down to sort of the full node validation of like how do
+The bigger consideration comes down to the full node validation of how do
 I know that I'm not being defrauded with the deposit.
 So an easy, user-friendly wallet that I still use a lot is Electrum.
 However, with Electrum, the default is going to point to some server somewhere else that
 may be lying to you.
 You can run your own Electrum server.
-There's even some, you know, Raspberry Pi plug-in nodes you can get that will run Electrum
+There's even some Raspberry Pi plug-in nodes you can get that will run Electrum
 servers.
 If you want to go more heavy duty and you're willing to actually have that full 300, 400
-gigabyte full node on your desktop, I would recommend installing something like Spectre.
-But Spectre uses the Bitcoin core HWI library to then have all of the hardware device integrations.
-And so I would say in general, Spectre is my favorite like full node heavyweight desktop
+gigabyte full node on your desktop, I would recommend installing something like Specter.
+But Specter uses the Bitcoin Core HWI library to then have all of the hardware device integrations.
+And so I would say in general, Specter is my favorite full node heavyweight desktop
 type of wallet.
 All right.
 Well, we'll talk after, because we're out of time.
 Oh, thank you.
 Thank you for squeezing me in.
 Real quick.
-So great presentation.
-Real quick, there's a lot of talk about quantum computing being able to bust like a lot of
-the shod due to Shor's algorithm, because we're able to compress billions of years of
-calculations into like a second.
-What innovation is being done to harden cryptocurrencies to protect against like quantum computing
+Great presentation.
+Real quick, there's a lot of talk about quantum computing being able to bust a lot of
+the stuff due to Shor's algorithm, because we're able to compress billions of years of
+calculations into a second.
+What innovation is being done to harden cryptocurrencies to protect against quantum computing
 or high performance computing?
-I mean, there's a few altcoins out there that claim to be quantum proof, whatever.
+There's a few altcoins out there that claim to be quantum proof, whatever.
 I'm not really seeing a lot of chatter about it in the technical community, because it's
 not considered a problem that's going to happen in the near or even medium term.
-I mean, if some magical quantum computing breakthrough happens today, tomorrow, next
+If some magical quantum computing breakthrough happens today, tomorrow, next
 year, we're going to have so much bigger problems than Bitcoin, like all of the financial infrastructure
 is going to be completely broken.
-So that's the sort of hand wavy thing is that, you know, it's a future problem that only
-a few like extreme cryptographers, I think, are worrying about.
-One of the issues that I'm aware of is that as far as I can tell, like a lot of the quantum
+So that's the hand-wavy thing is that it's a future problem that only
+a few extreme cryptographers, I think, are worrying about.
+One of the issues that I'm aware of is that as far as I can tell, a lot of the quantum
 safe stuff is much larger from a data footprint size.
-So there would be some major arguments about whether or not we really, really need that
+So there would be some major arguments about whether or not we really need that
 on the Bitcoin blockchain at this time.
-So hopefully, you know, this is the story of cryptography, security in general, but
+So hopefully, this is the story of cryptography, security in general, but
 even cryptography is another constant war.
 People are always trying to break cryptography and cryptography weakens, it degrades.
 Cryptographic algorithms are never just broken overnight.
 The slow incremental progress is made on weakening and then eventually breaking them.
-So you tend to have years, if not a decade of heads up that, you know, we expect this
+So you tend to have years, if not a decade of heads up that we expect this
 cryptographic algorithm to be broken in some period of time.
-And as it stands right now, I'm not aware of any like respected authorities that are
-saying, oh, you know, SHA-256 is going to be broken by quantum in a few years or even
+And as it stands right now, I'm not aware of any respected authorities that are
+saying, oh, SHA-256 is going to be broken by quantum in a few years or even
 really any period of time.
 Nobody knows.
-But it will probably be at least, you know, five, ten, if not more years.
+But it will probably be at least five, ten, if not more years.
 Thanks.

@@ -5,19 +5,19 @@ So thank you very much to Jameson to be here.
 While I'm unable to give any specifics about the DitchConnex hack, other than what's already
 been publicly disclosed, if you pay really close attention you might pick up a few clues
 throughout the presentation.
-I'll basically start off with a bunch of security stuff, because that's of course what we focus
+I'll start off with a bunch of security stuff, because that's of course what we focus
 on, but then I'll go into more depth of things that I've personally learned over the past
 year and a half working full-time on Bitcoin wallet.
 Technical issues that come into play when you're managing a high-volume, high-security
 Bitcoin service.
 As he said, my name is Jameson Lopp, I became interested in Bitcoin in 2012, and after a
-few years created Stotoshi, which is a fork of Bitcoin Core, only about 300 lines of code
+few years created Statoshi, which is a fork of Bitcoin Core, only about 300 lines of code
 on top of Bitcoin Core, and all that it really does is it outputs a lot of metrics from internal
 node operations, which you can then visualize with various software, which you can check
-out here at the Stotoshi.info.
+out here at the Statoshi.info.
 I was basically trying to bring a DevOps mindset to the operation of Bitcoin nodes, and I think
 it's gone pretty well.
-Stotoshi has been referenced by a number of Bitcoin Core developers like Gavin Andresen
+Statoshi has been referenced by a number of Bitcoin Core developers like Gavin Andresen
 and Mark Friedenbach, and I think it's helped some of their own research in trying to better
 understand how the network operates at the node level.
 So for the past 18 months I've been employed by BitGo, and we are a Bitcoin multi-signature
@@ -99,20 +99,20 @@ Cold storage wallets also have just more complexity to them.
 There is still insider risk.
 So you're creating a lot of initial obscurity by creating security processes that are internal
 to your company, but you're also generally having to trust certain people, usually operations
-or C-level executives, to managing that cold storage.
-So going back to cold storage versus multi-save, we definitely believe that there's still a
-large role for cold storage, but that it's actually best used in conjunction with multi-save.
+or C-level executives, to manage that cold storage.
+So going back to cold storage versus multisig, we definitely believe that there's still a
+large role for cold storage, but that it's actually best used in conjunction with multisig.
 So these are two orthogonal security techniques, and the more security that you can apply,
 of course, the better off you're going to be.
 So instead of just using one or the other, we actually prefer using both at the same
 time.
-So multi-save improves cold storage and many of the ways that it also helps you secure
+So multisig improves cold storage in many of the ways that it also helps you secure
 your hot wallet funds.
-Because of the flexibility of how you can set up multi-save and how you can set up cold
+Because of the flexibility of how you can set up multisig and how you can set up cold
 storage, it's really hard to say that there's one specific solution that's the best solution.
 You really have to tailor it for your business needs.
-So if you're not familiar, here's a simple chart of two out of three multi-save, which
-is essentially what Bitcoin does, or BitGo does.
+So if you're not familiar, here's a simple chart of two out of three multisig, which
+is essentially what BitGo does.
 You can consider us assigning Oracle down here, and these are the three different keys.
 The user will have one key in some sort of hot wallet software, and then a backup key
 that could be held by them or by a third party, and then the Oracle has the third key.
@@ -123,9 +123,9 @@ transactions, you have one key, and that's your single point of failure.
 It's kind of like using Gmail without two-factor authentication.
 You only have one password, and if anybody gets that one password, they now have all
 of your information in your email account.
-So we can kind of think of having a second key as a form of two-factor authentication.
-But as I mentioned earlier, multi-sig is not just a box to check, it's not a silver bullet.
-If you, and listen carefully here, if you implement multi-sig badly, you can actually
+So we can think of having a second key as a form of two-factor authentication.
+But as I mentioned earlier, multisig is not just a box to check, it's not a silver bullet.
+If you, and listen carefully here, if you implement multisig badly, you can actually
 increase your attack surface as opposed to decreasing it, which is of course what we're
 trying to do.
 So it's just another type of technology, and it's all about how you use it.
@@ -133,7 +133,7 @@ If you're using it incorrectly, it can actually be a detriment, terrible for you
 run.
 So yes, the question is, how should we do it?
 Well, we recommend looking at risk rewards.
-We can sort of start off with some of the different risks in general.
+We can start off with some of the different risks in general.
 For example, if the user holds the key, security risk is malware.
 We've actually seen a fairly large amount of customized malware that is being specifically
 created to target their coin users to get their private keys.
@@ -147,14 +147,14 @@ community use that type of management software.
 Then of course there is coercion, which I'm not aware of any big thefts that have been
 caused by coercion, but it is of course still a risk that does exist.
 Ralph will agree.
-Yeah, that's a good point, that's a good point.
+Yeah, that's a good point.
 Something that a lot of Bitcoin users don't think about is what happens if you die.
 Coming up with a proper way to ensure non-technical heirs can access your crypto assets without
-increasing your own risk of loss can be very challenging, and Multisig can help with this.
+increasing your own risk of loss can be very challenging, and multisig can help with this.
 Of course data loss, there have probably been hundreds of thousands of Bitcoins lost from
 data loss.
 The downside, the forgotten password.
-So if a user does create a really strong password and they're not using the password management
+So if a user does create a really strong password and they're not using password management
 software, they can very easily forget it, and once again lock themselves out of their
 own assets.
 I've heard quite a few stories of people that have had that happen to them.
@@ -165,30 +165,30 @@ So malware is still a factor, possibly not as much because you would assume that
 would have competent people who are managing their servers.
 Attacks are a much bigger attack vector than individuals because you're pooling lots of
 money together on a small number of machines.
-Actually insider theft, which we saw recently, was shape-shift, and there have probably been
+Actually insider theft, which we saw recently, was ShapeShift, and there have probably been
 several others that weren't ever told to us that were insider theft.
 This can also either purposefully or accidentally turn into fractional reserves due to theft
 or other malfeasance, and of course government seizure.
 So you actually have to worry about what country the servers or the company is domiciled in
-and figure out whether or not you trust the government, not to screw with that.
+and figure out whether or not you trust the government not to screw with that.
 So there could also potentially be data loss if they're not a competent business, and if
-anything happens to the service, they might be DDoS, they might have some sort of terrible
+anything happens to the service, they might be DDoSed, they might have some sort of terrible
 technical failure that causes them to go down when they don't have backups, then they could
 even lose access to your private keys.
 And then finally, we have phishing, which seems to be getting worse and worse over time
 just for all tech companies in general.
 Even if you just have data that is interesting to hackers, they will be social engineering
 attempts against your own company's employees to try to get it.
-I know that we get sphere phished on a pretty regular basis, and of course we have training
+I know that we get spear phished on a pretty regular basis, and of course we have training
 to help guard against that.
-So what happens if we change the or here to an and, where the user holds the key and the
+So what happens if we change the "or" here to an "and," where the user holds the key and the
 service holds the key.
-This would be a two of two scenario, I believe this is a green address model.
+This would be a two of two scenario, I believe this is a GreenAddress model.
 So in this case, both the user and the service have to sign the transaction in order for
-it to be invalid.
+it to be valid.
 On the user side, we completely eliminate a whole host of threat vectors, because if
 any of these happen, then the service will hopefully refuse to counter sign.
-This is of course assuming that the service is requiring some sort of two vector authentication
+This is of course assuming that the service is requiring some sort of two-factor authentication
 and additional requirements before counter signing a transaction.
 On the service side, we eliminate a whole class of vectors here, because the user is
 not going to sign off on a transaction if any of these things occur.
@@ -209,16 +209,16 @@ have a backup third key somewhere, which of course, hopefully, you're securing c
 On the service side, we eliminate all of these except for phishing.
 And phishing is particularly tricky, because it ultimately comes down to attacking the
 weakest part of this entire ecosystem, which is the humans.
-And I guess that's kind of what security is all about, is trying to get the humans out
-of the equation as much as you possibly can, because they can be fouled.
+And I guess that's what security is all about, is trying to get the humans out
+of the equation as much as you possibly can, because they can be fooled.
 So as noted, though, it's complicated.
 And there is no single best solution to any of this.
 For us, we actually tend to consult with the companies that we bring on to help tailor
 their solutions to them as much as possible.
 For moving on past security, though, one thing that I've been working on for pretty much
 the entire time I've been at BitGo is our low-level blockchain indexing service.
-This is basically how we keep all of our databases in sync with the current state of the Bitcoin
-legend.
+This is how we keep all of our databases in sync with the current state of the Bitcoin
+ledger.
 And this would be, for example, noticing which transactions belong to BitGo users, updating
 balances.
 And we found that we'd have to do this all with our own custom software, because trying
@@ -242,13 +242,13 @@ too much detail with that.
 So when you're processing a blockchain, you want to start from the beginning and work
 your way linear to the end to make sure that all of the inputs and outputs connect.
 It's simple to code, but if you want to do it quickly and you want to parallelize it,
-you run into a lot of problems, because you very quickly sort of branch out into these
+you run into a lot of problems, because you very quickly branch out into these
 huge trees of workers that right now we have 150 million transactions in the Bitcoin blockchain.
 The best that I've been able to get, like a single beefy machine to process this entire
 blockchain into our own database, which has dozens of indexes, I'm constantly battling
 with a 24-hour period, and it's getting worse and worse, and I'm always having to find more
 and more performance improvements.
-I have some ideas for sort of drastic overhaul of that, but it would require a complete rewrite
+I have some ideas for a drastic overhaul of that, but it would require a complete rewrite
 of our service.
 So the problem with parallelizing it is that you get workers that start getting really,
 really far ahead of the block that you're currently processing.
@@ -262,14 +262,14 @@ Reorganizations are definitely a major event on the blockchain.
 When you see a reorganization happen, you basically have to stop what you're doing,
 roll back all the transactions in reverse sequential order back to wherever the common
 block of the fork in the chain is, and then you have to roll back forward on the new chain fork.
-So while you only really see about one reord per day on the main Bitcoin blockchain,
+So while you only really see about one reorg per day on the main Bitcoin blockchain,
 and it's usually only one block, so a few thousand transactions is not a big deal,
 I've seen block storms on testnet that have had tens of thousands of blocks,
 as you can kind of see in the spikes here.
 So this is a big issue if you're running on testnet, which everyone should be doing,
 because a lot of the software out there, like BitcoinJ for example,
-only keeps track of like the past 100 blocks or so, and if you're on testnet
-and you get a thousand long block reord, it will just break BitcoinJ
+only keeps track of the past 100 blocks or so, and if you're on testnet
+and you get a thousand long block reorg, it will just break BitcoinJ
 and your service will stall out and you'll have to go in and manually fix things.
 So the first time that these block storms started happening, it actually broke half
 of the public testnet blockchain explorers, probably because most of them were using
@@ -279,15 +279,15 @@ but there's a special rule on testnet where the difficulty will reset to one
 if there isn't a block for 10 minutes, and if you do that at the same time
 that the difficulty adjustment happens, then you can permanently set the difficulty back to one,
 then people are off to the races and mining like 10 blocks per second,
-and of course everybody on testnet is doing that and you get the crazy reorders going on.
+and of course everybody on testnet is doing that and you get the crazy reorgs going on.
 I think that BlockTrail had a really interesting write-up about how that particular issue happens.
-Double spins are also easy to check for, but if you come across a confirmed transaction
+Double spends are also easy to check for, but if you come across a confirmed transaction
 in a block that conflicts with an unconfirmed that you already have indexed in your database,
 now you have to go unwind all of the ancestors of that before you can apply the new changes.
 Once again, you get into this issue of lots of trees, which is very bad when there are spam attacks
 on the network, which I'll show you some graphs of in a little bit.
 Lastly, some issues are that some transactions actually never get confirmed,
-so we have clean-up operations that go and find weak old transactions and prove them automatically,
+so we have clean-up operations that go and find weak old transactions and prune them automatically,
 because otherwise we can have customers that end up with unspendable bitcoins
 because of the way that this works.
 If you're familiar with the unspent transaction output set, this is the bitcoin.
@@ -298,8 +298,8 @@ If you miss a single transaction, then it will very quickly corrupt your data.
 If something happened and you dropped the ball and you didn't finish indexing this one, for example,
 then all of these transactions afterwards are going to be either wrong or non-existent
 because you think that they're invalid because you couldn't find the inputs for them.
-Basically, I spent probably six months just working on writing test suites
-that used the regression test mode of bitcoin, so I would school up a lot of local bitcoin nodes,
+I spent probably six months just working on writing test suites
+that used the regression test mode of Bitcoin, so I would spin up a lot of local Bitcoin nodes,
 create the crazy blockchain forking situations, and make sure that my service
 didn't drop any of the transactions and that it did roll back the ones that it was supposed to,
 because whenever you run into that problem in production,
@@ -343,11 +343,11 @@ until you have this wallet that has thousands of tiny little dust values of outp
 which are essentially unspendable because, of course, you have to add fees to your transactions as you add more inputs.
 SegWit will help with this a little bit.
 Bitcoin can contain hundreds of inputs and outputs.
-We make people spend a fee sort of as an anti-span measure
+We make people spend a fee as an anti-spam measure
 so that the more block space they're using with transactions, the more they have to pay.
 These are only three of many different ways of looking at a wallet.
 I would say most wallets probably try to minimize transaction fees.
-Number one is not particularly great for the user, but it's sort of being a good custodian of using a blockchain.
+Number one is not particularly great for the user, but it's being a good custodian of using a blockchain.
 Number two, there are a couple of wallets that focus on privacy,
 and there's actually an open blockchain privacy project that I participated in a little bit.
 Privacy becomes a very complicated issue onto itself,
@@ -372,7 +372,7 @@ If you can run your application on Testnet for several months without breaking, 
 People are attacking Testnet all the time. They're forking it.
 The hash rate is so low that anyone can point miners at it and start doing crazy things.
 It's, of course, preferable to have to put out fires in Testnet and production.
-If you screw up and you lose Bitcoins, definitely preferable to lose Testnet coins, since they're valueless.
+If you screw up and you lose bitcoins, definitely preferable to lose Testnet coins, since they're valueless.
 I already mentioned the block storms, the reorganization storms on Testnet.
 Even just being able to process 10 blocks per second, which never happens on Mainnet.
 If you can do that on Testnet, you'll be fine.
@@ -384,7 +384,7 @@ I think that most of us, especially the larger, more well-funded companies, are 
 BitGo got DDoS'd most recently, I want to say two or three months ago.
 It happened on a Saturday morning, so it wasn't happy for any of us.
 They specifically attacked us in the wee hours of a Saturday morning.
-They asked us for, I forget how many Bitcoins of ransom, which we refused to pay.
+They asked us for, I forget how many bitcoins of ransom, which we refused to pay.
 Finally, transaction malleability, which hopefully will stop being an issue soon, is still an issue.
 You need to make sure your service is not vulnerable to it.
 The easiest thing to check here is to make sure that you're not using transaction IDs as a unique identifier.
@@ -464,7 +464,7 @@ and there's still an issue because we can't predict the future.
 So we can be really close, but we can still have major upticks in transactions on the network
 that will get your transactions stuck for anywhere from an hour to several days, depending upon how long it lasts.
 Replace by fee is a new way of working with the fee market,
-but it actually poses a challenge to us as a multi-sig provider
+but it actually poses a challenge to us as a multisig provider
 because we would have to either go back to the user and ask them to send a new signed transaction with higher fees
 or get them to pre-sign a lot of transactions up front.
 It's definitely possible. We just haven't felt the crunch yet that it needs to be a necessary thing.
@@ -484,7 +484,7 @@ I don't even know how many decades it would take from a technical standpoint to 
 I'm in favor of both on-chain scaling and off-chain scaling.
 We need all the scaling that we can get.
 I think the more capacity the network has, the more people are going to use it.
-It's kind of like computer hardware in general.
+It's like computer hardware in general.
 I've been using computers since the late 90s, and computers are never fast enough.
 The faster the hardware becomes, the more the software engineers use the hardware.
 We're always on this teetering point, trying to maximize whatever is available to us.
@@ -499,7 +499,7 @@ They're not going to go to any additional steps to ensure their privacy.
 When we're developing applications, we need to make privacy the default.
 It shouldn't be a choice, it should just be the default.
 Rather than a series of complex hoops that users have to jump through.
-I've participated in the OpenBitcoin Privacy Project to help better understand things that Bitco can do.
+I've participated in the OpenBitcoin Privacy Project to help better understand things that Bitcoin can do.
 This results in a number of different attack vectors,
 which you can spend a number of hours, if not days, learning about.
 Potential attackers could be blockchain observers who are looking at the blockchain itself,
@@ -517,7 +517,7 @@ While math in and of itself is pretty simple, most operating systems, databases,
 You may be running database software that doesn't actually support native 256-bit integer math.
 If you were trying to, for example, keep track of balance updates and other operations,
 you may very well end up needing to custom code a solution for performing the math
-or at very least storing these huge numbers in a format that works for your service.
+or at the very least storing these huge numbers in a format that works for your service.
 From what I've seen, I think that a number of the services out there,
 I know that EthereumJ, for example, doesn't really try to store these numbers as 256-bit.
 They just store the raw bytes for everything, which makes it easy for storage and retrieval,
@@ -527,16 +527,16 @@ This is because it's a lot more complicated to do so.
 Essentially, you have to execute the contract locally and parse all of the resulting internal transactions
 to see what the balance deltas were from that,
 to see if any of them resulted in a deposit to an address that belongs to your service.
-I think I saw something recently where people were having issues with Coinbase accepting contracts, deposits.
+I think I saw something recently where people were having issues with Coinbase accepting contract deposits.
 Of course, we've seen the DAO disaster. We've seen the resulting hard fork.
-I would say if the Bitcoin core developers, even in the code itself,
+I would say if the Bitcoin Core developers, even in the code itself,
 it says Bitcoin is experimental beta software, if Bitcoin is beta software, then Ethereum is alpha software.
 We've just had so many issues trying to use the tools in the Ethereum ecosystem.
 The good news is that we've seen a lot of progress where we ping the developers and say,
-hey, we need to be able to do this, and then a few days or weeks later, hey, now we have that ability.
+"Hey, we need to be able to do this," and then a few days or weeks later, "Hey, now we have that ability."
 It's just a lot younger. It's a lot less mature.
 It's definitely in the Wild West from a number of different perspectives.
-Lastly, the community. Bitgo has had a number of issues over the years.
+Lastly, the community. BitGo has had a number of issues over the years.
 We're not perfect. We had an issue with a legacy wallet recovery tool
 that resulted in an 80 Bitcoin transaction fee due to integer overflow in a library
 that we had updated in our main code base, but not in our deprecated code base.
@@ -544,21 +544,21 @@ Thankfully, we ended up managing to get that back by coordinating with Antpool, 
 Then we additionally paid that user a 25 Bitcoin value for uncovering the bug.
 This was one of several other issues that resulted in big blowups on Reddit.
 When someone found a patent application that we had a year or so ago, we ended up getting trolled
-really, really hard on Reddit by someone who managed to convince a lot of people that we were trying to patent multisig.
+really hard on Reddit by someone who managed to convince a lot of people that we were trying to patent multisig.
 After reading the patent, I could understand how you would come to think of that,
-because there was so much lead to leave, it's hard to even understand what's going on.
+because there was so much legalese, it's hard to even understand what's going on.
 To clarify, though, the patent was for a specific process of setting up three disparate machines
 and then generating the keys to the two out of three key wallet on these three disparate machines.
 Also, it's not even a patent. It's a patent application which may never be granted,
 though we very quickly afterwards mentioned that we were adopting the Twitter patent innovators agreement.
-Essentially, we're not going to be patent trolling anybody for this or any other Bitcoin related stuff.
+Essentially, we're not going to be patent trolling anybody for this or any other Bitcoin-related stuff.
 We're not interested in patents. In fact, we hate patents.
 Our CEO has written a number of blog posts over the years about why patents are terrible,
 but unfortunately the world is what it is.
 Let's see, there was also an issue uncovered with change output privacy,
 and we're now randomizing the change outputs, but even now this is an imperfect solution
 because P2SH is only about 10% to 20% of Bitcoin transactions.
-A lot of our users who are going in between the P2 public key hash and P2 script hash,
+A lot of our users who are going in between the P2PKH and P2SH,
 it's blatantly obvious which outputs are the change outputs
 because you look for the ones that start with a three versus addresses that start with a one.
 Unfortunately, that's a privacy issue that we can't get around at the moment.
@@ -574,7 +574,7 @@ As you can see, this is how I feel a lot of times when I go onto Reddit.
 For the first eight years that I was a software engineer,
 I actually worked for an email marketing company, which is basically legal spamming.
 I would receive the occasional angry email from someone who received marketing emails
-that they didn't want to get, and usually they didn't know how to hit the unsubscribe like.
+that they didn't want to get, and usually they didn't know how to hit the unsubscribe link.
 While I would only get one or two angry emails a day from sending 100 million emails a day
 out to the world on behalf of customers, with Bitcoin, it's a very different beast.
 There's a lot of people in the community with very strong views, and they're happy to let you know them.
@@ -606,11 +606,11 @@ Lawrence, do you want me to read it or do you want to get some voice on Skype?
 Okay. I will ask it. So, the first one regards the patent issue.
 So, after you say that Bitcoin is not going to use the patent for patent trolling or for offensive strategy,
 Lawrence wanted to ask you if BitGo can somehow guarantee that in eventuality of new acquisition of the company or failure or whatever,
-the patents could not get in the hands of patent trolling.
-And I will add, since Lawrence is asking, I recently knew about the Blockstream defensive patent strategy
+the patents could not get in the hands of patent trolls.
+And I will add, since Lawrence is asking, I recently learned about the Blockstream defensive patent strategy
 and I am curious if you discussed it internally, if adopted or not or a different one.
 So, my understanding of the agreement that we have adopted is that regardless of what happens to the company,
-the patent will retain ownership by Mike Belshoot, who is the creator of it.
+the patent will retain ownership by Mike Belshe, who is the creator of it.
 That's right.
 Now, I know that we were discussing defensive patent pools back a year ago and they sounded fairly receptive to it.
 I don't know, I guess the Blockstream news just happened in the past, what, month or two?
@@ -623,21 +623,21 @@ It's a patent application and I don't know if it will ever become a patent.
 So, if it became a patent, then we could start talking about, yeah, we should put it into a pool.
 I think that the pledge to not use it aggressively could be signed also for applications.
 But maybe, since you answered that, we could try to propose to Mike some kind of strides.
-Oh yeah, I mean, like I said, he hates patents.
+Oh yeah, like I said, he hates patents.
 I've talked to him personally about it.
-So, I have no reason to believe that we wouldn't be receptive to such, like, more legally structured defensive patent.
+So, I have no reason to believe that we wouldn't be receptive to such more legally structured defensive patent.
 Very cool. Thank you.
 Other questions?
 From what I understood, you don't want to say more about the big things that happen.
 Right, right.
-So, but what do you think? Is it going to be made public?
+So, what do you think? Is it going to be made public?
 What happens there?
 Are we going to be aware?
 What is your opinion?
 Because I think it should be published for other people.
 Other things protect themselves.
 It should go to the community for a role.
-Oh yeah, I mean, I think that your good security protocol, especially for an open community,
+Oh yeah, I think that a good security protocol, especially for an open community,
 is that you publish a post-mortem.
 So, I think I've pinged them a few times about it.
 And basically, the response that I get is that while there is an investigation ongoing,
@@ -652,8 +652,8 @@ You said that you joined a privacy-oriented group, a research group.
 Can you disclose some more details about this project, if it's still running,
 if other companies can join?
 Yeah, so it's open for anyone.
-The Open Bitcoin Privacy Project is headed by Christoph Atlas,
-Justice Ranvier, I think a few other guys.
+The Open Bitcoin Privacy Project is headed by Christoph Atz,
+Justus Ranvier, I think a few other guys.
 If you Google it, it should come up.
 I think generally they're trying to do a round of wallet reviews at least once a year,
 and they have a whole slew of exhaustive criteria.
@@ -679,19 +679,19 @@ It's an attempt at creating a standard.
 There's no legal force behind it or anything.
 I'm hopeful that it will become something that services aspire to have certification,
 level 1, 2, 3, 4, what have you, just to give more ease of mind to their users.
-Can you talk a little about the state of Bitcoin core development?
+Can you talk a little about the state of Bitcoin Core development?
 Can you feel that it's moving at a sufficient pace for BitGo?
 Yeah.
 Can you repeat the question?
-Yeah, the question was talking about the pace, the progress of Bitcoin core development.
+Yeah, the question was talking about the pace, the progress of Bitcoin Core development.
 It's never going to be fast enough to make everybody happy.
 There are a number of challenges.
 I think the biggest challenge is that it takes a lot of experience
-to get to the point where you can be a competent Bitcoin core developer.
+to get to the point where you can be a competent Bitcoin Core developer.
 It was great to see Matt Geraldo.
 I think he's going to be going to New York and trying to bootstrap some more people
 to get them into the knowledge of the expertise.
-Up until now, I don't think we haven't really had that type of outreach,
+Up until now, I don't think we've really had that type of outreach,
 but now Bitcoin is growing to the point where we have more money,
 more venture capital in the system to hopefully help us try to bootstrap ourselves.
 From an industry standpoint, of course, there's a lot of contention
@@ -705,18 +705,18 @@ I've asked in the past, would we ever want to hire a core developer,
 and generally the answer that I get is when we're a little bit larger,
 because we've still only got about 15 employees.
 Though, as I mentioned, we've spent a lot of time on our dynamic fee algorithms,
-and those, as a large part of the algorithm, use the dynamic fees from Bitcoin core.
+and those, as a large part of the algorithm, use the dynamic fees from Bitcoin Core.
 But we've actually found, and I've had some conversations with Alex Morcos,
 who is the primary dev for the fee algorithms,
 we found that much like the UTXO selection issue,
 you're trying to optimize for different things.
 So there was a change in 0.12 to the fee estimate algorithm
 that we found was actually not good for us.
-So we actually have a slightly tweaked version of Bitcoin core
+So we actually have a slightly tweaked version of Bitcoin Core
 that we found works better for us.
-And in fact, I think if I've done a little bit of dabbling with Satoshi
-and had like a few minor documentation and testing changes,
-pull requests into Bitcoin core,
+And in fact, I think I've done a little bit of dabbling with Satoshi
+and had a few minor documentation and testing changes,
+pull requests into Bitcoin Core,
 but I think that if I get to the point where I'm going to start contributing,
 I'll probably be working on the fee estimate algorithm stuff
 and making it more flexible.
@@ -739,7 +739,7 @@ I believe we open source pretty much everything except for our key server signin
 and the indexer and the back-end platform logic, like what actually powers our API.
 I believe the justification there is that the SDK and the front-end stuff
 is what is actually using your private keys to sign stuff and then ask us to countersign it.
-So that sort of gives more trust that we're not trying to do anything nefarious.
+So that gives more trust that we're not trying to do anything nefarious.
 Even if we did, if we open sourced our indexer or our platform code,
 I'm not sure it would be very helpful to many people.
 It's highly customized for our specific solution.
@@ -750,7 +750,7 @@ Are you going?
 So I was in Hong Kong and then I should be back here in October.
 I'm not sure if anyone else is going to be joining me though.
 Which kind of database are you using?
-You mentioned MySQL or I mean NoSQL solution, which is specific to Google?
+You mentioned MySQL or a NoSQL solution, which is specific to Google?
 So we use a couple of, they're all key value stores, but our primary, most of our setup is module.
 So that allows us to scale pretty easily.
 It's been interesting for me from the scaling standpoint,

@@ -5,7 +5,7 @@ scale? Can we move into a future where we evolve with this technology? And I thi
 the answer is yes. So I'm excited to introduce Jameson Lopp, who's going to
 set up his presentation and then take it away. Everybody, warm welcome please.
 
-All right. Can we, can everybody hear me? Is my mic working? Can I, there we go.
+All right. Can everybody hear me? Is my mic working? There we go.
 All right, now we're in business. All right, I'm Jameson Lopp. Let's dive right
 into it because we don't have a lot of time. So what is ossification? A protocol
 ossification is the loss of flexibility, extensibility, and really the ability for
@@ -15,26 +15,26 @@ work.
 
 So it's very difficult for protocols to evolve and be compatible with future versions of themselves
 because this requires the users to upgrade their software and communicate
-with the rest of the network, you know, using the same protocol, essentially the
+with the rest of the network using the same protocol, essentially the
 same language. As a network grows, this becomes more and more difficult because
 there's no single authority that controls the entire network and can
 force everyone to upgrade to the new version of the protocol. Essentially what
 happens to network protocols is their ability to update is crushed under the
-the weight and the inability to coordinate amongst all of the different
-users of that protocol. So ossification, it's a major issue in all internet
-protocol design and deployment and this can prevent updates from happening or it
+weight and the inability to coordinate amongst all of the different
+users of that protocol. So ossification is a major issue in all internet
+protocol design and deployment, and this can prevent updates from happening or it
 can place restrictions on the design of new protocols and the ways that you can
 make updates to already deployed protocols.
 
-Some good examples of this are the transmission control protocol, TCP, or the user datagram protocol, which is UDP.
+Some good examples of this are the Transmission Control Protocol, TCP, or the User Datagram Protocol, which is UDP.
 As of today, these are the only two practical choices of ways to transport
-data across the internet and they have both significantly ossified over the
+data across the internet, and they have both significantly ossified over the
 decades, making the extension and modification of them basically impossible.
 Now another protocol that's ossified is SMTP, which you probably know as email.
 And this ossification has had massive consequences, which we'll get into now.
 
 We won't talk about exactly how SMTP works, but you can see here that it's a
-very simple client-server protocol, straightforward sort of back-and-forth
+very simple client-server protocol, straightforward back-and-forth
 communication, messages going between the sender and the recipient. Early email
 treated all of these messages the same regardless of their content and every
 email user was essentially equal. As long as you followed the rules of the
@@ -49,12 +49,12 @@ designed to ensure the delivery of mail, not to prevent it.
 
 The assumption that all messages would be desired by a recipient was something that changed.
 Really, the nature and the game of email changed. So what happened? We had to adapt.
-With the rise of email abuse, ISPs started taking measure to try to stop the spam. One
+With the rise of email abuse, ISPs started taking measures to try to stop the spam. One
 of the early things they did was naive content filtering. In some cases, Bayesian
 filtering, getting a little bit more complex, like looking for keywords, patterns, so
-on and so forth. And Spam Assassin, this is like a rule set from Spam Assassin, had
-over a thousand different rules to it. However, it was only partially affected.
-The effect of these measures were inaccurate. They created a lot of false positives. And
+on and so forth. And SpamAssassin, this is like a rule set from SpamAssassin, had
+over a thousand different rules to it. However, it was only partially effective.
+The effect of these measures was inaccurate. They created a lot of false positives. And
 emails were routinely being filtered and blocked, even though they were not spam. They
 were actually desired by the recipients. The ISPs, they tried their best to improve
 these things by either guessing what the users might want or by using attempts to
@@ -62,7 +62,7 @@ create more convoluted filtering mechanisms. But all of these mechanisms ended u
 failing spectacularly.
 
 We ended up with an explosion of complexity as providers were
-kind of scraping by with these ad hoc filters. But then, what happened in the 2000s?
+scraping by with these ad hoc filters. But then, what happened in the 2000s?
 Well, high speed residential internet connections came online. So spammers actually
 changed tactics. They started writing malware to infect people's home computers and
 sending the email out of their residential networks. Because most ignorant users would
@@ -71,14 +71,14 @@ started blocking all traffic on port 25, which was the SMTP port. That was the o
 they could really figure out how to curtail this flood of spam.
 
 But of course, it didn't end there. We ended up having more and more complex stuff getting created, eventually
-settling on what was more of a reputation based system. Email service providers and
+settling on what was more of a reputation-based system. Email service providers and
 ISPs ended up teaming up to create reputation systems. I actually spent the first decade
 of my career working at an email service provider. It worked all right, but the abuse
 continued. It was often very difficult to be able to prove the claims of senders that
-they weren't spammers. So we ended up developing these things called like sender score,
+they weren't spammers. So we ended up developing these things called sender score,
 reputation systems that were built around different companies that created their own
-proprietary algorithms. You saw stuff around sender authentication mechanisms like sender
-policy framework, sender ID, domain keys. But if you're familiar with any of this, or
+proprietary algorithms. You saw stuff around sender authentication mechanisms like Sender
+Policy Framework, Sender ID, DomainKeys. But if you're familiar with any of this, or
 if you're not, all of these technologies work in a similar way in that they are reliant
 upon centralized gatekeepers. These gatekeepers do things like assign IP addresses and domains,
 and none of them actually provide the email sender with any level of sovereignty. We essentially
@@ -87,7 +87,7 @@ result of that is that we ended up adding a highly centralized meta protocol on 
 of the originally decentralized SMTP.
 
 And what's the result of that? Well, over 90% of email users are now captured by five companies.
-That's because the level of complexity that's required to run all of this infrastructure and maintain 
+That's because the level of complexity that's required to run all of this infrastructure and maintain
 these reputation services, they just price out the average person. They even price out most companies and enterprises.
 So we ended up with these non-economic centralizing solutions to spam prevention. And as of today,
 you can abide by the SMTP protocol and try to send mail, and most of it is not even going
@@ -106,7 +106,7 @@ you want to be a sovereign email user, you are out of luck. It is just not possi
 
 But I think the question is, and why have I spent this whole time talking about email,
 I think it should be a learning lesson for us. I don't think that this was an inevitability.
-I think it was a sort of default, easy, convenient path, and it was no single person's fault,
+I think it was a default, easy, convenient path, and it was no single person's fault,
 but people weren't necessarily looking forward at the potential long-term consequences. So
 was it inevitable? I say absolutely not.
 
@@ -128,7 +128,7 @@ I think it's more of an emotional than a logical argument. People want ossificat
 they say, "Hey, look, Bitcoin's working great. Let's not change it. If we change it, we might
 screw it up." This is a safety argument. We want to protect Bitcoin from potential unwanted
 changes, an obvious one being the change in the supply, the block subsidy, but less obvious
-ones, even. Now, you look at what's been happening with taproot, tapscripts, inscriptions, the
+ones, even. Now, you look at what's been happening with Taproot, Tapscripts, inscriptions, the
 various token mechanisms that have been created using that. You can debate whether or not
 it's good or bad or whatever, but what you can't debate is that this is an unintended
 consequence, an unintended feature. Whenever you're adding things to a protocol, especially
@@ -164,7 +164,7 @@ value and the layer two Bitcoin ecosystem is in the $2 billion range. But point 
 probably an order of magnitude difference nearly between these different ecosystems.
 
 What happens if you want to try to do something more complicated on Bitcoin? Here's one particular
-case study of something called covenants, which basically it means the ability to place
+case study of something called covenants, which basically means the ability to place
 restrictions upon the future flows of your Bitcoin. If you want to do that right now
 with the current Bitcoin protocol, you end up having to create every possible transaction
 and flow that that money could potentially go through, which means if you want to do
@@ -179,14 +179,14 @@ friendly. It's functionality that could certainly be highly valuable for certain
 but it's just too high of a cost to be able to implement.
 
 I don't know if anybody remembers this is from like seven or eight years ago. The original vision of sidechains that we
-were pitched for Bitcoin was going to be a massive universe of different side chains
-and you can even have side chains pegged to other side chains. It doesn't necessarily
+were pitched for Bitcoin was going to be a massive universe of different sidechains,
+and you can even have sidechains pegged to other sidechains. It doesn't necessarily
 need to be a second layer. It could be a third, fourth, fifth, whatever arbitrary number of
-layers away from the Bitcoin base chain, but all still cryptographically linked together
+layers away from the Bitcoin base chain, but all still cryptographically linked together,
 having some ability to lean upon the security model of Bitcoin because you would be able
 to peg back and essentially use Bitcoin as this settlement layer. I think some questions
-that we need to be asking ourselves are do we want in the long term for Bitcoin to be
-able to provide sovereignty to the masses, not just financial stuff. Look at emails the
+that we need to be asking ourselves are: do we want in the long term for Bitcoin to be
+able to provide sovereignty to the masses, not just financial stuff? Look at emails the
 same way. Email today, yeah, people can message each other, but you can no longer be a sovereign
 email user.
 
@@ -212,9 +212,9 @@ these other networks and protocols, it's just not keeping up a competitive pace.
 
 What else do we want? We want to be able to continue to evolve the security. Why should we settle
 for the security that's currently available with Bitcoin? There's so much more that we
-could do. For an example, key management still sucks. It's very brutal. I've been working
+could do. For example, key management still sucks. It's very brutal. I've been working
 on that problem for eight years. There's a completely missing side to Bitcoin security
-that we don't have that's kind of related to the covenant stuff I was talking about.
+that we don't have that's related to the covenant stuff I was talking about.
 We don't have the ability to react to degradations in our security in Bitcoin. Right now, you
 have to construct insanely high walls to keep an attacker away from getting your private
 keys, but if they manage to get enough of your private keys, it's game over, man. It's
@@ -227,13 +227,13 @@ We want to prevent ossification. There's standard ways that people recommend doi
 this. One of them is to encrypt data so that it's just not being verified. Of course, that's
 a non-starter if we're doing consensus protocols. You hear a lot of talk about extension points,
 extensions. That can work for a narrow portion of protocols, but in practice, you can never
-like perfectly prevent ossification across the entire protocol. HTTP headers are one
+perfectly prevent ossification across the entire protocol. HTTP headers are one
 example that have avoided ossification, but that's only because people just ignore the
-unrecognized ones. I think in terms of extensions, you know, op-nops and soft forks, that's what
+unrecognized ones. I think in terms of extensions, op-nops and soft forks, that's what
 we've been doing, but it doesn't work in the long term. It becomes harder and harder. I
 think we need stuff like drive chains and roll-ups. We need the ability to have completely
 separate networks and environments that are tied to Bitcoin where people can do their
-innovation. And of course, there's just a velocity problem. If we stop keeping pushing
+innovation. And of course, there's just a velocity problem. If we stop pushing
 forward, it becomes harder and harder to make changes.
 
 So what do we want? I'm not pushing for any one specific solution. I want all the solutions. We need optionality. We need

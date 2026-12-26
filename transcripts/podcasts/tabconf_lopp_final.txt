@@ -1,20 +1,20 @@
-I'm Jameson Lopp, CTO of CASA, and I've been in the Bitcoin space for a number of years now as an enthusiast and now working for four years on the security side of things.
-I spent three years at Bitgo and working on their infrastructure, and that was an enterprise multi-sig wallet that helped exchanges and other payment processors to keep their wallets safe.
-Learned a number of things there that I'll be covering today, and now I work at CASA where we're just trying to help people improve their personal sovereignty, which is a very broad goal, but we're taking a multifaceted approach of key management and helping people run Bitcoin and Lightning nodes.
+I'm Jameson Lopp, CTO of Casa, and I've been in the Bitcoin space for a number of years now as an enthusiast and now working for four years on the security side of things.
+I spent three years at BitGo and working on their infrastructure, and that was an enterprise multisig wallet that helped exchanges and other payment processors to keep their wallets safe.
+Learned a number of things there that I'll be covering today, and now I work at Casa where we're just trying to help people improve their personal sovereignty, which is a very broad goal, but we're taking a multifaceted approach of key management and helping people run Bitcoin and Lightning nodes.
 And of course, we have a number of interesting other projects that are currently in the pipeline.
 But what I want to talk about today is about how terrible Bitcoin has been for the past 10 years.
 We have not gotten to where we are today without going through a lot of catastrophes, and yet somehow we have survived them.
 The thing that I think is really important is that people understand this history so that they don't repeat the mistakes of the past, and we've certainly done that in some cases.
 But in other cases, we're still seeing the same things happen over and over again with large custodians and other providers losing large amounts of money, either to hacks, thefts, or sometimes just plain negligence.
 We're going to be going over a number of things that have happened over the years so that hopefully you have a better understanding of just how much risk there is in this space, especially when we're dealing with digital programmable bearer assets.
-So this is some estimates from Chainalysis in a report that they created recently, which it correlates to what I've seen over the years as well, that if you're in this space, you're probably about twice as likely to lose access to your coins, your private keys, than you are to have them hacked and stolen from you.
+So this is some estimates from Chainalysis in a report that they created recently, which correlates to what I've seen over the years as well, that if you're in this space, you're probably about twice as likely to lose access to your coins, your private keys, than you are to have them hacked and stolen from you.
 There's so many different ways that you can screw up in this space, it's kind of mind-boggling, and there's a lot of things that keep me up at night.
 So let's begin at the beginning. If you've only been in Bitcoin for five or six years, then you're probably used to only using deterministic wallets.
 By which I mean, you have this single master seed phrase where as long as you keep that safe and backed up, you can always recover your private keys, because it is used to generate a nearly infinite number of public-private key pairs from this small piece of data.
 However, we didn't always have deterministic wallets.
 In fact, wallets in the early days would just create random public-private key pairs and cycle through them as they got used, creating more essentially out of thin air.
 So if you didn't take backups on a regular basis, you would start generating these new private-public key pairs that you didn't have backed up anywhere.
-So inevitably, what happened was some services such as this one stoneman service were operating, getting pretty busy, and creating lots of addresses, but were neglecting to take regular backups.
+So inevitably, what happened was some services such as this one Stone Man service were operating, getting pretty busy, and creating lots of addresses, but were neglecting to take regular backups.
 So when they got into a situation where they had hardware failure, they had data loss, and they went to go recover their wallet, they determined at that time that quite a few of their public-private key pairs that they had been using no longer existed anywhere.
 And that resulted in nearly 9,000 Bitcoins being permanently lost.
 Thankfully, that was only worth about $544 at the time, and these days it's much easier for us to keep good backups because we only need to take one backup at the very beginning of creating a wallet rather than taking them on a regular basis.
@@ -37,10 +37,10 @@ One of my favorite exploits which is a bit simpler to explain is that back aroun
 It's essentially, wouldn't it be amazing if all you needed to have in order to reconstruct a full Bitcoin wallet is just some sentence or phrase, you know set of words.
 This is a very interesting idea from the standpoint of censorship resistance and capital controls. Essentially think of it as all you need to do to escape from a country and cross arbitrary nation state borders undetected with large amounts of money is to memorize a short sentence.
 The ramifications of this are pretty huge for people who are trying to escape from authoritarian regimes.
-But on the flip side, kind of related to the last slide that we were talking about, is that you need to be able to generate highly random pieces of entropy, and it turns out that humans are not very good at doing that.
+But on the flip side, related to the last slide that we were talking about, is that you need to be able to generate highly random pieces of entropy, and it turns out that humans are not very good at doing that.
 So somebody came up with a way to turn an arbitrary sentence into a public private key pair, and what we found is that people would use fairly common phrases.
 Of course it was only a matter of time before some smart hacker starts analyzing the blockchain and thinks to himself, you know what, I bet I could create an attack.
-And so he set up this big pool of GPU servers that he created a large dictionary of common phrases for, and he just, you know, ran through billions of different permutations.
+And so he set up this big pool of GPU servers that he created a large dictionary of common phrases for, and he just ran through billions of different permutations.
 So how much wood would a woodchuck chuck if a woodchuck could chuck wood? Turns out it's 250 bitcoins.
 The researcher was pretty baffled when he found this private key that gave him access to 250 bitcoins, and a very interesting and lengthy story ensued from that, where he tried to figure out how to contact this person, but of course there is no identity tied to it on the blockchain.
 And it had a good ending as well, where he was able to figure out the mining pool that the bitcoins came from, contact that mining pool, and the mining pool reached out and contacted the person, and they were able to get those coins back.
@@ -59,8 +59,8 @@ And we saved people from sending tens of thousands of dollars to these malware a
 Now, ransomware is also something that's not particularly new, but once again, the game got changed with Bitcoin. Essentially, this is software that will make your computer unusable and encrypt all the data and make it inaccessible unless you pay Bitcoin to a certain address by a certain time.
 This has affected a lot of people around the world, including law enforcement agencies, hospital networks, and other large infrastructure providers and has resulted in untold amounts of damage to IT infrastructure.
 Reused passwords are once again more of a human problem where not many people are using strong password generators. And so what happens is that people use a username and password on one service and then that service may get hacked and may not be
-faulting and hashing the passwords very well. And that results in attackers who get a hold of these leaked databases, then retrying all of the usernames and passwords on other popular Bitcoin services.
-Basically, whenever one of these large database leaks happened at BitGo, we would see basically denial of service attacks start to happen of people going through the list of usernames and passwords alphabetically and hoping that they would find a hit on our service.
+salting and hashing the passwords very well. And that results in attackers who get a hold of these leaked databases, then retrying all of the usernames and passwords on other popular Bitcoin services.
+Basically, whenever one of these large database leaks happened at BitGo, we would see denial of service attacks start to happen of people going through the list of usernames and passwords alphabetically and hoping that they would find a hit on our service.
 Transaction malleability is also another tricky issue that involves some low-level changes to transactions that essentially allow the transaction to remain the same but changes the hash or the fingerprint of the transaction.
 Long story short, if you're building any services in this space, you should not use a transaction hash as a unique identifier because there's almost always going to be a way for someone to be able to modify that transaction to change its hash.
 Once again, SegWit is something that helps in this area because it takes all of the signature data out of the hashing of the transaction.
@@ -70,26 +70,26 @@ At one point in 2011, about 2,600 Bitcoin got sent to transaction outputs that h
 And if you don't understand how Bitcoin transactions work, it's actually a little bit scary because you're essentially consuming your current UTXOs and destroying your existing money.
 And then you're recreating the money and locking it up in new UTXOs that have a script, and that script has conditions that will need to be met in order for you to be able to unlock it and spend from it.
 And if you do it incorrectly, you can create a UTXO where it's not possible to provide the data to the network in order to unlock it.
-And if you look on this screen on the right, you can see on the top a regular UTXO that is saying, you know, check the signature and make sure that it's equivalent to the string.
-But then if you look at the bottom UTXO in this example, it's saying, you know, check the signature and make sure it's equal to OP0 and OP0 is actually null or blank. And so it's not mathematically possible to create a blank signature.
+And if you look on this screen on the right, you can see on the top a regular UTXO that is saying, check the signature and make sure that it's equivalent to the string.
+But then if you look at the bottom UTXO in this example, it's saying, check the signature and make sure it's equal to OP0 and OP0 is actually null or blank. And so it's not mathematically possible to create a blank signature.
 Therefore, these 2,600 Bitcoin can never be spent.
 Now, when Bitcoin Cash and a lot of the other Bitcoin forks started happening in 2017, we encountered an issue that was not completely new.
 It had happened in years past, but essentially you could have different crypto asset networks with the same address format where it's impossible for a wallet to differentiate between these different networks.
-And therefore, a user can accidentally send Litecoin to Bitcoin address or a Bitcoin to Bitcoin Cash address or Litecoin to Dogecoin address or so on and so forth.
+And therefore, a user can accidentally send Litecoin to a Bitcoin address or Bitcoin to a Bitcoin Cash address or Litecoin to a Dogecoin address or so on and so forth.
 In the early days, Litecoin and Bitcoin actually shared the same address format for their P2SH multisig transactions. And so from time to time, we would have users accidentally send their Litecoin to our multisig BitGo Bitcoin wallets.
 And this would be a real pain for us. We had to write specific tools to recover from it, but it was possible to recover.
 Now, when Bitcoin Cash forked off from Bitcoin, they added a bit of extra complexity to this problem because they decided they did not want the segregated witness functionality.
-So if you sent your Bitcoin Cash to a Bitcoin Segwit address, it became a bigger nightmare to try to recover because even if you manage to build a tool to create a transaction that was validly spending from it, the network itself would not propagate this transaction.
+So if you sent your Bitcoin Cash to a Bitcoin SegWit address, it became a bigger nightmare to try to recover because even if you manage to build a tool to create a transaction that was validly spending from it, the network itself would not propagate this transaction.
 And you would have to get direct help from miners in order to get that transaction into the blockchain and recover your money.
-Now, data loss is just another human problem, and we try to help people with this at CASA by creating a level of redundancy that makes it very difficult to lose a sufficient amount of information such that your wallet is not recoverable.
-And, you know, we saw this happen a lot, especially in the early days, because even technically sophisticated people like myself do not really want to deal with this very boring IT issue, and I find myself having to set calendar events just to make sure that I don't forget to do it.
+Now, data loss is just another human problem, and we try to help people with this at Casa by creating a level of redundancy that makes it very difficult to lose a sufficient amount of information such that your wallet is not recoverable.
+And we saw this happen a lot, especially in the early days, because even technically sophisticated people like myself do not really want to deal with this very boring IT issue, and I find myself having to set calendar events just to make sure that I don't forget to do it.
 I would say that many prominent members of the community from the early days have lost private keys due to simple negligence.
-We even saw Stefan Thomas in the early days made multiple backups of his wallet and still managed to lose about 7000 Bitcoins.
-There was also an interesting example from a editor of Wired Magazine, where he got a hardware wallet, wrote down the recovery seed and wrote down the PIN, but he put them on the same piece of paper and his housekeeper came through and thought it was trash and threw it away.
+We even saw Stefan Thomas in the early days made multiple backups of his wallet and still managed to lose about 7,000 Bitcoins.
+There was also an interesting example from an editor of Wired Magazine, where he got a hardware wallet, wrote down the recovery seed and wrote down the PIN, but he put them on the same piece of paper and his housekeeper came through and thought it was trash and threw it away.
 And then he ended up going on, I think, a six or nine month epic adventure of getting help from Bitcoin experts to try to break into the hardware wallet and extract that recovery seed.
 And of course, a lot of people are familiar with a fellow in the UK who threw away what is now, I think, $100 million or so worth of Bitcoin, and he has actually been petitioning his local government to perform an excavation of the landfill.
 And I think there have been investors that have shown interest in actually contributing to such a plan, but it seems pretty unlikely at this point that it's ever going to happen.
-Also, in the early days, there was one, I think it was an exchange called Bitomat, and they were running their server on AWS instance where they were actually running the database on an ephemeral data store, and they simply didn't understand that restarting that server would make all the data go away.
+Also, in the early days, there was one, I think it was an exchange called Bitomat, and they were running their server on an AWS instance where they were actually running the database on an ephemeral data store, and they simply didn't understand that restarting that server would make all the data go away.
 So once they restarted it to perform maintenance at one point, they learned the hard way that they didn't have any backups and all their data was gone, and so that was about 17,000 Bitcoin out the window.
 And in fact, you can have too many backups.
 There was an exchange called Bitfloor back in the day where they were keeping lots of backups, but unfortunately they were putting unencrypted backups on all of their servers, and eventually a hacker got onto one of them and was able to steal not only their hot wallet, but also their cold wallet because the cold wallet actually had its recovery seeds on these internet connected servers.
@@ -102,11 +102,11 @@ And then in 2016, Shapeshift had a really epic story that they were very diligen
 And essentially they had an employee with production access that stole hundreds of Bitcoin from their hot wallet, but then even after he left and Shapeshift tore down all their infrastructure and rebuilt it, the employee was able to get back in.
 And I believe he actually sold his access to some other hacker because he had put malware on a number of his co-workers' computers and of course those co-workers still had production access.
 So this just goes to show how custodial services are black boxes and you don't really know what best practices they may or may not be following.
-This is something that we dealt with at BitGo and something we're dealing with at CASA to try to make sure that no single person has all the keys to the kingdom.
+This is something that we dealt with at BitGo and something we're dealing with at Casa to try to make sure that no single person has all the keys to the kingdom.
 But of course it's still not possible for us to prove that to any external parties.
 In a particularly ingenious hack, someone who I believe was never caught managed to hack into a Canadian ISP and reroute a bunch of internet traffic with a border gateway protocol hack.
-Basically what they did was they set up their own mining pool and in effect found a bunch of Bitcoin miners that were operating and redirected their traffic from the real mining pool to the attacker's mining pool.
-And, you know, this is a really hard thing to trace because they're essentially getting fresh untainted Bitcoins out of thin air.
+What they did was they set up their own mining pool and in effect found a bunch of Bitcoin miners that were operating and redirected their traffic from the real mining pool to the attacker's mining pool.
+This is a really hard thing to trace because they're essentially getting fresh untainted Bitcoins out of thin air.
 SIM swapping is an issue that has become a lot more prevalent in the past few years.
 I think tens of millions of dollars have been stolen and we have seen a number of the SIM swappers start to get taken down.
 But really what we've found is that once again these are not new vulnerabilities.
@@ -138,9 +138,9 @@ And I think they got a few hundred Bitcoin during that attack, even though it on
 Right now, we're also dealing with a number of issues with Lightning,
 where there are several things that need to be done to make it more robust.
 I and a number of other people have lost small amounts of money while testing with Lightning
-because it still doesn't have good deterministic backup solution for the funds that are in the channels.
+because it still doesn't have a good deterministic backup solution for the funds that are in the channels.
 And handling crypto seeds in general is a highly sensitive operation, and unfortunately, we don't have time to go through all of the intricacies here,
-but we created a seedless system at CASA so that users don't have to worry about things like paper wallets and all the ways that they can fail or get attacked.
+but we created a seedless system at Casa so that users don't have to worry about things like paper wallets and all the ways that they can fail or get attacked.
 Even metal wallets, which are obviously more robust than paper wallets,
 but are still often susceptible to physical attackers because they're usually not encrypting the seeds.
 And also something that not many people think about, probably because a lot of the people in our space are fairly young,
@@ -150,7 +150,7 @@ So you want to make sure that your friends, family, loved ones, and your trusted
 if you're no longer around to explain to them how it works.
 Now, there's also an increase in physical attacks in this space that seems to be correlated to the price,
 which makes sense because increases in price tend to result in more news and more people knowing about it.
-And there's kind of a catch-22 here because we, being in this space, are incentivized to talk about crypto.
+And there's a catch-22 here because we, being in this space, are incentivized to talk about crypto.
 But as soon as we start talking about crypto, you become a target,
 especially as you have public records of you talking about crypto several years ago.
 So people will start doing the math and expecting that you have millions of dollars worth,
@@ -162,7 +162,7 @@ So how do we prevent things like that from happening?
 Well, we need to eliminate single points of failure.
 You need to make sure you don't keep all of your crypto on one device or in one physical location
 and use various parts of the protocol to make sure that it requires multiple authorizations in order to move your wealth.
-And we won't have time to show you here, but this is the key shield that we have at CASA where
+And we won't have time to show you here, but this is the key shield that we have at Casa where
 we make it very easy for you to replace lost devices and essentially have a more flexible wallet model
 that is also robust against loss and failure because you have multiple geographically separated sets of keys
 that are on dedicated hardware wallets.

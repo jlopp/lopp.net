@@ -1,13 +1,13 @@
 So this next talk is a bit of a eulogy and a warning.
 It's the death of decentralization in SMTP.
-Please welcome Jameson Lopp, co-founder and CTO at CASA.
+Please welcome Jameson Lopp, co-founder and CTO at Casa.
 Let's give him a warm welcome.
 Ciao, Lugano.
 I'm Jameson Lopp.
-I'm the CTO and co-founder of CASA.
+I'm the CTO and co-founder of Casa.
 And it is often said that those who do not learn from history are doomed to repeat it.
 So today we're going to review 40 years of history of SMTP.
-And this is an abbreviation for simple mail transfer protocol.
+And this is an abbreviation for Simple Mail Transfer Protocol.
 It's the standard for sending email from one server to another.
 And SMTP has proven itself to be quite successful and has reached mainstream adoption decades
 ago.
@@ -23,7 +23,7 @@ And what I learned was that email deliverability is an incredibly complex proble
 only be partially solved by technical means.
 So let's start at the beginning.
 In 1982, Jonathan Postel published RFC 821.
-It's defined the SMTP protocol.
+It defined the SMTP protocol.
 Now in the 1980s, the internet had not yet been commercialized, and it was comprised
 of a small collection of military installations, universities, and corporate research laboratories.
 Connections on this network were slow and unreliable, and the number of hosts was small
@@ -48,7 +48,7 @@ Due to the difficulty of getting connected and the cost of adding hardware to th
 the administrators tended to act altruistically.
 Here we can see that SMTP, as a protocol, it's a client-server protocol that's fairly
 straightforward.
-It's back and forth message that are sent and received between a client and a server.
+It's back-and-forth messages that are sent and received between a client and a server.
 SMTP originally only supported unauthenticated, unencrypted text connections.
 These were vulnerable to things like man-in-the-middle attacks, spoofing, and spam, and early email
 was treated the same regardless of the content and regardless of where it came from.
@@ -69,7 +69,7 @@ Now as spam became more prevalent, these rules were seen as a way to provide per
 send mail from an organization as well as to add some traceability.
 So what is spam?
 It's just mail that the recipient doesn't want to get.
-It's existed since 1978 when this guy, Gary Thurick, earned the title Father of Spam.
+It's existed since 1978 when this guy, Gary Thuerk, earned the title Father of Spam.
 After sending the first unsolicited email marketing message to hundreds of ARPANET users,
 he was promoting a new product for his company, the Digital Equipment Corporation, and he
 claims that this one email earned him $13 million in sales.
@@ -102,7 +102,7 @@ gone and it was harmful to make that assumption in this new setting.
 Now the Internet Mail Consortium reported in 1998 that 55% of email servers were open
 relay servers.
 By the year 2002, that was down to 1%.
-Some email users took this idea a step further and they decide not only would they close
+Some email users took this idea a step further and they decided not only would they close
 their systems as relays but they would no longer accept incoming messages from other
 servers that were acting as open relays.
 They eventually began to share these lists of open relays with their peers by adding
@@ -111,17 +111,17 @@ to query the servers for that data.
 This was the beginning of the first DNS black hole lists and they were highly controversial.
 For example, administrators debated whether it was acceptable to actively test other servers
 to see if they were open relays and then they discussed what procedures a system administrator
-should have to follow to remove their server from these black lists after they disabled
+should have to follow to remove their server from these blacklists after they disabled
 their open relay.
-One of the earliest black lists was the Mail Abuse Prevention System or MAPS.
-MAPS is actually spam spelled backwards.
-Now being certain that there was an absolute right to publish anti-spam black lists, MAPS
-even published this How to Sue Us page because they were inviting spammers to sue them in
+One of the earliest blacklists was the Mail Abuse Prevention System, or MAPS.
+MAPS is actually "spam" spelled backwards.
+Now being certain that there was an absolute right to publish anti-spam blacklists, MAPS
+even published this "How to Sue Us" page because they were inviting spammers to sue them in
 order to create case law around this issue.
 In 2000, MAPS was a defendant in no fewer than three different lawsuits from marketing
 companies.
 In 2001, they actually started requiring a paid subscription in order to access their
-black lists, making it one step further and more expensive for people to be a part of
+blacklists, making it one step further and more expensive for people to be a part of
 this network.
 Now their stated purpose was to educate users to relay mail through a quote unquote acknowledged
 internet service provider rather than running their own email servers because doing this
@@ -137,20 +137,20 @@ blocked through no fault of their own.
 This often happened when overzealous blacklist administrators would add entire blocks of
 IP addresses to their lists rather than going through and getting only the specific IP addresses
 that were abusing the spam.
-So a group of operators argued that these lists should err on that side of caution in
+So a group of operators argued that these lists should err on the side of caution in
 order to prevent such problems.
-But others believed that they should actually put extra pressure to open relay administrators
+But others believed that they should actually put extra pressure on open relay administrators
 to stop doing that.
 In the early 2000s, the United States started to set standards for regulating commercial
-email with the CAN Spam Act.
+email with the CAN-SPAM Act.
 This was signed into law by President George W. Bush 32 years after SMTP was first defined.
 Some critics said the law didn't go far enough because while it makes it a misdemeanor to
-spoof the from address field and it requires you to have a way of opting out of email,
+spoof the "from" address field and it requires you to have a way of opting out of email,
 it doesn't actually make it illegal to send unsolicited email.
 So many, in fact, called this the You Can Spam Act because it essentially said that
 it was legalizing unsolicited email as long as you followed those several rules.
-Now over the next 20 years, we saw Canada come in with their CASEL anti-spam legislation
-and Europe came through with their general data protection regulation.
+Now over the next 20 years, we saw Canada come in with their CASL anti-spam legislation
+and Europe came through with their General Data Protection Regulation.
 It's unclear how much these laws have actually helped.
 Due to the international nature of the internet, it can be very difficult to prosecute criminals
 who are acting as spammers from other countries.
@@ -178,7 +178,7 @@ To counter this, they started using these crude filters of keywords or patterns 
 characters.
 Over time, that software evolved into more complex Bayesian filters that were somewhat
 self-learning and could adjust.
-Spam Assassin was the most widely adopted project that had over 1,000 rules, some of
+SpamAssassin was the most widely adopted project that had over 1,000 rules, some of
 which are described here.
 While it was partially effective, these measures were still highly inaccurate and caused a
 lot of false positives.
@@ -191,7 +191,7 @@ They failed pretty spectacularly.
 Machine learning, AI, all of that stuff was nonexistent at the time.
 When open relays died off in the 1990s, providers generally scraped by with those terrible content-based
 filters.
-But as high-speed residential Internet connections became more readily available, spammers started
+But as high-speed residential internet connections became more readily available, spammers started
 to write malware that would infect the computers on residential networks and use them as botnets
 to send out high volumes of spam quite cheaply.
 Most ignorant residential users would have no idea that their machines had even been
@@ -200,7 +200,7 @@ The ISPs saw themselves struggling against this flood of traffic from their own 
 And the only thing that they could come up with to stem the tide was to completely block
 all Internet traffic on port 25, which is the port that is defined to be used by SMTP.
 So the fact that email spam filtering was so inaccurate led ISPs to start offering channels
-of communications between senders and other ISPs.
+of communication between senders and other ISPs.
 This resulted in the creation of whitelisting for legitimate senders to try to get around
 the limitations of these content-based inaccurate spam filters.
 In other words, this was the beginning of the quote-unquote postmaster department at
@@ -226,7 +226,7 @@ is that there is no decentralized online reputation service.
 So as such, what this created was a new industry of highly centralized meta protocol layer
 reputation services that were essentially on top of the decentralized simple mail transfer
 protocol.
-As spam became a bigger and bigger problem over the years and the quote unquote accepted
+As spam became a bigger and bigger problem over the years and the quote-unquote accepted
 solution was this reputation and identity, it imposed a really high cost on being able
 to process large volumes of incoming email.
 It did not scale for the average user.
@@ -260,12 +260,12 @@ before you sent the email.
 In other words, because it is mathematically proven that the sender has taken some certain
 amount of computational effort and energy to generate this stamp, then it's unlikely
 that they are a spammer because in order to do that at an extremely high volume would
-it be computationally prohibitive.
-Spam Assassin actually implemented Hashcash in version 2.7 many years ago and would assign
+be computationally prohibitive.
+SpamAssassin actually implemented Hashcash in version 2.7 many years ago and would assign
 a negative score to any email that came in, making it less likely to be filtered out.
-However, even though this Hashcash plugin existed in Spam Assassin, it still needs to be manually
+However, even though this Hashcash plugin existed in SpamAssassin, it still needs to be manually
 configured by server operators to look for certain address patterns.
-As a result, the vast majority of servers, even those that use Spam Assassin, don't actually
+As a result, the vast majority of servers, even those that use SpamAssassin, don't actually
 use Hashcash.
 You can actually see here a very rare glimpse at some software that implemented Hashcash
 on a server.
@@ -321,7 +321,7 @@ I never even saw it as a problem at the time because I wasn't looking at the big
 I was a single engineer.
 I was focused on my own problems and my job of making our business and our systems and
 our infrastructure work by whatever means were necessary.
-What does this got to do with Bitcoin?
+What does this have to do with Bitcoin?
 If you haven't seen the pattern yet, it's all about the cost of being sovereign.
 This chart, I consider this to be a thing of beauty.
 What is this?

@@ -1,8 +1,8 @@
 Hi, I'm Jameson Lopp, and I'm going to give you a crash course on some of the fundamental
 building blocks used to create cryptocurrencies. Let's begin at the beginning. What is Bitcoin?
 It's a system that automates the continual discovery of consensus amongst its participants.
-It's machine consensus that ultimately enforces human consensus. Bitcoin is designed to be peer
-to peer electronic cash that is more valuable than legacy systems because of the monetary
+It's machine consensus that ultimately enforces human consensus. Bitcoin is designed to be peer-
+to-peer electronic cash that is more valuable than legacy systems because of the monetary
 autonomy it brings to its users via decentralization. Bitcoin seeks to address the root problem with
 conventional currency, which is all the trust that's required to make it work. Not that justified
 trust is a bad thing, but trust makes systems brittle, opaque, and costly to operate. Trust
@@ -30,9 +30,9 @@ means that if a single bit changes in the input, it should trigger an avalanche 
 output bits. That is, two very similar inputs that differ by only one bit of information should have
 no discernible relationship between their output hashes. The last function that a cryptographic
 hash function needs is collision resistance. Hashes are used throughout the Bitcoin protocol. Every
-transaction has a unique hash that covers all of its details. When a transaction spins funds,
+transaction has a unique hash that covers all of its details. When a transaction spends funds,
 it does so by referring to the hashes of previous transactions, thus creating a chain of hashes
-for spent outputs that covers every Satoshi that has ever existed. Also, every block has a hash
+for spent outputs that covers every satoshi that has ever existed. Also, every block has a hash
 that covers all of its details, including all of the transactions inside it. And quite importantly,
 the blockchain is a chain of blocks due to each block containing the hash of the previous block,
 thus making the previous block incorporated into the current block's hash. These chains of hashes
@@ -42,7 +42,7 @@ as doing so would break the links in the hash chain. From the fundamental buildi
 hashes, we can then build something called a Merkle tree. Merkle trees are a kind of
 cryptographic accumulator, and accumulators allow you to compact many pieces of data into a constant
 amount of space. Merkle trees are also known as hash trees because they hash data upwards
-into a tree shape. How do you build a Merkle tree? Well, first, you get all of your pieces
+into a tree shape. How do you build a Merkle tree? First, you get all of your pieces
 of data that you want to represent. Then you hash each piece of data separately and line up all of
 the hashes in the order that you want. Then you gather those hashes into pairs. For each pair,
 you concatenate the two hashes and take the hash of that in order to create the parent hash. As such,

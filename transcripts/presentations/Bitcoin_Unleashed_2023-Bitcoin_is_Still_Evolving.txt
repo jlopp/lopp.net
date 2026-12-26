@@ -14,7 +14,7 @@ We've seen a variety of network protocols over the years,
 whether it's TCP at the very low layers of the internet stack
 that we're all using every day to SMTP, the email protocol.
 It seems to be almost a rule of physics.
-Basically, you're creating a protocol.
+You're creating a protocol.
 It's a way to communicate with other people around the world.
 So we have a common language.
 But if we want to keep changing that language because we
@@ -72,7 +72,7 @@ on behalf of our clients.
 And we had to very carefully navigate
 a lot of the tricky rules of the ecosystem
 around spam and blacklisting.
-And basically, what went wrong with email
+And what went wrong with email
 is that one of the original assumptions of the people who
 designed SMTP was that we want to ensure delivery.
 And the assumption was that you would
@@ -83,8 +83,8 @@ And as that changed, the rest of the ecosystem
 had to figure out how to adapt.
 So we went through many different phases.
 One of the early phases was using something
-called Bayesian filters, basically
-like looking for keywords, looking
+called Bayesian filters,
+looking for keywords, looking
 for spammy occurrences of words and characters
 that were generally seen in spammy emails.
 This was very crude.
@@ -107,8 +107,8 @@ judging the actual entities that were sending the content.
 And this led to a proliferation of dozens
 of different companies that did nothing
 except try to come up with reputation scores.
-You may have heard of things like sender policy framework,
-sender ID, domain keys.
+You may have heard of things like Sender Policy Framework,
+Sender ID, Domain Keys.
 The list goes on and on.
 My own company is their Bronto software right in the middle.
 And we were trying to navigate this whole complex ecosystem
@@ -152,7 +152,7 @@ Could you say that email works?
 Yeah.
 But at what cost?
 At a great cost that I think few people even realize
-are being paid on a day by day basis.
+is being paid on a day-by-day basis.
 Essentially, you're having to ask permission and hope
 that these companies will allow you to use the protocol.
 And the downside is that one of the prices we pay
@@ -165,7 +165,7 @@ Did it have to be this way?
 I would say no.
 There was actually a proposal back in the '90s
 by this guy called Adam Back.
-And it came up with something called hashcash using
+And he came up with something called hashcash using
 this concept called proof of work.
 The idea being that instead of having
 a few centralized gatekeepers doing filtering and reputation,
@@ -175,7 +175,7 @@ to prove that they had put some computational effort into it.
 This was a decentralized solution.
 It imposed an economic cost upon sending
 email that was supposed to make sending high volumes of spam
-computationally prohibited.
+computationally prohibitive.
 But for a variety of reasons, that
 didn't actually get implemented.
 So how does this all relate to Bitcoin?
@@ -192,7 +192,7 @@ Whenever you make a change to software,
 you might be making it better.
 But there's always a risk that you may be making it worse
 in some way.
-This is sort of law of unintended consequences.
+This is the law of unintended consequences.
 There will always be unknown unknowns.
 That's true if you make changes.
 But I would also say there are unknown unknowns if you don't
@@ -200,7 +200,7 @@ make changes to the protocols.
 And this, I think, is really exhibited well
 if we look at SMTP or we look at the lack of encryption
 at low layers of the internet.
-Basically, you can ossify a protocol.
+You can ossify a protocol.
 You cannot ossify the rest of the world.
 The rest of the world will continue to change.
 New unforeseen problems will arise.
@@ -222,7 +222,7 @@ to solve problems that are coming in
 from unforeseen vectors.
 So we have to be aware that not changing the protocol can still
 result in the protocol changing, but at higher levels,
-basically, this meta protocol.
+this meta protocol.
 Point being, as I said, you can get onto the internet today.
 You can follow SMTP to the letter, to the spec,
 and your email doesn't get delivered.
@@ -242,7 +242,7 @@ of all development, according to the way they quantify it,
 was happening in Bitcoin and Ethereum.
 More concerning, though, you can barely
 see Bitcoin at the bottom there in the orange.
-It only seems to be maybe 20% of the sort of size and velocity
+It only seems to be maybe 20% of the size and velocity
 of Ethereum development.
 I think it's not controversial to say
 that Ethereum has a more diverse developer ecosystem.
@@ -274,8 +274,8 @@ on related but different protocols to Bitcoin
 so that we're not having to constantly fight
 over changing the base protocol.
 We can look at things like side chains,
-whether it's like liquid or root stock.
-These have kind of stalled out from a number
+whether it's like Liquid or Rootstock.
+These have stalled out from a number
 of different metrics.
 But also, they are not totally permissionless.
 They tend to be based around federations.
@@ -307,7 +307,7 @@ right now involves pre-signing a ton of transactions
 to restrict what's happening with the Bitcoin.
 Basically nobody does that.
 It's really onerous, it's very brittle.
-Developers don't wanna have to deal
+Developers don't want to have to deal
 with this level of complexity.
 We have actually a minimal covenant proposal called OpVault
 that allows you to do some restrictions
@@ -323,18 +323,18 @@ and if someone penetrates your security,
 you have a catastrophic loss, now you can actually react
 to security failures.
 So how do we prevent ossification?
-At a network protocol level, there's a number
+At a network protocol level, there are a number
 of ways to do that.
 Unfortunately, encryption isn't really an option for us
 because Bitcoin is an open, transparent system.
-There's extensions that are used in protocols.
+There are extensions that are used in protocols.
 I would say the closest thing that is
 is basically changing opcodes within Bitcoin.
 As we've seen, that's very difficult to do,
 but it is possible.
 I really think that things like sidechains
 and rollups are the solution.
-Now, the problem is that we most likely need,
+Now, the problem is that we most likely need
 A, to get B and C.
 We need some small changes to the Bitcoin protocol
 to really allow the permissionless innovation
@@ -352,18 +352,18 @@ Historically, we can look at stuff like,
 okay, what would've happened
 if we had ossified protocol in 2015?
 If we didn't have check-lock-time verify,
-we wouldn't be able to have lightning network channels.
+we wouldn't be able to have Lightning Network channels.
 If we didn't have check-sequence verify,
-lightning network channels would not be able
+Lightning Network channels would not be able
 to stay open indefinitely.
 Without segregated witness,
 we'd still have a lot of transaction malleability problems
-that would've prevented lightning
+that would've prevented Lightning
 and other second-layer networks.
-Without taproot, we wouldn't have taproot assets,
+Without Taproot, we wouldn't have Taproot Assets,
 which were just officially released, I think, yesterday.
 So we need to keep allowing new functionality to happen
-because it can have a order-of-magnitude multiplier effect
+because it can have an order-of-magnitude multiplier effect
 of what people are able to do on these other layers.
 If we don't enable that,
 then it'll either be people doing really hacky stuff
