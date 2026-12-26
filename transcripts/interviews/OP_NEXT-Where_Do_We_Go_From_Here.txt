@@ -1,440 +1,183 @@
-Yeah, I know this looks like a panel but it's fireside because someone told me they
-hate panels, so we're gonna call this a fireside. And then James was added just now,
-and my intro was gonna be something about like we're not devs, we're like the liaisons between
-this, but now you blew it. Yeah. Oh, turn your mics on. Is everybody's mics on? Yes, okay. But okay, this
-might be a little bit rote, but can you do a little intro on yourself for anybody who's not already
-aware? Hi everybody, I'm Brian Gentry. I'm head of business development at Lightning Labs.
-Lightning Labs for people that are unfamiliar is building the premier implementation of the Lightning
-Network, LND in Go. We're also working on the Taproot Assets Protocol, bringing stablecoins
-to Lightning, and have been deeply involved in kind of protocol development
-as well, and are always interested in extending the boundaries of what's possible safely with
-Bitcoin and Lightning. Jameson Lopp, I'm a co-founder at Casa. We basically specialize in helping people
-self-custody, individuals, enterprises, really just lowering the bar for people to get into a top
-tier, highly vetted and thought out security model. I'm Jay Beddick. I'm the VP of Research at Foundry,
-the largest by name pool, as well as a Bitcoin mining technology provider, and I also support
-the Bitcoin Consensus Analysis Project, which is relevant to today's conversations around
-just analyzing previous hard and soft forks. That's pretty cool because you guys represent a pretty
-broad cross-section of I would say fairly technically consensus familiar Bitcoin stakeholder
-organizations and participants. What open question, what are some of your reflections or things which you
-have heard these past two days which pique your curiosity or make you think? Has your mind changed on
-anything, or does your outlook on the current software discussion, has it changed at all?
-I'm going to caveat this, thoughts still forming, but I'm generally fairly conservative with
-my views on altering Bitcoin protocol. Very conscious of it as a miner, historically that's been
-a little bit dicey. I am openly and avowedly pro Stratum V2, but having talked to Shinobi,
-I think that Check Template Verify, Check Stake from Stack, is going to do more for decentralizing Bitcoin
-mining than Stratum V2. I think Stratum V2 is a necessary step to get to that even more decentralized state,
-but now I know what I want to work on when we're done with Stratum V2 too. So I think that's been
-pretty cool to see that. What do you guys think when you hear him say that? Very spicy, but I don't
-disagree at all. Not intimately involved in mining, I think we see actually a very
-similar thing in the Lightning community, which Kevin just talked about, kind
-of issues with deploying self-custodial Lightning setups, sliding wallets. And one of my favorite
-examples for this is the Mutiny team and the Mini team. For those that remember, they built a
-self-custodial wallet on LDK. Ben, Tony, and Paul are in Austin, they're my friends, love what they did,
-really support them taking a big crack at it. And they, excellent engineers, I
-think did a great job building a wallet, but just kind of ran into the economic reality that it's
-really, really hard to make money and build an economically sustainable self-custodial Lightning
-wallet business, right? Like that is just, I think of Bitcoin consensus rules
-as like laws of physics, and at some point you just can't fight gravity that long,
-right? And I think that's something we've seen really difficult in the space is building
-These kinds of retail self-custody tools, with which I would put decentralized
-self-custodial peer-to-peer mining pools in that bucket, is just really hard with Bitcoin the way it is
-today. And I do think that we need to tweak the laws of physics, so to speak,
-to open up what's economically possible and economically viable to build with Bitcoin.
-Well, I think we're in a bubble. I confirmed that we're in a bubble because no one tried to rip my
-head off after I suggested even considering thinking about changing the block size in Bitcoin.
-Now, yeah, I think there's a lot of like-minded people in this room,
-innovators, people who are open-minded to considering changes to Bitcoin to try to solve problems.
-People in here tend to be humble enough to admit that Bitcoin is not perfect and that there are a
-number of short, medium, and long-term potential improvements to the protocol, to the network, to
-the game theory of the ecosystem. And we are all stakeholders, different types of
-stakeholders even on this very stage. And as a result, I think that there is more consensus forming
-that perhaps there were too many proposals going on and that we need to consolidate and maybe some
-people need to make some concessions and basically concentrate what we're trying to
-get activated so that we can continue building. But I think the primary thing is that a lot of
-us, at least in this room, are just getting concerned or frustrated that it feels like there's a lot of good
-ideas out there but that we're not making the progress and the advancement that we want.
-You gave me a layup here, Jameson, which is like, so yesterday we had Rick Schoenberg, not Rock Schoenberg
-as I tweeted by accident. Rick Schoenberg had a company, Based Custody, talked about. He said,
-"We would listen to our clients if our clients want to request something, like if they court request
-to us to advocate for a soft fork or provide a feature, we'll do that." But we were talking before
-this and I asked you, you, Ryan, and Jay, like, when have your clients ever actively requested that
-for you? I think in mining this might be pretty — you rarely see this if ever. What are your thoughts? It's
-few and far between. And I say this as a miner, so I'm not insulting our customers, but
-generally they're more focused on the low-level operational considerations of staying above water.
-Mining economics are always bad. Even fees are high. And a lot of times, more recently,
-we've had people ask some questions about things like OP_CAT, you know, BIP 300, 301,
-how does that impact me? Can we do this? I think we can get more revenue. And then
-they'll go down the rabbit holes and form their opinions. But I mean, looking at Taproot activation,
-so I was at Foundry for that. When I was much more earnest, still paranoid, but
-they are excited to talk to clients about it. And found that I guess apathy is the right word.
-Technically, I don't think folks were dismissive, but they didn't fully grok it and they
-weren't particularly interested. They wanted to keep mining, they wanted to have better stale share rates,
-make sure that their accountants understood what the mining side of stuff was.
-And going through the Taproot upgrade was certainly less contentious than some of the stuff
-we're talking about now, and absolutely less contentious than another block size
-change. I think that was a different time, and I think now we'll probably see more
-interest, but again, I think at least from the mining stakeholder perspective, there's really
-they got to focus on staying alive before they can look at the luxuries of okay how could we improve
-this and yeah you said a trigger word for me apathy I believe that apathy is in fact
-the greatest long-term threat to Bitcoin and so the fact that we are all here is a good sign
-but due to the way that this system is set up it's very easy for people just to sit back
-and say oh somebody else will take care of that problem but at the end of the day somebody else has
-to come together and try to do something and so this is the let's try to do something
-crowd rather than let's just wait and hope that everything works out I really liked to answer your
-question I really like Rearden Codes framing earlier of talking about opcodes in terms
-of new capabilities they introduce not like and the reason why I start with that is have I ever had a
-customer or a Lightning developer ever come up to me and be like can you please give me CTV channels like
-no have I had Lightning developers and users come up to me and complain about
-how restrictive the developer and user experience is with self-custodial Lightning like yes absolutely
-and I want to extend that beyond just Lightning because I wrote a blog post for Bitcoin Magazine
-last fall talking about assessing the last mile solutions for Lightning so raise your hand if
-you know what the last mile problem is it's actually pretty good so for those that don't the last mile
-problem is a well understood economical problem where if you're laying roads or fiber or
-any sort of transportation network if you're laying fiber in the middle of a city every
-mile of fiber can support 100,000 people and the economics work out pretty well if they're all
-subscribing paying your subscription fee the last mile of fiber that you're laying out in the boonies
-in the rural areas you may serve one or two customers and so them paying for
-that last mile of fiber doesn't make nearly as much sense economically as the dense
-areas so I think we have the same I think the last mile of the Lightning channel for a self
-custodial user is the same economic problem where it's just not economically advantageous to
-serve that one user with that much capital and that much restrictiveness and so I think things like Ark
-things like BitVM enabled side chains all of these kind of new ideas for things
-like channel factories all of these kind of new ideas that could be enabled by a new
-software things like CAT VM are ways to serve that demand from users for a better and from
-developers for a better kind of self-custodial Bitcoin experience that connects to the Lightning Network
-so much of the conversation that last op next this op next every time I hear the devs talk on Twitter
-spaces every time I see devs talking on GitHub and whatever everyone kind of agrees right now
-we just want to figure out what the proposals are we want to debate the proposals and then let
-the community the stakeholders kind of magically figure out how to activate because I actually
-kind of really enjoy all the devs here saying I'm not really gonna try to push for activation there's a lot of
-gravestones and frustrating fraught endeavors there but does that mean that it's
-like whose job is it I know this is dumb and rhetorical but it's implied in that is that it's
-someone kind of like us or in our position to bridge the gap into the more active stakeholder
-yeah I mean I think you do have to take the perspective of you can just do things even
-though you can't just force things upon anyone, someone has to just try to do things. If you
-look at the arc of soft forks over the past few years, what I have noticed and taken away from it is that
-the debates have become more and more precisely nuanced around the tiniest and tiniest minute
-details where the Taproot debate was mostly not actually about Taproot, it was about how do we activate
-Taproot. And I think this is because there's so much PTSD still from the scaling wars, and potentially PTSD from
-developers being threatened legally and otherwise, that we had a core developer and maintainer panel at MIT
-last weekend and my main takeaway from that is no one, especially in a maintainer position,
-but probably really anyone in a protocol developer position, wants there to even be the slightest chance
-that anyone in the world thinks that they have any sort of power to push any button and merge
-any code and really have any effect upon consensus. And so whenever we talk about consensus changes,
-we get into this standoff situation where no one wants to be the one who is actually seen as doing
-anything, even if a lot of us, like people in this room, want to collectively take some sort of action.
-It's a really weird situation, and unfortunately I think that it means that some of us need to just
-get up there and be willing to take the abuse. Yeah, I totally agree with that, and I remember in 2021
-the first CTV saga, which is very frustrating. I will say that the feedback
-was very consistent from the developer community where they're like, "Look,
-yeah, Taproot kind of sailed through without there being a bunch of PoCs and a bunch of code written
-leveraging it and a bunch of wallets, but the bar is higher now, and we need more
-proof and more demonstrable demand, especially if you don't have a Peter Wuille
-championing a specific software proposal." And I think
-one thing that has been fantastic to see just this weekend is Jeremy and his initial
-presentation kind of showing all of the different people who have built PoC code with CTV and Check
-Template Verify, all the people who posted on Twitter in favor of it. I think Rob, probably the
-biggest news this week, was Robin Linus and the BitVM community coming out and saying, "Oh yeah, okay,
-CTV and Check Template Verify is the way to go, I'm convinced." And I think the repo that
-Harsha put together as well, the awesome CTV Check Template Verify repo, that just puts all
-in one place all of the different implementations, the vaults, the payment pools, the yada yada, all the different
-things that people have built with this tooling, is really building up to a critical mass
-where you can go and demonstrate to core developers, "Look, this is what people want,
-right? This has been vetted, this has been tested, this provides 10x improvements to
-things that people want to do." And I think we're a lot closer now than we have been in a while
-just because people are actually building stuff. And I do think that that's the bar for this
-next soft fork. Well, first of all, it's kind of silly because there is no authority who can set
-the bar. What is this bar? Well, it is a very ephemeral, hand-wavy thing. But I also caution that
-some of the stuff that I've been hearing about, "Well, we need to see that there's more market demand,"
-that's kind of backwards. This is not the way that technology evolves. There was not
-market demand from the world for the internet. And I mean, you could find a million
-examples of that. I think when it comes especially to consensus protocol changes, the primary motivation
-should be: can we add more functionality that can be used by someone? It shouldn't matter how many
-people want it. What should matter is can we add the functionality without harming people and without
-disrupting the game theory and the stability of the system?
-And to go back to the original question too, I either rather a point made by Rob earlier, I think
-yesterday. The market cap of Bitcoin is not materially — well, 30 is relatively material — but it's
-not like massively different than Taproot, but the user base is so much broader, and when you're forming
-consensus like that, that's the part that you have to worry about. So there's a lot more very loud people
-with opinions and viewpoints on the way to do things or the risks that things pose, and I
-think it's really hard. And to your point, there is no central authority to appeal to to say, "No, this is
-the way we're going to do it," and that's like the job of the community. And it's
-decentralized stuff is very hard for that reason. You can't have someone push things through, and I think
-historically we did see a lot more championing of these causes, but to Jameson's point,
-there's a lot more risk involved in that now as Bitcoin has grown. And whether it's
-physical or legal violence that people are worried about, that's a very serious thing,
-and it's hard to ask that of folks. And I think one of the other factors too is
-Bitcoin is a less technical project now, and I don't mean that in the sense of obviously the work that
-we're all doing is very technical, but there's so many more non-technical users, and to
-convince those stakeholders is more difficult. And then historically the champions of changes
-were technical like core developers. They knew their stuff, they knew who their audience was,
-but you're now asking someone whose skill set may only be restricted — and I'm not trying to
-speak too broadly here — but to the development, to now, "Okay, now you're gonna be a politician, and
-now you're gonna have to form support from multiple different communities who some might
-hate you, some..." And that's a really hard task, and I don't have an answer,
-but I just think that's something that I've observed for these debates. And just to build on what
-Jameson was saying about how we should introduce something if it adds meaningful new
-capabilities without causing any undue harm, that's definitely how my mind thinks as well,
-from kind of an offensive, "let's go build more things" perspective. But I think another perspective
-that's equally as valuable is from kind of a defensive, risk mitigation perspective, which
-is: is there a way that we can reduce some existential risks that exist to Bitcoin? And I think kind of
-the two — removing tail risk from the Bitcoin protocol — and the two that
-pop into my mind when I think about terrors to Bitcoin is, it's not super urgent, but at
-some point we do need to have a functioning fee market. I am very anti-adjusting the
-block size, thank you for your presentation earlier, but I do think that there are
-additional capabilities we can add to Bitcoin script that would meaningfully increase
-block space demand. The more that you can do with it, the more that it would be demanded. So I think
-that's one risk that covenant software would definitely help mitigate.
-And two, the other one that's always in the back of my mind is there's a lot of
-coins that are being hoovered up by custodians, with ETFs, Coinbase custody, big exchanges, etc.
-6102 is a risk vector that could absolutely happen in the event
-of a malicious government or malicious governments around the world, and so building safer tools
-to provide the same custodial experience with vaults but in self-custody and pulling some of those coins
-at custodians, I think also is something that is in our power and we have the agency to mitigate
-that risk. Yeah, I mean, 6102 attacks should always be talked about, though I think that there are other
-cases that are more likely that aren't as extreme. And let's look at our current government. They're getting
-very interested in Bitcoin, and yes, it's, I would say, overall a better environment than the previous
-administration, but let's not forget that one of the scariest phrases in the world is "I'm from
-the government and I'm here to help." And if the government is getting really interested in Bitcoin,
-especially if it gets more interested in holding and acquiring more Bitcoin, then you should take this
-to the logical conclusion that government may very well be more interested in the governance
-and evolution of the protocol. And where are all the Bitcoin again? How does Bitcoin governance work?
-Something something economic nodes, something something we're worried about the wrong layer twos.
-It is a scarier tweak on "I'm from the government and I'm here to help."
-"I'm here for the government and I'm here to pump your bags." Right. Yeah. And so I think I've had
-a post that was something to the effect of you have to understand that the number go up narrative
-is concerning because number can go up while some of the most valuable and precious properties of Bitcoin go
-down, and that is a very scary proposition just from thinking through the game
-theory and how that incentivizes people. I would hate to see a future where everyone
-is cheering that we're all getting richer while we're basically being shackled by our golden handcuffs.
-Do you think activating
-a soft fork would be a step in a direction which reduces that scenario or that path,
-even temporarily? I mean, there's no silver bullets, right? This is a multi-faceted problem, but I do
-think enhancing capabilities on chain to self-custody is something that's just so
-critical. And I'm sure everybody here has tried to get a normie friend or relative
-onboarded. It's a pain, and it usually ends up in Cash App or Coinbase, God forbid,
-and no offense to Rick, I think Coinbase has done a lot for the space, but that
-experience is difficult. And there are good self-custodial wallets, but
-people make mistakes, and things like Miniscript are improving, and Miniscript is today, but
-augmenting that with some of these other capabilities I think could be quite helpful to empower people to
-take the custody of this asset, because again, I do think that there's a real risk of
-the economic large economic actors can throw weight around, and whether or not they mean well,
-they have an obligation both fiduciarily and to their regulators to perform in a certain
-function. And so that's a risk that we can't control at the protocol level, but if we can
-build tools and exit doors to help with that, I think that's important. And from
-a mining perspective, again, I say this as someone representing one of the largest pools, but
-Payment pools and these tools to remove additional centralization risk out of the mining
-stack I think is hugely important because you can do that without negatively impacting the economics of
-the folks who are mining too. Those are some powerful tools that I think we didn't
-consider early on, and now it's starting to become a little clearer.
-Yeah, so it is a very complicated problem.
-One other thing that concerns me is that whenever we're talking about protocol level improvements,
-I keep coming back to this issue and it relates to my block size talk and the fact that
-there seems to be lower demand for block space than we've seen in a long time, and what that really
-means is there's lower demand for using Bitcoin in a self-custodial permissionless fashion.
-Even as the price has gone up, I think that's mostly because it's been easier for people to onboard
-through various trusted third parties, and if that is the trend that continues and then we're talking
-about what is governance, how do we convince the market that it needs these things? The market doesn't
-care what the protocol can do if they never interface directly with the protocol. If everyone is using
-trusted third party custodians, there is no need for them to have improvements at the protocol layer, and then
-who are the people you're convincing? You're convincing the handful of custodians, and they probably don't
-care that much either, especially if they're costing a million different assets and they don't want to
-have to do Bitcoin specific things. Yep, I would only add I think two things to that. One is that
-I think a great quality of the Bitcoin community is being so passionate about education and culture.
-Unfortunately, I don't think that education and culture scale nearly as well as economic incentives,
-right? Like if all of a sudden it is cheaper, it is a better user experience, and you have
-some additional incentive for self-custodying your coins, more people will do that rather than being
-harangued by their friend to take your coins off Coinbase, take your coins off of
-Cash App. So I do think that the only way that we can adjust those really is with
-the soft work with those incentives and introducing new tools, and so I think that
-I'm certainly very bullish on that. And the other thing is, to Jameson's point, I
-gave a presentation a couple years ago and I talked about how I think the big value add of Bitcoin,
-what I really hope it can become for the world, is to give everybody and anybody the freedom to save
-without being debased, the freedom to spend, and the freedom to earn. That's
-the real hope. You can only do that if you really hold your own keys and
-run your own node, right? That's really the only way you can do it. If you're trusting some third party,
-you're free to do those things at their behest, but they can always shut you down.
-And so I do think that it's really important to get that done and expand
-those freedoms and those capabilities sooner rather than later. Each of you guys kind
-of represents, I would say, almost a different pillar of the various stakeholder universe.
-Are there barriers in your particular vertical that you see that could be reduced to a
-participant, say a pool or a self-custody provider or a Lightning development company? Are there barriers
-that could be reduced that you see that would let you be a little more forward in activation discussion?
-The spicy question, but I don't hear other people ask these things. Well, I think from an
-From an education perspective, folks are actually understanding how this has been done historically.
-There is no single path to activation, and it's kind of a crapshoot every time. But one thing that
-we've been seeing is a lot of discussion on BIP-8 and BIP-9 activation, and people saying,
-"Oh, the pools are gonna block it. They're gonna, they won't let it. It's all up to this.
-It's not up to us. We're — that is the last port of call. Like you have to have an activation client, or
-you have to have worked it into Core or some other mainstream distribution."
-But it needs to be there for us to signal, right? Like BIP-8 is not us voting and saying we want this
-or that. It is miner signaling that we recognize this change is coming. We recognize this transaction
-type will be somewhere in our mempool, and yes, we will include it in our next block, or we won't
-get knocked out. It's as simple as that. And I think there's been a lot of confusion, and I think
-also this kind of goes back to the scaling wars too of like what that even means. And I do think in
-with Taproot activation, we saw a little bit more of a healthy and balanced debate on activation
-methods and approach, optimistic versus not. And I think that's been
-an improvement, but I still think there's a lot of confusion and almost this
-default answer in people's minds that, "Oh well, miners are going to vote on this," and that's
-that. And it's just like, take that from your mind, please. If you take nothing else away from this conference,
-you're saying you don't like the way that pools are — it's not a responsibility that I think
-we should have. I again, I think pools do need to signal to the market that, "Hey, yeah, we recognize this
-change is coming. You're not going to get booted from this block because of what you're
-transacting on." But there's a conception that the pools are determining the course of Bitcoin
-development. I think that's incorrect. The biggest barrier for us is protocol developers
-getting their shit together on what proposal they want to activate. Right, and I say that
-a little bit tongue-in-cheek, but seriously, as a company and
-not speaking for the whole Lightning Network but being familiar with how Lightning companies think,
-right, a lot of we are downstream of the capabilities available in the Bitcoin protocol.
-So when Taproot was, obviously everybody at Lightning Labs was
-very interested in following the Taproot discussion and activation and everything.
-But we weren't actually actively developing Taproot into btcd and LND
-because it was kind of like, well, it might not happen, and we don't want to waste effort
-doing this stuff. We have other priorities, blah blah blah. But literally the second Taproot
-locked in and activation was assured, we started building with it immediately. LND, I think, had
-on-chain Taproot wallet support within like a couple months after activation. I think it was
-the next release. That was a huge priority and something that we moved on immediately,
-and then built the Taproot Assets protocol based on that, did Taproot channels. We are
-fully on board with everything. And I think the same thing is kind of true with a covenant
-soft fork. We are watching very closely. Lalo's been talking about it, tweeting about it,
-giving presentations about the stuff that he would like to do with it. We can't really do anything
-until it's like, okay, this is coming. But once it's locked in and it's like, this is
-is actually happening. We're going to push the boundaries as far as we possibly can, and we'd be
-really excited. Yeah, shoot. So we have the bits. I'll repeat this.
-Yeah, so the PR is open for review. What's happening?
-Yeah.
-Oh, I totally get it.
-I'm still going to look at it, but
-Yeah, and I apologize if what I was saying
-Okay, I didn't mean to come off as being like we're waiting. Okay.
-Okay, but to the extent that you guys do not need to watch on board, like Mike
-and that says Oliver, he's great. Oh yeah, huge fan.
-But these things need to be viewed. We still have a set of hurdles to be owned.
-And let's talk.
-That, I agree. Capital demobilization... I think it's the strong good actors from the object moving in spiral. AJC—they've organized.
-Yep. I remember I participated in one of them. It was great.
-Yeah. No, I totally get your point.
-Okay, yeah. I totally get that. I think—trust me—within the LND ecosystem, we understand more than anything else how scarce resources like review time and review hours on PRs are.
-Yep. We'll suggest that I ask someone close to Core. Who would you suggest look at it?
-Well, there's multiple problems, right? One problem is: no one is obligated to do anything. So if none of the protocol developers are interested...
-This is one of the more common things: one of the worst reviews you can get on something you propose is, "That's just not interesting to me."
-Yeah. I don't even want to look.
-Right. So there's no guarantee that anyone will even find it interesting. Beyond that, I'd say—related to the chilling effects—I think one of the problems is we're not cypherpunk enough anymore.
-We need more anonymous developers. I think that at least protocol developers should be lawsuit-proof. They should be wrench-proof.
-Yeah, see, this is the problem. The developers are paying their taxes and doxing themselves.
-Exactly. So I think that's another interesting, potentially long-term game-theoretical problem to deal with. I don't fault anyone for caring about their own safety.
-If you're going to contribute to the ecosystem—just look at one guy trying to protect his privacy. Kudos to him. I was doxed a long time ago and kind of wrench-attacked.
-I had to decide after that happened, after a physical attack:
-Am I going to disappear? Because that's the safest thing to do.
-Or am I going to spend a ton of resources to improve my privacy and security and continue contributing with my name and face?
-These are real-life choices. And I don't fault anyone for hesitating or not wanting to become a target because they stuck their head out.
-Another thing I'll say, to John's point about allocating review hours: a year ago, there were—credibly, I wrote at the time—seven different proposals being discussed.
-So it's kind of like: does it make sense to spend scarce review time on all of them? Should I wait a little bit and see if the field narrows down?
-I think that field has meaningfully narrowed. Now it could make sense to actually take a plunge.
-Another thing that would convince core developers to spend some of their scarce time reviewing PRs is seeing application developer interest. Seeing actual demand.
-Because what you want to say is:
-"I reviewed this PR. I helped progress the software. We got it locked in."
-You don't want to say:
-"I spent two days reviewing this PR, rebased a bunch of stuff, and nobody cared."
-That sucks. Nobody wants to do that.
-So I do think there's a critical mass effect. You want to see people building on these things. Other people reviewing it.
-And then, over time, a sort of shelling point emerges. Like:
-"These are the proposals we're doing. These are the ones everyone's signed off on."
-And then the business community can say:
-"Oh, okay, looks like the protocol devs want this. Let's wrap our minds around it and prepare for activation."
-No, it's okay. I was talking to some proponents of Tapscript, and I said:
-"It seems like people in the community are waiting for you guys to position yourselves and signal support."
-They told me, "That would be a very bad idea. Don't wait for us."
-The other criticism of what you said is: is there industry demand? I'm 100% on board with what you're saying.
-Will tells me—yeah, actually, it was timely. It's Chatham House Rules so I can't say who—but you merged the PR for CTV. There was a conversation at that BitDevs. DAZ was who merged it, and who was in the comments.
-So, just to jump on your point there, John: who is going to be taken seriously in the eyes of the people that seem to have the hard power to move forward with a potential soft fork? Because based on some of these conversations, like James, for example—not to give your pedigree—but like your former...
-There's just a dissonance between who's allowed to merge things and work on things, and who's not. I think anyone who's been a long-term established protocol developer can weigh in.
-That's why I mentioned OP_VA and Lightning. Anyone who's been around in the space—the longer, the better. That's why I mentioned with the BIPs that co-authors can help lend credibility to new BIPs for the same reason.
-Okay. I would say counterpoint: that shouldn't matter at all. I would actually prefer that BIPs be submitted anonymously.
-I think rather than asking, "Who are the decision makers?" it should be: "How do we get enough people reviewing it so that it's overwhelmingly obvious that it's good?"
-That probably starts bottom-up. The people with the most clout are also the busiest, have competing priorities, and are the most at risk.
-Bitcoin is about solving a coordination problem at the end of the day. I think that extends here. Of course, you want folks with pedigree and reputation writing good code and giving solid criticism. But as Jameson said, there needs to be room for new blood, too—people who will get just as much critical feedback.
-Our community isn't known for being warm and fuzzy. But as we grow, the risks to Bitcoin changes—both economic and OPSEC—grow as well. So we need to be mindful.
-We're under pressure. I don't think anyone debates whether ossification is inevitable—we only debate whether it's already happened.
-I hope ossification doesn't happen for a while. This is software—we always need to maintain it. But at some point, it will go into maintenance mode. I hope that's not soon. There's still work to do.
-Right now, though, we're feeling pressure we hadn't before—ETFs, big institutional players. I remember posting on forums when I was younger, wondering, "What if the government does this?"
-Now it's like, oh shit... what if they actually do? That changes how it feels to work on this.
-From our side—especially in mining—we interact with energy utilities. We feel the pressure. You want to be a good citizen—you don't want to create noise.
-But the code side is grayer. There are active cases against developers. We used to view code as a First Amendment–protected activity. That's not the case anymore. That's terrifying—and it will seep into the core protocol, not just the adjacent stuff.
-Going back to a question you asked earlier—something I learned this week that stuck with me:
-A large part of the chilling effect around this conversation is: whatever soft fork we do, people will oppose it. But then you get the Coinbase Custody guy on stage saying, "Yeah, we'd love more Bitcoin capabilities."
-Whatever you think of Udi, the smartest thing he's ever said was about BlackRock. He said:
-"You guys don't understand. The number one thing Larry Fink wants to do is go on CNBC and say, 'Buy more of my iBit shares—Bitcoin's about to have smart contracts.'"
-He wants a catalyst. That's what we underestimate: the potential support from big players.
-We shouldn't fear imaginary ghosts of big entities. To Jameson's point—we need confidence and agency to act.
-We might be surprised by how much support there is—and how little resistance actually pops up.
-Don't ask, "Who's going to allow me?" Ask, "Who's going to stop me?"
-Powerful. Very based. Are you going to stop me?
-We've got experienced voters all up in this room. Somebody just look at it!
-What are you actually afraid of? Earlier, a poll showed 94% in this room would be fine if CTV were activated December 1st.
-What are we afraid of?
-It's the bubble talking. Pretty much everyone in this room wants innovation to continue. But the fear is: what will others think? What will they do?
-Painful splits should be avoided. Now you've got the ordinal people. You said "airdrop" in different words.
-If you're going to do polls, the real question is:
-If someone activates CTV on December 1st—are you willing to put your entire life savings behind that opcode? Because if it's not enforced, it's gone.
-That's real skin in the game—not just saying yes on a poll.
-We can do Q&A. I see someone back there—thanks.
-Funny thing—speaking of echo chambers—I was looking at Charlie's post where he accidentally typed "rock."
-One thing that stood out: Luke-JR—a very notable person in Bitcoin Core—apparently thinks this conference is run by scammers and attackers hijacking Bitcoin.
-That's not some random nobody. He's involved in the BIP process.
-So what's our strategy to reach people outside this bubble we're trying to push changes for?
+Yeah, I know this looks like a panel but it's fireside because someone told me they hate panels, so we're gonna call this a fireside. And then James was added just now, and my intro was gonna be something about like we're not devs, we're like the liaisons between this, but now you blew it. Yeah. Oh, turn your mics on. Is everybody's mics on? Yes, okay.
+
+But okay, this might be a little bit rote, but can you do a little intro on yourself for anybody who's not already aware?
+
+Hi everybody, I'm Brian Gentry. I'm head of business development at Lightning Labs. Lightning Labs for people that are unfamiliar is building the premier implementation of the Lightning Network, LND in Go. We're also working on the Taproot Assets Protocol, bringing stablecoins to Lightning, and have been deeply involved in kind of protocol development as well, and are always interested in extending the boundaries of what's possible safely with Bitcoin and Lightning.
+
+Jameson Lopp, I'm a co-founder at Casa. We basically specialize in helping people self-custody, individuals, enterprises, really just lowering the bar for people to get into a top tier, highly vetted and thought out security model.
+
+I'm Jay Beddick. I'm the VP of Research at Foundry, the largest by name pool, as well as a Bitcoin mining technology provider, and I also support the Bitcoin Consensus Analysis Project, which is relevant to today's conversations around just analyzing previous hard and soft forks.
+
+That's pretty cool because you guys represent a pretty broad cross-section of I would say fairly technically consensus familiar Bitcoin stakeholder organizations and participants. What open question, what are some of your reflections or things which you have heard these past two days which pique your curiosity or make you think? Has your mind changed on anything, or does your outlook on the current software discussion, has it changed at all?
+
+I'm going to caveat this, thoughts still forming, but I'm generally fairly conservative with my views on altering Bitcoin protocol. Very conscious of it as a miner, historically that's been a little bit dicey. I am openly and avowedly pro Stratum V2, but having talked to Shinobi, I think that Check Template Verify, Check Stake from Stack, is going to do more for decentralizing Bitcoin mining than Stratum V2. I think Stratum V2 is a necessary step to get to that even more decentralized state, but now I know what I want to work on when we're done with Stratum V2 too. So I think that's been pretty cool to see that.
+
+What do you guys think when you hear him say that?
+
+Very spicy, but I don't disagree at all.
+
+Not intimately involved in mining, I think we see actually a very similar thing in the Lightning community, which Kevin just talked about, kind of issues with deploying self-custodial Lightning setups, sliding wallets. And one of my favorite examples for this is the Mutiny team and the Mini team. For those that remember, they built a self-custodial wallet on LDK. Ben, Tony, and Paul are in Austin, they're my friends, love what they did, really support them taking a big crack at it.
+
+And they, excellent engineers, I think did a great job building a wallet, but just kind of ran into the economic reality that it's really, really hard to make money and build an economically sustainable self-custodial Lightning wallet business, right? Like that is just, I think of Bitcoin consensus rules as like laws of physics, and at some point you just can't fight gravity that long, right? And I think that's something we've seen really difficult in the space is building These kinds of retail self-custody tools, with which I would put decentralized self-custodial peer-to-peer mining pools in that bucket, is just really hard with Bitcoin the way it is today. And I do think that we need to tweak the laws of physics, so to speak, to open up what's economically possible and economically viable to build with Bitcoin.
+
+Well, I think we're in a bubble. I confirmed that we're in a bubble because no one tried to rip my head off after I suggested even considering thinking about changing the block size in Bitcoin. Now, yeah, I think there's a lot of like-minded people in this room, innovators, people who are open-minded to considering changes to Bitcoin to try to solve problems.
+
+People in here tend to be humble enough to admit that Bitcoin is not perfect and that there are a number of short, medium, and long-term potential improvements to the protocol, to the network, to the game theory of the ecosystem. And we are all stakeholders, different types of stakeholders even on this very stage. And as a result, I think that there is more consensus forming that perhaps there were too many proposals going on and that we need to consolidate and maybe some people need to make some concessions and basically concentrate what we're trying to get activated so that we can continue building. But I think the primary thing is that a lot of us, at least in this room, are just getting concerned or frustrated that it feels like there's a lot of good ideas out there but that we're not making the progress and the advancement that we want.
+
+You gave me a layup here, Jameson, which is like, so yesterday we had Rick Schoenberg, not Rock Schoenberg as I tweeted by accident. Rick Schoenberg had a company, Based Custody, talked about. He said, "We would listen to our clients if our clients want to request something, like if they court request to us to advocate for a soft fork or provide a feature, we'll do that." But we were talking before this and I asked you, you, Ryan, and Jay, like, when have your clients ever actively requested that for you?
+
+I think in mining this might be pretty — you rarely see this if ever.
+
+What are your thoughts?
+
+It's few and far between. And I say this as a miner, so I'm not insulting our customers, but generally they're more focused on the low-level operational considerations of staying above water. Mining economics are always bad. Even fees are high. And a lot of times, more recently, we've had people ask some questions about things like OP_CAT, you know, BIP 300, 301, how does that impact me? Can we do this? I think we can get more revenue. And then they'll go down the rabbit holes and form their opinions.
+
+But I mean, looking at Taproot activation, so I was at Foundry for that. When I was much more earnest, still paranoid, but they are excited to talk to clients about it. And found that I guess apathy is the right word. Technically, I don't think folks were dismissive, but they didn't fully grok it and they weren't particularly interested. They wanted to keep mining, they wanted to have better stale share rates, make sure that their accountants understood what the mining side of stuff was. And going through the Taproot upgrade was certainly less contentious than some of the stuff we're talking about now, and absolutely less contentious than another block size change.
+
+I think that was a different time, and I think now we'll probably see more interest, but again, I think at least from the mining stakeholder perspective, there's really they got to focus on staying alive before they can look at the luxuries of okay how could we improve this and yeah you said a trigger word for me apathy I believe that apathy is in fact the greatest long-term threat to Bitcoin and so the fact that we are all here is a good sign
+
+but due to the way that this system is set up it's very easy for people just to sit back and say oh somebody else will take care of that problem but at the end of the day somebody else has to come together and try to do something and so this is the let's try to do something crowd rather than let's just wait and hope that everything works out I really liked to answer your
+
+question I really like Rearden Codes framing earlier of talking about opcodes in terms of new capabilities they introduce not like and the reason why I start with that is have I ever had a customer or a Lightning developer ever come up to me and be like can you please give me CTV channels like no have I had Lightning developers and users come up to me and complain about how restrictive the developer and user experience is with self-custodial Lightning like yes absolutely
+
+and I want to extend that beyond just Lightning because I wrote a blog post for Bitcoin Magazine last fall talking about assessing the last mile solutions for Lightning so raise your hand if you know what the last mile problem is it's actually pretty good so for those that don't the last mile problem is a well understood economical problem where if you're laying roads or fiber or any sort of transportation network if you're laying fiber in the middle of a city every mile of fiber can support 100,000 people and the economics work out pretty well if they're all subscribing paying your subscription fee the last mile of fiber that you're laying out in the boonies in the rural areas you may serve one or two customers and so them paying for that last mile of fiber doesn't make nearly as much sense economically as the dense areas
+
+so I think we have the same I think the last mile of the Lightning channel for a self custodial user is the same economic problem where it's just not economically advantageous to serve that one user with that much capital and that much restrictiveness and so I think things like Ark things like BitVM enabled side chains all of these kind of new ideas for things like channel factories all of these kind of new ideas that could be enabled by a new
+
+software things like CAT VM are ways to serve that demand from users for a better and from developers for a better kind of self-custodial Bitcoin experience that connects to the Lightning Network so much of the conversation that last op next this op next every time I hear the devs talk on Twitter spaces every time I see devs talking on GitHub and whatever everyone kind of agrees right now
+
+we just want to figure out what the proposals are we want to debate the proposals and then let the community the stakeholders kind of magically figure out how to activate because I actually kind of really enjoy all the devs here saying I'm not really gonna try to push for activation there's a lot of gravestones and frustrating fraught endeavors there but does that mean that it's like whose job is it I know this is dumb and rhetorical
+
+but it's implied in that is that it's someone kind of like us or in our position to bridge the gap into the more active stakeholder yeah I mean I think you do have to take the perspective of you can just do things even though you can't just force things upon anyone, someone has to just try to do things.
+
+If you look at the arc of soft forks over the past few years, what I have noticed and taken away from it is that the debates have become more and more precisely nuanced around the tiniest and tiniest minute details where the Taproot debate was mostly not actually about Taproot, it was about how do we activate Taproot.
+
+And I think this is because there's so much PTSD still from the scaling wars, and potentially PTSD from developers being threatened legally and otherwise, that we had a core developer and maintainer panel at MIT last weekend and my main takeaway from that is no one, especially in a maintainer position, but probably really anyone in a protocol developer position, wants there to even be the slightest chance that anyone in the world thinks that they have any sort of power to push any button and merge any code and really have any effect upon consensus. And so whenever we talk about consensus changes, we get into this standoff situation where no one wants to be the one who is actually seen as doing anything, even if a lot of us, like people in this room, want to collectively take some sort of action. It's a really weird situation, and unfortunately I think that it means that some of us need to just get up there and be willing to take the abuse.
+
+Yeah, I totally agree with that, and I remember in 2021 the first CTV saga, which is very frustrating. I will say that the feedback was very consistent from the developer community where they're like, "Look, yeah, Taproot kind of sailed through without there being a bunch of PoCs and a bunch of code written leveraging it and a bunch of wallets, but the bar is higher now, and we need more proof and more demonstrable demand, especially if you don't have a Peter Wuille championing a specific software proposal."
+
+And I think one thing that has been fantastic to see just this weekend is Jeremy and his initial presentation kind of showing all of the different people who have built PoC code with CTV and Check Template Verify, all the people who posted on Twitter in favor of it. I think Rob, probably the biggest news this week, was Robin Linus and the BitVM community coming out and saying, "Oh yeah, okay, CTV and Check Template Verify is the way to go, I'm convinced." And I think the repo that Harsha put together as well, the awesome CTV Check Template Verify repo, that just puts all in one place all of the different implementations, the vaults, the payment pools, the yada yada, all the different things that people have built with this tooling, is really building up to a critical mass where you can go and demonstrate to core developers, "Look, this is what people want, right?
+
+This has been vetted, this has been tested, this provides 10x improvements to things that people want to do." And I think we're a lot closer now than we have been in a while just because people are actually building stuff. And I do think that that's the bar for this next soft fork.
+
+Well, first of all, it's kind of silly because there is no authority who can set the bar. What is this bar? Well, it is a very ephemeral, hand-wavy thing.
+
+But I also caution that some of the stuff that I've been hearing about, "Well, we need to see that there's more market demand," that's kind of backwards. This is not the way that technology evolves. There was not market demand from the world for the internet. And I mean, you could find a million examples of that. I think when it comes especially to consensus protocol changes, the primary motivation should be: can we add more functionality that can be used by someone? It shouldn't matter how many people want it. What should matter is can we add the functionality without harming people and without disrupting the game theory and the stability of the system?
+
+And to go back to the original question too, I either rather a point made by Rob earlier, I think yesterday. The market cap of Bitcoin is not materially — well, 30 is relatively material — but it's not like massively different than Taproot, but the user base is so much broader, and when you're forming consensus like that, that's the part that you have to worry about. So there's a lot more very loud people with opinions and viewpoints on the way to do things or the risks that things pose, and I think it's really hard.
+
+And to your point, there is no central authority to appeal to to say, "No, this is the way we're going to do it," and that's like the job of the community. And it's decentralized stuff is very hard for that reason. You can't have someone push things through, and I think historically we did see a lot more championing of these causes, but to Jameson's point, there's a lot more risk involved in that now as Bitcoin has grown. And whether it's physical or legal violence that people are worried about, that's a very serious thing, and it's hard to ask that of folks.
+
+And I think one of the other factors too is Bitcoin is a less technical project now, and I don't mean that in the sense of obviously the work that we're all doing is very technical, but there's so many more non-technical users, and to convince those stakeholders is more difficult. And then historically the champions of changes were technical like core developers. They knew their stuff, they knew who their audience was, but you're now asking someone whose skill set may only be restricted — and I'm not trying to speak too broadly here — but to the development, to now, "Okay, now you're gonna be a politician, and now you're gonna have to form support from multiple different communities who some might hate you, some..." And that's a really hard task, and I don't have an answer, but I just think that's something that I've observed for these debates.
+
+And just to build on what Jameson was saying about how we should introduce something if it adds meaningful new capabilities without causing any undue harm, that's definitely how my mind thinks as well, from kind of an offensive, "let's go build more things" perspective. But I think another perspective that's equally as valuable is from kind of a defensive, risk mitigation perspective, which is: is there a way that we can reduce some existential risks that exist to Bitcoin? And I think kind of the two — removing tail risk from the Bitcoin protocol — and the two that pop into my mind when I think about terrors to Bitcoin is, it's not super urgent, but at some point we do need to have a functioning fee market. I am very anti-adjusting the block size, thank you for your presentation earlier, but I do think that there are additional capabilities we can add to Bitcoin script that would meaningfully increase block space demand. The more that you can do with it, the more that it would be demanded. So I think that's one risk that covenant software would definitely help mitigate.
+
+And two, the other one that's always in the back of my mind is there's a lot of coins that are being hoovered up by custodians, with ETFs, Coinbase custody, big exchanges, etc. 6102 is a risk vector that could absolutely happen in the event of a malicious government or malicious governments around the world, and so building safer tools to provide the same custodial experience with vaults but in self-custody and pulling some of those coins at custodians, I think also is something that is in our power and we have the agency to mitigate that risk.
+
+Yeah, I mean, 6102 attacks should always be talked about, though I think that there are other cases that are more likely that aren't as extreme. And let's look at our current government. They're getting very interested in Bitcoin, and yes, it's, I would say, overall a better environment than the previous administration, but let's not forget that one of the scariest phrases in the world is "I'm from the government and I'm here to help."
+
+And if the government is getting really interested in Bitcoin, especially if it gets more interested in holding and acquiring more Bitcoin, then you should take this to the logical conclusion that government may very well be more interested in the governance and evolution of the protocol. And where are all the Bitcoin again? How does Bitcoin governance work? Something something economic nodes, something something we're worried about the wrong layer twos. It is a scarier tweak on "I'm from the government and I'm here to help." "I'm here for the government and I'm here to pump your bags." Right. Yeah.
+
+And so I think I've had a post that was something to the effect of you have to understand that the number go up narrative is concerning because number can go up while some of the most valuable and precious properties of Bitcoin go down, and that is a very scary proposition just from thinking through the game theory and how that incentivizes people. I would hate to see a future where everyone is cheering that we're all getting richer while we're basically being shackled by our golden handcuffs.
+
+Do you think activating a soft fork would be a step in a direction which reduces that scenario or that path, even temporarily?
+
+I mean, there's no silver bullets, right? This is a multi-faceted problem, but I do think enhancing capabilities on chain to self-custody is something that's just so critical. And I'm sure everybody here has tried to get a normie friend or relative onboarded. It's a pain, and it usually ends up in Cash App or Coinbase, God forbid, and no offense to Rick, I think Coinbase has done a lot for the space, but that experience is difficult. And there are good self-custodial wallets, but people make mistakes, and things like Miniscript are improving, and Miniscript is today, but augmenting that with some of these other capabilities I think could be quite helpful to empower people to take the custody of this asset, because again,
+
+I do think that there's a real risk of the economic large economic actors can throw weight around, and whether or not they mean well, they have an obligation both fiduciarily and to their regulators to perform in a certain function. And so that's a risk that we can't control at the protocol level, but if we can build tools and exit doors to help with that, I think that's important.
+
+And from a mining perspective, again, I say this as someone representing one of the largest pools, but Payment pools and these tools to remove additional centralization risk out of the mining stack I think is hugely important because you can do that without negatively impacting the economics of the folks who are mining too. Those are some powerful tools that I think we didn't consider early on, and now it's starting to become a little clearer.
+
+Yeah, so it is a very complicated problem. One other thing that concerns me is that whenever we're talking about protocol level improvements, I keep coming back to this issue and it relates to my block size talk and the fact that there seems to be lower demand for block space than we've seen in a long time, and what that really means is there's lower demand for using Bitcoin in a self-custodial permissionless fashion.
+
+Even as the price has gone up, I think that's mostly because it's been easier for people to onboard through various trusted third parties, and if that is the trend that continues and then we're talking about what is governance, how do we convince the market that it needs these things? The market doesn't care what the protocol can do if they never interface directly with the protocol. If everyone is using trusted third party custodians, there is no need for them to have improvements at the protocol layer, and then who are the people you're convincing? You're convincing the handful of custodians, and they probably don't care that much either, especially if they're costing a million different assets and they don't want to have to do Bitcoin specific things.
+
+Yep, I would only add I think two things to that. One is that I think a great quality of the Bitcoin community is being so passionate about education and culture. Unfortunately, I don't think that education and culture scale nearly as well as economic incentives, right?
+
+Like if all of a sudden it is cheaper, it is a better user experience, and you have some additional incentive for self-custodying your coins, more people will do that rather than being harangued by their friend to take your coins off Coinbase, take your coins off of Cash App. So I do think that the only way that we can adjust those really is with the soft work with those incentives and introducing new tools, and so I think that I'm certainly very bullish on that. And the other thing is, to Jameson's point, I gave a presentation a couple years ago and I talked about how I think the big value add of Bitcoin, what I really hope it can become for the world, is to give everybody and anybody the freedom to save without being debased, the freedom to spend, and the freedom to earn.
+
+That's the real hope. You can only do that if you really hold your own keys and run your own node, right? That's really the only way you can do it. If you're trusting some third party, you're free to do those things at their behest, but they can always shut you down. And so I do think that it's really important to get that done and expand those freedoms and those capabilities sooner rather than later.
+
+Each of you guys kind of represents, I would say, almost a different pillar of the various stakeholder universe. Are there barriers in your particular vertical that you see that could be reduced to a participant, say a pool or a self-custody provider or a Lightning development company? Are there barriers that could be reduced that you see that would let you be a little more forward in activation discussion? The spicy question, but I don't hear other people ask these things.
+
+Well, I think from an From an education perspective, folks are actually understanding how this has been done historically. There is no single path to activation, and it's kind of a crapshoot every time. But one thing that we've been seeing is a lot of discussion on BIP-8 and BIP-9 activation, and people saying, "Oh, the pools are gonna block it. They're gonna, they won't let it. It's all up to this. It's not up to us. We're — that is the last port of call. Like you have to have an activation client, or you have to have worked it into Core or some other mainstream distribution."
+
+But it needs to be there for us to signal, right? Like BIP-8 is not us voting and saying we want this or that. It is miner signaling that we recognize this change is coming. We recognize this transaction type will be somewhere in our mempool, and yes, we will include it in our next block, or we won't get knocked out. It's as simple as that.
+
+And I think there's been a lot of confusion, and I think also this kind of goes back to the scaling wars too of like what that even means. And I do think in with Taproot activation, we saw a little bit more of a healthy and balanced debate on activation methods and approach, optimistic versus not. And I think that's been an improvement, but I still think there's a lot of confusion and almost this default answer in people's minds that, "Oh well, miners are going to vote on this," and that's that. And it's just like, take that from your mind, please. If you take nothing else away from this conference, you're saying you don't like the way that pools are — it's not a responsibility that I think we should have. I again, I think pools do need to signal to the market that, "Hey, yeah, we recognize this change is coming. You're not going to get booted from this block because of what you're transacting on."
+
+But there's a conception that the pools are determining the course of Bitcoin development. I think that's incorrect. The biggest barrier for us is protocol developers getting their shit together on what proposal they want to activate. Right, and I say that a little bit tongue-in-cheek, but seriously, as a company and not speaking for the whole Lightning Network but being familiar with how Lightning companies think, right, a lot of we are downstream of the capabilities available in the Bitcoin protocol.
+
+So when Taproot was, obviously everybody at Lightning Labs was very interested in following the Taproot discussion and activation and everything. But we weren't actually actively developing Taproot into btcd and LND because it was kind of like, well, it might not happen, and we don't want to waste effort doing this stuff. We have other priorities, blah blah blah.
+
+But literally the second Taproot locked in and activation was assured, we started building with it immediately. LND, I think, had on-chain Taproot wallet support within like a couple months after activation. I think it was the next release. That was a huge priority and something that we moved on immediately, and then built the Taproot Assets protocol based on that, did Taproot channels. We are fully on board with everything.
+
+And I think the same thing is kind of true with a covenant soft fork. We are watching very closely. Lalo's been talking about it, tweeting about it, giving presentations about the stuff that he would like to do with it. We can't really do anything until it's like, okay, this is coming. But once it's locked in and it's like, this is is actually happening. We're going to push the boundaries as far as we possibly can, and we'd be really excited. Yeah, shoot. So we have the bits. I'll repeat this. Yeah, so the PR is open for review. What's happening? Yeah. Oh, I totally get it. I'm still going to look at it, but Yeah, and I apologize if what I was saying Okay, I didn't mean to come off as being like we're waiting. Okay. Okay, but to the extent that you guys do not need to watch on board, like Mike and that says Oliver, he's great. Oh yeah, huge fan. But these things need to be viewed. We still have a set of hurdles to be owned. And let's talk.
+
+That, I agree. Capital demobilization... I think it's the strong good actors from the object moving in spiral. AJC—they've organized. Yep. I remember I participated in one of them. It was great. Yeah. No, I totally get your point. Okay, yeah. I totally get that.
+
+I think—trust me—within the LND ecosystem, we understand more than anything else how scarce resources like review time and review hours on PRs are. Yep. We'll suggest that I ask someone close to Core. Who would you suggest look at it?
+
+Well, there's multiple problems, right? One problem is: no one is obligated to do anything. So if none of the protocol developers are interested... This is one of the more common things: one of the worst reviews you can get on something you propose is, "That's just not interesting to me." Yeah. I don't even want to look. Right. So there's no guarantee that anyone will even find it interesting.
+
+Beyond that, I'd say—related to the chilling effects—I think one of the problems is we're not cypherpunk enough anymore. We need more anonymous developers. I think that at least protocol developers should be lawsuit-proof. They should be wrench-proof. Yeah, see, this is the problem. The developers are paying their taxes and doxing themselves. Exactly. So I think that's another interesting, potentially long-term game-theoretical problem to deal with. I don't fault anyone for caring about their own safety. If you're going to contribute to the ecosystem—just look at one guy trying to protect his privacy. Kudos to him. I was doxed a long time ago and kind of wrench-attacked. I had to decide after that happened, after a physical attack: Am I going to disappear? Because that's the safest thing to do. Or am I going to spend a ton of resources to improve my privacy and security and continue contributing with my name and face? These are real-life choices. And I don't fault anyone for hesitating or not wanting to become a target because they stuck their head out.
+
+Another thing I'll say, to John's point about allocating review hours: a year ago, there were—credibly, I wrote at the time—seven different proposals being discussed. So it's kind of like: does it make sense to spend scarce review time on all of them? Should I wait a little bit and see if the field narrows down? I think that field has meaningfully narrowed. Now it could make sense to actually take a plunge.
+
+Another thing that would convince core developers to spend some of their scarce time reviewing PRs is seeing application developer interest. Seeing actual demand. Because what you want to say is: "I reviewed this PR. I helped progress the software. We got it locked in." You don't want to say: "I spent two days reviewing this PR, rebased a bunch of stuff, and nobody cared." That sucks. Nobody wants to do that. So I do think there's a critical mass effect. You want to see people building on these things. Other people reviewing it. And then, over time, a sort of shelling point emerges. Like: "These are the proposals we're doing. These are the ones everyone's signed off on." And then the business community can say: "Oh, okay, looks like the protocol devs want this. Let's wrap our minds around it and prepare for activation."
+
+No, it's okay. I was talking to some proponents of Tapscript, and I said: "It seems like people in the community are waiting for you guys to position yourselves and signal support." They told me, "That would be a very bad idea. Don't wait for us."
+
+The other criticism of what you said is: is there industry demand? I'm 100% on board with what you're saying. Will tells me—yeah, actually, it was timely. It's Chatham House Rules so I can't say who—but you merged the PR for CTV. There was a conversation at that BitDevs.
+
+DAZ was who merged it, and who was in the comments. So, just to jump on your point there, John: who is going to be taken seriously in the eyes of the people that seem to have the hard power to move forward with a potential soft fork? Because based on some of these conversations, like James, for example—not to give your pedigree—but like your former... There's just a dissonance between who's allowed to merge things and work on things, and who's not.
+
+I think anyone who's been a long-term established protocol developer can weigh in. That's why I mentioned OP_VA and Lightning. Anyone who's been around in the space—the longer, the better. That's why I mentioned with the BIPs that co-authors can help lend credibility to new BIPs for the same reason. Okay.
+
+I would say counterpoint: that shouldn't matter at all. I would actually prefer that BIPs be submitted anonymously. I think rather than asking, "Who are the decision makers?" it should be: "How do we get enough people reviewing it so that it's overwhelmingly obvious that it's good?" That probably starts bottom-up. The people with the most clout are also the busiest, have competing priorities, and are the most at risk.
+
+Bitcoin is about solving a coordination problem at the end of the day. I think that extends here. Of course, you want folks with pedigree and reputation writing good code and giving solid criticism. But as Jameson said, there needs to be room for new blood, too—people who will get just as much critical feedback. Our community isn't known for being warm and fuzzy. But as we grow, the risks to Bitcoin changes—both economic and OPSEC—grow as well. So we need to be mindful. We're under pressure. I don't think anyone debates whether ossification is inevitable—we only debate whether it's already happened. I hope ossification doesn't happen for a while. This is software—we always need to maintain it. But at some point, it will go into maintenance mode. I hope that's not soon. There's still work to do.
+
+Right now, though, we're feeling pressure we hadn't before—ETFs, big institutional players. I remember posting on forums when I was younger, wondering, "What if the government does this?" Now it's like, oh shit... what if they actually do? That changes how it feels to work on this.
+
+From our side—especially in mining—we interact with energy utilities. We feel the pressure. You want to be a good citizen—you don't want to create noise. But the code side is grayer. There are active cases against developers. We used to view code as a First Amendment–protected activity. That's not the case anymore. That's terrifying—and it will seep into the core protocol, not just the adjacent stuff.
+
+Going back to a question you asked earlier—something I learned this week that stuck with me: A large part of the chilling effect around this conversation is: whatever soft fork we do, people will oppose it. But then you get the Coinbase Custody guy on stage saying, "Yeah, we'd love more Bitcoin capabilities." Whatever you think of Udi, the smartest thing he's ever said was about BlackRock. He said: "You guys don't understand. The number one thing Larry Fink wants to do is go on CNBC and say, 'Buy more of my iBit shares—Bitcoin's about to have smart contracts.'" He wants a catalyst. That's what we underestimate: the potential support from big players. We shouldn't fear imaginary ghosts of big entities. To Jameson's point—we need confidence and agency to act. We might be surprised by how much support there is—and how little resistance actually pops up. Don't ask, "Who's going to allow me?" Ask, "Who's going to stop me?"
+
+Powerful. Very based.
+
+Are you going to stop me? We've got experienced voters all up in this room. Somebody just look at it! What are you actually afraid of? Earlier, a poll showed 94% in this room would be fine if CTV were activated December 1st. What are we afraid of? It's the bubble talking. Pretty much everyone in this room wants innovation to continue. But the fear is: what will others think? What will they do? Painful splits should be avoided. Now you've got the ordinal people. You said "airdrop" in different words. If you're going to do polls, the real question is: If someone activates CTV on December 1st—are you willing to put your entire life savings behind that opcode? Because if it's not enforced, it's gone. That's real skin in the game—not just saying yes on a poll.
+
+We can do Q&A. I see someone back there—thanks. Funny thing—speaking of echo chambers—I was looking at Charlie's post where he accidentally typed "rock." One thing that stood out: Luke-JR—a very notable person in Bitcoin Core—apparently thinks this conference is run by scammers and attackers hijacking Bitcoin. That's not some random nobody. He's involved in the BIP process. So what's our strategy to reach people outside this bubble we're trying to push changes for?
+
 I don't know. That's my view. But Jameson—you say this is a bubble—so what if someone just does something? What kind of pushback would we see? Actual technical opposition? Just mean tweets for a couple months?
-If you're pushing a soft fork, Jeremy Rubin probably had the worst experience.
-We're championing CTV. It's Jeremy season.
-Worst-case scenario: you spend years championing an idea. Everyone tells you to fuck off. So you do. Then you come back—and you get to open the conference.
-For a great answer to that question, check out Christian Decker's talk from last year at Bitcoin++ in Austin. He shared lessons from trying to push APO. It was really instructive.
-The reality is: most efforts to improve Bitcoin are rejected. Not just protocol-level. Most pull requests to Bitcoin Core get rejected. Most BIPs don't get implemented.
-That's why we need people willing to try—and fail—and try again.
-Otherwise, the dev ecosystem will wither. If developers conclude there's no point in even trying, they'll move on.
-Great question, thanks. On betting and chain splits:
-Obviously no one wants a chain split. But Polymarket just launched a CTV and CAT market a few hours ago. Was it someone here? You don't have to dox, but...
-No clue. But personally, I'm a big fan of both CTV and CAT. I think a lot of us are, but no one wants to push it.
-So I think the Polymarket market is a great thing. I'll be betting.
-It's a non-destructive way of betting on outcomes. What do you all think?
-That's a great question. On the Bcap side, we try to measure consensus. It's really hard.
-Yeah, there's some hate toward BIP9, but it's the best tool we've had.
-Things like Polymarket and yesterday's forked.wtf—these are alternative ways to measure consensus. People putting their money where their mouth is helps.
-Bitcoin has no voting. No polling of every user. It's impossible.
-But having one more measuring stick is helpful. Some people respond to: "People are betting on this." Others respond to: "My favorite dev likes it."
-Right now, you have two paths: everyone working on Bitcoin is betting—their time, their reputation—that their efforts will pay off.
-Also, on the topic of scammers and attackers: Everyone trying to change Bitcoin is accused of attacking it. Everyone trying to stop change is also accused of attacking it.
-Bitcoin is multifaceted. So many perspectives. No global consensus on what Bitcoin is.
-Someone asked last weekend: "What is Bitcoin?"
-I don't know. We're figuring it out. This process of discussion and governance is part of that.
-Is Bitcoin digital gold? Peer-to-peer cash? A distributed JPEG database?
-It's complicated. People use it for different things. Narratives conflict. That's why we argue about how it should—or shouldn't—change.
-But that's part of the fun.
-To the betting market question—that's a big effort in measuring consensus before we actually go and try to activate something.
-Measuring how many people are in support is obviously a really tough thing to do with the global online community. There are a bunch of efforts in terms of making that measurement civil-resistant.
-One thing that Jay and I were talking about, just as a spitball idea yesterday:
-How many of you run a publicly available Lightning node with an alias?
-One thing about publicly available Lightning nodes that we discussed was—you have Bitcoin locked up in those channels. That's provable. You're a holder; you have actual access to Bitcoin.
-So, it would be kind of interesting if, during this cycle, one way of measuring support would just be people with publicly available Lightning nodes adding something to their alias, like:
-"Upgrade CTV and CheckSigFromStack."
-Because that is something we could actually measure. Like a BIP10—well, I don't even know what number it would be, but you get the idea. It's just a spitball idea.
-The hardest question, though, is: how do we know that this mechanism is actually trusted and can't be spoofed by people we don't like?
-At least with this method, we have tens of thousands of provable holders—active Bitcoiners—running public Lightning nodes.
-Proof of node isn't really a thing yet—you can have proxy fake nodes that just query data—but with Lightning, you have provable UTXOs that have been around for a couple years or something.
-Yeah, but I'll push back and say—once again—I think that's the wrong question.
-It shouldn't be, "How many people want it?"
-It should be, "Is this useful functionality that won't harm the people who don't care about it or don't want it?"
-From the protocol-level perspective, the real question is:
-Who cares enough to review the code?
-And what I've been hearing more recently—even long-term—is:
-Who's going to buy in to maintain it at the protocol level?
-That's one of the bigger questions within Bitcoin Core.
-If we're taking on essentially new technical debt that we have to maintain in perpetuity—is this change simple enough for us to be willing to pay that cost?
-Or is it complicated enough that nobody will be willing to raise their hand and commit?
-Speaking of raising hands—I feel like we've talked for almost an hour now.
-And this has been a long-ass conference. We had a very aggressive programming schedule.
-I feel like we can probably drop it here and go drink beer upstairs... and debate what Bitcoin is—with alcohol!
-Yeah, with alcohol. Off camera.
-Because we can only say so much on camera. But after a few drinks, we can give what we really think.
-Anyway, give it up for these guys—the participants—and yourselves!
-Will, I, and Colin (who couldn't be here) have absolutely loved organizing this conference.
-Thank you all for coming.
+
+If you're pushing a soft fork, Jeremy Rubin probably had the worst experience. We're championing CTV. It's Jeremy season. Worst-case scenario: you spend years championing an idea. Everyone tells you to fuck off. So you do. Then you come back—and you get to open the conference.
+
+For a great answer to that question, check out Christian Decker's talk from last year at Bitcoin++ in Austin. He shared lessons from trying to push APO. It was really instructive. The reality is: most efforts to improve Bitcoin are rejected. Not just protocol-level. Most pull requests to Bitcoin Core get rejected. Most BIPs don't get implemented. That's why we need people willing to try—and fail—and try again. Otherwise, the dev ecosystem will wither.
+
+If developers conclude there's no point in even trying, they'll move on.
+
+Great question, thanks.
+
+On betting and chain splits: Obviously no one wants a chain split. But Polymarket just launched a CTV and CAT market a few hours ago. Was it someone here? You don't have to dox, but... No clue. But personally, I'm a big fan of both CTV and CAT. I think a lot of us are, but no one wants to push it. So I think the Polymarket market is a great thing. I'll be betting. It's a non-destructive way of betting on outcomes.
+
+What do you all think?
+
+That's a great question. On the Bcap side, we try to measure consensus. It's really hard. Yeah, there's some hate toward BIP9, but it's the best tool we've had. Things like Polymarket and yesterday's forked.wtf—these are alternative ways to measure consensus. People putting their money where their mouth is helps. Bitcoin has no voting. No polling of every user. It's impossible. But having one more measuring stick is helpful. Some people respond to: "People are betting on this." Others respond to: "My favorite dev likes it." Right now, you have two paths: everyone working on Bitcoin is betting—their time, their reputation—that their efforts will pay off.
+
+Also, on the topic of scammers and attackers: Everyone trying to change Bitcoin is accused of attacking it. Everyone trying to stop change is also accused of attacking it. Bitcoin is multifaceted. So many perspectives. No global consensus on what Bitcoin is. Someone asked last weekend: "What is Bitcoin?" I don't know. We're figuring it out. This process of discussion and governance is part of that. Is Bitcoin digital gold?
+
+Peer-to-peer cash? A distributed JPEG database? It's complicated. People use it for different things. Narratives conflict. That's why we argue about how it should—or shouldn't—change. But that's part of the fun.
+
+To the betting market question—that's a big effort in measuring consensus before we actually go and try to activate something. Measuring how many people are in support is obviously a really tough thing to do with the global online community. There are a bunch of efforts in terms of making that measurement civil-resistant. One thing that Jay and I were talking about, just as a spitball idea yesterday: How many of you run a publicly available Lightning node with an alias? One thing about publicly available Lightning nodes that we discussed was—you have Bitcoin locked up in those channels. That's provable. You're a holder; you have actual access to Bitcoin.
+
+So, it would be kind of interesting if, during this cycle, one way of measuring support would just be people with publicly available Lightning nodes adding something to their alias, like: "Upgrade CTV and CheckSigFromStack." Because that is something we could actually measure. Like a BIP10—well, I don't even know what number it would be, but you get the idea. It's just a spitball idea. The hardest question, though, is: how do we know that this mechanism is actually trusted and can't be spoofed by people we don't like? At least with this method, we have tens of thousands of provable holders—active Bitcoiners—running public Lightning nodes. Proof of node isn't really a thing yet—you can have proxy fake nodes that just query data—but with Lightning, you have provable UTXOs that have been around for a couple years or something.
+
+Yeah, but I'll push back and say—once again—I think that's the wrong question. It shouldn't be, "How many people want it?" It should be, "Is this useful functionality that won't harm the people who don't care about it or don't want it?" From the protocol-level perspective, the real question is: Who cares enough to review the code? And what I've been hearing more recently—even long-term—is: Who's going to buy in to maintain it at the protocol level? That's one of the bigger questions within Bitcoin Core. If we're taking on essentially new technical debt that we have to maintain in perpetuity—is this change simple enough for us to be willing to pay that cost? Or is it complicated enough that nobody will be willing to raise their hand and commit?
+
+Speaking of raising hands—I feel like we've talked for almost an hour now. And this has been a long-ass conference. We had a very aggressive programming schedule. I feel like we can probably drop it here and go drink beer upstairs... and debate what Bitcoin is—with alcohol!
+
+Yeah, with alcohol. Off camera. Because we can only say so much on camera. But after a few drinks, we can give what we really think.
+
+Anyway, give it up for these guys—the participants—and yourselves! Will, I, and Colin (who couldn't be here) have absolutely loved organizing this conference. Thank you all for coming.

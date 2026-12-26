@@ -1,474 +1,167 @@
-Everybody, thanks for joining. I'm Bruce Fenton. We're here with our special guest, Jameson Lopp,
-who is a long time Bitcoiner. I think the best title that I can think of for Jameson is
-cypherpunk. That's one of the most honorable and best terms that I can think of.
-And hey, so welcome everybody. Thanks for joining, Jameson. Well, it's always good to be called
-a cypherpunk rather than a self-proclaimed cypherpunk. So thank you. Well, thanks for
-joining. So we're going to talk a little bit about security, OPSEC, some of the things you're known
-for. Those of you who don't know Jameson, he's been in the space for a long time. When did you
-start, 2011, 12, something like that? Yeah, that was when I got enthusiastic. And then I really
-went full time and started working in the space in 2015. So it's been a good five years of
-full time Bitcoining for me. Nice. And Jameson is joining us from a solar powered train on the
-border of California. Oh, I'm not supposed to say where that is, right? Tell us a little bit about
-OPSEC and what originally interested you in OPSEC and what are your
-thoughts on that topic? Well, like most people, I didn't really care about privacy
-until it became directly impactful to my life. It's actually kind of embarrassing because
-in my pre-Bitcoin days, I was really doing the antithesis of what I profess, which is I was
-working as a large scale data analysis report writer essentially for online marketing companies.
-And I was collating and aggregating and slicing and dicing petabytes of data on a regular basis
-and building tools for automation so that essentially marketers could better target people
-based on any attribute that they wanted. And so perhaps that has really helped me understand
-how much data is out there, how hard it is to control your data and what can happen once it
-gets leaked into any number of databases. And so it wasn't until around 2017 or so, of course,
-when that all came to a head and my poor privacy and poor operational security resulted in an
-unfortunate incident with law enforcement, which thankfully ended fairly about as well as it could
-have. And that kind of sparked my real interest in exploring the cutting edge of what you can do
-with privacy. Are we lagging? Connection is lagging. Sorry about that. No problem. What are
-your thoughts on some of that? You know, the interesting thing about this privacy issue is
-that a lot of people are giving a lot of privacy away now and there's convenience for it. Both you
-and I, you're a huge user of Twitter. And I don't know about you, but I use TikTok, which is one of
-the greatest sins now. I mean, it's blatantly spying on you, but it's also a great tool.
+Everybody, thanks for joining. I'm Bruce Fenton. We're here with our special guest, Jameson Lopp, who is a long time Bitcoiner. I think the best title that I can think of for Jameson is cypherpunk. That's one of the most honorable and best terms that I can think of. And hey, so welcome everybody. Thanks for joining, Jameson.
+
+Well, it's always good to be called a cypherpunk rather than a self-proclaimed cypherpunk. So thank you.
+
+Well, thanks for joining. So we're going to talk a little bit about security, OPSEC, some of the things you're known for. Those of you who don't know Jameson, he's been in the space for a long time. When did you start, 2011, 12, something like that?
+
+Yeah, that was when I got enthusiastic. And then I really went full time and started working in the space in 2015. So it's been a good five years of full time Bitcoining for me.
+
+Nice. And Jameson is joining us from a solar powered train on the border of California.
+
+Oh, I'm not supposed to say where that is, right?
+
+Tell us a little bit about OPSEC and what originally interested you in OPSEC and what are your thoughts on that topic?
+
+Well, like most people, I didn't really care about privacy until it became directly impactful to my life. It's actually kind of embarrassing because in my pre-Bitcoin days, I was really doing the antithesis of what I profess, which is I was working as a large scale data analysis report writer essentially for online marketing companies. And I was collating and aggregating and slicing and dicing petabytes of data on a regular basis and building tools for automation so that essentially marketers could better target people based on any attribute that they wanted. And so perhaps that has really helped me understand how much data is out there, how hard it is to control your data and what can happen once it gets leaked into any number of databases.
+
+And so it wasn't until around 2017 or so, of course, when that all came to a head and my poor privacy and poor operational security resulted in an unfortunate incident with law enforcement, which thankfully ended fairly about as well as it could have. And that kind of sparked my real interest in exploring the cutting edge of what you can do with privacy.
+
+Are we lagging? Connection is lagging. Sorry about that.
+
+No problem.
+
+What are your thoughts on some of that?
+
+You know, the interesting thing about this privacy issue is that a lot of people are giving a lot of privacy away now and there's convenience for it. Both you and I, you're a huge user of Twitter. And I don't know about you, but I use TikTok, which is one of the greatest sins now. I mean, it's blatantly spying on you, but it's also a great tool.
+
 What's your thought on that trade-off for so many people now?
-Yeah, it's tricky for me because I still want to maintain a public presence. And this is actually
-upset, I think, a lot of people, especially the super hardcore privacy folks who in many cases
-will say, oh, you know, this guy's not legit. Look how public he's being about what he's doing. You
-know, true operational security means not telling anybody what you're doing. And there is definitely
-some validity to that. But I believe that that mindset kind of contributes to the problem in the
-sense that when I wanted to improve my privacy, it was really hard. I had to do a lot of research.
-There was not a lot of great materials out there that made straightforward guides of how do you
-do this. And that I think is at least partly because the people who did it didn't talk about it.
-So from a security perspective, when we talk about building secure systems, especially in
-like the cryptographic space, then there's a mindset that you should be able to fully describe
-the system that you have set up. And people should be able to attack it freely. Like you should not
-rely upon security through obscurity. Therefore, I felt like if I can't tell everyone, at least
-generally, what I'm doing for my own privacy and security, then I'm relying upon security through
-obscurity. And that's more of a feel-good thing, because that means if somebody actually finds out
-what I'm doing, they're going to be able to find weaknesses and poke holes in it, and I'm not
-actually secure. So that's why I've tried to outline a lot of the steps that I've done. And
-really, in the couple of years since I started doing this, there have been better guides coming
-out. I usually point people to Michael Bazzell and his ultimate privacy guide that actually volume
-two just came out on that. And it's a real page-turner. It's like 550 pages now. It's about twice
-the size of volume one. So it's good that there are people who are being more open about privacy.
-It helps us share knowledge and helps everyone who cares to improve their own stature. But like you
-said, it's a lot of trade-offs. It's not easy. It's not fun. We're creating barriers, obviously,
-for other people to figure out what we're doing. But in order to do that, you have to set up all
-kinds of proxies, whether it's network proxies or legal proxies or financial proxies. These things
-all, I think of it as creating firewalls of a sort, but you're complicating your life. You are
-adding more moving pieces to your life that you have to manage. And that is the unfortunate
-trade-off is additional mental overhead of keeping track of these additional things.
-Right, for sure. And your tools that you've been kind enough to share, that's a great point. A lot
-of people don't share these things, but your tools are great. And those people who haven't seen your
-website, I think it's almost always listed. I see it as rightfully one of the top, more on the Bitcoin,
-especially the Bitcoin resources. But you've got a really great site that you've obviously put a lot
-of thought and work into over many, many years. It's not the kind of site you just throw together.
-And there's many copycats, but yours is the source that I think a lot of others use for their
-source. So that's great. That's an interesting point about the obscurity, because I think there's
-a lot of people who kind of have their coins sort of safe, but there's another problem with the
-obscurity is that if they die, they probably don't even have an instruction list for their
-heirs. And if they do, I mean, The Da Vinci Code is a great movie, but these things where people
-are like, oh, I have three words written here and another one carved on my childhood sculpture.
-Those things are a problem. What are your thoughts on things like estate planning?
-And another related question to that is, what about cases where you have to trust somebody,
-like a trust or law firms or investment advisors or something like that, where you sort of have
-to trust somebody. Do you envision those people ending up running the keys or do you think there
-will be a place for third parties? Yeah, this is tough too, because there are several
-people and entities that I've had to trust with sensitive information. I have accountants and
-attorneys who essentially they know everything about me and they could be a single point of
-failure with regard to my privacy. And so I do have to trust them with various things, though,
-of course, I'm not just handing my private keys over to them. That is thankfully a matter in which
-we have a bit more flexibility. So one of the things that we run into a lot, especially
-at Casa, the service that we're building, there is a trade-off between privacy and the ability
-to have people help you. So there are rightful arguments where with what we're doing
-at Casa, we try to make it as private as possible in the sense that we don't do AML/KYC. We have ways
-for clients to come to us anonymously, and we have various anonymous authentication protocols
-that they can opt for. But at the end of the day, if they want to go to the level of having
-an estate plan that works within the legal system, their name is going to have to be somewhere on
-some document and some estate attorney is going to need to know how to execute the last
-will and testament. And so the ability for you to be secure and private in your holdings and your
-private keys is one mindset and set of issues that you have to worry about. But the other perspective
-that I think the majority of Bitcoiners have not taken is, okay, I don't want the wrong people to
-be able to access my keys while I'm alive. The second half of that is, how do I make it so that
-the right people and not the wrong people can access my keys if I get hit by a truck, if something
-happens to me suddenly and I'm not able to transfer them to my heirs and beneficiaries.
-And this creates, of course, a much more complex security model that you have to think through of
-just protecting your keys against everyone but yourself is a straightforward thing. But when
-you get into estate planning, it can get really nasty if you get into a situation where
-the beneficiaries are key holders and they become adversarial, etc., etc. So basically, we built a
-whole protocol at Casa around this, where you put your keys into a three-of-six setup where normal
-day-to-day operations, you have access to four of those different keys. And however, three of the
-keys are always kept in different situations where they can be accessed legally through the estate
-process with proof of death. So that could be a safety deposit box with the beneficiaries at either
-a bank or another private institution, one key, of course, with Casa and then a sixth key with your
-estate attorney who will be conducting that entire process. And this type of setup, I
-think not many people have really thought through. The people who have come to us and talked
-to us about their setups have done basically what you described and what we describe as the treasure
-hunt. And this is the same setup that I had for myself. And I set up a last will and testament a
-number of years ago, not because I had errors that I was specifically worried about, but rather
-because I wanted to have something written down officially and legally of like, these are the
-crypto assets and this is how you execute them. And of course, the process that I came up with years
-ago is convoluted and never really got fully vetted. I was never 100% confident that
-my executors would actually be able to pull it off and find all the pieces of the keys and
-reconstitute them, et cetera. So it's, I think a lot of it has to do just with putting in enough
-time and effort to create a robust model that can be reliably executed. And that
-the people who are supposed to be part of that process understand the instructions and
-we need to make these things as easy as possible because we cannot assume that your heirs or your
-executors are crypto nerds and they know how all these different technologies work.
-Exactly. Yeah. Unfortunately, there's probably a lot of people that have lost a lot of money.
-I'm sure you've heard stories of a lot of people that, and it is scary
-because it is such weird and complex stuff and it's always changing too. Something that
-might have been state of the art. I remember when paper wallets was the most state of the art,
-at least it was the most state of the art thing I knew of. And then what was the Glacier Protocol
-or something else? And then the other thing that I remember is that I was in the
-and then I suppose the people before paper wallets, they didn't even have that option. So
-Glacier Protocol was the real gold standard. And in fact, the primary Casa employee
-that we had working on both our regular wealth security protocol and then our inheritance
-protocol, he was one of the co-authors of the Glacier Protocol. So, very adversely
-minded. But instead of us telling him, "Oh, create the ultimate security setup," we said,
-"Create the best security setup you can that is still executable by normal humans."
-Right. Yeah, that's important. The usability, because I think if it gets too hard,
-and I think we've all run into this, if things get too hard, you end up cheating. I mean,
-I had a Purism laptop and it was all complex and I made a password that was like this.
-Guess what I did? I ended up writing it down. It was so complex. And I'm like, "Well, wait a minute,
-that's bad." We've got a million questions here. So let's see what we can ask.
-Hartej asks, I guess, what your thoughts are on DeFi, WBTC, Bitcoin and security.
-Oh, boy. Well, that's a whole big conversation unto itself. Right. I'm
-watching DeFi from a bemused, far away perspective of I just see
-complexity. And whenever I see complexity, I see potential points of failure. I think it's
-fascinating because it's finance that can be innovated at a pace that is insanely fast compared
-to traditional highly regulated environments. And so that's why it's going to be really fun to watch.
-We're going to continue to see very interesting new devices, services, products,
-whatever, at least for the foreseeable future. I think a lot of these are going to be like highly
-speculative gambling type stuff that is going to blow up from time to time. People are going to get
-hurt. We're going to learn lessons. We're going to move forward. Hopefully, eventually that results
-in some more stable products that are coming out of all of this. The wrapped Bitcoin stuff or
-Bitcoin on Ethereum, Bitcoin on side chains, et cetera. That becomes interesting from the
-standpoint of, well, what is happening to the actual underlying Bitcoin? And my understanding
-with wrapped Bitcoin is that it's basically in BitGo custody. I don't think that it's a federation.
-I think it's just BitGo custody and that they then mint the wrapped Bitcoin on Ethereum
-and people can play around with that. And so you run into some interesting scenarios, for example,
-kind of related to what happened with USDC this week where they basically blacklisted
-like $100,000. What happens when some of that underlying money, what if that underlying Bitcoin
-gets taken because the regulated custodian has some law enforcement action against them?
-What happens to the rest of the wrapped Bitcoin from a fungibility standpoint? Does it all
-become worth less because now it's 90% backed? Can you enter into
-essentially a fractional reserve system because of some failure with the custodian?
-So with Liquid, for example, that's a federation. I think a few weeks ago,
-there was some hubbub around potential security issues with how the federation was working and
-keeping all their stuff up to date. So it's complexity, right? There's more moving pieces.
-There's more things that can go wrong. But it's also enabling more innovation where people
-can go off on their own networks and do crazier things and experiment. So I'm continuing
-to watch it. But I gave a talk over a year ago where I basically, the title of the talk was
-"DeFi for Defiance." And my main point was, if whatever you're building isn't really censorship
-resistant, if it has points of failure or pressure points where law enforcement or other authorities
-can come in and essentially say no, then I'm not really sure that that is sufficiently
-decentralized to be decentralized finance. Right, decentralized finance without the D
-a lot of times. Zim Valencourt asks about OPSEC and everyday life. He's specifically wondering
-about AI and facial recognition, metadata. And I think, in my own words,
-a question related to what he's asking is, can Americans, what do you think about Americans
-combating actions like what you're seeing in communist China with social scoring? And
-I'm sure you've seen these video cameras, and they can identify you by your gait,
-or by just how you're walking down the street. And then they know, okay, that's you, they have
-your credit report. And all of this kind of stuff. What are your thoughts on that?
-That is a really hard one. And of course, it comes down to where you are physically and
-what your local government has instituted. On the bright side now,
-you can walk around with a hat and glasses and a mask covering your face, and you generally won't
-get any weird looks. We don't know how long, of course, that is going to continue,
-maybe that becomes a new normal. And people can rely on that. From really all the technology
-solutions I looked at of trying to defeat facial recognition are just, they potentially work at
-night, but not during the day. I'm not aware of anything that would really work against
-gait recognition unless you put an insert in one of your shoes that made you hobble or
-something. But even then, I suspect there's probably ways for their algorithms to detect
-that type of thing. It's not an optimal solution. But really, the
-way that I look at it is most of the time when you're walking around and there's surveillance
-cameras, it's either because you're in an urban environment where that local jurisdiction
-has set up a bunch of surveillance cameras, or because there's larger corporations.
-For example, I think it came out recently that it was like Lowe's or Home Depot, or maybe both of
-them basically had cameras in all of their stores, and they were all networked, and they were all
-getting fed into facial recognition software. And so, whenever possible, and this actually works
-well for pandemic status as well, but whenever possible, I just order things online,
-because it means I don't have to physically go out and potentially have various
-surveillance cameras pick me up. But of course, unless you're going to be a hermit and never leave
-your house again, that's not going to work for everything. I suppose you can set
-up, or optimally, I would love to just be out in the middle of nowhere. But I think even
-that is only a temporary escape. We already have surveillance drones
-that got used during protests recently, we have satellite coverage of basically every
-square meter of the earth. There's, I think, no perfect solution to hiding without essentially
-going underground into a bunker. So you have to figure out what are the trade-offs you're
-really willing to make? What are you trying to protect yourself against? And I don't
-think that protecting yourself against nation-state level surveillance is really
-feasible.
-Yeah, exactly. We have an address that we stay at, and I try to keep our names off of that
-address. There's not really a need for it. And as simple as that is, it's very, very hard. There's
-always something where they need your real name, they want to know where
-you are, there's legal documents, you may have a lease if it's a physical place. And then even if
-you, with where we usually stay, we have things sent, we don't even
-have them sent in our name. But all that does is obscure the most obvious
-things. Even Amazon can figure it out. They're not stupid. They're like, oh, okay, you
-know, this person ordering a bunch of comic books and Andreas's book and everything, you
-were at one address and now you're at another address. They know it's us. They know the credit
-cards. And that's a pretty low level. Forget about governments or something.
-Pretty much with just a little bit of effort, I'm sure that a good private investigator could
-find almost anybody's physical location. And when you get into governments, people were
-wondering how the FBI caught Epstein's associates. I say, how could they not?
-With the way that phones are and everything now, you'd have to make an extraordinary
-effort to avoid even a private investigator or Amazon, let alone a nation state. Well,
-it's all about resources, right? You have to decide what is the level of resources that an
-attacker is willing to expend to find you. And the more you spend, the higher you can make
-that requirement. If I recall correctly, I think the FBI said that they spent $5 million tracking
-down Jelaine, which is a lot, but for a nation state, it's not. If someone spent
-$5 million, I'm sure they could find me. But if they spent five, 10, 20,000, they probably would
-not be able to find me. So I think I have a reasonable idea of what would be required
-to find me. I pay private investigators to try to find me, but I don't pay them a hundred
-thousand dollars. So I'm not sure what level that would result in. Yeah, that's interesting.
-Yeah. And it depends on your threat level, the threat model too.
-There's different, everybody has their own thing that they're worried about, whether it's
-what your physical threats are or whether it's a mugger or
-whether it's a mafia member trying to hack your coins, there's different
-threat levels and different things that you have to protect against. So that's worth
-taking into account as well. Let's see. Oh, here's a simple one, maybe. How about
-how do you configure your home router? Any tips on that from Nathan Hawk?
-Yeah. I have actually, I recently wrote an article about configuring DDWRT and a VPN on that
-on a Linksys router. I actually prefer historically the high level ASUS routers with
-the Merlin firmware. But the main point being that I think the lowest hanging fruit that a
-semi-technical person can do is to set up a VPN at the router level so that you're not having to
-configure every possible device on your network and having to make sure that they're all staying
-on the VPN. You just set it up one time on your router and then have a
-kill switch so that it kills your entire internet connection if the VPN goes down
-so that something is wrong. Other than that, you can get a little more
-complicated and set up things like a Pi-hole to intercept as many DNS requests
-as possible so that they're not going out to all these different advertising agencies
-that are then trying to correlate your activity across different sites.
-Other than that, there's not a whole lot that I do other than maybe some quality
-of service configuration. But I think the biggest problem that I've had with
-trying to go full VPN all the time is that there is overhead for that. There's
-processing overhead. So even if I'm on a gigabit connection, I'm not going to get gigabit speeds
-anymore because it has to encrypt and decrypt all that traffic. And most routers are not
-particularly powerful. So if you really care about that, then you actually need to essentially have
-a full desktop computer that you run your router software on so that it can do all the VPN
-encryption decryption. The one thing that I have not really gotten to play around with yet is
-WireGuard. Supposedly this is a newer VPN protocol that's supposed to be
-more efficient. That is on my to-do list. So hopefully I can set that up on my routers
-instead and get some better bandwidth. Cool. Here's a good one. If the U.S.,
-I'm going to vary the words a little bit. It says, when the U.S. bans Bitcoin ownership
-and prosecutes devs, what would you do? I don't think you can prosecute devs, but
-they could ban ownership. What would you do?
-Well, I think the most likely scenario I would hope if that were to happen, would be a
-similar to gold repatriation type of act, but rather Bitcoin repatriation,
-where the government wants to take ownership of all the Bitcoin and use it as like a new reserve
-to back their worthless fiat. But one way or another, I think the question would be
-whether or not I would be able to escape to a Citadel somewhere. There's no
-timeframe on this question. So if it was far enough in the future, hopefully we'll
-have some like sea steads or other Citadel fortresses that are in international waters or
-perhaps even newly formed micro states, so that we have a safe
-haven to flee to. But of course, I'm not going to be able to hide from a nation state for
-very long. So it would have to be a fast decision. Yeah, that would be a tough one. I think
-it's, although Carol Van Cleef was a leading attorney, she said devs more likely to be
-prosecuted than Bitcoin ban. I'm hoping the thing because it's open source, at least with Bitcoin
-devs, I would go to bat to fight that because I feel like all you're doing is
-giving software away. Other projects could be a different story, especially
-if it's a securities offering or something like that. But with Bitcoin, man, if that was the
-thing that would say, there's not a lot of things I'd want to go to court and fight the government
-for, but if that was one of them, I have no commits though. I've been looking for a spelling
-error on there so that I can get one, but I'm not a developer. I certainly can't code. So
-somebody always catches the spelling error. So maybe they let me in so I could
-fight that in court, or better yet, let somebody else fight it. But hopefully the free
-speech issue, you have the right to write down code and release it. But it's interesting.
-So the next question was what you just referenced. What about Bitcoin Citadel? Should
-we start them? When can I join yours? That's from Kate Higgins. Yeah. I mean, we need to get
-started on this as soon as possible. Now, unfortunately, one of our
-client services guys actually at Casa is a former Navy. And I've had some lengthy discussions with
-him about sea-steading and feasibility of having fortresses in international
-waters. And we're going to need much better defensive technology, essentially. So
-anything that's sitting out on the water in the middle of nowhere is a huge target.
-And when you're faced off against a nation state that has the ability to rain down hellfire
-from beyond the horizon, you can't even see them. Then that's when you really need
-to have some crazy anti-missile technology. My only hope for how we might be able to
-combat that type of stuff in an actual feasible and, I guess, way that doesn't cost
-billions of dollars is perhaps through drone technology or trying to think through
-how do we use the aspect of cheap decentralized defense rather than extremely
-expensive centralized offense. So I am interested in drone technology from the sense of
-mesh network style, AI powered drone swarms. And what are the results
-of that? How does that change the dynamics of war when you can have tiny, tiny little
-autonomous units that only cost a few dollars? And so it's possible, it's feasible for an individual
-or a small group to essentially create this new sort of collectivized defensive mesh net.
-But this is getting kind of far out there, but we've already seen proofs of
-concept of drone swarm technology. And of course, as all technology does, it's only
-going to become cheaper and more efficient and easier for people to play around with.
-Whoops, I was muted. Somebody asked about Hive, Nathan Mars. I don't know if you know
-about Hive, but somebody, I guess it had a, I don't know much about it. I guess it had a
-hostile takeover by Steam. Do you have any suggestions about, do you know anything about
-this? Do you know anything about Hive or its governance or anything like that?
-Only slightly in passing. It was kind of fascinating to see like a power play
-against a decentralized network. I think the essentially it was a power play against
-Steam to take over various, I forget it was like minor hash powers or witness hash power or
-something. You know, these, I think the witnesses were essentially staking on Steam, but
-I think the end result was they, the community just forked off, right? And so that is
-the great thing about open networks is that even if there is
-a power play against one piece of the power structure, if the network as a general whole,
-the community at large disagrees with a particular change, then all they have to
-do is find meatspace consensus on what they actually want, turn that into code and then
-deploy the code. And there you go. No one can stop that. Yeah. It's fascinating. There's been
-a lot of, you referenced it in a tweet a while ago. I know you mentioned like five
-different projects that have had security weaknesses. I think you said, even though it's
-open source doesn't mean it's secure. And that's a great point. The one I was
-most familiar with was Ravencoin and that was always known. I mean, Fluffy and others
-warned about exactly that kind of risk where being open source actually is a risk
-and nobody has as many developers as Bitcoin. Bitcoin is pretty secure because it has, I think
-750 people or something that have contributed. And there's hundreds and hundreds more, you have
-really high-end engineering capability at companies like Bitfury, even though
-they're not developers, they sure as heck know what they're doing. And they're looking
-at the code and nobody else has anything close to that, but even Bitcoin had a couple of close
-calls over time. So I think a lot of people don't realize how complex it is. And I think
-you've talked a lot about it. A lot of folks like Adam Back and others have just continually drilled
-home this security point that I think a lot of people don't get because it is so different than
-the rest of the world. It's very hard to quantify too. I think there's a general
-consensus that Bitcoin has the most eyes on it and therefore it's probably the most
-difficult to get malicious changes or even accidental bad code into the code base. But
-it's still possible and there is no foolproof guaranteed way to prevent
-that. It's at least partially, it's just history — the longer we can go
-without any issues, the more confident people will feel about it, but we should never be
-overconfident. We want to have as many people, as many different diverse
-views, perspectives, occupations of interested parties in the network, because
-the more angles of attack that people take on the network, the more robust it will be.
-One person might look at the code or might look at one aspect of the
-network and see one thing and someone else might look at it differently and find a
-weakness that could be exploited. Right, for sure. By the way, if I pause my video while you're
-talking, I'm still here. I'm just doing that for bandwidth. The last coin standing asks about
-progress on Lightning Network gaps in where it is and where it needs to be. What are your
-thoughts on when we can get there and do you have any concerns about risks or impediments to
-Lightning realizing its vision? There has been a lot learned about Lightning Network
-over the past couple of years. We've seen even just over the past month or two,
-new research reports coming out showing various weaknesses that developers need to think more
-carefully about when they're trying to figure out how to move forward with designing the network.
-My own personal experience has led me to find a number of different edge cases.
-There are a lot of things that can go wrong because once again, this is extremely
-complex, where we take the base Bitcoin protocol and then we build a whole other protocol
-on top of it that is also based upon a lot of game theory. And so what happens is we've created
-a whole new game and now we have to go through a fairly long process of various people playing
-that game and figuring out what are the actual rules to the game, because we don't necessarily
-know them. We know what we think they are, but there's always unwritten rules. You have to keep
-fleshing those out until we have a network where the rules that we think are in place are the actual
-rules that are in place. So it has been, I think, slower going than a lot of people hoped for, but
-it is also gone, I think better than expected in some sense in that I've fully expected that by now
-we would have seen some catastrophic collapses of the network because of one edge case
-or another. And while there have been a few issues where we needed
-to do some emergency updates because there were potentially catastrophic problems with
-channels, for example, and the values that people thought were on them, this
-has not actually led to massive adversarial loss of funds or massive
-sweeping channel closures, collapse of the actual network graph. So I think that the developers
-have done a pretty good job of staying conservative in their changes, and we're making
-incremental progress. And while that may seem like it's going slowly, eventually
-years from now we'll look back and say, "Oh, look at all the progress that we've
-made," but there's definitely still, from my perspective, mostly robustness issues at
-the individual level that need to keep being improved, because there's still plenty of ways
-you can lose money on Lightning. And I've spent a decent amount of time helping people
-recover money from those that have crashed or had other issues. And it is still
-a fairly complex technical thing to get in under the hood there. So I think for us to get to the
-point where it really is just a mainstream push-button self-custody type of
-Lightning setup is going to require some more robustness, especially around like light
-watchtowers. For example, it's the inane issues of like data management and
-keeping backups of data, which becomes, I think, one of the challenges that we have
-to deal with whenever we're talking about private key management is that everybody likes to talk
-about adversaries that are trying to hack you and take your money. And that's an obvious thing to
-talk about. The less sexy aspect of all of this, which I ended up spending probably more of my time
-dealing with and thinking through is the user, how can the user screw up or
-suffer from some random catastrophe that just causes them to lose money. It's not that
-someone stole it. It's just that we had a hard drive die and now your data is gone and you
-didn't have backups. It's more boring stuff like that that we need to figure out how
-to make that bulletproof before I think we're really going to see a mainstream adoption of this.
-Yeah, I agree. And it's always those last mile little things that end up wrecking people,
-not always, but a lot of times. I know in the stunt business,
-they say that the most dangerous thing is usually the more simple stunts.
-When you have something really complex, when Vin Diesel's doing a
-skydive off a building, they put a lot of safety into that. There's this footage going around of
-Tom Cruise. He's hanging out. He actually hung outside of a plane for a shot, but those
-aren't typically when the people die. It's when they're doing something they've
-done a hundred times. Speaking of complexity on top of the Bitcoin layer, Bitcoin
-and second layer stuff, do you follow some of the projects that either do side
-chains or other things looking at tokens on top of Bitcoin? So you've got RSK,
-RGB, Liquid. Do you have a favorite? Is that a space that interests you?
-I'm also watching from afar. I have not directly actually used
-any of those technologies. So I don't have an opinion or comment directly on
-one of them being better than the other. They're each taking their own approach,
-and I actually think that's better to have that diversity
-of different approaches to things. It seems like Liquid gets the most press and most folks
-talking about it. But this could just be due to my own bias of who I'm listening to.
-RSK is definitely interesting because they're merging Bitcoin with Ethereum's virtual
-machine, though I can't think of any projects off the top of my head that are well known that
-are using it, but that could also just be my own ignorance. And RGB, I think is probably the
-newest and least mature of all of those. So definitely still waiting to see some folks
-building stuff that I can play with on top of it.
-Yeah, I think it's exciting. And I'm psyched that I like them all.
-I just want to see everybody doing all, and I'm hoping that there's enough of them that
-they're slightly different. Some of them are a little bit more of a cypherpunk
-versus centralization trade-off. I hope there's going to be uses for all of these.
-You may have an activist group has a need for some sort of token that allows them to communicate.
-And meanwhile, a regulated security in the United States has a token that they've got to
-comply with AML rules, totally different use cases and hopefully different
-side chains or entirely other chains. So that comes up on it. Well,
-let's do one more question on our 45 minutes here. And thanks. Thank you again.
-And can this is a good one to close on. Michael Gerton asked,
-can you give an example about the most recent time you changed your
-mind about something significant related to Bitcoin and what made you contribute
-to that change in thought? Oh, most recent change.
-I've had a number of different changes in opinion. My largest
-change in opinion throughout my entire time in Bitcoin was definitely around the block size
-stuff that has been several years now. Essentially before I went full time
-in Bitcoin, I was like, oh yeah, you just make the blocks bigger. It's obvious,
-but it wasn't until after I was running a bunch of Bitcoin infrastructure and seeing what the
-effects of that would be and how difficult it already was to build like indexing
-services, for example, that grabbed all the data and sliced and diced them, and how
-those were steadily taking more and more resources that I changed my mind on all of that.
-I've slightly changed perspective over the past year, as
-Casa, we started off with our multisig self-custody product, and then we came out with the
-Bitcoin and Lightning node product as well. And we were hoping to build,
-start building out a comprehensive suite of be your own bank type
-of products, essentially. And one of the things that we realized after we saw the
-success of the node, it actually arguably gave us more press with the node product
-than with the self-custody product. But we actually determined that there was very little
-overlap between those two things. Like we essentially ended up with two different
-market segments of customers where the people who were interested in the node, and this of course
-is making blanket generic statements. So there's plenty of people that don't fall into this,
-but in general, the people who were interested in the node were sufficiently technically
-sophisticated that they had the ability and the desire to also do their own key management
-and not have a really user-friendly guided experience. Whereas the folks who
-either didn't have the time or didn't have the technical sophistication to set up their own
-self-custody were not at all interested in the node, despite the
-ideological aspects of running a node. And so that was one of the
-reasons we ended up cutting the node product line for the foreseeable future. We can always
-bring it back, but it's going to be, I think, a challenge. And the main reason
-for that actually comes back to what I was talking about before of the boring IT data
-management stuff. And we knew that shipping a node in a box product would present
-additional challenges because you're essentially putting hardware out into unknown environments
-that are going to have all kinds of crazy variables. And we saw a lot of unexpected things.
-But when you're asking someone to essentially start managing their own server, even
-if you're building as much automation and recovery logic into that hardware as possible,
-then you're still going to have to deal with electricity outage, issues with networking
-issues. And these are the type of things that I'm not sure that we're going to see a simple
-solution to until other aspects of just the internet and networking in general get improved
-upon. And I definitely want us to get there eventually, but I think that we know it's more
-important for people to have their own keys than it is for them to necessarily be able to
-validate everything that's happening on the blockchain. I
-think Trace Mayer used the first-class, second-class, third-class citizen type of thing.
-I kind of see it as different tiers of being a self-sovereign Bitcoiner and
-managing your own keys and validating all the transactions and doing it all in a
-sovereign way where you're not relying upon any third parties that are single points of failure.
-This is the ultimate dream of Bitcoin and it has always been achievable.
-The promise of being your own self-sovereign bank has always been there. The question is
-what can we build that lowers the bar for people to achieve that? And so at the moment,
-at Casa, we are focused on getting people to the private key management level of
-being able to have a robust setup that they don't have to spend a lot of time worrying
-about. And hopefully once we get enough people into that level, we'll be in a position
-where we can start to think more about that final level. How do we have a fully packaged,
-all in one solution that is point that people can be their own
-fully encapsulated system, their own bank setup without having
-to deal with all of the boring ins and outs of private key management and server management and
-data backups and redundancy and all these other little things. So I see the light at the
-end of the tunnel, but unfortunately I think it's further away than I hoped or I would have said
-a couple of years ago. Yeah. What's the old saying? We underestimate what we can do in 10
-years and overestimate what we can do in one year. So that's Bitcoin for you, right?
-Well, thank you again. We really appreciate it. It's wonderful to have you join us. This
-will be rebroadcast, we'll be able to rebroadcast on YouTube and we really
-appreciate you joining us and hope to see you in person again. And I hope you're
-safe at your tent in Guatemala. Oh, sorry again. Sorry. Thank you again, Jameson.
-You have a great time. I hope you're safe and we really appreciate it. Thanks.
-See you. All right. Have a good one.
+
+Yeah, it's tricky for me because I still want to maintain a public presence. And this is actually upset, I think, a lot of people, especially the super hardcore privacy folks who in many cases will say, oh, you know, this guy's not legit. Look how public he's being about what he's doing. You know, true operational security means not telling anybody what you're doing. And there is definitely some validity to that.
+
+But I believe that that mindset kind of contributes to the problem in the sense that when I wanted to improve my privacy, it was really hard. I had to do a lot of research. There was not a lot of great materials out there that made straightforward guides of how do you do this. And that I think is at least partly because the people who did it didn't talk about it. So from a security perspective, when we talk about building secure systems, especially in like the cryptographic space, then there's a mindset that you should be able to fully describe the system that you have set up. And people should be able to attack it freely. Like you should not rely upon security through obscurity. Therefore, I felt like if I can't tell everyone, at least generally, what I'm doing for my own privacy and security, then I'm relying upon security through obscurity. And that's more of a feel-good thing, because that means if somebody actually finds out what I'm doing, they're going to be able to find weaknesses and poke holes in it, and I'm not actually secure.
+
+So that's why I've tried to outline a lot of the steps that I've done. And really, in the couple of years since I started doing this, there have been better guides coming out. I usually point people to Michael Bazzell and his ultimate privacy guide that actually volume two just came out on that. And it's a real page-turner. It's like 550 pages now. It's about twice the size of volume one. So it's good that there are people who are being more open about privacy. It helps us share knowledge and helps everyone who cares to improve their own stature.
+
+But like you said, it's a lot of trade-offs. It's not easy. It's not fun. We're creating barriers, obviously, for other people to figure out what we're doing. But in order to do that, you have to set up all kinds of proxies, whether it's network proxies or legal proxies or financial proxies. These things all, I think of it as creating firewalls of a sort, but you're complicating your life. You are adding more moving pieces to your life that you have to manage. And that is the unfortunate trade-off is additional mental overhead of keeping track of these additional things.
+
+Right, for sure. And your tools that you've been kind enough to share, that's a great point. A lot of people don't share these things, but your tools are great. And those people who haven't seen your website, I think it's almost always listed. I see it as rightfully one of the top, more on the Bitcoin, especially the Bitcoin resources. But you've got a really great site that you've obviously put a lot of thought and work into over many, many years. It's not the kind of site you just throw together. And there's many copycats, but yours is the source that I think a lot of others use for their source. So that's great.
+
+That's an interesting point about the obscurity, because I think there's a lot of people who kind of have their coins sort of safe, but there's another problem with the obscurity is that if they die, they probably don't even have an instruction list for their heirs. And if they do, I mean, The Da Vinci Code is a great movie, but these things where people are like, oh, I have three words written here and another one carved on my childhood sculpture. Those things are a problem.
+
+What are your thoughts on things like estate planning? And another related question to that is, what about cases where you have to trust somebody, like a trust or law firms or investment advisors or something like that, where you sort of have to trust somebody. Do you envision those people ending up running the keys or do you think there will be a place for third parties?
+
+Yeah, this is tough too, because there are several people and entities that I've had to trust with sensitive information. I have accountants and attorneys who essentially they know everything about me and they could be a single point of failure with regard to my privacy. And so I do have to trust them with various things, though, of course, I'm not just handing my private keys over to them. That is thankfully a matter in which we have a bit more flexibility.
+
+So one of the things that we run into a lot, especially at Casa, the service that we're building, there is a trade-off between privacy and the ability to have people help you. So there are rightful arguments where with what we're doing at Casa, we try to make it as private as possible in the sense that we don't do AML/KYC. We have ways for clients to come to us anonymously, and we have various anonymous authentication protocols that they can opt for. But at the end of the day, if they want to go to the level of having an estate plan that works within the legal system, their name is going to have to be somewhere on some document and some estate attorney is going to need to know how to execute the last will and testament.
+
+And so the ability for you to be secure and private in your holdings and your private keys is one mindset and set of issues that you have to worry about. But the other perspective that I think the majority of Bitcoiners have not taken is, okay, I don't want the wrong people to be able to access my keys while I'm alive. The second half of that is, how do I make it so that the right people and not the wrong people can access my keys if I get hit by a truck, if something happens to me suddenly and I'm not able to transfer them to my heirs and beneficiaries. And this creates, of course, a much more complex security model that you have to think through of just protecting your keys against everyone but yourself is a straightforward thing.
+
+But when you get into estate planning, it can get really nasty if you get into a situation where the beneficiaries are key holders and they become adversarial, etc., etc. So basically, we built a whole protocol at Casa around this, where you put your keys into a three-of-six setup where normal day-to-day operations, you have access to four of those different keys. And however, three of the keys are always kept in different situations where they can be accessed legally through the estate process with proof of death. So that could be a safety deposit box with the beneficiaries at either a bank or another private institution, one key, of course, with Casa and then a sixth key with your estate attorney who will be conducting that entire process.
+
+And this type of setup, I think not many people have really thought through. The people who have come to us and talked to us about their setups have done basically what you described and what we describe as the treasure hunt. And this is the same setup that I had for myself. And I set up a last will and testament a number of years ago, not because I had errors that I was specifically worried about, but rather because I wanted to have something written down officially and legally of like, these are the crypto assets and this is how you execute them.
+
+And of course, the process that I came up with years ago is convoluted and never really got fully vetted. I was never 100% confident that my executors would actually be able to pull it off and find all the pieces of the keys and reconstitute them, et cetera. So it's, I think a lot of it has to do just with putting in enough time and effort to create a robust model that can be reliably executed. And that the people who are supposed to be part of that process understand the instructions and we need to make these things as easy as possible because we cannot assume that your heirs or your executors are crypto nerds and they know how all these different technologies work.
+
+Exactly. Yeah. Unfortunately, there's probably a lot of people that have lost a lot of money. I'm sure you've heard stories of a lot of people that, and it is scary because it is such weird and complex stuff and it's always changing too. Something that might have been state of the art. I remember when paper wallets was the most state of the art, at least it was the most state of the art thing I knew of. And then what was the Glacier Protocol or something else? And then the other thing that I remember is that I was in the and then I suppose the people before paper wallets, they didn't even have that option.
+
+So Glacier Protocol was the real gold standard. And in fact, the primary Casa employee that we had working on both our regular wealth security protocol and then our inheritance protocol, he was one of the co-authors of the Glacier Protocol. So, very adversely minded. But instead of us telling him, "Oh, create the ultimate security setup," we said, "Create the best security setup you can that is still executable by normal humans."
+
+Right. Yeah, that's important. The usability, because I think if it gets too hard, and I think we've all run into this, if things get too hard, you end up cheating. I mean, I had a Purism laptop and it was all complex and I made a password that was like this. Guess what I did? I ended up writing it down. It was so complex. And I'm like, "Well, wait a minute, that's bad." We've got a million questions here. So let's see what we can ask. Hartej asks, I guess, what your thoughts are on DeFi, WBTC, Bitcoin and security.
+
+Oh, boy. Well, that's a whole big conversation unto itself. Right. I'm watching DeFi from a bemused, far away perspective of I just see complexity. And whenever I see complexity, I see potential points of failure. I think it's fascinating because it's finance that can be innovated at a pace that is insanely fast compared to traditional highly regulated environments. And so that's why it's going to be really fun to watch. We're going to continue to see very interesting new devices, services, products, whatever, at least for the foreseeable future.
+
+I think a lot of these are going to be like highly speculative gambling type stuff that is going to blow up from time to time. People are going to get hurt. We're going to learn lessons. We're going to move forward. Hopefully, eventually that results in some more stable products that are coming out of all of this.
+
+The wrapped Bitcoin stuff or Bitcoin on Ethereum, Bitcoin on side chains, et cetera. That becomes interesting from the standpoint of, well, what is happening to the actual underlying Bitcoin? And my understanding with wrapped Bitcoin is that it's basically in BitGo custody. I don't think that it's a federation. I think it's just BitGo custody and that they then mint the wrapped Bitcoin on Ethereum and people can play around with that.
+
+And so you run into some interesting scenarios, for example, kind of related to what happened with USDC this week where they basically blacklisted like $100,000. What happens when some of that underlying money, what if that underlying Bitcoin gets taken because the regulated custodian has some law enforcement action against them? What happens to the rest of the wrapped Bitcoin from a fungibility standpoint? Does it all become worth less because now it's 90% backed? Can you enter into essentially a fractional reserve system because of some failure with the custodian?
+
+So with Liquid, for example, that's a federation. I think a few weeks ago, there was some hubbub around potential security issues with how the federation was working and keeping all their stuff up to date. So it's complexity, right? There's more moving pieces. There's more things that can go wrong. But it's also enabling more innovation where people can go off on their own networks and do crazier things and experiment. So I'm continuing to watch it. But I gave a talk over a year ago where I basically, the title of the talk was "DeFi for Defiance." And my main point was, if whatever you're building isn't really censorship resistant, if it has points of failure or pressure points where law enforcement or other authorities can come in and essentially say no, then I'm not really sure that that is sufficiently decentralized to be decentralized finance.
+
+Right, decentralized finance without the D a lot of times. Zim Valencourt asks about OPSEC and everyday life. He's specifically wondering about AI and facial recognition, metadata. And I think, in my own words, a question related to what he's asking is, can Americans, what do you think about Americans combating actions like what you're seeing in communist China with social scoring? And I'm sure you've seen these video cameras, and they can identify you by your gait, or by just how you're walking down the street. And then they know, okay, that's you, they have your credit report. And all of this kind of stuff. What are your thoughts on that?
+
+That is a really hard one. And of course, it comes down to where you are physically and what your local government has instituted. On the bright side now, you can walk around with a hat and glasses and a mask covering your face, and you generally won't get any weird looks. We don't know how long, of course, that is going to continue, maybe that becomes a new normal. And people can rely on that.
+
+From really all the technology solutions I looked at of trying to defeat facial recognition are just, they potentially work at night, but not during the day. I'm not aware of anything that would really work against gait recognition unless you put an insert in one of your shoes that made you hobble or something. But even then, I suspect there's probably ways for their algorithms to detect that type of thing. It's not an optimal solution.
+
+But really, the way that I look at it is most of the time when you're walking around and there's surveillance cameras, it's either because you're in an urban environment where that local jurisdiction has set up a bunch of surveillance cameras, or because there's larger corporations. For example, I think it came out recently that it was like Lowe's or Home Depot, or maybe both of them basically had cameras in all of their stores, and they were all networked, and they were all getting fed into facial recognition software. And so, whenever possible, and this actually works well for pandemic status as well, but whenever possible, I just order things online, because it means I don't have to physically go out and potentially have various surveillance cameras pick me up. But of course, unless you're going to be a hermit and never leave your house again, that's not going to work for everything.
+
+I suppose you can set up, or optimally, I would love to just be out in the middle of nowhere. But I think even that is only a temporary escape. We already have surveillance drones that got used during protests recently, we have satellite coverage of basically every square meter of the earth. There's, I think, no perfect solution to hiding without essentially going underground into a bunker. So you have to figure out what are the trade-offs you're really willing to make? What are you trying to protect yourself against? And I don't think that protecting yourself against nation-state level surveillance is really feasible.
+
+Yeah, exactly.
+
+We have an address that we stay at, and I try to keep our names off of that address. There's not really a need for it. And as simple as that is, it's very, very hard. There's always something where they need your real name, they want to know where you are, there's legal documents, you may have a lease if it's a physical place. And then even if you, with where we usually stay, we have things sent, we don't even have them sent in our name. But all that does is obscure the most obvious things. Even Amazon can figure it out. They're not stupid. They're like, oh, okay, you know, this person ordering a bunch of comic books and Andreas's book and everything, you were at one address and now you're at another address. They know it's us. They know the credit cards. And that's a pretty low level.
+
+Forget about governments or something. Pretty much with just a little bit of effort, I'm sure that a good private investigator could find almost anybody's physical location. And when you get into governments, people were wondering how the FBI caught Epstein's associates. I say, how could they not? With the way that phones are and everything now, you'd have to make an extraordinary effort to avoid even a private investigator or Amazon, let alone a nation state.
+
+Well, it's all about resources, right? You have to decide what is the level of resources that an attacker is willing to expend to find you. And the more you spend, the higher you can make that requirement.
+
+If I recall correctly, I think the FBI said that they spent $5 million tracking down Jelaine, which is a lot, but for a nation state, it's not. If someone spent $5 million, I'm sure they could find me. But if they spent five, 10, 20,000, they probably would not be able to find me. So I think I have a reasonable idea of what would be required to find me. I pay private investigators to try to find me, but I don't pay them a hundred thousand dollars. So I'm not sure what level that would result in.
+
+Yeah, that's interesting. Yeah. And it depends on your threat level, the threat model too. There's different, everybody has their own thing that they're worried about, whether it's what your physical threats are or whether it's a mugger or whether it's a mafia member trying to hack your coins, there's different threat levels and different things that you have to protect against. So that's worth taking into account as well. Let's see. Oh, here's a simple one, maybe.
+
+How about how do you configure your home router? Any tips on that from Nathan Hawk?
+
+Yeah. I have actually, I recently wrote an article about configuring DDWRT and a VPN on that on a Linksys router. I actually prefer historically the high level ASUS routers with the Merlin firmware.
+
+But the main point being that I think the lowest hanging fruit that a semi-technical person can do is to set up a VPN at the router level so that you're not having to configure every possible device on your network and having to make sure that they're all staying on the VPN. You just set it up one time on your router and then have a kill switch so that it kills your entire internet connection if the VPN goes down so that something is wrong. Other than that, you can get a little more complicated and set up things like a Pi-hole to intercept as many DNS requests as possible so that they're not going out to all these different advertising agencies that are then trying to correlate your activity across different sites. Other than that, there's not a whole lot that I do other than maybe some quality of service configuration.
+
+But I think the biggest problem that I've had with trying to go full VPN all the time is that there is overhead for that. There's processing overhead. So even if I'm on a gigabit connection, I'm not going to get gigabit speeds anymore because it has to encrypt and decrypt all that traffic. And most routers are not particularly powerful. So if you really care about that, then you actually need to essentially have a full desktop computer that you run your router software on so that it can do all the VPN encryption decryption. The one thing that I have not really gotten to play around with yet is WireGuard. Supposedly this is a newer VPN protocol that's supposed to be more efficient. That is on my to-do list. So hopefully I can set that up on my routers instead and get some better bandwidth.
+
+Cool. Here's a good one. If the U.S., I'm going to vary the words a little bit. It says, when the U.S. bans Bitcoin ownership and prosecutes devs, what would you do? I don't think you can prosecute devs, but they could ban ownership. What would you do?
+
+Well, I think the most likely scenario I would hope if that were to happen, would be a similar to gold repatriation type of act, but rather Bitcoin repatriation, where the government wants to take ownership of all the Bitcoin and use it as like a new reserve to back their worthless fiat. But one way or another, I think the question would be whether or not I would be able to escape to a Citadel somewhere. There's no timeframe on this question. So if it was far enough in the future, hopefully we'll have some like sea steads or other Citadel fortresses that are in international waters or perhaps even newly formed micro states, so that we have a safe haven to flee to. But of course, I'm not going to be able to hide from a nation state for very long. So it would have to be a fast decision.
+
+Yeah, that would be a tough one.
+
+I think it's, although Carol Van Cleef was a leading attorney, she said devs more likely to be prosecuted than Bitcoin ban. I'm hoping the thing because it's open source, at least with Bitcoin devs, I would go to bat to fight that because I feel like all you're doing is giving software away. Other projects could be a different story, especially if it's a securities offering or something like that. But with Bitcoin, man, if that was the thing that would say, there's not a lot of things I'd want to go to court and fight the government for, but if that was one of them, I have no commits though.
+
+I've been looking for a spelling error on there so that I can get one, but I'm not a developer. I certainly can't code. So somebody always catches the spelling error. So maybe they let me in so I could fight that in court, or better yet, let somebody else fight it. But hopefully the free speech issue, you have the right to write down code and release it.
+
+But it's interesting. So the next question was what you just referenced. What about Bitcoin Citadel? Should we start them? When can I join yours? That's from Kate Higgins.
+
+Yeah. I mean, we need to get started on this as soon as possible. Now, unfortunately, one of our client services guys actually at Casa is a former Navy. And I've had some lengthy discussions with him about sea-steading and feasibility of having fortresses in international waters.
+
+And we're going to need much better defensive technology, essentially. So anything that's sitting out on the water in the middle of nowhere is a huge target. And when you're faced off against a nation state that has the ability to rain down hellfire from beyond the horizon, you can't even see them. Then that's when you really need to have some crazy anti-missile technology. My only hope for how we might be able to combat that type of stuff in an actual feasible and, I guess, way that doesn't cost billions of dollars is perhaps through drone technology or trying to think through how do we use the aspect of cheap decentralized defense rather than extremely expensive centralized offense.
+
+So I am interested in drone technology from the sense of mesh network style, AI powered drone swarms. And what are the results of that? How does that change the dynamics of war when you can have tiny, tiny little autonomous units that only cost a few dollars? And so it's possible, it's feasible for an individual or a small group to essentially create this new sort of collectivized defensive mesh net. But this is getting kind of far out there, but we've already seen proofs of concept of drone swarm technology. And of course, as all technology does, it's only going to become cheaper and more efficient and easier for people to play around with. Whoops, I was muted.
+
+Somebody asked about Hive, Nathan Mars. I don't know if you know about Hive, but somebody, I guess it had a, I don't know much about it. I guess it had a hostile takeover by Steam. Do you have any suggestions about, do you know anything about this? Do you know anything about Hive or its governance or anything like that?
+
+Only slightly in passing. It was kind of fascinating to see like a power play against a decentralized network. I think the essentially it was a power play against Steam to take over various, I forget it was like minor hash powers or witness hash power or something. You know, these, I think the witnesses were essentially staking on Steam, but I think the end result was they, the community just forked off, right? And so that is the great thing about open networks is that even if there is a power play against one piece of the power structure, if the network as a general whole, the community at large disagrees with a particular change, then all they have to do is find meatspace consensus on what they actually want, turn that into code and then deploy the code. And there you go. No one can stop that.
+
+Yeah. It's fascinating. There's been a lot of, you referenced it in a tweet a while ago. I know you mentioned like five different projects that have had security weaknesses. I think you said, even though it's open source doesn't mean it's secure. And that's a great point.
+
+The one I was most familiar with was Ravencoin and that was always known. I mean, Fluffy and others warned about exactly that kind of risk where being open source actually is a risk and nobody has as many developers as Bitcoin. Bitcoin is pretty secure because it has, I think 750 people or something that have contributed. And there's hundreds and hundreds more, you have really high-end engineering capability at companies like Bitfury, even though they're not developers, they sure as heck know what they're doing. And they're looking at the code and nobody else has anything close to that, but even Bitcoin had a couple of close calls over time.
+
+So I think a lot of people don't realize how complex it is. And I think you've talked a lot about it. A lot of folks like Adam Back and others have just continually drilled home this security point that I think a lot of people don't get because it is so different than the rest of the world. It's very hard to quantify too. I think there's a general consensus that Bitcoin has the most eyes on it and therefore it's probably the most difficult to get malicious changes or even accidental bad code into the code base. But it's still possible and there is no foolproof guaranteed way to prevent that.
+
+It's at least partially, it's just history — the longer we can go without any issues, the more confident people will feel about it, but we should never be overconfident. We want to have as many people, as many different diverse views, perspectives, occupations of interested parties in the network, because the more angles of attack that people take on the network, the more robust it will be. One person might look at the code or might look at one aspect of the network and see one thing and someone else might look at it differently and find a weakness that could be exploited. Right, for sure.
+
+By the way, if I pause my video while you're talking, I'm still here. I'm just doing that for bandwidth. The last coin standing asks about progress on Lightning Network gaps in where it is and where it needs to be. What are your thoughts on when we can get there and do you have any concerns about risks or impediments to Lightning realizing its vision?
+
+There has been a lot learned about Lightning Network over the past couple of years. We've seen even just over the past month or two, new research reports coming out showing various weaknesses that developers need to think more carefully about when they're trying to figure out how to move forward with designing the network. My own personal experience has led me to find a number of different edge cases. There are a lot of things that can go wrong because once again, this is extremely complex, where we take the base Bitcoin protocol and then we build a whole other protocol on top of it that is also based upon a lot of game theory.
+
+And so what happens is we've created a whole new game and now we have to go through a fairly long process of various people playing that game and figuring out what are the actual rules to the game, because we don't necessarily know them. We know what we think they are, but there's always unwritten rules. You have to keep fleshing those out until we have a network where the rules that we think are in place are the actual rules that are in place.
+
+So it has been, I think, slower going than a lot of people hoped for, but it is also gone, I think better than expected in some sense in that I've fully expected that by now we would have seen some catastrophic collapses of the network because of one edge case or another. And while there have been a few issues where we needed to do some emergency updates because there were potentially catastrophic problems with channels, for example, and the values that people thought were on them, this has not actually led to massive adversarial loss of funds or massive sweeping channel closures, collapse of the actual network graph. So I think that the developers have done a pretty good job of staying conservative in their changes, and we're making incremental progress. And while that may seem like it's going slowly, eventually years from now we'll look back and say, "Oh, look at all the progress that we've made," but there's definitely still, from my perspective, mostly robustness issues at the individual level that need to keep being improved, because there's still plenty of ways you can lose money on Lightning.
+
+And I've spent a decent amount of time helping people recover money from those that have crashed or had other issues. And it is still a fairly complex technical thing to get in under the hood there. So I think for us to get to the point where it really is just a mainstream push-button self-custody type of Lightning setup is going to require some more robustness, especially around like light watchtowers. For example, it's the inane issues of like data management and keeping backups of data, which becomes, I think, one of the challenges that we have to deal with whenever we're talking about private key management is that everybody likes to talk about adversaries that are trying to hack you and take your money. And that's an obvious thing to talk about.
+
+The less sexy aspect of all of this, which I ended up spending probably more of my time dealing with and thinking through is the user, how can the user screw up or suffer from some random catastrophe that just causes them to lose money. It's not that someone stole it. It's just that we had a hard drive die and now your data is gone and you didn't have backups. It's more boring stuff like that that we need to figure out how to make that bulletproof before I think we're really going to see a mainstream adoption of this.
+
+Yeah, I agree. And it's always those last mile little things that end up wrecking people, not always, but a lot of times. I know in the stunt business, they say that the most dangerous thing is usually the more simple stunts. When you have something really complex, when Vin Diesel's doing a skydive off a building, they put a lot of safety into that. There's this footage going around of Tom Cruise. He's hanging out. He actually hung outside of a plane for a shot, but those aren't typically when the people die. It's when they're doing something they've done a hundred times.
+
+Speaking of complexity on top of the Bitcoin layer, Bitcoin and second layer stuff, do you follow some of the projects that either do side chains or other things looking at tokens on top of Bitcoin? So you've got RSK, RGB, Liquid. Do you have a favorite? Is that a space that interests you?
+
+I'm also watching from afar. I have not directly actually used any of those technologies. So I don't have an opinion or comment directly on one of them being better than the other. They're each taking their own approach, and I actually think that's better to have that diversity of different approaches to things. It seems like Liquid gets the most press and most folks talking about it. But this could just be due to my own bias of who I'm listening to.
+
+RSK is definitely interesting because they're merging Bitcoin with Ethereum's virtual machine, though I can't think of any projects off the top of my head that are well known that are using it, but that could also just be my own ignorance. And RGB, I think is probably the newest and least mature of all of those. So definitely still waiting to see some folks building stuff that I can play with on top of it.
+
+Yeah, I think it's exciting. And I'm psyched that I like them all. I just want to see everybody doing all, and I'm hoping that there's enough of them that they're slightly different. Some of them are a little bit more of a cypherpunk versus centralization trade-off. I hope there's going to be uses for all of these. You may have an activist group has a need for some sort of token that allows them to communicate. And meanwhile, a regulated security in the United States has a token that they've got to comply with AML rules, totally different use cases and hopefully different side chains or entirely other chains. So that comes up on it.
+
+Well, let's do one more question on our 45 minutes here. And thanks. Thank you again. And can this is a good one to close on. Michael Gerton asked, can you give an example about the most recent time you changed your mind about something significant related to Bitcoin and what made you contribute to that change in thought?
+
+Oh, most recent change. I've had a number of different changes in opinion. My largest change in opinion throughout my entire time in Bitcoin was definitely around the block size stuff that has been several years now. Essentially before I went full time in Bitcoin, I was like, oh yeah, you just make the blocks bigger. It's obvious, but it wasn't until after I was running a bunch of Bitcoin infrastructure and seeing what the effects of that would be and how difficult it already was to build like indexing services, for example, that grabbed all the data and sliced and diced them, and how those were steadily taking more and more resources that I changed my mind on all of that.
+
+I've slightly changed perspective over the past year, as Casa, we started off with our multisig self-custody product, and then we came out with the Bitcoin and Lightning node product as well. And we were hoping to build, start building out a comprehensive suite of be your own bank type of products, essentially. And one of the things that we realized after we saw the success of the node, it actually arguably gave us more press with the node product than with the self-custody product. But we actually determined that there was very little overlap between those two things.
+
+Like we essentially ended up with two different market segments of customers where the people who were interested in the node, and this of course is making blanket generic statements. So there's plenty of people that don't fall into this, but in general, the people who were interested in the node were sufficiently technically sophisticated that they had the ability and the desire to also do their own key management and not have a really user-friendly guided experience. Whereas the folks who either didn't have the time or didn't have the technical sophistication to set up their own self-custody were not at all interested in the node, despite the ideological aspects of running a node. And so that was one of the reasons we ended up cutting the node product line for the foreseeable future. We can always bring it back, but it's going to be, I think, a challenge.
+
+And the main reason for that actually comes back to what I was talking about before of the boring IT data management stuff. And we knew that shipping a node in a box product would present additional challenges because you're essentially putting hardware out into unknown environments that are going to have all kinds of crazy variables. And we saw a lot of unexpected things. But when you're asking someone to essentially start managing their own server, even if you're building as much automation and recovery logic into that hardware as possible, then you're still going to have to deal with electricity outage, issues with networking issues. And these are the type of things that I'm not sure that we're going to see a simple solution to until other aspects of just the internet and networking in general get improved upon.
+
+And I definitely want us to get there eventually, but I think that we know it's more important for people to have their own keys than it is for them to necessarily be able to validate everything that's happening on the blockchain. I think Trace Mayer used the first-class, second-class, third-class citizen type of thing. I kind of see it as different tiers of being a self-sovereign Bitcoiner and managing your own keys and validating all the transactions and doing it all in a sovereign way where you're not relying upon any third parties that are single points of failure. This is the ultimate dream of Bitcoin and it has always been achievable. The promise of being your own self-sovereign bank has always been there.
+
+The question is what can we build that lowers the bar for people to achieve that? And so at the moment, at Casa, we are focused on getting people to the private key management level of being able to have a robust setup that they don't have to spend a lot of time worrying about. And hopefully once we get enough people into that level, we'll be in a position where we can start to think more about that final level. How do we have a fully packaged, all in one solution that is point that people can be their own fully encapsulated system, their own bank setup without having to deal with all of the boring ins and outs of private key management and server management and data backups and redundancy and all these other little things. So I see the light at the end of the tunnel, but unfortunately I think it's further away than I hoped or I would have said a couple of years ago.
+
+Yeah. What's the old saying? We underestimate what we can do in 10 years and overestimate what we can do in one year. So that's Bitcoin for you, right? Well, thank you again. We really appreciate it. It's wonderful to have you join us. This will be rebroadcast, we'll be able to rebroadcast on YouTube and we really appreciate you joining us and hope to see you in person again. And I hope you're safe at your tent in Guatemala. Oh, sorry again. Sorry. Thank you again, Jameson. You have a great time. I hope you're safe and we really appreciate it. Thanks. See you. All right. Have a good one.

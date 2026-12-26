@@ -1,498 +1,195 @@
-Good morning and good afternoon, everyone. I'm here with Jameson Lopp, who is the co-founder
-and chief security officer at Casa. Jameson, thanks so much for being with me here today.
+Good morning and good afternoon, everyone. I'm here with Jameson Lopp, who is the co-founder and chief security officer at Casa. Jameson, thanks so much for being with me here today.
+
 My pleasure.
-Jameson, I'd love to just start things off and just hearing a little bit about your kind of early background. How did you originally
-get into Bitcoin? Can you tell us a little bit about that early journey?
-It was a culmination of both my computer science background and my libertarian
-interests. And so I learned about Bitcoin because it kept popping up on these nerdy news sites like
-Slashdot and dismissed it the first few times and eventually it kept coming up. And so I was like,
-I guess I should look into this thing. And then when I finally got around to reading the whitepaper,
-it really intrigued me from a computer science standpoint because Satoshi solved this particular
-problem of double spending and pretty much the exact opposite way that I would have. And I think that was
-completely unintuitive to any classically trained computer scientist because we are trained to
-use the least amount of computational resources to solve a problem. And in several different ways,
-Satoshi went the exact opposite of that and said, you know what, we're actually going to use a ton of
-resources for this and make things extremely expensive and redundant and so on and so forth. And so
-as a result, you end up with this database that is what I like to call the least performant database of
-all time. But as a trade-off, you get a lot of interesting properties for it.
+
+Jameson, I'd love to just start things off and just hearing a little bit about your kind of early background. How did you originally get into Bitcoin? Can you tell us a little bit about that early journey?
+
+It was a culmination of both my computer science background and my libertarian interests. And so I learned about Bitcoin because it kept popping up on these nerdy news sites like Slashdot and dismissed it the first few times and eventually it kept coming up. And so I was like, I guess I should look into this thing.
+
+And then when I finally got around to reading the whitepaper, it really intrigued me from a computer science standpoint because Satoshi solved this particular problem of double spending and pretty much the exact opposite way that I would have. And I think that was completely unintuitive to any classically trained computer scientist because we are trained to use the least amount of computational resources to solve a problem. And in several different ways, Satoshi went the exact opposite of that and said, you know what, we're actually going to use a ton of resources for this and make things extremely expensive and redundant and so on and so forth. And so as a result, you end up with this database that is what I like to call the least performant database of all time. But as a trade-off, you get a lot of interesting properties for it.
+
 Wait, what year was this?
+
 That was 2012.
-That's pretty remarkable. And did you go all in right away? Were you like bought in or was there
-like kind of a slow, progressive journey for you to really be committed to this idea of Bitcoin?
-No, of course it took some time. And I think you have to be kind of crazy to
-just immediately go all in on any completely new foreign thing that has never existed before. So,
-I dipped my toes in because I said, I need to learn more about this. I need to actually
-use it, see how it works. See if I believe that the actual production system holds up to the promise of
-the whitepaper. Because the whitepaper is like nine pages. It's a really high-level
-technical document, but building actual cryptographic protocols is much, much more involved. And the devil
-is always in the details with any sort of complex system. So I had to figure out how to send my first
-wire transfer. The bank did not make it easy. I spent like an hour at my bank, filling out all types of
-paperwork and having them tell me, hey, once we send this money, you can never get it back. And it was kind
-of sketchy because I was sending money to some little bank in Japan. It happened to be the bank
-that was used by this company called Mt. Gox. And thankfully it all worked out. The money got
-there. I was able to exchange it. I was able to withdraw the Bitcoin, start playing around with it, get some
-further. I think bolstering of the belief that this was an actual system of value.
-Once I was able to exchange the Bitcoin for other things, just purchase little retail
-items. And I would say it was about a year, year and a half after I had just been playing around with
-it and starting to pay attention to the forums that I decided that I wanted to go even deeper. And that's
-when I forked the Bitcoin Core repository and created a fork. I called it Statoshi. It's basically
-Bitcoin Core plus a few hundred lines of code for instrumentation and metrics collection. And this was
-because, after spending a year and a half in the space and kind of imbuing a number of the
-foundational principles, I realized that one of those is transparency. And I felt like when I was running a
-node, I didn't actually know what that node was doing. So I felt like there was a gap and some room
-for improvement to bring more transparency to the actual act of operating a Bitcoin node. And so that's
-what Statoshi did. It basically surfaced a lot of the internal operations of a Bitcoin node. You can hook up
-pretty charts and visualizations to it. And so for the past 10 years, I've been running a website front end to my
-Statoshi node at statoshi.info, where anyone can go and kind of see what's happening in what should be like your
-average typical default node.
-It was about a year after that that I went full time. I started applying to companies and
-accepted a position as an infrastructure engineer, essentially running nodes, managing blockchain
-indexing, managing transaction broadcasting and injection, ingestion, across first Bitcoin and then a number of
-different other networks for the three years that I was at BitGo. And then after that, it was just a
-pretty small pivot for me to take a lot of what I had learned over that period and co-found Casa,
-where we're basically taking a lot of the security best practices, many of which we have built up over the
-years as a learning from various catastrophes and failures that have happened.
-And just trying to put that all into a nice user-friendly package so that people can really be their own bank and
-have the peace of mind and the confidence that they can do it themselves and not have any reliance upon
-trusted third parties that might screw them over in any number of ways.
-That's great. Thank you. You're widely known, at least from my perspective, as one of
-the most security-conscious figures in Bitcoin. And this seems to be a really important topic to
-you. What are some of the common mistakes that you see Bitcoiners make when it comes to security?
-Well, I think the most common one is the people who only really look at Bitcoin as a
-financial play. And so they're maybe just buying the ETF or maybe they're just
-setting up a brokerage account and buying on an exchange and leaving it there. And of course,
-this is a fundamental, I would say a mistake because it's really against the ethos of the entire
-reason that this ecosystem exists, which is counterparty risk. It's right
-there in the whitepaper where Satoshi says these systems primarily fail because
-of the reliance upon trusted third parties. And so the people who are just getting into Bitcoin and using
-trusted third parties, sure. You might financially benefit from it if nothing goes wrong during the
-period that you're exposed to this asset. But I think that understanding the fundamentals of
-really what sovereignty means, what operating in a permissionless manner in order to
-truly have censorship resistance, to be able to use, hold, and move your assets however you want,
-without having to ask permission to do so. That's the real power of the system. That's one of the fundamental
-things that got me interested in the first place. It wasn't that there was any sort of promise of getting
-rich or getting wealthy. And the financial promise to me from the beginning was always
-as a very, very long-term hedge against inflation. And this is something that I've said many times that
-there's absolutely no promise that the value of Bitcoin will increase in the future,
-but you can be quite sure that the value of fiat will decrease in the future. So
-Do your own math, make your own predictions. But if you're
-not taking care of your own security, then you can very easily run into a catastrophic loss. And
-while the rate of large-scale catastrophic losses seems to be decreasing,
-it's not over by any means. We just saw the largest hack of all time a few weeks
-ago at Bybit. And then just a couple of years before that, FTX and a number of other big
-entities collapsed. And I have no reason to believe that we're going to stop seeing large entities
-screw up and collapse anytime soon. I just want to touch on a couple of things. So you
-comment that one of the biggest mistakes that people make when it comes to Bitcoin security is
-using centralized exchanges or maybe ETFs. Do you think it's a reasonable first step or
-a simple way to onboard people, or are you of the perspective that that whole process really
-should be skipped in some meaningful way or at a minimum, maybe you buy there and then move it onto
-cold storage? Yeah. Completely bypassing centralized entities for onboarding and offboarding
-is possible, but there's a lot more friction. And so I think it's not really
-logical to expect many people to bypass them. The convenience factor of just being able
-to hook up your bank account is far too high for that. But if you want the ultimate level
-of privacy, then that is probably what you want to do, find some way to avoid the KYC
-regime. Ultimately any of these centralized entities are going to completely shoot
-your privacy because they're legally required to, they are straddling the traditional
-banking system and this new financial system. So they have to abide by all of the rules of both systems.
-But I think it's difficult to convince people to take on that responsibility.
-It's a very overwhelming feeling. I think when people realize that they could
-potentially make one mistake and have a catastrophic loss. And so that's what Casa exists for as well is,
-we put you in a position where you can have failures, you can make mistakes and they won't
-result in catastrophic loss. But the vast majority of self custody solutions in this space
-don't really have those guardrails around them. And there are often any number of single points of
-failure where if something goes wrong, it could result in catastrophic loss. Now that could be a
-theft, but really once you get into self custody, it's more likely that the catastrophic loss is just
-that you lock yourself out of your own money. You said that when you got into Bitcoin,
-it wasn't because you were hoping that there'd be a value increase, but rather you can definitely count on
-a decreasing of value in fiat. Can you explain the difference between those things?
-Because if your life is priced in Bitcoin, I guess the value of Bitcoin stays the same and everything
-gets cheaper because everything else is priced in fiat. And I've heard other Bitcoiners kind
-of talk like that, where it's like, well, I don't really care what the price of Bitcoin is in US dollars.
-What I care about is like my house is cheaper in Bitcoin than it was, or to buy a house,
-it's less expensive now than it was a couple of years ago.
-Right. I think we're basically talking about purchasing power. And I think that the problem
-whenever you're talking about value is that everybody has a unit of account and generally
-that's going to be the dollar or whatever your nation state's currency of choice is. And that
-Generally makes sense to talk about because those large nation state currencies are fairly stable.
-But once you've been in the space long enough, you realize that it's all relative,
-especially stability is relative and there can certainly be times of high instability
-in fiat currencies as well. So whenever you're talking about the price of something,
-I think it helps to ask, well, okay, what are we actually pricing this in and is the thing that
-we're pricing it in actually stable. So it's entirely possible for the price of Bitcoin to
-go up, but the purchasing power to not go up very much. And that's really the case where
-the fiat currency is being inflated. And so its purchasing power is going down. So that's why I feel
-like the real promise, and this is never a promise really in the whitepaper or
-anywhere else, but the prevailing narrative, at least in the early days, is that at the very least,
-Bitcoin should be a good store of value or a hedge against inflation. So the purchasing
-power of Bitcoin of course goes up as more people realize or buy into that narrative. But even if
-everything was stable and nobody was buying or selling or trading Bitcoin anymore, then
-relative to fiat, the purchasing power should remain stable, even if the fiat price goes up due to
-inflation. Great. When you look at security threats, like state actors or hackers or personal
-intelligence, or even kidnappings, where do you see the biggest
-security threat or what are your thoughts on even some of these things as security
-threats? Well, the biggest security threat in terms of what I think the most prevalent at this
-point in time is probably going to be social engineering. And this is the case, regardless of
-whether or not you have a third party custody or self custody. They're hitting
-everybody. Basically the only way that you can really be a hundred percent secure against
-social engineering would be, I guess, if you have the ETF, like if you have
-a financial exposure to Bitcoin, but don't have any way of actually accessing or moving the Bitcoin
-itself. Sorry. Can you explain social engineering? Yes. So the short version is that
-security best practices have improved so much over the past decade. It's been
-11 and a half years now since the first hardware wallets came on the scene. And so what
-that really means is that we really have the ability to have air gapped keys
-for the past 11 years or so, and that has greatly reduced the ability for various threat actors to
-hack your Bitcoin, because you're not keeping your Bitcoin hopefully on an internet connected
-device. The number of people who are keeping their Bitcoin on internet connected devices these days is far
-lower at least, I think from a relative portion of people who are doing self custody
-and also the exchanges themselves and how they're doing stuff is similarly evolved where the
-exchanges tend to only keep a small portion of their funds on hot wallets and internet connected
-devices. So where are we going with all this? It means there's always going to be
-attackers. They're just changing their tactics in response because they're always going to be
-trying to find the weak and vulnerable systems and whatever potential point of failure
-that they can expend the least amount of resources to get the most amount of return for. And that means
-they can't really go after the keys directly anymore. So what's the weak point? Well, the weak point is the fact
-that all of these systems, regardless of what type of custody system you have set up,
-regardless of whether you have the keys directly or you're authenticating into some
-third party system, the weak point now is generally the humans themselves. So the humans have the various
-authentication tools available to them. They have their usernames, their passwords, their various two-factor
-authentication. And since it's very difficult for the attackers to bypass those, what they've determined
-is it's easier to trick the humans into voluntarily authenticating into those systems. So you can
-think of it as the game has changed away from hacking your computer so much to get your private keys.
-The new game is hacking your brain to trick you into voluntarily sending your Bitcoin to an attacker.
-And usually that is the case of them posing as some trusted figure,
-often an exchange, or sometimes they will pose as Google, some other big tech company, claiming that your funds are at risk
-and imposing a sense of urgency that you need to take action quickly. And they'll basically walk you
-through the process of accessing your Bitcoin, whether that's self-custody or on an exchange or whatever,
-and then getting you to send it to a new address that is safe, but it's actually an address that belongs to the attacker.
-Yeah. That's remarkable. I think when we hear
-these stories, we often think, well, that's dumb. Like why would never do that? That seems like an
-unintelligent thing to do. But I think what you're saying is that it's become sophisticated
-enough that smart people can get tricked. Right.
-Yeah. And a number of these social engineering folks have actually been interviewed,
-like the people who have received the phone calls from them where they were trying to
-trick them have realized what's going on and started recording the audio. Our CEO at Casa has recorded
-a couple. I know Josh on Seth has also recorded a couple and published them and
-they've opened up in some cases and talked about how they're doing it and why they're doing it.
-And from what some of these guys have said, they're able to trick all types of
-smart people, white collar professionals, even software engineers, developers. It's,
-I think it's really just a case of they have honed their craft and understand the trigger
-phrases that get people to become really scared and want to trust whoever is on the other
-end of that phone line and basically follow the directions to in their mind, improve their security.
-Yeah. That's remarkable. That's scary. That makes me worry, because I think,
-well, really smart people are doing this. How am I going to avoid being a
-victim of this? Well, the short version is you don't answer your phone,
-especially from unknown numbers. Coinbase is never going to call you on the phone. Google is never going
-to call you on the phone. These big tech giants, they simply don't do that. And so
-these attackers can spoof the phone number that it looks like it's coming from. So you
-shouldn't ever trust that phone number or email address or really any incoming message
-that is not strongly cryptographically authenticated, which basically means if you,
-if it's not on Signal or Keybase or WhatsApp, it could very easily be spoofed.
-And you might be conversing with someone who's not who you think.
-And other than that, you should be very careful whenever someone reaches out to you
-and says that this is an emergency and you need to take action. These are all red
-flags. And oftentimes a lot of these situations can be resolved if people just slow down
-and think about exactly what's going on. Because really often in the
-Bitcoin and crypto space, if there is a security failure on your account or your setup or
-whatever, it's already too late, the funds are gone. You're not going to be getting someone
-calling you and saying, "Hey, there's a security issue, but your funds are still currently safe,
-but you just have to move them really quickly." Yeah, that makes sense. Right.
-So do you think with the evolution of self custody solutions, are we moving to something that's
-more user-friendly from a security models perspective, or will there always be kind
-of this requirement of a fairly reasonable level of technical expertise in order to keep your
-Bitcoin secure? I mean, we continue to improve year over year. For example, with
-Casa's setup, it's very strong, it's robust and resilient because there's multiple keys and those are
-distributed amongst a variety of different vectors. And we've actually been able to build upon
-that to create other sorts of game theory that make it very simple for people to improve their setup.
-So for example, we rolled out this inheritance solution like four years ago, and it was really
-onerous, it was using the legal system where you'd have to set up a trust and onboard your estate
-attorney and all this other stuff. And it had a lot of friction. So we learned a lot about that.
-We learned that having to do anything that is using the legal system as jurisdiction
-specific just doesn't really scale. And it's always going to have a high level of onboarding
-and setup costs. So after doing that for several years, we said, okay, how can we improve upon this?
-And so what we did was we designed just a 100% technical solution that uses game theory
-and the distribution of keys in a specific way so that you can onboard your beneficiary
-in a matter of minutes and completely bypass wills and estates and trusts and
-probate and all of this other stuff. Basically it involves doing an encrypted key
-share with your recipient. It's as simple as sending a QR code back and forth to each other to onboard
-your beneficiary. And once you have onboarded them, all they can really do is they can't access
-your wallet. They can't even use the key because it's encrypted. All they can do is push a button
-that says, "I would like to claim that the account owner has passed away." And that kicks off this six
-month period where we're reaching out to the account owner and saying, "Hey, this person is saying
-you passed away. If that's not the case, you need to log in and basically boot them out of your setup
-because they're trying to take your money." And after six months goes by, then their encrypted key
-gets decrypted in our app. And they can also request a signature from Casa. And basically just with
-that, they can then access those funds and move them. And for at least for the two
-of three wallet setup, that means your recipient doesn't even have to have a hardware
-wallet. They can just do it all with their mobile phone. Okay. Interesting. Can you explain Coin
-Joins and tools like Samurai for those who are kind of newer to the space and trying to get their
-minds wrapped around privacy? So the upside of Bitcoin is that it's an incredibly transparent system.
-That's easy for anyone to audit. If you just run the Bitcoin node software, the downside is that anyone who
-is running that node software can also download the entire history of every transaction that's ever
-happened on the blockchain. So if you want to foil various adversaries that are trying to
-de-anonymize the owners of addresses and the movements of funds across the blockchain,
-then all you can really do, because you can't actually encrypt and hide
-the flows of funds on the blockchain. So your only real option for privacy is to
-do what we call hiding in the crowd. And so this is what mixing software does.
-It allows many different people to come together and essentially pool their funds together
-and mix them, or as some people say, CoinJoin, because what this is really doing is it's taking
-your Bitcoin, and by your Bitcoin, we mean your UTXOs, your unspent transaction outputs.
-This is how the flows of all Bitcoin through all time happen through transaction inputs and outputs.
-And so then if you want to obfuscate either the origin or the destination
-of funds in your wallet, then what you want to do is you want to collaborate with as many other
-people as possible to mix your funds together. They all go in
-in one big transaction and then they all come back out in one big transaction, and it's
-not perfect privacy, but it makes it numerically and statistically more difficult
-for anti-privacy adversaries to be able to match up to say like the money that came into this
-transaction came back out at this point because there's just so many ins and outs, and preferably
-of the same value to make it even harder to track. So this has upsides and downsides, right? It's not
-something that I recommend to your average newbie, because one thing that you're risking
-is that you actually could get banned from exchanges if they detect that you're doing this because it
-triggers their anti-money laundering rules. Like if they're not sufficiently happy that they know
-the source of the funds, or if you're doing CoinJoins, it's quite likely that you'll be
-mixing in with funds that are tied to thefts and hacks and stuff. It's also somewhat
-expensive. Every time you're mixing, you're having to pay on-chain fees. And then finally, it's
-tricky to do this securely where you're not exposing your keys to a hot wallet. Pretty much all of
-the CoinJoin wallets out there, this is a highly interactive process. It's somewhat similar to
-running a Lightning Network wallet where your funds basically have to be online all
-the time because you need to be interacting with the other people that are also performing that protocol.
-So there's a lot of downsides. Then the only real upside is slightly improved privacy, which as I said,
-can get you in trouble depending on who you're interacting with. Okay. That's great. So you're
-not really a proponent of CoinJoins, eh? I think that it requires a fairly advanced knowledge
-to get away with using and not shooting yourself in the foot. I think if you want better privacy on
-Bitcoin, using Lightning Network is going to be more user friendly, but then of course it depends
-on exactly what type of wallet setup you're using as well. Yeah. Okay. Great.
-I'm interested in how you live sovereignly. Obviously Bitcoin is a big part of this. Are there
-other ways in which you have removed yourself from the system? In
-food production and how you view relationships, educating children. There's so many different
-ideas around this. How seriously do you take sovereign living? I'm not at a hundred percent.
-I do hope someday, when I'm not spending all of my time working on building a company,
-that I'll be able to branch out into other things like I want to get better at
-energy production, food production, long-term self-sustainability.
-As it stands right now, most of what I have spent my time on is more privacy related. And so that's
-just how do I live in such a way that I'm not associating my identity with where I sleep at night.
-So that involves a lot of obfuscation, a lot of proxies, and this is proxies in a number of
-different ways. This is internet proxies, legal proxies, physical mail proxies,
-setting up other points where people can interact with me, or I may,
-from a legal perspective, be interacting with property and
-acquiring and disposing of publicly registered property through other legal entities that cannot
-be directly tied to me. This is a pretty onerous thing. Very, very few people do it because there's
-a cost. There's obviously financial costs for setting up and maintaining all of
-this. And then there's just ongoing maintenance costs and lifestyle change costs. So
-if I want to get my mail, for example, I have a system of mailboxes scattered all
-over the country and they'll receive my mail. They'll even tell me what it is
-and scan it for me if I want. And in most cases, I don't need to actually physically
-open it. I can just see it digitally and tell them to dispose of it. But in some cases I may need to
-physically receive it and have them forward on my mail from there. And
-this is not a hundred percent foolproof. I've had plenty of failures over the years where
-mail has gone missing, or I even had one time in the early days where I accidentally set up a
-forwarding loop between two of my mailboxes. And it took me nine months to figure out that one mailbox
-was sending mail to the other and which was then sending it directly back. And so by the time that I
-got that loop broken, I have this huge stack of mostly junk mail stuff that I didn't really need.
-But of course there were a few important things in there. So it's a learning process.
-That's fascinating. I had read or heard at some point that you had paid some
-private investigators to see if they could find you. Is that true? And can you tell us that story?
-Yeah. And I've done that in a few different ways. I've done like one-off private investigators,
-just pay them a few thousand dollars to, hey, spend a thousand dollars of your time
-trying to figure out where I am. I've also done it through some of my own attorneys, basically
-because there's a few different ways that you can try to track somebody down. There's OSINT,
-which is called open source intelligence systems, which is basically any public data that
-pretty much anybody can get their hands on often through data brokers or just various online searches.
-And then there's more privileged and private intelligence and access that often only
-attorneys or people who work in the skip tracing business or the tracking down
-of people who owe money business. People who have access to more private databases. And so
-that's why I ended up going often with the legal attorney or private investigator route because they
-have access to more privileged systems. And I figure, if I can't be found through that, then
-I'm fairly safe. And they haven't found you yet. That's right. Actually even had a number of years
-ago when I was working with the FBI as a victim after I got SWATted and I was speaking to
-one of the FBI investigators on my case and I said, "Hey, I'd just be interested to know where you think
-I live." And actually had, they looked it up and gave me the address that I was
-hoping for. So I'm not saying that none of what I set up is really meant to be
-nation state proof, because it's all done legally and through the legal system. So like if
-government agencies, if law enforcement was after me, they would be able to peel away these
-various layers of privacy and eventually find me. More likely they would just pick me up when I went to
-an airport. Right. And so like, how far do you go with this? Do you like, when you go to the grocery store,
-are you wearing a hat and sunglasses so people don't recognize you? Like, do they always think
-you're just Jack Dorsey? Cause you guys look similar. Like how far do you go with this?
-Yeah. I haven't been too worried about the physical privacy stuff. I mean,
-there's cameras pretty much everywhere these days. Over the long term, I do expect
-facial recognition technology is going to be a problem, especially when it's in the hands of the
-average person, but I don't get recognized. I don't go on mainstream media.
-I try to avoid going to anything that I think will get like national level of coverage.
-And that's because I don't want to get recognized and I've only ever been recognized a handful of times
-over the past decade outside of conference venues. So it's something that I track.
-I did have somebody recognize me last month in New York, but that was only like the
-third time that ever happened. As it happens, if it starts happening more and more
-frequently, then I'll probably adjust to compensate. Shaving the beard would be the first obvious
-step. It would change the way you look significantly. So if someone is looking to
-go through the early steps of sovereignty, trying to engage in full
-financial sovereignty, controlling their Bitcoin, securing their digital life, what are some of
-the things that you recommend for those who are starting the journey?
-Well, go to my website. Yeah, I have like 1500 links and resources. Just go to bitcoin.page to
-check out all of those. But I think the main thing is that it's a journey. You
-don't have to get to a hundred percent and really nobody ever gets to a hundred percent, but just by
-dedicating a little bit of time to it, you can slowly build upon a foundation. And after several
-years, you'll probably be better off than 99% of people out there. I think
-a lot of people will get in the top 5% of privacy if you just install a few ad blockers
-in your browser. That'll prevent a lot of the corporate surveillance that just happens on a
-daily basis. But getting to the extreme level of privacy of what I've done, like I said,
-requires setting up a number of different things. I have tons of email addresses and phone
-numbers and physical mailboxes and legal entities and all this other stuff that I have to maintain.
-And then I have to not screw up. Right. It's really more of the mindset change.
-First of setting all of that up and then getting into the mindset where you don't accidentally leak
-or divulge information. So it all comes down to, I think, what your threat model is,
-who you think might be coming after you, but at least for people in the Bitcoin space,
-I think the best thing that you can do is just don't talk about your Bitcoin. You don't
-share your great success story. If the price has gone up a lot,
-don't tell anyone how much you have. If you're going to be talking about it online publicly,
-preferably don't do it with your real name. It's much better to take the Satoshi route and
-use a pseudonym because that's just one more layer of obfuscation that will prevent people from
-trying to track you down. You have a pin tweet, or at least you did a little while ago. I feel like
-it was like an OnlyFans girl who was talking about how much money she made. And
-why are you so interested in these stories? I don't remember the exact details of what happened to
-her, but this seems to be really interesting to you. Yeah. This is one of my many
-projects is basically tracking the physical attacks against Bitcoiners. And I mean,
-I am one of those victims. Like I said, in 2017, I got swatted and extorted and they didn't get
-anything from me, but the situation could have ended very badly if not for a few lucky
-circumstances and factors. And then I ended up spending several years and a lot of my own money
-basically tracking down my own attacker in order to get some sense of justice. And I have several blog
-posts where I talk about all of what transpired over the years there. And
-I just think it's an interesting space to follow
-on the digital attack side of things. It seems like a lot of people who are doing the
-phishing and the SIM swapping, the social engineering are actually mostly teenagers.
-And so my own attacker was actually 15 years old when they swatted me. Yeah.
-So, sorry, can you explain swatting? I don't think it's commonly known what that actually is.
-Basically it's when someone finds your home address, calls up your local law enforcement,
-and then uses the appropriate trigger phrases to get them to deploy lethal force against you,
-basically sending the SWAT team to your house. And so that usually involves saying
-you've killed people and maybe you have hostages, you have weapons. In my case, they said
-I had hostages and I had bombs and I was demanding ransom and all this other stuff.
-And so it's pretty easy actually to get law enforcement to deploy a large amount of lethal
-force. If you just say the right words and there's a big disconnect, there's a big
-asymmetry between the cost of someone pulling that attack off versus the cost of the law enforcement
-resources and all of the public resources that get tied up. And then potentially the end result,
-there have been several people who have been killed who were targeted because they had SWAT
-teams show up and maybe they were a law abiding gun owner and they got kind of freaked out.
-And they had a gun or they had an erratic movement and law enforcement
-sometimes has itchy trigger fingers. So that's just one example. Then that's the
-low risk example, to commit some sort of digital attack like that, that adversary,
-they're not actually putting themselves at very much risk. They're basically
-having other people go put themselves in physical danger. But the next level with these wrench
-attacks where the attacker is actually physically going somewhere, taking someone hostage,
-possibly torturing them, essentially trying to extract the assets
-from them directly. That's the extreme end of any type of attack that
-can happen in this space. And so I like to track them to understand where is the criminal
-element at the moment with regards to their understanding of the space and also where
-is our overall security posture as an entire ecosystem? Because every time that a
-Bitcoiner gets successfully wrench attacked, that's sending a signal. It's sending information out into the
-world that says it is a high return on investment activity to physically attack known Bitcoin holders.
-And that's bad for every Bitcoin holder. We want attacks against us to fail. And we want that
-information to percolate throughout the world so that we don't look like the easy soft targets.
+
+That's pretty remarkable. And did you go all in right away? Were you like bought in or was there like kind of a slow, progressive journey for you to really be committed to this idea of Bitcoin?
+
+No, of course it took some time. And I think you have to be kind of crazy to just immediately go all in on any completely new foreign thing that has never existed before. So, I dipped my toes in because I said, I need to learn more about this. I need to actually use it, see how it works. See if I believe that the actual production system holds up to the promise of the whitepaper. Because the whitepaper is like nine pages. It's a really high-level technical document, but building actual cryptographic protocols is much, much more involved. And the devil is always in the details with any sort of complex system.
+
+So I had to figure out how to send my first wire transfer. The bank did not make it easy. I spent like an hour at my bank, filling out all types of paperwork and having them tell me, hey, once we send this money, you can never get it back. And it was kind of sketchy because I was sending money to some little bank in Japan. It happened to be the bank that was used by this company called Mt. Gox. And thankfully it all worked out. The money got there. I was able to exchange it. I was able to withdraw the Bitcoin, start playing around with it, get some further. I think bolstering of the belief that this was an actual system of value. Once I was able to exchange the Bitcoin for other things, just purchase little retail items.
+
+And I would say it was about a year, year and a half after I had just been playing around with it and starting to pay attention to the forums that I decided that I wanted to go even deeper. And that's when I forked the Bitcoin Core repository and created a fork. I called it Statoshi. It's basically Bitcoin Core plus a few hundred lines of code for instrumentation and metrics collection. And this was because, after spending a year and a half in the space and kind of imbuing a number of the foundational principles, I realized that one of those is transparency. And I felt like when I was running a node, I didn't actually know what that node was doing. So I felt like there was a gap and some room for improvement to bring more transparency to the actual act of operating a Bitcoin node. And so that's what Statoshi did.
+
+It basically surfaced a lot of the internal operations of a Bitcoin node. You can hook up pretty charts and visualizations to it. And so for the past 10 years, I've been running a website front end to my Statoshi node at statoshi.info, where anyone can go and kind of see what's happening in what should be like your average typical default node.
+
+It was about a year after that that I went full time. I started applying to companies and accepted a position as an infrastructure engineer, essentially running nodes, managing blockchain indexing, managing transaction broadcasting and injection, ingestion, across first Bitcoin and then a number of different other networks for the three years that I was at BitGo. And then after that, it was just a pretty small pivot for me to take a lot of what I had learned over that period and co-found Casa, where we're basically taking a lot of the security best practices, many of which we have built up over the years as a learning from various catastrophes and failures that have happened. And just trying to put that all into a nice user-friendly package so that people can really be their own bank and have the peace of mind and the confidence that they can do it themselves and not have any reliance upon trusted third parties that might screw them over in any number of ways.
+
+That's great. Thank you. You're widely known, at least from my perspective, as one of the most security-conscious figures in Bitcoin. And this seems to be a really important topic to you. What are some of the common mistakes that you see Bitcoiners make when it comes to security?
+
+Well, I think the most common one is the people who only really look at Bitcoin as a financial play. And so they're maybe just buying the ETF or maybe they're just setting up a brokerage account and buying on an exchange and leaving it there. And of course, this is a fundamental, I would say a mistake because it's really against the ethos of the entire reason that this ecosystem exists, which is counterparty risk.
+
+It's right there in the whitepaper where Satoshi says these systems primarily fail because of the reliance upon trusted third parties. And so the people who are just getting into Bitcoin and using trusted third parties, sure. You might financially benefit from it if nothing goes wrong during the period that you're exposed to this asset. But I think that understanding the fundamentals of really what sovereignty means, what operating in a permissionless manner in order to truly have censorship resistance, to be able to use, hold, and move your assets however you want, without having to ask permission to do so.
+
+That's the real power of the system. That's one of the fundamental things that got me interested in the first place. It wasn't that there was any sort of promise of getting rich or getting wealthy. And the financial promise to me from the beginning was always as a very, very long-term hedge against inflation. And this is something that I've said many times that there's absolutely no promise that the value of Bitcoin will increase in the future, but you can be quite sure that the value of fiat will decrease in the future.
+
+So Do your own math, make your own predictions. But if you're not taking care of your own security, then you can very easily run into a catastrophic loss. And while the rate of large-scale catastrophic losses seems to be decreasing, it's not over by any means. We just saw the largest hack of all time a few weeks ago at Bybit. And then just a couple of years before that, FTX and a number of other big entities collapsed. And I have no reason to believe that we're going to stop seeing large entities screw up and collapse anytime soon.
+
+I just want to touch on a couple of things. So you comment that one of the biggest mistakes that people make when it comes to Bitcoin security is using centralized exchanges or maybe ETFs. Do you think it's a reasonable first step or a simple way to onboard people, or are you of the perspective that that whole process really should be skipped in some meaningful way or at a minimum, maybe you buy there and then move it onto cold storage?
+
+Yeah. Completely bypassing centralized entities for onboarding and offboarding is possible, but there's a lot more friction. And so I think it's not really logical to expect many people to bypass them. The convenience factor of just being able to hook up your bank account is far too high for that. But if you want the ultimate level of privacy, then that is probably what you want to do, find some way to avoid the KYC regime. Ultimately any of these centralized entities are going to completely shoot your privacy because they're legally required to, they are straddling the traditional banking system and this new financial system. So they have to abide by all of the rules of both systems.
+
+But I think it's difficult to convince people to take on that responsibility. It's a very overwhelming feeling. I think when people realize that they could potentially make one mistake and have a catastrophic loss. And so that's what Casa exists for as well is, we put you in a position where you can have failures, you can make mistakes and they won't result in catastrophic loss. But the vast majority of self custody solutions in this space don't really have those guardrails around them. And there are often any number of single points of failure where if something goes wrong, it could result in catastrophic loss. Now that could be a theft, but really once you get into self custody, it's more likely that the catastrophic loss is just that you lock yourself out of your own money.
+
+You said that when you got into Bitcoin, it wasn't because you were hoping that there'd be a value increase, but rather you can definitely count on a decreasing of value in fiat. Can you explain the difference between those things? Because if your life is priced in Bitcoin, I guess the value of Bitcoin stays the same and everything gets cheaper because everything else is priced in fiat. And I've heard other Bitcoiners kind of talk like that, where it's like, well, I don't really care what the price of Bitcoin is in US dollars. What I care about is like my house is cheaper in Bitcoin than it was, or to buy a house, it's less expensive now than it was a couple of years ago.
+
+Right. I think we're basically talking about purchasing power. And I think that the problem whenever you're talking about value is that everybody has a unit of account and generally that's going to be the dollar or whatever your nation state's currency of choice is. And that Generally makes sense to talk about because those large nation state currencies are fairly stable. But once you've been in the space long enough, you realize that it's all relative, especially stability is relative and there can certainly be times of high instability in fiat currencies as well.
+
+So whenever you're talking about the price of something, I think it helps to ask, well, okay, what are we actually pricing this in and is the thing that we're pricing it in actually stable. So it's entirely possible for the price of Bitcoin to go up, but the purchasing power to not go up very much. And that's really the case where the fiat currency is being inflated. And so its purchasing power is going down.
+
+So that's why I feel like the real promise, and this is never a promise really in the whitepaper or anywhere else, but the prevailing narrative, at least in the early days, is that at the very least, Bitcoin should be a good store of value or a hedge against inflation. So the purchasing power of Bitcoin of course goes up as more people realize or buy into that narrative. But even if everything was stable and nobody was buying or selling or trading Bitcoin anymore, then relative to fiat, the purchasing power should remain stable, even if the fiat price goes up due to inflation.
+
+Great. When you look at security threats, like state actors or hackers or personal intelligence, or even kidnappings, where do you see the biggest security threat or what are your thoughts on even some of these things as security threats?
+
+Well, the biggest security threat in terms of what I think the most prevalent at this point in time is probably going to be social engineering. And this is the case, regardless of whether or not you have a third party custody or self custody. They're hitting everybody. Basically the only way that you can really be a hundred percent secure against social engineering would be, I guess, if you have the ETF, like if you have a financial exposure to Bitcoin, but don't have any way of actually accessing or moving the Bitcoin itself. Sorry.
+
+Can you explain social engineering?
+
+Yes. So the short version is that security best practices have improved so much over the past decade. It's been 11 and a half years now since the first hardware wallets came on the scene. And so what that really means is that we really have the ability to have air gapped keys for the past 11 years or so, and that has greatly reduced the ability for various threat actors to hack your Bitcoin, because you're not keeping your Bitcoin hopefully on an internet connected device. The number of people who are keeping their Bitcoin on internet connected devices these days is far lower at least, I think from a relative portion of people who are doing self custody and also the exchanges themselves and how they're doing stuff is similarly evolved where the exchanges tend to only keep a small portion of their funds on hot wallets and internet connected devices.
+
+So where are we going with all this? It means there's always going to be attackers. They're just changing their tactics in response because they're always going to be trying to find the weak and vulnerable systems and whatever potential point of failure that they can expend the least amount of resources to get the most amount of return for. And that means they can't really go after the keys directly anymore. So what's the weak point?
+
+Well, the weak point is the fact that all of these systems, regardless of what type of custody system you have set up, regardless of whether you have the keys directly or you're authenticating into some third party system, the weak point now is generally the humans themselves. So the humans have the various authentication tools available to them. They have their usernames, their passwords, their various two-factor authentication. And since it's very difficult for the attackers to bypass those, what they've determined is it's easier to trick the humans into voluntarily authenticating into those systems.
+
+So you can think of it as the game has changed away from hacking your computer so much to get your private keys. The new game is hacking your brain to trick you into voluntarily sending your Bitcoin to an attacker. And usually that is the case of them posing as some trusted figure, often an exchange, or sometimes they will pose as Google, some other big tech company, claiming that your funds are at risk and imposing a sense of urgency that you need to take action quickly. And they'll basically walk you through the process of accessing your Bitcoin, whether that's self-custody or on an exchange or whatever, and then getting you to send it to a new address that is safe, but it's actually an address that belongs to the attacker.
+
+Yeah. That's remarkable. I think when we hear these stories, we often think, well, that's dumb. Like why would never do that? That seems like an unintelligent thing to do. But I think what you're saying is that it's become sophisticated enough that smart people can get tricked.
+
+Right. Yeah. And a number of these social engineering folks have actually been interviewed, like the people who have received the phone calls from them where they were trying to trick them have realized what's going on and started recording the audio. Our CEO at Casa has recorded a couple. I know Josh on Seth has also recorded a couple and published them and they've opened up in some cases and talked about how they're doing it and why they're doing it. And from what some of these guys have said, they're able to trick all types of smart people, white collar professionals, even software engineers, developers. It's, I think it's really just a case of they have honed their craft and understand the trigger phrases that get people to become really scared and want to trust whoever is on the other end of that phone line and basically follow the directions to in their mind, improve their security.
+
+Yeah. That's remarkable. That's scary. That makes me worry, because I think, well, really smart people are doing this. How am I going to avoid being a victim of this?
+
+Well, the short version is you don't answer your phone, especially from unknown numbers. Coinbase is never going to call you on the phone. Google is never going to call you on the phone. These big tech giants, they simply don't do that. And so these attackers can spoof the phone number that it looks like it's coming from. So you shouldn't ever trust that phone number or email address or really any incoming message that is not strongly cryptographically authenticated, which basically means if you, if it's not on Signal or Keybase or WhatsApp, it could very easily be spoofed. And you might be conversing with someone who's not who you think.
+
+And other than that, you should be very careful whenever someone reaches out to you and says that this is an emergency and you need to take action. These are all red flags. And oftentimes a lot of these situations can be resolved if people just slow down and think about exactly what's going on. Because really often in the Bitcoin and crypto space, if there is a security failure on your account or your setup or whatever, it's already too late, the funds are gone. You're not going to be getting someone calling you and saying, "Hey, there's a security issue, but your funds are still currently safe, but you just have to move them really quickly."
+
+Yeah, that makes sense. Right. So do you think with the evolution of self custody solutions, are we moving to something that's more user-friendly from a security models perspective, or will there always be kind of this requirement of a fairly reasonable level of technical expertise in order to keep your Bitcoin secure?
+
+I mean, we continue to improve year over year. For example, with Casa's setup, it's very strong, it's robust and resilient because there's multiple keys and those are distributed amongst a variety of different vectors. And we've actually been able to build upon that to create other sorts of game theory that make it very simple for people to improve their setup.
+
+So for example, we rolled out this inheritance solution like four years ago, and it was really onerous, it was using the legal system where you'd have to set up a trust and onboard your estate attorney and all this other stuff. And it had a lot of friction. So we learned a lot about that. We learned that having to do anything that is using the legal system as jurisdiction specific just doesn't really scale. And it's always going to have a high level of onboarding and setup costs.
+
+So after doing that for several years, we said, okay, how can we improve upon this? And so what we did was we designed just a 100% technical solution that uses game theory and the distribution of keys in a specific way so that you can onboard your beneficiary in a matter of minutes and completely bypass wills and estates and trusts and probate and all of this other stuff. Basically it involves doing an encrypted key share with your recipient. It's as simple as sending a QR code back and forth to each other to onboard your beneficiary.
+
+And once you have onboarded them, all they can really do is they can't access your wallet. They can't even use the key because it's encrypted. All they can do is push a button that says, "I would like to claim that the account owner has passed away." And that kicks off this six month period where we're reaching out to the account owner and saying, "Hey, this person is saying you passed away. If that's not the case, you need to log in and basically boot them out of your setup because they're trying to take your money." And after six months goes by, then their encrypted key gets decrypted in our app. And they can also request a signature from Casa. And basically just with that, they can then access those funds and move them. And for at least for the two of three wallet setup, that means your recipient doesn't even have to have a hardware wallet. They can just do it all with their mobile phone.
+
+Okay. Interesting. Can you explain Coin Joins and tools like Samurai for those who are kind of newer to the space and trying to get their minds wrapped around privacy?
+
+So the upside of Bitcoin is that it's an incredibly transparent system. That's easy for anyone to audit. If you just run the Bitcoin node software, the downside is that anyone who is running that node software can also download the entire history of every transaction that's ever happened on the blockchain. So if you want to foil various adversaries that are trying to de-anonymize the owners of addresses and the movements of funds across the blockchain, then all you can really do, because you can't actually encrypt and hide the flows of funds on the blockchain. So your only real option for privacy is to do what we call hiding in the crowd. And so this is what mixing software does.
+
+It allows many different people to come together and essentially pool their funds together and mix them, or as some people say, CoinJoin, because what this is really doing is it's taking your Bitcoin, and by your Bitcoin, we mean your UTXOs, your unspent transaction outputs. This is how the flows of all Bitcoin through all time happen through transaction inputs and outputs. And so then if you want to obfuscate either the origin or the destination of funds in your wallet, then what you want to do is you want to collaborate with as many other people as possible to mix your funds together.
+
+They all go in in one big transaction and then they all come back out in one big transaction, and it's not perfect privacy, but it makes it numerically and statistically more difficult for anti-privacy adversaries to be able to match up to say like the money that came into this transaction came back out at this point because there's just so many ins and outs, and preferably of the same value to make it even harder to track. So this has upsides and downsides, right? It's not something that I recommend to your average newbie, because one thing that you're risking is that you actually could get banned from exchanges if they detect that you're doing this because it triggers their anti-money laundering rules.
+
+Like if they're not sufficiently happy that they know the source of the funds, or if you're doing CoinJoins, it's quite likely that you'll be mixing in with funds that are tied to thefts and hacks and stuff. It's also somewhat expensive. Every time you're mixing, you're having to pay on-chain fees. And then finally, it's tricky to do this securely where you're not exposing your keys to a hot wallet. Pretty much all of the CoinJoin wallets out there, this is a highly interactive process. It's somewhat similar to running a Lightning Network wallet where your funds basically have to be online all the time because you need to be interacting with the other people that are also performing that protocol. So there's a lot of downsides. Then the only real upside is slightly improved privacy, which as I said, can get you in trouble depending on who you're interacting with.
+
+Okay. That's great. So you're not really a proponent of CoinJoins, eh?
+
+I think that it requires a fairly advanced knowledge to get away with using and not shooting yourself in the foot. I think if you want better privacy on Bitcoin, using Lightning Network is going to be more user friendly, but then of course it depends on exactly what type of wallet setup you're using as well.
+
+Yeah. Okay. Great. I'm interested in how you live sovereignly. Obviously Bitcoin is a big part of this. Are there other ways in which you have removed yourself from the system? In food production and how you view relationships, educating children. There's so many different ideas around this. How seriously do you take sovereign living?
+
+I'm not at a hundred percent. I do hope someday, when I'm not spending all of my time working on building a company, that I'll be able to branch out into other things like I want to get better at energy production, food production, long-term self-sustainability.
+
+As it stands right now, most of what I have spent my time on is more privacy related. And so that's just how do I live in such a way that I'm not associating my identity with where I sleep at night. So that involves a lot of obfuscation, a lot of proxies, and this is proxies in a number of different ways. This is internet proxies, legal proxies, physical mail proxies, setting up other points where people can interact with me, or I may, from a legal perspective, be interacting with property and acquiring and disposing of publicly registered property through other legal entities that cannot be directly tied to me.
+
+This is a pretty onerous thing. Very, very few people do it because there's a cost. There's obviously financial costs for setting up and maintaining all of this. And then there's just ongoing maintenance costs and lifestyle change costs.
+
+So if I want to get my mail, for example, I have a system of mailboxes scattered all over the country and they'll receive my mail. They'll even tell me what it is and scan it for me if I want. And in most cases, I don't need to actually physically open it. I can just see it digitally and tell them to dispose of it. But in some cases I may need to physically receive it and have them forward on my mail from there. And this is not a hundred percent foolproof. I've had plenty of failures over the years where mail has gone missing, or I even had one time in the early days where I accidentally set up a forwarding loop between two of my mailboxes. And it took me nine months to figure out that one mailbox was sending mail to the other and which was then sending it directly back. And so by the time that I got that loop broken, I have this huge stack of mostly junk mail stuff that I didn't really need. But of course there were a few important things in there. So it's a learning process.
+
+That's fascinating. I had read or heard at some point that you had paid some private investigators to see if they could find you. Is that true? And can you tell us that story?
+
+Yeah. And I've done that in a few different ways. I've done like one-off private investigators, just pay them a few thousand dollars to, hey, spend a thousand dollars of your time trying to figure out where I am. I've also done it through some of my own attorneys, basically because there's a few different ways that you can try to track somebody down. There's OSINT, which is called open source intelligence systems, which is basically any public data that pretty much anybody can get their hands on often through data brokers or just various online searches. And then there's more privileged and private intelligence and access that often only attorneys or people who work in the skip tracing business or the tracking down of people who owe money business. People who have access to more private databases.
+
+And so that's why I ended up going often with the legal attorney or private investigator route because they have access to more privileged systems. And I figure, if I can't be found through that, then I'm fairly safe.
+
+And they haven't found you yet.
+
+That's right. Actually even had a number of years ago when I was working with the FBI as a victim after I got SWATted and I was speaking to one of the FBI investigators on my case and I said, "Hey, I'd just be interested to know where you think I live." And actually had, they looked it up and gave me the address that I was hoping for. So I'm not saying that none of what I set up is really meant to be nation state proof, because it's all done legally and through the legal system. So like if government agencies, if law enforcement was after me, they would be able to peel away these various layers of privacy and eventually find me. More likely they would just pick me up when I went to an airport.
+
+Right. And so like, how far do you go with this? Do you like, when you go to the grocery store, are you wearing a hat and sunglasses so people don't recognize you? Like, do they always think you're just Jack Dorsey? Cause you guys look similar. Like how far do you go with this?
+
+Yeah. I haven't been too worried about the physical privacy stuff. I mean, there's cameras pretty much everywhere these days. Over the long term, I do expect facial recognition technology is going to be a problem, especially when it's in the hands of the average person, but I don't get recognized. I don't go on mainstream media. I try to avoid going to anything that I think will get like national level of coverage.
+
+And that's because I don't want to get recognized and I've only ever been recognized a handful of times over the past decade outside of conference venues. So it's something that I track. I did have somebody recognize me last month in New York, but that was only like the third time that ever happened. As it happens, if it starts happening more and more frequently, then I'll probably adjust to compensate. Shaving the beard would be the first obvious step.
+
+It would change the way you look significantly. So if someone is looking to go through the early steps of sovereignty, trying to engage in full financial sovereignty, controlling their Bitcoin, securing their digital life, what are some of the things that you recommend for those who are starting the journey?
+
+Well, go to my website. Yeah, I have like 1500 links and resources. Just go to bitcoin.page to check out all of those. But I think the main thing is that it's a journey. You don't have to get to a hundred percent and really nobody ever gets to a hundred percent, but just by dedicating a little bit of time to it, you can slowly build upon a foundation. And after several years, you'll probably be better off than 99% of people out there. I think a lot of people will get in the top 5% of privacy if you just install a few ad blockers in your browser. That'll prevent a lot of the corporate surveillance that just happens on a daily basis. But getting to the extreme level of privacy of what I've done, like I said, requires setting up a number of different things. I have tons of email addresses and phone numbers and physical mailboxes and legal entities and all this other stuff that I have to maintain. And then I have to not screw up. Right.
+
+It's really more of the mindset change. First of setting all of that up and then getting into the mindset where you don't accidentally leak or divulge information. So it all comes down to, I think, what your threat model is, who you think might be coming after you, but at least for people in the Bitcoin space, I think the best thing that you can do is just don't talk about your Bitcoin. You don't share your great success story. If the price has gone up a lot, don't tell anyone how much you have. If you're going to be talking about it online publicly, preferably don't do it with your real name. It's much better to take the Satoshi route and use a pseudonym because that's just one more layer of obfuscation that will prevent people from trying to track you down.
+
+You have a pin tweet, or at least you did a little while ago. I feel like it was like an OnlyFans girl who was talking about how much money she made. And why are you so interested in these stories? I don't remember the exact details of what happened to her, but this seems to be really interesting to you.
+
+Yeah. This is one of my many projects is basically tracking the physical attacks against Bitcoiners. And I mean, I am one of those victims. Like I said, in 2017, I got swatted and extorted and they didn't get anything from me, but the situation could have ended very badly if not for a few lucky circumstances and factors.
+
+And then I ended up spending several years and a lot of my own money basically tracking down my own attacker in order to get some sense of justice. And I have several blog posts where I talk about all of what transpired over the years there. And I just think it's an interesting space to follow on the digital attack side of things. It seems like a lot of people who are doing the phishing and the SIM swapping, the social engineering are actually mostly teenagers. And so my own attacker was actually 15 years old when they swatted me.
+
+Yeah. So, sorry, can you explain swatting? I don't think it's commonly known what that actually is.
+
+Basically it's when someone finds your home address, calls up your local law enforcement, and then uses the appropriate trigger phrases to get them to deploy lethal force against you, basically sending the SWAT team to your house. And so that usually involves saying you've killed people and maybe you have hostages, you have weapons. In my case, they said I had hostages and I had bombs and I was demanding ransom and all this other stuff. And so it's pretty easy actually to get law enforcement to deploy a large amount of lethal force.
+
+If you just say the right words and there's a big disconnect, there's a big asymmetry between the cost of someone pulling that attack off versus the cost of the law enforcement resources and all of the public resources that get tied up. And then potentially the end result, there have been several people who have been killed who were targeted because they had SWAT teams show up and maybe they were a law abiding gun owner and they got kind of freaked out. And they had a gun or they had an erratic movement and law enforcement sometimes has itchy trigger fingers. So that's just one example.
+
+Then that's the low risk example, to commit some sort of digital attack like that, that adversary, they're not actually putting themselves at very much risk. They're basically having other people go put themselves in physical danger. But the next level with these wrench attacks where the attacker is actually physically going somewhere, taking someone hostage, possibly torturing them, essentially trying to extract the assets from them directly. That's the extreme end of any type of attack that can happen in this space.
+
+And so I like to track them to understand where is the criminal element at the moment with regards to their understanding of the space and also where is our overall security posture as an entire ecosystem? Because every time that a Bitcoiner gets successfully wrench attacked, that's sending a signal. It's sending information out into the world that says it is a high return on investment activity to physically attack known Bitcoin holders. And that's bad for every Bitcoin holder. We want attacks against us to fail. And we want that information to percolate throughout the world so that we don't look like the easy soft targets.
+
 And so how successful with your history of tracking this, how successful are these attacks?
-Very, I would say they only fail like one to 2% of the time that we're aware of. Yeah,
-so I've cataloged over 200 publicly known attacks. There's actually many more out there because
-most of them don't ever get reported. And as far as we're aware, yeah, there's only been two or three
-where the victim has like successfully defended themselves. And actually this
-recent one that I'm aware of, the attack in Texas was one of those few
-because I think her husband actually realized that something was going wrong and started
-shooting at the attackers and they fled pretty quickly. Oh, so it wasn't that he had sophisticated
-security set up. It's that he had a gun and he just protected himself.
-Pretty much. Yeah, there was, I think the first ever successful defense occurred
-around 10 years ago. And it was a guy in Florida who was conducting a face-to-face trade with someone,
-which is by the way about the riskiest activity you can do. That's where most of these physical
-attacks happen with face-to-face trades, people bringing high amounts of Bitcoin
-or cash or whatever, meeting somewhere private, don't do that. And thankfully
-that guy who was going to be a victim had a gun on him and was able to defend himself.
+
+Very, I would say they only fail like one to 2% of the time that we're aware of. Yeah, so I've cataloged over 200 publicly known attacks. There's actually many more out there because most of them don't ever get reported. And as far as we're aware, yeah, there's only been two or three where the victim has like successfully defended themselves. And actually this recent one that I'm aware of, the attack in Texas was one of those few because I think her husband actually realized that something was going wrong and started shooting at the attackers and they fled pretty quickly.
+
+Oh, so it wasn't that he had sophisticated security set up. It's that he had a gun and he just protected himself.
+
+Pretty much. Yeah, there was, I think the first ever successful defense occurred around 10 years ago. And it was a guy in Florida who was conducting a face-to-face trade with someone, which is by the way about the riskiest activity you can do. That's where most of these physical attacks happen with face-to-face trades, people bringing high amounts of Bitcoin or cash or whatever, meeting somewhere private, don't do that. And thankfully that guy who was going to be a victim had a gun on him and was able to defend himself.
+
 So your thoughts on gun ownership?
-I mean, it's pretty much a necessity if you want to believe that you're truly sovereign.
-That's a whole other can of worms to go down. Of course, in America,
-we have the Second Amendment, which I argue is really more to be a check and a balance against
-the power of the government itself. Sure. It's also related to self-defense,
-but I think the problem, regardless of where you are, you have to ask yourself like,
-what is the actual threat that I'm worried about that I need to guard against? And in many cases,
-even if you live somewhere where you're not legally allowed to have weapons and defend yourself,
-the criminals probably don't care about that. And they probably are going to have weapons and arm
-themselves. So you have to ask yourself, how am I going to defend against that?
-That's always the challenge, right? It's like, well, if the criminals are going to have
-access to these weapons, yeah, it can be a difficult situation,
-especially in European countries where there just isn't the existence of these weapons. I mean,
-here in Canada, we don't have the same freedom around firearms as in the United
-States, but we do have fairly reasonable gun ownership laws where we can have hunting rifles
-and shotguns and things like that. And so when you look at these situations and you think to
-yourself, okay, the average Bitcoiner, or the average person wants to hold Bitcoin and then
-they think about the security threat and then they think, well, if I just hold the ETF,
-I don't have to worry about all this kind of stuff. Is this a big detractor from
-self-sovereignty for Bitcoin holders?
-I think it's the convenience of the ETF that is one of the greatest threats
-that we have in this space. It's very easy for people to access it through
-their traditional brokerage accounts. As you said, they then don't have to, or they think they don't
-have to worry about the security aspects of it because it's so easy to just hand wave away counterparty
-risk. And of course everybody's going to be like, oh, these ETFs are
-highly reputable institutions and they're not going to screw anything up. And maybe that's the case.
-Of course, I don't like the fact that 90% of these ETF funds are all held by one custodian at Coinbase.
-That is a highly centralizing factor that invites attacks because there's so much money in one place.
-I think it also creates systemic risk in a number of different ways. Even if you
-think Coinbase will never screw up, there's always the 6102 attack, the government
-confiscation attack, which actually might be more likely now that the U.S. federal government
-is getting more interested in Bitcoin as an asset. And so this is why I think you have to ask yourself,
-do you just care about the financial exposure and aspects of it, or do you actually care about
-being able to operate in this parallel financial system without having to ask permission?
-Do you think that the American government's now kind of commitment to at least hold the
-Bitcoin that they currently have, which they've confiscated? Do you mean that in a meaningful
-way? Like now they have interest, so maybe they'll start confiscating Bitcoin. Is that a legitimate threat?
-It does potentially create somewhat of a perverse incentive. I think if all they've
-really said is we're going to do this in a budget neutral fashion, right? If we're going to acquire
-more Bitcoin, we need to do so without taking more taxpayer money. What does that really mean? I don't
-think we're going to know for a little while. But seizing and confiscating funds is
-definitely one option. So we have to hope that they don't come up with new types of
-crimes to try to pin on people in order to confiscate those funds.
-Right. Yeah. That's an interesting perspective for sure. One last thing,
-Jameson, I want to ask you before you go, I've heard people say that they're not proponents of
-governments or central authorities holding Bitcoin because it fundamentally strengthens their
-position. And many libertarians, we want to see governments less strong. And if we believe
-that Bitcoin is such a powerful asset, this fundamentally strengthens the government's
-position rather than weakens it. And there's this thought that we want to see governments collapse.
-And I'd love to hear your thoughts on that. Well, I mean, from a game theory perspective,
-I think over the long run, everyone is incentivized to hold Bitcoin and that includes nation states,
-though. I think it actually makes less sense for the U.S. federal government, being
-the government behind the current global reserve currency. They're kind of working against
-themselves a bit by doing that. It makes sense for pretty much any other nation state to do that.
-I mean, I think it made sense for El Salvador to do that because they didn't even have their own
-currency. They were really operating under the thumb of the Federal Reserve and the
-U.S. banking system from that perspective. So smaller countries that don't have
-much financial or monetary autonomy, I think it makes sense. It also makes sense for U.S. states,
-I think, because they're in a similar position where they don't really have any control over the banking
-system. It's really more at the federal level. So I think it's something that we should expect.
-And this is just the nature of the game. I personally would have liked more time
-before institutions and nation states got into the space because I would like to see Bitcoin to be more
-distributed amongst individuals. But for a variety of reasons, we seem to have skipped past the
-mass adoption at the retail and individual level phase. And that surprised me. And I think what I failed
-to account for was how quickly the viral nature of the game theory of selling
-the idea of Bitcoin up the ladder was. And so I think that's really taken off
-around the 2020 era, when Michael Saylor started getting in, when several other
-billionaires started getting interested, they talk to each other. Right. So that's
-how adoption has gone with each cycle, there's like a new cohort and each
-cohort has its own attributes. And so since the 2020 cycle had a lot of billionaires and
-traditional financial wealth management players starting to get into it. Now we're starting
-into the next cycle after that. And what we're seeing is the effects of those people who have been
-going out and essentially pitching Bitcoin to their peer groups and to the larger institutions
-and governments that they work with. Is it a problem that we have these kind of
-heroes in Bitcoin, like you mentioned, Michael Saylor, I guess Donald Trump, and
-others, and is there a big risk that they make a mistake, that they cause issues, that they're
-heroes and then they fall from grace because of things that people do, people make mistakes?
-Yeah. And that has already happened plenty of times over our history.
-There's the saying, either you die a hero or live long enough to become the villain.
-And I think that's just as applicable in this situation as anything else. There've already
-been a few points of friction, I think, between Saylor and much of the community. Saylor has a big
-following for a number of reasons, but he's also got a whole MicroStrategy
-owners following behind him, people who want to pump that asset in
-addition to Bitcoin. And he's the business guy. He's got his own narratives
-and things that he works on and he's not the cypherpunk guy. He's not the crypto anarchist guy.
-So there's already been some friction there between his acceptance of
-states and governments versus some of, I would say, the more OG folks who have been around
-longer. And I think that that friction is probably going to increase. He also seems to be
-very pro ossify the protocol. And so I'm on the opposite side of that. I think there's going to
-be more friction there in the future as well. That's great. Jameson, I really
-appreciate your time. It's been a super insightful conversation. I've learned a lot
-just chatting with you. This is really great. I appreciate your time. And it's been
-Super educational to learn more about some of your very public journey in privacy and also
-some of your in-depth knowledge on Bitcoin. Thanks so much. Thanks for having me.
+
+I mean, it's pretty much a necessity if you want to believe that you're truly sovereign. That's a whole other can of worms to go down. Of course, in America, we have the Second Amendment, which I argue is really more to be a check and a balance against the power of the government itself.
+
+Sure.
+
+It's also related to self-defense, but I think the problem, regardless of where you are, you have to ask yourself like, what is the actual threat that I'm worried about that I need to guard against? And in many cases, even if you live somewhere where you're not legally allowed to have weapons and defend yourself, the criminals probably don't care about that. And they probably are going to have weapons and arm themselves. So you have to ask yourself, how am I going to defend against that?
+
+That's always the challenge, right?
+
+It's like, well, if the criminals are going to have access to these weapons, yeah, it can be a difficult situation, especially in European countries where there just isn't the existence of these weapons. I mean, here in Canada, we don't have the same freedom around firearms as in the United States, but we do have fairly reasonable gun ownership laws where we can have hunting rifles and shotguns and things like that. And so when you look at these situations and you think to yourself, okay, the average Bitcoiner, or the average person wants to hold Bitcoin and then they think about the security threat and then they think, well, if I just hold the ETF, I don't have to worry about all this kind of stuff.
+
+Is this a big detractor from self-sovereignty for Bitcoin holders?
+
+I think it's the convenience of the ETF that is one of the greatest threats that we have in this space. It's very easy for people to access it through their traditional brokerage accounts. As you said, they then don't have to, or they think they don't have to worry about the security aspects of it because it's so easy to just hand wave away counterparty risk. And of course everybody's going to be like, oh, these ETFs are highly reputable institutions and they're not going to screw anything up. And maybe that's the case.
+
+Of course, I don't like the fact that 90% of these ETF funds are all held by one custodian at Coinbase. That is a highly centralizing factor that invites attacks because there's so much money in one place. I think it also creates systemic risk in a number of different ways. Even if you think Coinbase will never screw up, there's always the 6102 attack, the government confiscation attack, which actually might be more likely now that the U.S. federal government is getting more interested in Bitcoin as an asset. And so this is why I think you have to ask yourself, do you just care about the financial exposure and aspects of it, or do you actually care about being able to operate in this parallel financial system without having to ask permission?
+
+Do you think that the American government's now kind of commitment to at least hold the Bitcoin that they currently have, which they've confiscated? Do you mean that in a meaningful way? Like now they have interest, so maybe they'll start confiscating Bitcoin. Is that a legitimate threat?
+
+It does potentially create somewhat of a perverse incentive. I think if all they've really said is we're going to do this in a budget neutral fashion, right? If we're going to acquire more Bitcoin, we need to do so without taking more taxpayer money. What does that really mean? I don't think we're going to know for a little while. But seizing and confiscating funds is definitely one option. So we have to hope that they don't come up with new types of crimes to try to pin on people in order to confiscate those funds.
+
+Right. Yeah. That's an interesting perspective for sure. One last thing, Jameson, I want to ask you before you go, I've heard people say that they're not proponents of governments or central authorities holding Bitcoin because it fundamentally strengthens their position. And many libertarians, we want to see governments less strong. And if we believe that Bitcoin is such a powerful asset, this fundamentally strengthens the government's position rather than weakens it. And there's this thought that we want to see governments collapse. And I'd love to hear your thoughts on that.
+
+Well, I mean, from a game theory perspective, I think over the long run, everyone is incentivized to hold Bitcoin and that includes nation states, though. I think it actually makes less sense for the U.S. federal government, being the government behind the current global reserve currency. They're kind of working against themselves a bit by doing that. It makes sense for pretty much any other nation state to do that.
+
+I mean, I think it made sense for El Salvador to do that because they didn't even have their own currency. They were really operating under the thumb of the Federal Reserve and the U.S. banking system from that perspective. So smaller countries that don't have much financial or monetary autonomy, I think it makes sense. It also makes sense for U.S. states, I think, because they're in a similar position where they don't really have any control over the banking system. It's really more at the federal level. So I think it's something that we should expect. And this is just the nature of the game.
+
+I personally would have liked more time before institutions and nation states got into the space because I would like to see Bitcoin to be more distributed amongst individuals. But for a variety of reasons, we seem to have skipped past the mass adoption at the retail and individual level phase. And that surprised me. And I think what I failed to account for was how quickly the viral nature of the game theory of selling the idea of Bitcoin up the ladder was. And so I think that's really taken off around the 2020 era, when Michael Saylor started getting in, when several other billionaires started getting interested, they talk to each other. Right.
+
+So that's how adoption has gone with each cycle, there's like a new cohort and each cohort has its own attributes. And so since the 2020 cycle had a lot of billionaires and traditional financial wealth management players starting to get into it. Now we're starting into the next cycle after that. And what we're seeing is the effects of those people who have been going out and essentially pitching Bitcoin to their peer groups and to the larger institutions and governments that they work with.
+
+Is it a problem that we have these kind of heroes in Bitcoin, like you mentioned, Michael Saylor, I guess Donald Trump, and others, and is there a big risk that they make a mistake, that they cause issues, that they're heroes and then they fall from grace because of things that people do, people make mistakes?
+
+Yeah. And that has already happened plenty of times over our history. There's the saying, either you die a hero or live long enough to become the villain. And I think that's just as applicable in this situation as anything else.
+
+There've already been a few points of friction, I think, between Saylor and much of the community. Saylor has a big following for a number of reasons, but he's also got a whole MicroStrategy owners following behind him, people who want to pump that asset in addition to Bitcoin. And he's the business guy. He's got his own narratives and things that he works on and he's not the cypherpunk guy. He's not the crypto anarchist guy. So there's already been some friction there between his acceptance of states and governments versus some of, I would say, the more OG folks who have been around longer. And I think that that friction is probably going to increase. He also seems to be very pro ossify the protocol. And so I'm on the opposite side of that. I think there's going to be more friction there in the future as well.
+
+That's great. Jameson, I really appreciate your time. It's been a super insightful conversation. I've learned a lot just chatting with you. This is really great. I appreciate your time. And it's been Super educational to learn more about some of your very public journey in privacy and also some of your in-depth knowledge on Bitcoin. Thanks so much.
+
+Thanks for having me.

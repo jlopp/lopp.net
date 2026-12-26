@@ -1,604 +1,223 @@
-Today I'm speaking with Jameson Lopp, co-founder of Casa, investor in Citrea, self-described
-cypherpunk groundskeeper, and a man who can run a Bitcoin node blindfolded while brewing a pour-over.
-We'll dig into May's OP_RETURN dust-up, ask why removing an 80-byte ceiling ignited a thousand
-tweet war, and find out where Lopp plants this flag on the Bitcoin-only versus everything layered on top
-battleground. If we have the time, we'll also talk about Casa's Ethereum moment, Citrea's roll-up dreams,
-and whether purity tests keep us honest or are just endlessly radioactive. Buckle up, time to descend into
-layer two. Jameson, welcome to Pleb Chain Radio. Glad to finally have an opportunity to speak with one of my
-favorite shitcoiners.
-Which seems like the dust is settling just a little bit, but it was late April, early May,
-it was all the talk of the Nostiverse and indeed the Twitterverse. So for our non-technical
-listeners, and actually for anyone, what is your perspective on what exactly went down
-with the OP_RETURN controversy? Oh boy. It's really complicated because the OP_RETURN debate
-goes back a decade, so there's a lot of minutiae and technical nuance as to how we got to where
-we are today. But I think if we skip over the decade of debate over how to
-try to disincentivize people from putting stupid data into the Bitcoin blockchain, we can fast
-forward to where we are today, where essentially we have, I would say, Luke Dashjr being kind of
-a head or center of this whole concept of trying to fight against spam or fight against uses of Bitcoin that are
-considered non-financial, non-monetary, and therefore not appropriate for Bitcoin as a protocol, as a network, as a data structure, the blockchain itself.
-And I think that really it all came to a head where this one pull request was essentially resurrected
-after a two-year hibernation because it's pretty much the exact same pull request that was made by Peter a couple of years ago,
-and it came back for a few different reasons, but mainly because the Bitcoin Core developer
-Antoine Poinsot, hopefully I pronounced that correctly, was at MIT Bitcoin Expo
-with me actually a couple of months ago, and he was speaking to some developers from Citrea and they were telling him about
-essentially the hacky stuff that they had to do to work around some of the limitations
-of the Bitcoin protocol's policy,
-or at least Bitcoin Core's policy with regard to relaying transactions and
-how you're allowed to use OP_RETURN to store little chunks of data.
-And essentially this has to do with Citrea's Groth16 proof,
-which is used by their zero-knowledge roll-up system,
-the second-layer system that they are developing.
-And there's this one particular fraud challenge edge case where if you think a validator is trying to defraud
-people and lying to them about the actual state of the roll-up, the second layer,
-then you can challenge that and essentially steal the money from them.
-This is a disincentive, and so this is an extreme edge case, but
-Antoine basically realized, "Oh, this is a pretty hacky solution that they came up with"
-because they essentially are creating these other outputs that are tiny little dust outputs
-and are going to arguably pollute the UTXO set for all eternity,
-and they're doing this because they can't simply put all of the data into the OP_RETURN itself.
-So they had to split up the data, put it in a few different places.
-So this made him concerned, and he basically went and said, "Hey Peter,
-I think that we should talk about raising the limit on the relay policy again so that it incentivizes people not to do this hacky workaround."
-And so Peter said, "Sure, whatever," and he recreated the PR,
-and that then got onto the radar of people who are vehemently against any sort of non-financial data in Bitcoin.
-Well, I suspect they got pretty frustrated, but as a result of several different things that happened, right? So the thing that I think really kicked it all off
-and put it into hyperdrive and spilled over into social media is when one of the people commenting on the pull request then started commenting that, "Oh, you know, Jameson has commented on this pull request, and he should disclose that he has a conflict of interest because he's an investor in Satria," and so on.
-And that was actually, by commenting on that, that was actually a violation of one of the rules of participating in rational discourse on the Bitcoin Core repository, which is that to stay on topic, you have to talk about the actual proposal, the idea, and not about the people who are discussing the proposal of the idea.
-And so I think that got the person's comment removed. They may have been banned for a day or two.
-Then Bitcoin Mechanic came in right after that and was like, "Hey, this person got banned. It was wrong." And I think he got banned as a result of doing that.
-And these bans, of course, are only for a day or two. It's not a permanent thing.
-But that's when things, I think, really got spilled over into social media, and it turned into a whole, "Oh, Bitcoin Core is censoring people," so on and so forth.
-When it was, in fact, enforcement of the moderation policy. It then, of course, got worse when a lot of people from social media come in
-on the pull request, generally I think under the mistaken assumption that pull requests operate via democracy and voting.
-People who don't understand how the actual system of ACKs and NACKs work,
-and that just simply saying ACK or NACK doesn't really do anything. You're not adding signal, you're just adding noise.
-You have to present novel new arguments or perspectives and add to the conversation constructively.
-So that got out of control, and it got eventually to the point where the whole PR conversation
-got shut down, and I think that ended up pissing some more people off even more than that.
-Yeah, then it continued for several weeks, and we can go more into details and stuff there, but I think one interesting
-thing that I would want to note is that the original claim that I have a conflict of interest
-as a result of my investment in Citrea is actually incorrect. Now, it's true that I have a financial
-interest in Citrea, an extremely tiny one compared to my Bitcoin holdings, so it would be
-illogical for me to do anything that is bad for Bitcoin just because it's good for Citrea
-from my own financial perspective. But even beyond that,
-the reason why it's not a conflict of interest is because this proposal does not actually benefit Citrea.
-Citrea doesn't need the change. Citrea never asked for the change, and even if the change is made,
-it will have no impact upon Citrea's operation because, as I said, this is only used in one
-really specific edge case where a validator is lying and trying to defraud people.
-So the way that the game theory and the incentives are set up for Citrea and their validators is that
-this is probably never actually going to happen. If it did happen, very bad things would result, right? So this is kind of analogous to
-if you have a Lightning channel open and you try to close that with an old stale state and defraud someone by settling the channel
-in a way that the balances are not actually up to date to try to get your money back. And so there are
-penalties in ways that that can be challenged by the person that you're trying to defraud, and that's why we don't see that actually happening very much.
-It's incredibly rare for that to happen and there are tens of thousands of Lightning channels open,
-whereas with Citrea there is going to be one zero-knowledge rollup and I think maybe a dozen validators who are all well-known and vetted enterprise entities, so on and so forth.
-But that's my high-level rant and we can get into any more details if you want. Yeah, I certainly want to avoid the Twitter drama that happened. I don't think that's particularly constructive, although it's directionally indicative
-of perhaps the issue at hand. So yeah, let's not get into personalities or the drama itself.
-But you did say it sounds like James and what you said was a conversation between a Bitcoin Core developer and
-and someone at Citrea triggered the pull request because it was determined based on that conversation between those two individuals
-that it would just be easier if Citrea
-did its rollups or the way it showed its proofs or whatever it is with a larger OP_RETURN size.
-But yeah, so that's where the real question and this is why I think a lot of people
-got confused is that this proposal was never about making anything easier or cheaper or faster or better
-in any way for Citrea. It's about what's better for Bitcoin as a network and how do we incentivize
-or disincentivize people to do certain things with the Bitcoin protocol.
-So then let's just get into it there. Do you think the OP_RETURN limit of 80 bytes which
-Bitcoin Core has had for almost 10 years at this point, since OP_RETURN was
-is that correct, or should it be removed?
-I don't think there's any reason why 80 bytes is more or less optimal than anything else.
-I think this would be a different conversation if it was happening pre-SegWit,
-because essentially the witness discount that was enabled in 2017
-is effectively what is being used by people who are inscribing data
-into the Bitcoin blockchain because it's far cheaper for them to do it in that fashion.
-And so that's why the landscape of how are people going to put arbitrary data into the
-blockchain today is different than it was 10 years ago when this OP_RETURN debate started.
-And so from an incentivization perspective, I think it doesn't make much sense to expect people
-to start putting like a megabyte of data into an OP_RETURN because it's going to be
-at least like four times more expensive than having them put it into a witness, and there are some charts
-that are out there where people have actually gamed out exactly what the cost is, and I think
-it's basically if you're trying to put more than like 140 bytes, so it's like 130 to 140 bytes,
-that's where the incentive crossover threshold is of if it's more than 140 bytes,
-you're probably actually going to save money by putting the data into a witness as opposed to putting
-it into OP_RETURN. So why increase the limit now on OP_RETURN? Yeah, so there's a few arguments.
-One of them is to not have this disincentive that results in people doing what
-Citrea has done, which is architecting a protocol that ends up creating these tiny little dust outputs.
-If that situation happens, like I said, this situation is never expected to happen, and even if it did,
-it might be like once a year. This is an incredibly negligible edge case, but this issue is
-not about Citrea. It's about the fact that this is a permissionless protocol and anybody could come along
-and run into a similar set of incentives where we would prefer that they not do that, and they
-might build something that ends up creating tiny little dust outputs at a far more
-high volume than this one edge case with Citrea, so that's I think the way that the
-more dispassionate, technically minded protocol developers are looking at it.
-And then there's also a few other edge performance issues just with regard to network centralization
-and performance of block propagation, where when you have a large gap between the consensus rules and the
-transaction relay policies on the network, then what you're doing is you are incentivizing people who want to
-build in that design space that's outside of transaction standard policies but still
-inside of Bitcoin consensus. You're incentivizing them to go and essentially send their transactions
-to a handful of centralized miner APIs, so that's just not great in general from a miner
-health of the network. That we're incentivizing people to only go to a few miners.
-We preferably want for all miners to be competing across all valid transactions that are being proposed
-in order to have a healthier market. Mining is already way too centralized in my opinion. We don't
-need to make it even more centralized. And then there's this issue of compact block reconstruction,
-which is basically that a number of years ago, I believe it was Peter Will who developed a system.
-I think this is where he was using Minisketch, but essentially he created a way so that you could
-very quickly reconstruct a block without having to get all of the transactions from your peers. Like this is
-the way that blocks quote unquote propagate over the network so quickly these days. I think that
-on average they propagate through 50% of nodes on the network in under one second, and the only way that's
-possible is because the vast overwhelming majority of transactions have already been propagated across the
-entire network first and are sitting in the mempools of nodes. And so when a block comes along, we
-don't have to rebroadcast all of those transactions because most nodes already have them. Instead we can
-just send the block header and the Merkle tree that says like these are all the transactions
-inside of them. And so as a result, the majority of nodes will already have all the transactions they need,
-other than the coinbase transaction for the block itself, and can then validate that all and
-then relay the block header once it's validated to all of its peers. And that's how
-the gossip protocol works on the network, is each peer has to validate any transaction or block
-it receives before it then offers it to the rest of the peers. So every millisecond that it takes
-longer for a node to fully reconstruct and validate a block then has this sort of ripple effect across the entire
-network of slowing down the propagation of blocks. And you don't want blocks to propagate slowly because
-that can also affect things like miner centralization once again, giving some miners an unfair advantage.
-So let's go back to the PR, the contentious PR. And before I ask this question,
-we need to establish some ground knowledge here. So again, in simple terms, can you explain the datacarrier size flag?
-Well, this flag is basically a policy, right? So if you are using the OP_RETURN functionality within
-Bitcoin scripting language, you can then put some arbitrary data
-after that opcode. And as it stands right now, I believe originally the policy
-for data carrier size was 40 bytes, and then it got raised to 80 bytes. I think this is all part of
-that decade of lore and history of going back and forth on this issue. And so essentially that
-means if you put more than 80 bytes after your OP_RETURN opcode and then you broadcast that
-to nodes on the network, a node that is running the defaults in Bitcoin Core configuration
-will reject it and it'll say this is valid but it's non-standard, so I'm not going to
-turn around and offer it to all of my peers. And so that is how your attempt to broadcast a consensus
-valid transaction falls flat on its face. And that means if you don't know what you're doing, you just
-give up at that point, right? But if you know what you're doing and you're incentivized to try to get
-this transaction into a block, then you start looking for other ways around the standard policy rules.
-One of those, as I already said, is just going directly to miners. There's a number of large pools that have
-private APIs where you can just send these transactions to. Another option is to use Libra relay nodes,
-and so there are essentially a number of nodes out there that will relay pretty much anything
-that is consensus valid. And so by connecting to them, you know that it's not going to get dropped
-on the floor. They are going to relay it to all of their peer nodes. But isn't there a binary flag
-that you could set to zero or one that allows — as a node runner, right, that allows you? So what my
-understanding of this PR is it removes that option as well. Not only does it increase the limit
-from 80 bytes on the OP_RETURN length, but it also removes that ability for the nodes to set the
-flag to zero or one. Yeah, that's what Peter Todd's PR did, is it completely got rid of
-both the policy and the configurability of the policy. The idea around that is,
-if the reason for removing this is that it's not actually stopping motivated users because there's
-a number of ways that you can get around it, then why should we offer this option to node operators
-that might make them feel good but doesn't actually accomplish anything? And so that was one of the big
-contentious points with that PR. And as of today, that PR was actually closed, I think a week or
-two ago, and there is an alternate open PR from Gregory Sanders that maintains that configure option.
-Is that the only material difference between the two PRs? That's my understanding. Yeah, got it. So I, as
-a node runner, if I set the flag to the value that prevents me from storing that OP_RETURN data, I
-have the choice. Well, to be clear, nothing you do prevents you from storing the OP_RETURN data,
-and that's why this is a somewhat amusing issue to talk about, because you have so many people
-out there now who are heavily entrenched in this idea that — and this isn't wrong — as a node
-operator, you are sovereign. You get to decide what the rules are on your node. Nobody can tell you what
-software to run. You can run whatever you want. You can run your own software. You don't have to run Core.
-You don't have to run Knots. There's a ton of different implementations out there. You can write your own
-from scratch if you are hardcore enough. But somehow part of this narrative has gotten into this
-idea space that by keeping the quote unquote spammy transactions out of your mempool, that's
-better for Bitcoin. And I've definitely seen a lot of people who have said that my node is
-not your Google Cloud Drive, whatever. And I get that sentiment as well, but you have to understand
-that filtering them out from your mempool doesn't stop them from arriving in a block at some point in
-time in the future and then getting stored on your hard drive in perpetuity, assuming that you're
-not pruning the node and so on and so forth. Yeah, so looking at the philosophical argument here, there
-is a seductive argument to be made to say, look, you, yes, of course Bitcoin is a monetary network, and if
-it is the greatest monetary network, then what are you worried about? If you lose to
-people wanting to put JPEGs and they win on so the only filter that matters is the fees, right?
-Economics. So that's my take on it. The whole spam debate has been
-raging for just as long, right? That's really one of the cruxes of the ordinals debate is the use
-of Bitcoin for call it non-Bitcoin things. But then there's this huge gray area as well, right? It's like,
-"Okay, there are certainly some people out there now who are saying, 'Oh, 80 bytes is enough for
-anyone,' and so, 'Oh, 160-byte Groth16 zero-knowledge proof shouldn't be allowed.'" Who are you to
-say that a zero-knowledge proof that is essentially encapsulating an untold arbitrary amount of
-financial volume on a second layer network is not quote-unquote financial data or is not Bitcoiny enough, you
-know? It's like, where is the line? And we can certainly spend the rest of our lives debating
-where that line is. But I think this is part of the reason why a large portion of the technical
-contingent of protocol developers just finds the idea of doing that exhausting, and they feel like
-they have more important things to spend their time on. But there is a line though, right, James? If
-someone truly believes that Bitcoin is money, then you using it as a medium of exchange — I'm sure store
-of value, which seems to be all the rage these days, but we'll get to that in a second — but really using
-it as a medium of exchange, that's it, right? You use it as money. You use it. It's money that
-no one can confiscate from you, assuming you're doing the right thing keeping it in self-custody. That's the
-line. If you believe it's a monetary network, yeah sure. Let's we could go down the whole rabbit hole of
-like how does Lightning Network work and the fact that we just started using ephemeral anchors, which
-are creating these tiny little dust outputs. It's from my perspective,
-the filter is the only objective filter is economics. Now there's certainly a valid argument
-when it comes to spam. You can say, "What is spam?" Well, it's like porn: I know it when I see it. And
-I agree with that. You can still of course have consensus problems between the humans
-of trying to say, "Well, this is porn and that's not porn," or "This is spam and that's not spam." It becomes
-very difficult when you then want to codify that into machine consensus. And this is where you
-keep hearing this idea of essentially the cat-and-mouse game or the whack-a-mole game.
-That's certainly one path that Bitcoin client implementation authors could go down,
-and that's somewhat the path that the Knots implementation developers go down, is, "Well,
-we'll just keep watching the blockchain, and when we start seeing some new fingerprint of
-something that we consider to be spammy, then we'll create a new rule to try to
-block those types of transactions." And that's doable, it's just a never-ending thing. And I think one of
-the arguments about that is that, well,
-especially we've seen over the past couple of years all of these new meta protocols being slapped
-on top of Bitcoin — these you call them app developers or meta protocol developers can move very quickly,
-whereas node client implementations, I mean Bitcoin Core, I believe, is the most consistent and
-frequently updated one, and that's one release every six months. And so it would be very difficult
-to have some sort of filter updates that could keep pace with what the meta protocol developers
-can do. Yeah, so let's go back to the earlier point I was making right about the seductive argument by
-the people who call themselves monetary maximalists. But let's again take one step back, though. I see it as
-three broad camps. Now you don't have to pick nets here, but I'm just making a
-simple illustration here. On the one camp, it's literal shitcoiners saying "I want to put monkey
-JPEGs on Bitcoin," right? So let's just set those folks aside. Then there's a camp of
-two camps who say no, Bitcoin is a monetary network, that's all it is. Camp number one says, "Yeah, the
-fees, the fees are the filter, right? That's it. Don't worry about it." And then camp number two is, "This
-is for our children, this is for our future, this is worth dying for. If it means we spend the
-rest of our lives playing whack-a-mole, then that's what we'll do." Now I want to focus on the
-middle camp which says fees are the filter. That to me on the face of it is a seductive argument, right,
-which is if Bitcoin loses to monkey JPEGs, then it was never going to win in the first place. It says a
-lot more about Bitcoin than it does about quote unquote shitcoiners. True, fair, but
-the point I'm trying to make is why do we need to
-make it easy for shitcoiners, right? Why are we removing limits? We've learned from our — now granted, I'm
-comparing SegWit to this, but one is a consensus change, the other is a standard is change, but even then
-it's both perhaps well intentioned, but clearly the unintended consequences could not
-have been reasoned at the time of making that decision. So if you've learned a lesson from SegWit,
-it's that yes, of course we wanted to fix transaction malleability. Lightning would have likely wouldn't
-have been possible, so let's create this witness discount so that we incentivize
-people to put their signatures in there, and all of that good stuff, right? What happens
-next? Monkey JPEGs, because you've created a discount that was a clear unintended consequence. I mean,
-there was the step of Taproot that led us there, right? So yeah, I think that
-Peter Wuille and the other developers who were around at the time would still agree that even to this day
-the discount still makes sense. Sure, I mean, you can make a strong case in both scenarios, right?
-But all I'm saying is it's worth reasoning through the unintended consequences, right? And it's just
-not entirely clear what removing the OP_RETURN limit does. I mean, one thing's for sure:
-they'll use up the witness discount and then they'd start filling up, if there's anything
-left, they start filling up the OP_RETURNs, right? So what is the theoretical limit? Now it's 512 bytes
-and you can have up to basically a hundred thousand in a — or twenty thousand of 512 bytes in a
-single transaction, right? To fill it up completely, if the 80 byte limit is removed,
-I believe the limit becomes a hundred thousand, but of twenty thousand times 512
-— correct, twenty thousand OP_RETURNs times 512 each.
-Maybe I'm actually — I don't know if it's per what the per OP_RETURN limit is. I know that
-they were also suggesting removing the limit of the number of OP_RETURNs, but
-essentially it's whatever the maximum transaction size itself is, right, which is a hundred thousand,
-right, for a given policy. Yeah, policy is 100 kilobytes or 400,000 weight units,
-but like we said, because OP_RETURN data doesn't get a discount, it's effectively 100 kilobytes total,
-right? So again, going back to the first camp of people who call themselves monetary maximalists
-and say the fees are the only filter that matters, it's purely economic play. Okay, that's great,
-But why are we making it easier for shitcoiners to do this thing? Yeah, I don't think it
-really does make it that much easier, and that's also part of the issue, right? Is that
-yes, policy rules stop people who are not incentivized or are extremely naive, but this is what we've seen
-is it's not going to stop anyone who has even the slightest motivation to go to a web page and
-paste in their transaction data. So is it making it easier to spam? I don't think so. From an incentive
-perspective, I don't think that it makes sense or that we should expect people to start putting
-many, many kilobytes of data in OP_RETURN other than to troll people who are upset about
-OP_RETURN in general, which is what's been happening for the past month just to prove the point, right?
-And this is one of the other funny things that I found about this debate is you
-know people basically getting upset, call them like the blockchain police if you will, like
-they want to police what is going into the blockchain, and they're getting upset because they thought that
-raising this limit would result in more spam data going into the blockchain, but if anything it would
-decrease the amount of spam because you can only put a quarter as much data into OP_RETURN as you can
-into witness, and in general we should not expect people to do that because they're not incentivized
-to do that. Yes. So let's get back to the "Bitcoin is money" issue, right? Do you — so actually let me
-just ask you this: what is your view? Is Bitcoin purely a monetary network?
-Nope, and I've been talking about that for a decade. I would recommend reading my article from
-10 years ago about Bitcoin being a trust anchor. So — well, let me rephrase the question. I said I use the word
-which can be confusing, including to myself.
-Should Bitcoin ought to be a monetary net —
-I think that that would be an unnecessary limitation. I think it obviously could do quite well, and money is
-the primary use case, but from a really high-level perspective of trying to maximize the value of
-Bitcoin as a system, I think that it should remain open for people to experiment with and using it in
-different ways to figure out: are there other valuable use cases for block space other than just the
-transfer of these units of satoshis back and forth between people? And I mean, Peter Todd came up with
-one of the first really good ones: OpenTimestamps. I don't hear too many people complaining
-about the block space that is being used for that. But I mean, one argument to that point, James, is
-we have all these other blockchains out there, right? There's Ethereum, there's Solana, I mean
-there's millions at this point. Why not experiment on those, and when you can prove
-that hey, I found a use case other than money for which a blockchain makes sense, and I want to bring — and
-really make sense, right? Not make sense like my VCs can pump their bags or whatever it is, but
-there's an actual benefit to humanity here that's other than money, maybe then we can have the
-conversation about if it makes sense to put it on Bitcoin. Why? I mean, that has always
-been one — I would almost call it, it's so hard to use the word maximalist these days, but one of
-you know, as you're probably aware, the term Bitcoin maximalist has somewhat evolved over 15 years. One of
-the earliest versions of Bitcoin maximalism was that eventually everything would happen on Bitcoin
-because Bitcoin is the only network that's worth a damn. You could call that platform
-maximalism. And this was also, I'm talking like pre-Ethereum days, before Ethereum even
-existed, that was a sentiment that was somewhat common. But yeah, we can talk about
-what we want for Bitcoin all day long, and that's kind of half of the point and half of the fun of Bitcoin is
-talking about what we want it to be. From a technical perspective though, this gets really deep into the
-weeds of information theory and the fact that ultimately what we're talking about is
-implementing further censorship on a network that is censorship resistant, and it's a very hard
-square to — you can't really circle the square, however the saying goes, because you're
-working against yourself. Yeah, and this is once again that whack-a-mole game that a lot of
-developers just aren't very interested in. Now that's understood there, James, about this censorship point,
-and I don't know, were you on Nostr in February of 2023 when this inscription stuff went down for the
-first time? Ordinals and so on. Oh yeah, so at that point I would consider myself a monetary
-maximalist, and so actually let me just tell you why I believe that. I'm a father, I
-have a young son, and I want him to have children, and I want them to live in a world where they're
-thriving, where there's no theft, where the fruits of their
-labor are theirs alone, and they can't be confiscated, and certainly a better world than
-the one I live in. And to me, Bitcoin is the only way we can get there. We have to fix the money. We have to
-separate money from state. So in that sense, it's almost I would say a type of fundamental
-zeal, right, fundamentalist zeal that I have in protecting that. Now having said that, your
-point is taken that this is a censorship resistant network. So when the ordinals thing went down February
-of 2023, it became very apparent to me that look, I know people were making to some extent
-seductive arguments about putting these shitcoins in their place, but the approach I
-took and a few others on Nostr took was the only way we can make this happen is to
-reject this at the social level, right, is through ridicule. So we started a meme war. Now you can argue
-how effective a meme war is, and you know a shitcoin is going to be a shitcoin and they're
-going to try and make their profits. However, ridicule doesn't matter to them, they have thick skin. But to
-me, the way to push back at this is through social pressure for the most part, and not through
-actively creating a new form of censorship on the network. Right, with that said, my — I think my
-head scratcher for me is when we start making things easier for these people. Right, the system is the way it
-is today. Why are we making it easier? Let's just ridicule them. Let's apply pressure at the
-social level. Tell them that what they're doing to take this money use case away from us,
-let's just say, or make it harder for the money use case to propagate, let's tell them that's
-just not acceptable. Right, that's sort of the toxic honey badger at IQ Honey Badger
-mentality. So yeah, I think that's where I struggle, Jameson, is when it appears that not that we're
-introducing new censorship onto Bitcoin, but we're removing things and making it at least not making it hard for these folks.
-Well yeah, I mean what is easy and what is hard? Like I said, you can literally load a web page and post your
-non-standard transactions to it, so that's a pretty low bar. These services didn't even exist, I
-think, two years ago when all the ordinal stuff started happening, so it's been getting easier
-for them, and on no fault of core developers at all, but rather due to private companies that have
-their own financial incentives. I really think that a lot of the social media perspective is pretty
-skewed. There's probably a number of people who were around during the scaling debates who came
-away from the small blocker victory with the idea that toxicity was ultimately what won the block size
-wars, and that many of them are stuck in that mindset even to this day. But one thing that I would
-caution about is even fooling yourself into believing that any given social network is representative of
-Bitcoin. I think a really good example here is that there's just a massive divide between east and
-west to this day that played a big role during the scaling debates, but there aren't many
-people in China and Asia, so on and so forth, the people who don't speak English, who are on
-Twitter or there may be some on Nostr, but there's just not a whole lot
-of cross contamination between some of these different communities. And then like you said,
-you can have completely other separate communities of people come together who may not care
-anything at all about Bitcoin. They just have their own prerogative, their own objective. Maybe they just
-want to do degen stuff and they don't care if there's a bunch of angry Bitcoin maximalists that are yelling
-on Twitter or Nostr or whatever. They're just going to do whatever they're going to play whatever games they
-find entertaining and possibly profitable.
-Yeah, so the other thing that's happening in this again for folks who want Bitcoin to be money is on the
-one hand we're dealing with people who are putting monkey JPEGs on Bitcoin, annoying degen
-behavior. On the other we have so-called upstanding influencers and beacons of the community who
-are now saying that Bitcoin is Cyber Manhattan and no one should use Bitcoin other than as a pet rock. So
-I was, let me ask you James, what is your view on this almost mainstreaming of
-Bitcoin now? You practically have daily segments on CNBC with someone saying they're
-launching a treasury strategy and how Bitcoin is, you know, never sell your Bitcoin, right? It's a pet
-rock. How do you view that new movement that's happening? I think that's a much bigger threat
-to Bitcoin than JPEGs on the blockchain. We got to where we are today because people are not actually
-using Bitcoin as money, at least in a sovereign fashion, right? These JPEGs on the blockchain could
-easily be a hundred or a thousand times more expensive if people were actually using Bitcoin and creating
-demand for block space. This is the economic filter that I keep railing about, of like if you actually
-want to filter out the stupid uses of block space then you need to make it more expensive for people.
-I think tweaking and protocol policy stuff isn't actually going to impose the cost that some people
-are envisioning. They're just going to see it as a minor inconvenience and work around it, and
-that's why this is like a fundamental information theory problem.
-Yeah, it is. I do believe, well I don't know if it's a bigger threat or not, but I certainly
-think this pet rock narrative is beginning to harm Bitcoin more than it's helping it. Let's talk a
-little bit. Sorry, were you going to say something James? Yeah, well, look,
-there are many things that have changed about Bitcoin from a social perspective over the 15 years,
-right? The meaning of Bitcoin maximalist has changed significantly. The primary narrative of what Bitcoin
-itself is has changed significantly. And where we are today is that, you know, number go up, digital gold
-is the prevailing sentiment. It is no longer, you know, cypherpunk private money. Most
-People I think have generally thrown out the idea of Bitcoin ever having strong privacy, even though
-we do have some decent L2s like Lightning and e-cash, but in the grand scheme of
-things those have received relatively small adoption compared to the digital gold pet rock, especially
-ETF narrative. And so I worry about that from a perspective of systemic risk, is that we have
-created a great convenience and on-ramp for people to preserve their wealth, at least from a
-financial exposure sense, but now it seems that most of the people who are becoming new Bitcoin adopters are
-not doing so in a sovereign fashion. This is creating systemic risk by essentially pooling a huge amount of the Bitcoin
-supply into the hands of a few regulated parties.
-Yeah, that's certainly a risk there. So Jameson, let's I wanted to talk briefly about
-Casa. So I, like several others over the years, have learned a lot about Bitcoin through your writings and
-listening to your podcast and folks like you and Andreas Antonopoulos. So when, obviously this is your
-prerogative, you're chief technology officer at Casa. I think when was it, about three years ago or so,
-you chose to include Ethereum as, or support for Ethereum in the Casa custody
-suite. And I think a lot of us were disappointed because we sort of viewed you as
-a thought leader and someone very knowledgeable on Bitcoin, and to an extent it felt
-like a betrayal of the community. So what was the thinking there with Casa support for Ethereum?
-Well, first of all, I suspect that most of the people who were surprised did not read my
-articles or see my presentations nine years ago when I was helping BitGo transition from a Bitcoin-only
-company to a multi-asset custody company. So like, this is not my first time on the merry-go-round.
-I was actually responsible for infrastructure at BitGo that powered not only
-Bitcoin but Litecoin, Bitcoin Cash, Bitcoin Gold, Ripple, Ethereum, probably some other stupid things that I
-don't even remember. And it wasn't
-particularly fun or interesting to me from a perspective of like, oh, I really want to use
-these networks. We did it because the demand is there for it. Whether or not some
-people want to admit it or not, there is a lot of economic activity that happens on the Ethereum
-network. And it's not just about Ethereum actually. I would say that stablecoins are a much bigger driver,
-at least in demand from our customers and what we've seen. Maybe someday we'll get
-to the point where we see significant stablecoin transaction volume on Bitcoin, but we've been
-hearing about things like Taproot Assets and RGB for many years now, and we're still not quite at
-the production-ready aspect of those other protocols. So more than happy to
-support stablecoin stuff on Bitcoin and Bitcoin-related L2 protocols when the technology is mature enough.
-So was it a purely financially or economically rational decision and wasn't in any
-way tinged or held back by any ideological beliefs about Bitcoin? Yeah, I mean, this is because
-we are a for-profit capitalistic company and we talk to current clients, we talk to prospective clients,
-and we're always trying to figure out what is it that our addressable market
-would find most useful and also what would help differentiate us from competition. And so I think
-even to this day, three years later, Casa is the only platform that is supporting native cold
-storage multisig where we're not creating some weird MPC or other protocol where you can
-actually use the same set of hardware devices, your Treasures and Ledgers and so on, to concurrently
-store both Bitcoin and Ethereum related assets in the same set of keys. Yeah, well, I suppose if I
-could try and — you probably don't, you could say you don't care about it and about the
-blowback you received, or the, or maybe even the disappointment some may have felt when that
-happened. But if I could try and explain it, there are ideologically driven folks, and I
-would include myself in that bucket, who've been in the space for long enough and I know how easy it is
-to quote unquote make money, right, make fiat gains, by going into shitcoiner-y, right, for
-instance. I'm still in a fiat job because it pays, I have a family that I need to support, and
-Bitcoin jobs don't, frankly they just don't pay that much. I've got multiple offers from shitcoin
-companies that are way more than my fiat salary, which I've declined. And there's several
-other stories, not just me, right, of other Bitcoiners who hold themselves to
-a certain level of, I guess, ideological purity, and we'll talk about purity in a second.
-And I suspect the disappointment stems from that, in that we've done this and you're
-someone who we've learned a lot from over the years, and you're not doing it, you're
-doing the economically rational thing some would say, right, because you know, capitalistic for profit
-what have you. But yeah, that's how I would characterize the disappointment.
-Yeah. But you also have to remember that I've been canceled for being a quote unquote
-coiner more times than I can count, going back way before this, and ultimately
-part of it is a conflict between the people who have the ideological
-purity that they want to impose upon the people that they look up to, versus my natural
-inclination to be interested in new things. So I've gotten canceled many times for
-talking about, let's see, Grin, Zcash, Monero, I'm sure I've talked about Litecoin, because Litecoin
-has implemented Mimblewimble, which is why I was interested in Grin, and I was
-interested in Grin and Zcash for years before they ever even became production networks with actual
-assets, because I'm a fucking nerd and a cypherpunk and I care about privacy. And for those multi-year
-periods where I was talking about them and they were only a theoretical future thing, nobody gave
-me any shit about it. But as soon as it became an actual tangible asset, all of a sudden there was this
-blowback, and I think fear, because now there's this other asset and it's — we could say that in some ways
-it's competing with Bitcoin, right. And I'm the first one to be up front and say that one of my
-biggest disappointments in Bitcoin is the terrible privacy. So if you want to cancel me for caring about
-a stronger privacy, then I couldn't care less. Do you believe that though, that Bitcoin
-I guess to the extent that you can attribute a consciousness to Bitcoin? Well, I suppose it's
-the people who build it, right, but let's just use the term anyway, that Bitcoin made the right
-choice in focusing on the integrity of the base layer and the decentralization, with the
-understanding that scalability, privacy, and these other features would come in higher layers.
-Yeah, I mean, I think that in general we have optimized for maximum value accrual, right.
-We've somehow threaded the needle and got to the point where we kind of speed ran adoption. This is
-another thing that I'm disappointed about with Bitcoin, by the way, is that I actually think institutional
-Adoption has come too quickly, and what I'm a bit unnerved about is the fact that
-there are still masses of people out there who would benefit from Bitcoin, and they have
-had the opportunity to front-run the institutions and the nation states, but for various reasons now
-the institutions and nation states seem to be getting in earlier.
-Yeah, do you consider yourself a maximalist though, having said all this? Bitcoin maximalist? Well, you know, it's
-funny that you keep saying "monetary maxiless" because I'm pretty sure that I am one of the first people
-to ever use that term, and I believe that I first used it in 2019 when I got canceled over
-the security token offering by INX, and that's when I wrote a really long article entitled "On
-Shitcoins and STOs" in which I outlined my view of why a highly regulated and registered security
-offering is no more a shitcoin than any other publicly traded equity on the stock market, and
-we can certainly argue that equities traded on the stock markets are shitcoins, and
-as you know, everything except for Bitcoin is a shitcoin, so what's the point even talking about
-shitcoins anymore? It's just Bitcoin and everything else. And so I think that's when I
-said that I think that Bitcoin is the best money, but I'm also a technologist and
-I'm interested in using technology to improve other systems, and if we can improve equity by having
-regulated and registered tokens that are on peer-to-peer networks that can remove some of the friction and
-improve the auditability and the transparency of these systems — the New York Stock Exchange and
-the ways that all the brokers connect to it and do their settlements, it's even to this day
-incredibly slow and opaque, so why not put that stuff onto a network where you can
-get some improved attributes, even if you never ultimately have the full level of sovereignty that Bitcoin
-allows you? Because of course there's going to be some central registrar for who really owns
-the assets at the end of the day. So you wrote a piece, I think two years ago, Jameson, on the
-evolution of Bitcoin maximalism, or the history rather, of Bitcoin maximalism. So between then and now,
-do you feel like maximalism has evolved? I mean, a little bit, in the sense that there's been
-more friction and contention because the maximalists did not have to contend so much
-with the shitcoiners being on the same network, right? It used to be so much more clear cut where
-a shitcoiner is someone who uses some network other than Bitcoin, but now the shitcoiners
-are in Bitcoin, so I guess you could say shit got real. This is more evidence that Bitcoin truly is for
-enemies. It's a real PvP network out there. So Jameson, there is an article of mine
-from a couple years back which you seem to be fond of, and it's called "Everyone's
-a Shitcoiner" and no, so I appreciate you sending traffic to my website by sharing it broadly on social
-media. However, I feel like there is a conclusion in the article that — well, first of all, I
-think, to be clear, it's a satirical article, right? It's poking fun at the culture. It's not — I mean,
-it doesn't hold up to — if you don't treat it as satire, the logic is incredibly reductive. It does not hold up
-to even the most basic scrutiny, right? So the only scenario in which it makes sense is the humorous, satirical
-one. But there is one important piece that you don't highlight when you do talk about
-my article, which is the ending, right? Which is the last section is "Bitcoin
-maximalists are shitcoiners and I talk about why and then I conclude but that's okay
-right, every section has a "but that's okay" in that article and what I do say is look,
-some of these things might be over the top but at some point you realize that Bitcoin is bigger than
-you, is bigger than your feelings. It's not about the person who quote unquote triumphed over you in
-the purity stakes. This is a bigger movement and at some level these purity tests can act as
-wake-up calls, over the top as they might be, absurd as they might be in some cases. So that's
-how I concluded the article, saying well look, it's kind of good to remember that
-this is a revolution. And if I can tie that back into an earlier part of the
-conversation, that realization I would argue is one of the reasons why Casa did not go bankrupt after
-we added Ethereum support. Like we obviously surveyed our clients beforehand to get
-a feeler for how bad the blowback would be, and I believe that there's a very
-distinct difference between X and Nostr echo chambers of perpetually online toxic maximalists
-and the broader Bitcoin adopters and basically the people who are broadly
-into Bitcoin but it's not like their life, they're not spending all day every day on social media
-talking about Bitcoin. They realize that they're shitcoiners, like they own things other than Bitcoin,
-and I'm not talking about just other crypto assets but like equities, real estate,
-all of these other assets that do not give you the same level of sovereignty as Bitcoin, and that to them
-that's just normal. It's okay, there's a diversity of different assets out there and there's a
-number of different reasons why you may be interested in having some assets and not others, and
-they're certainly — I think I'm an edge case myself. As much as
-people might not want to believe it, the overwhelming vast majority of my wealth is Bitcoin and anything
-that I do with these other networks is a rounding error and I'm doing it for my technological curiosity
-and not so much as an investment. Like I said, even my investment in Citrea, which is an equity investment,
-it's more about just trying to get more experimentation, to find more valuable uses for
-blockspace. Like even that, all of my equity investments are rounding errors that I actually expect
-to go to zero. It's kind of the nature of angel investment. The funds that I have put into
-my venture capital stuff, I guarantee you would have been far better invested if I had just
-left them in Bitcoin, but I knew that was going to happen up front, and in a way this is kind of
-a donation that I'm making to further the experimentation of the network. So this actually all comes around, I think, to
-one of the more amusing narratives that I see being propagated on social media, which is
-"Oh, Jameson Lopp is invested in a bunch of shitcoiner-related ventures and so he's incentivized to push
-these narratives." This is quite amusing to me because it's the other way around. I put money into these
-things at a loss, at an expected loss, because I wanted to push the balance of what people were
-doing with Bitcoin.
-So Jameson, we'll end with one question which I actually forgot to ask you while we were talking
-about the 80 byte OP_RETURN cap. So some argue that we should drop the 80 byte cap on
-OP_RETURN because filters don't work, people can always route around them right, we talked about that.
-Yet Bitcoin's very security relies on what is in effect another filter, and it's not the economic
-one, it's a cryptographic filter. It's the public-private, so the public key cryptography which prevents
-me from spending your bitcoin. Suppose a future quantum breakthrough threatens that filter, which is a
-hypothetical question obviously. We'd almost, if that were to be the case though, we'd almost certainly
-consider a hard fork at that point, right? We're not even talking about standard exchanges. It'll be
-like an almost immediate consensus change to add quantum-resistant signatures. Now that would be
-a deliberate change to block an unwanted behavior, which in this case would be stealing coins. So
-clearly there is a scenario in which a filter matters and you have to make a radical change, right? So
-where do you draw the line?
-Well, that's interesting to call that a filter, right? Well, essentially what we're talking about is
-deprecating the use of ECDSA because it's known to be compromised. And this is actually
-going to become a whole other contentious issue in and of itself. I might get cancelled again
-in the coming weeks. There's going to be a whole lot of stuff going on in Vegas around
-quantum computing, and this is a whole contentious issue as well because we can't precisely say
-what the timeline looks like or how big of a risk it really is. But I think that one of my more contentious
-perspectives on this, that I published to the mailing list several months ago, was that
-I don't think that we should just let it slide and let a known quantum attacker scoop up all
-these bitcoins because it is theft, not only from the original owners, but
-we should expect that a quantum attacker is then going to dump those coins on the market in one way
-or another, greatly increasing the circulating supply of Bitcoin and thus indirectly steal value from all
-Bitcoin holders. So an unwanted behavior that you want to prevent, right? So that would obviously not be
-censorship because the consensus rules allow quantum decryption today, right? There's
-nothing in the... So I guess what is the functional difference between saying, "Look, the rules
-allow it, so who am I to stop?" There's a censorship-resistant network. Why should I stop them?
-Well, I think the fundamental difference between these two different debates is that one of them we're
-talking about consensus and the other one we're not talking about consensus, and that latter one gets
-a lot more confusing with people because I think there's a lot of conflation going on between what policy
-does and what consensus does. I would say I would greatly respect the "fix the filters"
-crowd a lot more if they were actually proposing consensus changes to actually stop people from
-being able to do the things that they don't want them to do. But those are dead on arrival,
-right? Like there is not... I mean, it needs an existential thing like quantum decryption to even start a
-soft fork discussion, let alone a hard fork discussion.
-Yeah, no, consensus changes are pretty tough, right? And that's why it's also somewhat amusing to me
-that there seems to be a decent amount of overlap between the pro-filters side and the
-pro-ossification side, because it's kind of hard to have both. And it's entirely possible that if
-quantum becomes a real threat, that Bitcoin may not be able to save itself simply due to how difficult it is to change
-consensus. Mm-hmm. Well, so the pro-filters and the pro-ossification... Filters, we're talking about standardness and
-policy, right? But versus the consensus changes are not that... Oh, sorry. Ossification is around consensus.
-Yeah, yeah. I will just say that observationally, anecdotally from my own feed, a lot of the
-feedback that I received over the past month is that there was a very common sentiment of "stop working on
-Bitcoin, just stop touching it, leave it as it is, it's doing great, don't fix what ain't broken"
-type of thing. And we didn't really get into that whole issue of
-the quote-unquote ivory tower Bitcoin Core contributors versus the rest of the plebs, and
-how each of those sides is fairly frustrated with the other for
-reasons that I think make complete sense. I tried to touch on it in a few of my posts,
-one of those essentially being there's a big overhang of the COVID era "don't trust the
-experts." I think that's still going around, but then there also is this real issue of the fact that
-Bitcoin is 16 years old now and a number of the wizard-level protocol developers who have
-been doing this for a decade if not longer — there's a reason that people refer to them as wizards —
-they have all of this arcane knowledge that you can't just Google, you can't just read a manual to find,
-and so I see it as there is this ever-increasing knowledge gap
-between those OG technical contributors and the newer cohorts of possibly technical but mostly
-non-technical plebs coming in. And I do worry, where does this all go?
-We say "don't trust, verify" a lot within this space, but there are times when
-you have to choose to either trust some source of information — maybe it's not the root source, maybe
-it's a podcaster who is trying to distill information from the root source for you.
-If you refuse to trust anyone to help improve your efficiency of your knowledge
-gathering, then the only logical other decision that you can make is to then spend a lot of time to
-actually educate yourself from the source material. And so what I think seems to be happening is
-that there are some people who are refusing to do either, and from my perspective they're basically
-saying, "Okay, I'm choosing to remain ignorant and just believe my narrative of what Bitcoin
-is and how it works, and stay out of all the nuanced discussion that requires a lot more
-time to wrap your head around."
-And Jameson, I know you have a hard stop coming up. We could probably talk for another hour at least.
-Certainly that ivory tower point and the Gell-Mann amnesia reversing in the post-COVID era,
-probably an element of Dunning-Kruger effect in some of the new folks coming, an element of elitism in
-the folks who've been established for a while. Yeah, those are perhaps good topics to save
-for our next conversation. And I hope you do come back, but I do appreciate you taking the time.
-I know this conversation was uncomfortable at times, but I don't know if
-we resolved anything here, but hopefully people got your perspective and they better understand it.
-Yeah, look, I embrace discomfort. I think that discomfort is one of the signals that
-you are trying to grow and you're actually trying to do something outside of your comfort zone.
-And for me, if that means defending my own actions and sayings and thoughts
-and so on, then I'm more than happy to do that because obviously I think that I'm not being hypocritical,
-but I can certainly understand how from other people's perspectives the
-image or the mental model that some people may have built up based upon their limited set of
-interactions of what they see or hear from me can then from time to time be completely broken
-when I do or say something that does not fit within that mental model. And so I'm more than happy to try to
-improve the accuracy of everyone's mental model of who I am and how I operate
-Well, I do appreciate you coming here to do that, Jameson, and to everyone listening,
-if you've got this far it means you are a subscriber. Thank you so much for supporting our Layer Two
-shows. Thank you, Jameson Lopp, and thank you to our listeners.
+Today I'm speaking with Jameson Lopp, co-founder of Casa, investor in Citrea, self-described cypherpunk groundskeeper, and a man who can run a Bitcoin node blindfolded while brewing a pour-over. We'll dig into May's OP_RETURN dust-up, ask why removing an 80-byte ceiling ignited a thousand tweet war, and find out where Lopp plants this flag on the Bitcoin-only versus everything layered on top battleground. If we have the time, we'll also talk about Casa's Ethereum moment, Citrea's roll-up dreams, and whether purity tests keep us honest or are just endlessly radioactive. Buckle up, time to descend into layer two.
+
+Jameson, welcome to Pleb Chain Radio. Glad to finally have an opportunity to speak with one of my favorite shitcoiners. Which seems like the dust is settling just a little bit, but it was late April, early May, it was all the talk of the Nostiverse and indeed the Twitterverse. So for our non-technical listeners, and actually for anyone, what is your perspective on what exactly went down with the OP_RETURN controversy?
+
+Oh boy. It's really complicated because the OP_RETURN debate goes back a decade, so there's a lot of minutiae and technical nuance as to how we got to where we are today.
+
+But I think if we skip over the decade of debate over how to try to disincentivize people from putting stupid data into the Bitcoin blockchain, we can fast forward to where we are today, where essentially we have, I would say, Luke Dashjr being kind of a head or center of this whole concept of trying to fight against spam or fight against uses of Bitcoin that are considered non-financial, non-monetary, and therefore not appropriate for Bitcoin as a protocol, as a network, as a data structure, the blockchain itself.
+
+And I think that really it all came to a head where this one pull request was essentially resurrected after a two-year hibernation because it's pretty much the exact same pull request that was made by Peter a couple of years ago, and it came back for a few different reasons, but mainly because the Bitcoin Core developer Antoine Poinsot, hopefully I pronounced that correctly, was at MIT Bitcoin Expo with me actually a couple of months ago, and he was speaking to some developers from Citrea and they were telling him about essentially the hacky stuff that they had to do to work around some of the limitations of the Bitcoin protocol's policy, or at least Bitcoin Core's policy with regard to relaying transactions and how you're allowed to use OP_RETURN to store little chunks of data.
+
+And essentially this has to do with Citrea's Groth16 proof, which is used by their zero-knowledge roll-up system, the second-layer system that they are developing. And there's this one particular fraud challenge edge case where if you think a validator is trying to defraud people and lying to them about the actual state of the roll-up, the second layer, then you can challenge that and essentially steal the money from them. This is a disincentive, and so this is an extreme edge case, but Antoine basically realized, "Oh, this is a pretty hacky solution that they came up with" because they essentially are creating these other outputs that are tiny little dust outputs and are going to arguably pollute the UTXO set for all eternity, and they're doing this because they can't simply put all of the data into the OP_RETURN itself.
+
+So they had to split up the data, put it in a few different places. So this made him concerned, and he basically went and said, "Hey Peter, I think that we should talk about raising the limit on the relay policy again so that it incentivizes people not to do this hacky workaround." And so Peter said, "Sure, whatever," and he recreated the PR, and that then got onto the radar of people who are vehemently against any sort of non-financial data in Bitcoin. Well, I suspect they got pretty frustrated, but as a result of several different things that happened, right?
+
+So the thing that I think really kicked it all off and put it into hyperdrive and spilled over into social media is when one of the people commenting on the pull request then started commenting that, "Oh, you know, Jameson has commented on this pull request, and he should disclose that he has a conflict of interest because he's an investor in Satria," and so on. And that was actually, by commenting on that, that was actually a violation of one of the rules of participating in rational discourse on the Bitcoin Core repository, which is that to stay on topic, you have to talk about the actual proposal, the idea, and not about the people who are discussing the proposal of the idea. And so I think that got the person's comment removed. They may have been banned for a day or two.
+
+Then Bitcoin Mechanic came in right after that and was like, "Hey, this person got banned. It was wrong." And I think he got banned as a result of doing that. And these bans, of course, are only for a day or two. It's not a permanent thing. But that's when things, I think, really got spilled over into social media, and it turned into a whole, "Oh, Bitcoin Core is censoring people," so on and so forth. When it was, in fact, enforcement of the moderation policy.
+
+It then, of course, got worse when a lot of people from social media come in on the pull request, generally I think under the mistaken assumption that pull requests operate via democracy and voting. People who don't understand how the actual system of ACKs and NACKs work, and that just simply saying ACK or NACK doesn't really do anything. You're not adding signal, you're just adding noise.
+
+You have to present novel new arguments or perspectives and add to the conversation constructively. So that got out of control, and it got eventually to the point where the whole PR conversation got shut down, and I think that ended up pissing some more people off even more than that. Yeah, then it continued for several weeks, and we can go more into details and stuff there, but I think one interesting thing that I would want to note is that the original claim that I have a conflict of interest as a result of my investment in Citrea is actually incorrect. Now, it's true that I have a financial interest in Citrea, an extremely tiny one compared to my Bitcoin holdings, so it would be illogical for me to do anything that is bad for Bitcoin just because it's good for Citrea from my own financial perspective.
+
+But even beyond that, the reason why it's not a conflict of interest is because this proposal does not actually benefit Citrea. Citrea doesn't need the change. Citrea never asked for the change, and even if the change is made, it will have no impact upon Citrea's operation because, as I said, this is only used in one really specific edge case where a validator is lying and trying to defraud people. So the way that the game theory and the incentives are set up for Citrea and their validators is that this is probably never actually going to happen.
+
+If it did happen, very bad things would result, right? So this is kind of analogous to if you have a Lightning channel open and you try to close that with an old stale state and defraud someone by settling the channel in a way that the balances are not actually up to date to try to get your money back. And so there are penalties in ways that that can be challenged by the person that you're trying to defraud, and that's why we don't see that actually happening very much. It's incredibly rare for that to happen and there are tens of thousands of Lightning channels open, whereas with Citrea there is going to be one zero-knowledge rollup and I think maybe a dozen validators who are all well-known and vetted enterprise entities, so on and so forth. But that's my high-level rant and we can get into any more details if you want.
+
+Yeah, I certainly want to avoid the Twitter drama that happened. I don't think that's particularly constructive, although it's directionally indicative of perhaps the issue at hand. So yeah, let's not get into personalities or the drama itself. But you did say it sounds like James and what you said was a conversation between a Bitcoin Core developer and and someone at Citrea triggered the pull request because it was determined based on that conversation between those two individuals that it would just be easier if Citrea did its rollups or the way it showed its proofs or whatever it is with a larger OP_RETURN size.
+
+But yeah, so that's where the real question and this is why I think a lot of people got confused is that this proposal was never about making anything easier or cheaper or faster or better in any way for Citrea. It's about what's better for Bitcoin as a network and how do we incentivize or disincentivize people to do certain things with the Bitcoin protocol.
+
+So then let's just get into it there. Do you think the OP_RETURN limit of 80 bytes which Bitcoin Core has had for almost 10 years at this point, since OP_RETURN was is that correct, or should it be removed?
+
+I don't think there's any reason why 80 bytes is more or less optimal than anything else. I think this would be a different conversation if it was happening pre-SegWit, because essentially the witness discount that was enabled in 2017 is effectively what is being used by people who are inscribing data into the Bitcoin blockchain because it's far cheaper for them to do it in that fashion. And so that's why the landscape of how are people going to put arbitrary data into the blockchain today is different than it was 10 years ago when this OP_RETURN debate started.
+
+And so from an incentivization perspective, I think it doesn't make much sense to expect people to start putting like a megabyte of data into an OP_RETURN because it's going to be at least like four times more expensive than having them put it into a witness, and there are some charts that are out there where people have actually gamed out exactly what the cost is, and I think it's basically if you're trying to put more than like 140 bytes, so it's like 130 to 140 bytes, that's where the incentive crossover threshold is of if it's more than 140 bytes, you're probably actually going to save money by putting the data into a witness as opposed to putting it into OP_RETURN.
+
+So why increase the limit now on OP_RETURN?
+
+Yeah, so there's a few arguments. One of them is to not have this disincentive that results in people doing what Citrea has done, which is architecting a protocol that ends up creating these tiny little dust outputs. If that situation happens, like I said, this situation is never expected to happen, and even if it did, it might be like once a year. This is an incredibly negligible edge case, but this issue is not about Citrea. It's about the fact that this is a permissionless protocol and anybody could come along and run into a similar set of incentives where we would prefer that they not do that, and they might build something that ends up creating tiny little dust outputs at a far more high volume than this one edge case with Citrea, so that's I think the way that the more dispassionate, technically minded protocol developers are looking at it.
+
+And then there's also a few other edge performance issues just with regard to network centralization and performance of block propagation, where when you have a large gap between the consensus rules and the transaction relay policies on the network, then what you're doing is you are incentivizing people who want to build in that design space that's outside of transaction standard policies but still inside of Bitcoin consensus. You're incentivizing them to go and essentially send their transactions to a handful of centralized miner APIs, so that's just not great in general from a miner health of the network. That we're incentivizing people to only go to a few miners. We preferably want for all miners to be competing across all valid transactions that are being proposed in order to have a healthier market.
+
+Mining is already way too centralized in my opinion. We don't need to make it even more centralized. And then there's this issue of compact block reconstruction, which is basically that a number of years ago, I believe it was Peter Will who developed a system. I think this is where he was using Minisketch, but essentially he created a way so that you could very quickly reconstruct a block without having to get all of the transactions from your peers. Like this is the way that blocks quote unquote propagate over the network so quickly these days. I think that on average they propagate through 50% of nodes on the network in under one second, and the only way that's possible is because the vast overwhelming majority of transactions have already been propagated across the entire network first and are sitting in the mempools of nodes.
+
+And so when a block comes along, we don't have to rebroadcast all of those transactions because most nodes already have them. Instead we can just send the block header and the Merkle tree that says like these are all the transactions inside of them. And so as a result, the majority of nodes will already have all the transactions they need, other than the coinbase transaction for the block itself, and can then validate that all and then relay the block header once it's validated to all of its peers.
+
+And that's how the gossip protocol works on the network, is each peer has to validate any transaction or block it receives before it then offers it to the rest of the peers. So every millisecond that it takes longer for a node to fully reconstruct and validate a block then has this sort of ripple effect across the entire network of slowing down the propagation of blocks. And you don't want blocks to propagate slowly because that can also affect things like miner centralization once again, giving some miners an unfair advantage.
+
+So let's go back to the PR, the contentious PR. And before I ask this question, we need to establish some ground knowledge here. So again, in simple terms, can you explain the datacarrier size flag?
+
+Well, this flag is basically a policy, right? So if you are using the OP_RETURN functionality within Bitcoin scripting language, you can then put some arbitrary data after that opcode. And as it stands right now, I believe originally the policy for data carrier size was 40 bytes, and then it got raised to 80 bytes. I think this is all part of that decade of lore and history of going back and forth on this issue.
+
+And so essentially that means if you put more than 80 bytes after your OP_RETURN opcode and then you broadcast that to nodes on the network, a node that is running the defaults in Bitcoin Core configuration will reject it and it'll say this is valid but it's non-standard, so I'm not going to turn around and offer it to all of my peers. And so that is how your attempt to broadcast a consensus valid transaction falls flat on its face.
+
+And that means if you don't know what you're doing, you just give up at that point, right? But if you know what you're doing and you're incentivized to try to get this transaction into a block, then you start looking for other ways around the standard policy rules. One of those, as I already said, is just going directly to miners. There's a number of large pools that have private APIs where you can just send these transactions to. Another option is to use Libra relay nodes, and so there are essentially a number of nodes out there that will relay pretty much anything that is consensus valid. And so by connecting to them, you know that it's not going to get dropped on the floor. They are going to relay it to all of their peer nodes.
+
+But isn't there a binary flag that you could set to zero or one that allows — as a node runner, right, that allows you?
+
+So what my understanding of this PR is it removes that option as well. Not only does it increase the limit from 80 bytes on the OP_RETURN length, but it also removes that ability for the nodes to set the flag to zero or one.
+
+Yeah, that's what Peter Todd's PR did, is it completely got rid of both the policy and the configurability of the policy. The idea around that is, if the reason for removing this is that it's not actually stopping motivated users because there's a number of ways that you can get around it, then why should we offer this option to node operators that might make them feel good but doesn't actually accomplish anything? And so that was one of the big contentious points with that PR. And as of today, that PR was actually closed, I think a week or two ago, and there is an alternate open PR from Gregory Sanders that maintains that configure option.
+
+Is that the only material difference between the two PRs?
+
+That's my understanding.
+
+Yeah, got it. So I, as a node runner, if I set the flag to the value that prevents me from storing that OP_RETURN data, I have the choice.
+
+Well, to be clear, nothing you do prevents you from storing the OP_RETURN data, and that's why this is a somewhat amusing issue to talk about, because you have so many people out there now who are heavily entrenched in this idea that — and this isn't wrong — as a node operator, you are sovereign. You get to decide what the rules are on your node. Nobody can tell you what software to run. You can run whatever you want. You can run your own software. You don't have to run Core. You don't have to run Knots. There's a ton of different implementations out there. You can write your own from scratch if you are hardcore enough.
+
+But somehow part of this narrative has gotten into this idea space that by keeping the quote unquote spammy transactions out of your mempool, that's better for Bitcoin. And I've definitely seen a lot of people who have said that my node is not your Google Cloud Drive, whatever. And I get that sentiment as well, but you have to understand that filtering them out from your mempool doesn't stop them from arriving in a block at some point in time in the future and then getting stored on your hard drive in perpetuity, assuming that you're not pruning the node and so on and so forth.
+
+Yeah, so looking at the philosophical argument here, there is a seductive argument to be made to say, look, you, yes, of course Bitcoin is a monetary network, and if it is the greatest monetary network, then what are you worried about? If you lose to people wanting to put JPEGs and they win on so the only filter that matters is the fees, right? Economics. So that's my take on it.
+
+The whole spam debate has been raging for just as long, right? That's really one of the cruxes of the ordinals debate is the use of Bitcoin for call it non-Bitcoin things. But then there's this huge gray area as well, right? It's like, "Okay, there are certainly some people out there now who are saying, 'Oh, 80 bytes is enough for anyone,' and so, 'Oh, 160-byte Groth16 zero-knowledge proof shouldn't be allowed.'" Who are you to say that a zero-knowledge proof that is essentially encapsulating an untold arbitrary amount of financial volume on a second layer network is not quote-unquote financial data or is not Bitcoiny enough, you know? It's like, where is the line?
+
+And we can certainly spend the rest of our lives debating where that line is. But I think this is part of the reason why a large portion of the technical contingent of protocol developers just finds the idea of doing that exhausting, and they feel like they have more important things to spend their time on.
+
+But there is a line though, right, James? If someone truly believes that Bitcoin is money, then you using it as a medium of exchange — I'm sure store of value, which seems to be all the rage these days, but we'll get to that in a second — but really using it as a medium of exchange, that's it, right? You use it as money. You use it. It's money that no one can confiscate from you, assuming you're doing the right thing keeping it in self-custody. That's the line.
+
+If you believe it's a monetary network, yeah sure. Let's we could go down the whole rabbit hole of like how does Lightning Network work and the fact that we just started using ephemeral anchors, which are creating these tiny little dust outputs. It's from my perspective, the filter is the only objective filter is economics. Now there's certainly a valid argument when it comes to spam. You can say, "What is spam?"
+
+Well, it's like porn: I know it when I see it. And I agree with that. You can still of course have consensus problems between the humans of trying to say, "Well, this is porn and that's not porn," or "This is spam and that's not spam." It becomes very difficult when you then want to codify that into machine consensus.
+
+And this is where you keep hearing this idea of essentially the cat-and-mouse game or the whack-a-mole game. That's certainly one path that Bitcoin client implementation authors could go down, and that's somewhat the path that the Knots implementation developers go down, is, "Well, we'll just keep watching the blockchain, and when we start seeing some new fingerprint of something that we consider to be spammy, then we'll create a new rule to try to block those types of transactions." And that's doable, it's just a never-ending thing. And I think one of the arguments about that is that, well, especially we've seen over the past couple of years all of these new meta protocols being slapped on top of Bitcoin — these you call them app developers or meta protocol developers can move very quickly, whereas node client implementations, I mean Bitcoin Core, I believe, is the most consistent and frequently updated one, and that's one release every six months. And so it would be very difficult to have some sort of filter updates that could keep pace with what the meta protocol developers can do.
+
+Yeah, so let's go back to the earlier point I was making right about the seductive argument by the people who call themselves monetary maximalists. But let's again take one step back, though. I see it as three broad camps. Now you don't have to pick nets here, but I'm just making a simple illustration here. On the one camp, it's literal shitcoiners saying "I want to put monkey JPEGs on Bitcoin," right? So let's just set those folks aside. Then there's a camp of two camps who say no, Bitcoin is a monetary network, that's all it is. Camp number one says, "Yeah, the fees, the fees are the filter, right? That's it. Don't worry about it." And then camp number two is, "This is for our children, this is for our future, this is worth dying for. If it means we spend the rest of our lives playing whack-a-mole, then that's what we'll do."
+
+Now I want to focus on the middle camp which says fees are the filter. That to me on the face of it is a seductive argument, right, which is if Bitcoin loses to monkey JPEGs, then it was never going to win in the first place. It says a lot more about Bitcoin than it does about quote unquote shitcoiners. True, fair, but the point I'm trying to make is why do we need to make it easy for shitcoiners, right? Why are we removing limits?
+
+We've learned from our — now granted, I'm comparing SegWit to this, but one is a consensus change, the other is a standard is change, but even then it's both perhaps well intentioned, but clearly the unintended consequences could not have been reasoned at the time of making that decision. So if you've learned a lesson from SegWit, it's that yes, of course we wanted to fix transaction malleability. Lightning would have likely wouldn't have been possible, so let's create this witness discount so that we incentivize people to put their signatures in there, and all of that good stuff, right? What happens next? Monkey JPEGs, because you've created a discount that was a clear unintended consequence. I mean, there was the step of Taproot that led us there, right? So yeah, I think that Peter Wuille and the other developers who were around at the time would still agree that even to this day the discount still makes sense. Sure, I mean, you can make a strong case in both scenarios, right? But all I'm saying is it's worth reasoning through the unintended consequences, right? And it's just not entirely clear what removing the OP_RETURN limit does.
+
+I mean, one thing's for sure: they'll use up the witness discount and then they'd start filling up, if there's anything left, they start filling up the OP_RETURNs, right? So what is the theoretical limit? Now it's 512 bytes and you can have up to basically a hundred thousand in a — or twenty thousand of 512 bytes in a single transaction, right? To fill it up completely, if the 80 byte limit is removed, I believe the limit becomes a hundred thousand, but of twenty thousand times 512 — correct, twenty thousand OP_RETURNs times 512 each. Maybe I'm actually — I don't know if it's per what the per OP_RETURN limit is. I know that they were also suggesting removing the limit of the number of OP_RETURNs, but essentially it's whatever the maximum transaction size itself is, right, which is a hundred thousand, right, for a given policy. Yeah, policy is 100 kilobytes or 400,000 weight units, but like we said, because OP_RETURN data doesn't get a discount, it's effectively 100 kilobytes total, right?
+
+So again, going back to the first camp of people who call themselves monetary maximalists and say the fees are the only filter that matters, it's purely economic play. Okay, that's great, But why are we making it easier for shitcoiners to do this thing? Yeah, I don't think it really does make it that much easier, and that's also part of the issue, right? Is that yes, policy rules stop people who are not incentivized or are extremely naive, but this is what we've seen is it's not going to stop anyone who has even the slightest motivation to go to a web page and paste in their transaction data. So is it making it easier to spam? I don't think so. From an incentive perspective, I don't think that it makes sense or that we should expect people to start putting many, many kilobytes of data in OP_RETURN other than to troll people who are upset about OP_RETURN in general, which is what's been happening for the past month just to prove the point, right?
+
+And this is one of the other funny things that I found about this debate is you know people basically getting upset, call them like the blockchain police if you will, like they want to police what is going into the blockchain, and they're getting upset because they thought that raising this limit would result in more spam data going into the blockchain, but if anything it would decrease the amount of spam because you can only put a quarter as much data into OP_RETURN as you can into witness, and in general we should not expect people to do that because they're not incentivized to do that.
+
+Yes. So let's get back to the "Bitcoin is money" issue, right? Do you — so actually let me just ask you this: what is your view? Is Bitcoin purely a monetary network?
+
+Nope, and I've been talking about that for a decade. I would recommend reading my article from 10 years ago about Bitcoin being a trust anchor.
+
+So — well, let me rephrase the question.
+
+I said I use the word which can be confusing, including to myself. Should Bitcoin ought to be a monetary net — I think that that would be an unnecessary limitation. I think it obviously could do quite well, and money is the primary use case, but from a really high-level perspective of trying to maximize the value of Bitcoin as a system, I think that it should remain open for people to experiment with and using it in different ways to figure out: are there other valuable use cases for block space other than just the transfer of these units of satoshis back and forth between people? And I mean, Peter Todd came up with one of the first really good ones: OpenTimestamps. I don't hear too many people complaining about the block space that is being used for that.
+
+But I mean, one argument to that point, James, is we have all these other blockchains out there, right? There's Ethereum, there's Solana, I mean there's millions at this point. Why not experiment on those, and when you can prove that hey, I found a use case other than money for which a blockchain makes sense, and I want to bring — and really make sense, right? Not make sense like my VCs can pump their bags or whatever it is, but there's an actual benefit to humanity here that's other than money, maybe then we can have the conversation about if it makes sense to put it on Bitcoin.
+
+Why? I mean, that has always been one — I would almost call it, it's so hard to use the word maximalist these days, but one of you know, as you're probably aware, the term Bitcoin maximalist has somewhat evolved over 15 years. One of the earliest versions of Bitcoin maximalism was that eventually everything would happen on Bitcoin because Bitcoin is the only network that's worth a damn. You could call that platform maximalism. And this was also, I'm talking like pre-Ethereum days, before Ethereum even existed, that was a sentiment that was somewhat common.
+
+But yeah, we can talk about what we want for Bitcoin all day long, and that's kind of half of the point and half of the fun of Bitcoin is talking about what we want it to be. From a technical perspective though, this gets really deep into the weeds of information theory and the fact that ultimately what we're talking about is implementing further censorship on a network that is censorship resistant, and it's a very hard square to — you can't really circle the square, however the saying goes, because you're working against yourself.
+
+Yeah, and this is once again that whack-a-mole game that a lot of developers just aren't very interested in. Now that's understood there, James, about this censorship point, and I don't know, were you on Nostr in February of 2023 when this inscription stuff went down for the first time? Ordinals and so on.
+
+Oh yeah, so at that point I would consider myself a monetary maximalist, and so actually let me just tell you why I believe that. I'm a father, I have a young son, and I want him to have children, and I want them to live in a world where they're thriving, where there's no theft, where the fruits of their labor are theirs alone, and they can't be confiscated, and certainly a better world than the one I live in. And to me, Bitcoin is the only way we can get there.
+
+We have to fix the money. We have to separate money from state. So in that sense, it's almost I would say a type of fundamental zeal, right, fundamentalist zeal that I have in protecting that.
+
+Now having said that, your point is taken that this is a censorship resistant network. So when the ordinals thing went down February of 2023, it became very apparent to me that look, I know people were making to some extent seductive arguments about putting these shitcoins in their place, but the approach I took and a few others on Nostr took was the only way we can make this happen is to reject this at the social level, right, is through ridicule.
+
+So we started a meme war. Now you can argue how effective a meme war is, and you know a shitcoin is going to be a shitcoin and they're going to try and make their profits. However, ridicule doesn't matter to them, they have thick skin. But to me, the way to push back at this is through social pressure for the most part, and not through actively creating a new form of censorship on the network. Right, with that said, my — I think my head scratcher for me is when we start making things easier for these people. Right, the system is the way it is today. Why are we making it easier? Let's just ridicule them. Let's apply pressure at the social level. Tell them that what they're doing to take this money use case away from us, let's just say, or make it harder for the money use case to propagate, let's tell them that's just not acceptable. Right, that's sort of the toxic honey badger at IQ Honey Badger mentality.
+
+So yeah, I think that's where I struggle, Jameson, is when it appears that not that we're introducing new censorship onto Bitcoin, but we're removing things and making it at least not making it hard for these folks.
+
+Well yeah, I mean what is easy and what is hard? Like I said, you can literally load a web page and post your non-standard transactions to it, so that's a pretty low bar. These services didn't even exist, I think, two years ago when all the ordinal stuff started happening, so it's been getting easier for them, and on no fault of core developers at all, but rather due to private companies that have their own financial incentives.
+
+I really think that a lot of the social media perspective is pretty skewed. There's probably a number of people who were around during the scaling debates who came away from the small blocker victory with the idea that toxicity was ultimately what won the block size wars, and that many of them are stuck in that mindset even to this day. But one thing that I would caution about is even fooling yourself into believing that any given social network is representative of Bitcoin. I think a really good example here is that there's just a massive divide between east and west to this day that played a big role during the scaling debates, but there aren't many people in China and Asia, so on and so forth, the people who don't speak English, who are on Twitter or there may be some on Nostr, but there's just not a whole lot of cross contamination between some of these different communities.
+
+And then like you said, you can have completely other separate communities of people come together who may not care anything at all about Bitcoin. They just have their own prerogative, their own objective. Maybe they just want to do degen stuff and they don't care if there's a bunch of angry Bitcoin maximalists that are yelling on Twitter or Nostr or whatever. They're just going to do whatever they're going to play whatever games they find entertaining and possibly profitable.
+
+Yeah, so the other thing that's happening in this again for folks who want Bitcoin to be money is on the one hand we're dealing with people who are putting monkey JPEGs on Bitcoin, annoying degen behavior. On the other we have so-called upstanding influencers and beacons of the community who are now saying that Bitcoin is Cyber Manhattan and no one should use Bitcoin other than as a pet rock.
+
+So I was, let me ask you James, what is your view on this almost mainstreaming of Bitcoin now? You practically have daily segments on CNBC with someone saying they're launching a treasury strategy and how Bitcoin is, you know, never sell your Bitcoin, right? It's a pet rock. How do you view that new movement that's happening?
+
+I think that's a much bigger threat to Bitcoin than JPEGs on the blockchain. We got to where we are today because people are not actually using Bitcoin as money, at least in a sovereign fashion, right? These JPEGs on the blockchain could easily be a hundred or a thousand times more expensive if people were actually using Bitcoin and creating demand for block space. This is the economic filter that I keep railing about, of like if you actually want to filter out the stupid uses of block space then you need to make it more expensive for people. I think tweaking and protocol policy stuff isn't actually going to impose the cost that some people are envisioning. They're just going to see it as a minor inconvenience and work around it, and that's why this is like a fundamental information theory problem.
+
+Yeah, it is. I do believe, well I don't know if it's a bigger threat or not, but I certainly think this pet rock narrative is beginning to harm Bitcoin more than it's helping it. Let's talk a little bit. Sorry, were you going to say something James?
+
+Yeah, well, look, there are many things that have changed about Bitcoin from a social perspective over the 15 years, right? The meaning of Bitcoin maximalist has changed significantly. The primary narrative of what Bitcoin itself is has changed significantly. And where we are today is that, you know, number go up, digital gold is the prevailing sentiment. It is no longer, you know, cypherpunk private money.
+
+Most People I think have generally thrown out the idea of Bitcoin ever having strong privacy, even though we do have some decent L2s like Lightning and e-cash, but in the grand scheme of things those have received relatively small adoption compared to the digital gold pet rock, especially ETF narrative. And so I worry about that from a perspective of systemic risk, is that we have created a great convenience and on-ramp for people to preserve their wealth, at least from a financial exposure sense, but now it seems that most of the people who are becoming new Bitcoin adopters are not doing so in a sovereign fashion. This is creating systemic risk by essentially pooling a huge amount of the Bitcoin supply into the hands of a few regulated parties.
+
+Yeah, that's certainly a risk there. So Jameson, let's I wanted to talk briefly about Casa. So I, like several others over the years, have learned a lot about Bitcoin through your writings and listening to your podcast and folks like you and Andreas Antonopoulos. So when, obviously this is your prerogative, you're chief technology officer at Casa. I think when was it, about three years ago or so, you chose to include Ethereum as, or support for Ethereum in the Casa custody suite. And I think a lot of us were disappointed because we sort of viewed you as a thought leader and someone very knowledgeable on Bitcoin, and to an extent it felt like a betrayal of the community.
+
+So what was the thinking there with Casa support for Ethereum?
+
+Well, first of all, I suspect that most of the people who were surprised did not read my articles or see my presentations nine years ago when I was helping BitGo transition from a Bitcoin-only company to a multi-asset custody company. So like, this is not my first time on the merry-go-round. I was actually responsible for infrastructure at BitGo that powered not only Bitcoin but Litecoin, Bitcoin Cash, Bitcoin Gold, Ripple, Ethereum, probably some other stupid things that I don't even remember. And it wasn't particularly fun or interesting to me from a perspective of like, oh, I really want to use these networks. We did it because the demand is there for it.
+
+Whether or not some people want to admit it or not, there is a lot of economic activity that happens on the Ethereum network. And it's not just about Ethereum actually. I would say that stablecoins are a much bigger driver, at least in demand from our customers and what we've seen. Maybe someday we'll get to the point where we see significant stablecoin transaction volume on Bitcoin, but we've been hearing about things like Taproot Assets and RGB for many years now, and we're still not quite at the production-ready aspect of those other protocols. So more than happy to support stablecoin stuff on Bitcoin and Bitcoin-related L2 protocols when the technology is mature enough.
+
+So was it a purely financially or economically rational decision and wasn't in any way tinged or held back by any ideological beliefs about Bitcoin?
+
+Yeah, I mean, this is because we are a for-profit capitalistic company and we talk to current clients, we talk to prospective clients, and we're always trying to figure out what is it that our addressable market would find most useful and also what would help differentiate us from competition. And so I think even to this day, three years later, Casa is the only platform that is supporting native cold storage multisig where we're not creating some weird MPC or other protocol where you can actually use the same set of hardware devices, your Treasures and Ledgers and so on, to concurrently store both Bitcoin and Ethereum related assets in the same set of keys.
+
+Yeah, well, I suppose if I could try and — you probably don't, you could say you don't care about it and about the blowback you received, or the, or maybe even the disappointment some may have felt when that happened.
+
+But if I could try and explain it, there are ideologically driven folks, and I would include myself in that bucket, who've been in the space for long enough and I know how easy it is to quote unquote make money, right, make fiat gains, by going into shitcoiner-y, right, for instance. I'm still in a fiat job because it pays, I have a family that I need to support, and Bitcoin jobs don't, frankly they just don't pay that much. I've got multiple offers from shitcoin companies that are way more than my fiat salary, which I've declined. And there's several other stories, not just me, right, of other Bitcoiners who hold themselves to a certain level of, I guess, ideological purity, and we'll talk about purity in a second. And I suspect the disappointment stems from that, in that we've done this and you're someone who we've learned a lot from over the years, and you're not doing it, you're doing the economically rational thing some would say, right, because you know, capitalistic for profit what have you. But yeah, that's how I would characterize the disappointment.
+
+Yeah. But you also have to remember that I've been canceled for being a quote unquote coiner more times than I can count, going back way before this, and ultimately part of it is a conflict between the people who have the ideological purity that they want to impose upon the people that they look up to, versus my natural inclination to be interested in new things.
+
+So I've gotten canceled many times for talking about, let's see, Grin, Zcash, Monero, I'm sure I've talked about Litecoin, because Litecoin has implemented Mimblewimble, which is why I was interested in Grin, and I was interested in Grin and Zcash for years before they ever even became production networks with actual assets, because I'm a fucking nerd and a cypherpunk and I care about privacy. And for those multi-year periods where I was talking about them and they were only a theoretical future thing, nobody gave me any shit about it. But as soon as it became an actual tangible asset, all of a sudden there was this blowback, and I think fear, because now there's this other asset and it's — we could say that in some ways it's competing with Bitcoin, right. And I'm the first one to be up front and say that one of my biggest disappointments in Bitcoin is the terrible privacy. So if you want to cancel me for caring about a stronger privacy, then I couldn't care less.
+
+Do you believe that though, that Bitcoin I guess to the extent that you can attribute a consciousness to Bitcoin?
+
+Well, I suppose it's the people who build it, right, but let's just use the term anyway, that Bitcoin made the right choice in focusing on the integrity of the base layer and the decentralization, with the understanding that scalability, privacy, and these other features would come in higher layers. Yeah, I mean, I think that in general we have optimized for maximum value accrual, right. We've somehow threaded the needle and got to the point where we kind of speed ran adoption.
+
+This is another thing that I'm disappointed about with Bitcoin, by the way, is that I actually think institutional Adoption has come too quickly, and what I'm a bit unnerved about is the fact that there are still masses of people out there who would benefit from Bitcoin, and they have had the opportunity to front-run the institutions and the nation states, but for various reasons now the institutions and nation states seem to be getting in earlier.
+
+Yeah, do you consider yourself a maximalist though, having said all this? Bitcoin maximalist?
+
+Well, you know, it's funny that you keep saying "monetary maxiless" because I'm pretty sure that I am one of the first people to ever use that term, and I believe that I first used it in 2019 when I got canceled over the security token offering by INX, and that's when I wrote a really long article entitled "On Shitcoins and STOs" in which I outlined my view of why a highly regulated and registered security offering is no more a shitcoin than any other publicly traded equity on the stock market, and we can certainly argue that equities traded on the stock markets are shitcoins, and as you know, everything except for Bitcoin is a shitcoin, so what's the point even talking about shitcoins anymore?
+
+It's just Bitcoin and everything else. And so I think that's when I said that I think that Bitcoin is the best money, but I'm also a technologist and I'm interested in using technology to improve other systems, and if we can improve equity by having regulated and registered tokens that are on peer-to-peer networks that can remove some of the friction and improve the auditability and the transparency of these systems — the New York Stock Exchange and the ways that all the brokers connect to it and do their settlements, it's even to this day incredibly slow and opaque, so why not put that stuff onto a network where you can get some improved attributes, even if you never ultimately have the full level of sovereignty that Bitcoin allows you? Because of course there's going to be some central registrar for who really owns the assets at the end of the day.
+
+So you wrote a piece, I think two years ago, Jameson, on the evolution of Bitcoin maximalism, or the history rather, of Bitcoin maximalism. So between then and now, do you feel like maximalism has evolved?
+
+I mean, a little bit, in the sense that there's been more friction and contention because the maximalists did not have to contend so much with the shitcoiners being on the same network, right? It used to be so much more clear cut where a shitcoiner is someone who uses some network other than Bitcoin, but now the shitcoiners are in Bitcoin, so I guess you could say shit got real. This is more evidence that Bitcoin truly is for enemies. It's a real PvP network out there.
+
+So Jameson, there is an article of mine from a couple years back which you seem to be fond of, and it's called "Everyone's a Shitcoiner" and no, so I appreciate you sending traffic to my website by sharing it broadly on social media. However, I feel like there is a conclusion in the article that — well, first of all, I think, to be clear, it's a satirical article, right? It's poking fun at the culture. It's not — I mean, it doesn't hold up to — if you don't treat it as satire, the logic is incredibly reductive. It does not hold up to even the most basic scrutiny, right? So the only scenario in which it makes sense is the humorous, satirical one.
+
+But there is one important piece that you don't highlight when you do talk about my article, which is the ending, right? Which is the last section is "Bitcoin maximalists are shitcoiners and I talk about why and then I conclude but that's okay right, every section has a "but that's okay" in that article and what I do say is look, some of these things might be over the top but at some point you realize that Bitcoin is bigger than you, is bigger than your feelings.
+
+It's not about the person who quote unquote triumphed over you in the purity stakes. This is a bigger movement and at some level these purity tests can act as wake-up calls, over the top as they might be, absurd as they might be in some cases. So that's how I concluded the article, saying well look, it's kind of good to remember that this is a revolution.
+
+And if I can tie that back into an earlier part of the conversation, that realization I would argue is one of the reasons why Casa did not go bankrupt after we added Ethereum support. Like we obviously surveyed our clients beforehand to get a feeler for how bad the blowback would be, and I believe that there's a very distinct difference between X and Nostr echo chambers of perpetually online toxic maximalists and the broader Bitcoin adopters and basically the people who are broadly into Bitcoin but it's not like their life, they're not spending all day every day on social media talking about Bitcoin.
+
+They realize that they're shitcoiners, like they own things other than Bitcoin, and I'm not talking about just other crypto assets but like equities, real estate, all of these other assets that do not give you the same level of sovereignty as Bitcoin, and that to them that's just normal. It's okay, there's a diversity of different assets out there and there's a number of different reasons why you may be interested in having some assets and not others, and they're certainly — I think I'm an edge case myself. As much as people might not want to believe it, the overwhelming vast majority of my wealth is Bitcoin and anything that I do with these other networks is a rounding error and I'm doing it for my technological curiosity and not so much as an investment.
+
+Like I said, even my investment in Citrea, which is an equity investment, it's more about just trying to get more experimentation, to find more valuable uses for blockspace. Like even that, all of my equity investments are rounding errors that I actually expect to go to zero. It's kind of the nature of angel investment. The funds that I have put into my venture capital stuff, I guarantee you would have been far better invested if I had just left them in Bitcoin, but I knew that was going to happen up front, and in a way this is kind of a donation that I'm making to further the experimentation of the network. So this actually all comes around, I think, to one of the more amusing narratives that I see being propagated on social media, which is "Oh, Jameson Lopp is invested in a bunch of shitcoiner-related ventures and so he's incentivized to push these narratives." This is quite amusing to me because it's the other way around. I put money into these things at a loss, at an expected loss, because I wanted to push the balance of what people were doing with Bitcoin.
+
+So Jameson, we'll end with one question which I actually forgot to ask you while we were talking about the 80 byte OP_RETURN cap. So some argue that we should drop the 80 byte cap on OP_RETURN because filters don't work, people can always route around them right, we talked about that. Yet Bitcoin's very security relies on what is in effect another filter, and it's not the economic one, it's a cryptographic filter. It's the public-private, so the public key cryptography which prevents me from spending your bitcoin. Suppose a future quantum breakthrough threatens that filter, which is a hypothetical question obviously. We'd almost, if that were to be the case though, we'd almost certainly consider a hard fork at that point, right?
+
+We're not even talking about standard exchanges. It'll be like an almost immediate consensus change to add quantum-resistant signatures. Now that would be a deliberate change to block an unwanted behavior, which in this case would be stealing coins. So clearly there is a scenario in which a filter matters and you have to make a radical change, right? So where do you draw the line?
+
+Well, that's interesting to call that a filter, right? Well, essentially what we're talking about is deprecating the use of ECDSA because it's known to be compromised. And this is actually going to become a whole other contentious issue in and of itself. I might get cancelled again in the coming weeks. There's going to be a whole lot of stuff going on in Vegas around quantum computing, and this is a whole contentious issue as well because we can't precisely say what the timeline looks like or how big of a risk it really is.
+
+But I think that one of my more contentious perspectives on this, that I published to the mailing list several months ago, was that I don't think that we should just let it slide and let a known quantum attacker scoop up all these bitcoins because it is theft, not only from the original owners, but we should expect that a quantum attacker is then going to dump those coins on the market in one way or another, greatly increasing the circulating supply of Bitcoin and thus indirectly steal value from all Bitcoin holders. So an unwanted behavior that you want to prevent, right? So that would obviously not be censorship because the consensus rules allow quantum decryption today, right? There's nothing in the... So I guess what is the functional difference between saying, "Look, the rules allow it, so who am I to stop?"
+
+There's a censorship-resistant network. Why should I stop them?
+
+Well, I think the fundamental difference between these two different debates is that one of them we're talking about consensus and the other one we're not talking about consensus, and that latter one gets a lot more confusing with people because I think there's a lot of conflation going on between what policy does and what consensus does.
+
+I would say I would greatly respect the "fix the filters" crowd a lot more if they were actually proposing consensus changes to actually stop people from being able to do the things that they don't want them to do. But those are dead on arrival, right? Like there is not... I mean, it needs an existential thing like quantum decryption to even start a soft fork discussion, let alone a hard fork discussion. Yeah, no, consensus changes are pretty tough, right? And that's why it's also somewhat amusing to me that there seems to be a decent amount of overlap between the pro-filters side and the pro-ossification side, because it's kind of hard to have both. And it's entirely possible that if quantum becomes a real threat, that Bitcoin may not be able to save itself simply due to how difficult it is to change consensus.
+
+Mm-hmm. Well, so the pro-filters and the pro-ossification... Filters, we're talking about standardness and policy, right? But versus the consensus changes are not that... Oh, sorry. Ossification is around consensus.
+
+Yeah, yeah. I will just say that observationally, anecdotally from my own feed, a lot of the feedback that I received over the past month is that there was a very common sentiment of "stop working on Bitcoin, just stop touching it, leave it as it is, it's doing great, don't fix what ain't broken" type of thing.
+
+And we didn't really get into that whole issue of the quote-unquote ivory tower Bitcoin Core contributors versus the rest of the plebs, and how each of those sides is fairly frustrated with the other for reasons that I think make complete sense. I tried to touch on it in a few of my posts, one of those essentially being there's a big overhang of the COVID era "don't trust the experts." I think that's still going around, but then there also is this real issue of the fact that Bitcoin is 16 years old now and a number of the wizard-level protocol developers who have been doing this for a decade if not longer — there's a reason that people refer to them as wizards — they have all of this arcane knowledge that you can't just Google, you can't just read a manual to find, and so I see it as there is this ever-increasing knowledge gap between those OG technical contributors and the newer cohorts of possibly technical but mostly non-technical plebs coming in.
+
+And I do worry, where does this all go? We say "don't trust, verify" a lot within this space, but there are times when you have to choose to either trust some source of information — maybe it's not the root source, maybe it's a podcaster who is trying to distill information from the root source for you. If you refuse to trust anyone to help improve your efficiency of your knowledge gathering, then the only logical other decision that you can make is to then spend a lot of time to actually educate yourself from the source material.
+
+And so what I think seems to be happening is that there are some people who are refusing to do either, and from my perspective they're basically saying, "Okay, I'm choosing to remain ignorant and just believe my narrative of what Bitcoin is and how it works, and stay out of all the nuanced discussion that requires a lot more time to wrap your head around."
+
+And Jameson, I know you have a hard stop coming up. We could probably talk for another hour at least. Certainly that ivory tower point and the Gell-Mann amnesia reversing in the post-COVID era, probably an element of Dunning-Kruger effect in some of the new folks coming, an element of elitism in the folks who've been established for a while.
+
+Yeah, those are perhaps good topics to save for our next conversation.
+
+And I hope you do come back, but I do appreciate you taking the time. I know this conversation was uncomfortable at times, but I don't know if we resolved anything here, but hopefully people got your perspective and they better understand it.
+
+Yeah, look, I embrace discomfort. I think that discomfort is one of the signals that you are trying to grow and you're actually trying to do something outside of your comfort zone. And for me, if that means defending my own actions and sayings and thoughts and so on, then I'm more than happy to do that because obviously I think that I'm not being hypocritical, but I can certainly understand how from other people's perspectives the image or the mental model that some people may have built up based upon their limited set of interactions of what they see or hear from me can then from time to time be completely broken when I do or say something that does not fit within that mental model.
+
+And so I'm more than happy to try to improve the accuracy of everyone's mental model of who I am and how I operate Well, I do appreciate you coming here to do that, Jameson, and to everyone listening, if you've got this far it means you are a subscriber. Thank you so much for supporting our Layer Two shows. Thank you, Jameson Lopp, and thank you to our listeners.
