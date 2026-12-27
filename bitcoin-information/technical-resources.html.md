@@ -3,7 +3,7 @@
 > Canonical URL: https://www.lopp.net/bitcoin-information/technical-resources.html
 > Source File on GitHub: https://github.com/jlopp/lopp.net/blob/master/bitcoin-information/technical-resources.html
 > Curation & PR Guidelines (for humans and AI agents): https://github.com/jlopp/lopp.net/blob/master/AGENTS.md
-> Last Updated: 2026-12-26
+> Last Updated: 2026-12-27
 
 If you're a developer who wants to really understand how Bitcoin works under the hood, this documentation will get you up to speed.
 
@@ -107,7 +107,7 @@ If you're a developer who wants to really understand how Bitcoin works under the
 - [The Bitcoin Core Merge Process](https://medium.com/@elombrozo/the-bitcoin-core-merge-process-74687a09d81d)
 - [Pull Request Review Club](https://bitcoincore.reviews/)
 - [The Tao of Bitcoin Development](https://medium.com/@bergealex4/the-tao-of-bitcoin-development-ff093c6155cd)
-- [Who Controls Bitcoin Core?](https://blog.lopp.net/who-controls-bitcoin-core-/)
+- [Who Controls Bitcoin Core?](https://blog.lopp.net/who-controls-bitcoin-core/)
 
 ## Academic Research (`#academic`)
 

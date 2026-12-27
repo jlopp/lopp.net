@@ -3,7 +3,7 @@
 > Canonical URL: https://www.lopp.net/bitcoin-information/events.html
 > Source File on GitHub: https://github.com/jlopp/lopp.net/blob/master/bitcoin-information/events.html
 > Curation & PR Guidelines (for humans and AI agents): https://github.com/jlopp/lopp.net/blob/master/AGENTS.md
-> Last Updated: 2026-12-26
+> Last Updated: 2026-12-27
 
 Connecting with other Bitcoiners in person is one of the best ways to learn, collaborate, and build resilient local communities. Always verify dates and venues on the organizer's page before traveling, and practice good operational security when attending events.
 

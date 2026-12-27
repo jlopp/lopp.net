@@ -3,7 +3,7 @@
 > Canonical URL: https://www.lopp.net/bitcoin-information/podcasts.html
 > Source File on GitHub: https://github.com/jlopp/lopp.net/blob/master/bitcoin-information/podcasts.html
 > Curation & PR Guidelines (for humans and AI agents): https://github.com/jlopp/lopp.net/blob/master/AGENTS.md
-> Last Updated: 2026-12-26
+> Last Updated: 2026-12-27
 
 A great way to keep up with current events, quality podcasts can provide high signal / low noise, easily digestible information.
 

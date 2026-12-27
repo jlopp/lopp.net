@@ -3,7 +3,7 @@
 > Canonical URL: https://www.lopp.net/bitcoin-information/charity.html
 > Source File on GitHub: https://github.com/jlopp/lopp.net/blob/master/bitcoin-information/charity.html
 > Curation & PR Guidelines (for humans and AI agents): https://github.com/jlopp/lopp.net/blob/master/AGENTS.md
-> Last Updated: 2026-12-26
+> Last Updated: 2026-12-27
 
 One of the many benefits of a censorship resistant peer to peer currency is the ability to send money directly to those who are most in need, regardless of their physical location.
 

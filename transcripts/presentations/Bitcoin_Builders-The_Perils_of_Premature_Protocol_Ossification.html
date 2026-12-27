@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>The Perils of Premature Protocol Ossification (Bitcoin Builders Conference) — Transcript | Jameson Lopp</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="keywords" content="jameson lopp, bitcoin, transcript, presentations, cypherpunk">
+  <meta name="Robots" content="index,follow">
+  <meta name="description" content="Transcript of Jameson Lopp&#x27;s talk &quot;The Perils of Premature Protocol Ossification&quot; at Bitcoin Builders Conference: Our last keynote presentation of the morning...">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:description" content="Transcript of Jameson Lopp&#x27;s talk &quot;The Perils of Premature Protocol Ossification&quot; at Bitcoin Builders Conference: Our last keynote presentation of the morning...">
+  <meta name="twitter:title" content="The Perils of Premature Protocol Ossification (Bitcoin Builders Conference) — Transcript | Jameson Lopp">
+  <meta name="twitter:site" content="@lopp">
+  <meta name="twitter:creator" content="@lopp">
+  <meta name="twitter:image" content="https://i.ytimg.com/vi/Fq5dwFfxvsM/hqdefault.jpg">
+
+  <meta property="og:type" content="article">
+  <meta property="og:description" content="Transcript of Jameson Lopp&#x27;s talk &quot;The Perils of Premature Protocol Ossification&quot; at Bitcoin Builders Conference: Our last keynote presentation of the morning...">
+  <meta property="og:image" content="https://i.ytimg.com/vi/Fq5dwFfxvsM/hqdefault.jpg">
+  <meta property="og:url" content="https://www.lopp.net/transcripts/presentations/Bitcoin_Builders-The_Perils_of_Premature_Protocol_Ossification.html">
+  <meta property="og:title" content="The Perils of Premature Protocol Ossification (Bitcoin Builders Conference) — Transcript | Jameson Lopp">
+
+  <link rel="canonical" href="https://www.lopp.net/transcripts/presentations/Bitcoin_Builders-The_Perils_of_Premature_Protocol_Ossification.html">
+  <link rel="alternate" type="text/plain" href="https://www.lopp.net/transcripts/presentations/Bitcoin_Builders-The_Perils_of_Premature_Protocol_Ossification.txt" title="The Perils of Premature Protocol Ossification (Plain Text Transcript)">
+  <link rel="alternate" type="text/markdown" href="https://www.lopp.net/llms.txt" title="LLM Site Index (llms.txt)">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link href="https://www.google-analytics.com" rel="preconnect" crossorigin>
+  <link href="https://stats.g.doubleclick.net" rel="preconnect" crossorigin>
+
+  <style>
+  html{font-family: -apple-system,system-ui,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";-webkit-font-smoothing: subpixel-antialiased;-ms-text-size-adjust:100%}body{margin:0}footer,nav,section{display:block}a{background-color:transparent}h1{margin:.67em 0;font-size:2em}hr{height:0;-webkit-box-sizing:content-box;-moz-box-sizing:content-box;box-sizing:content-box}button,input{margin:0;font:inherit;color:inherit}button{overflow:visible}button{text-transform:none}button{-webkit-appearance:button}button::-moz-focus-inner,input::-moz-focus-inner{padding:0;border:0}input{line-height:normal}input[type=checkbox]{-webkit-box-sizing:border-box;-moz-box-sizing:border-box;box-sizing:border-box;padding:0}*{-webkit-box-sizing:border-box;-moz-box-sizing:border-box;box-sizing:border-box}*:before,*:after{-webkit-box-sizing:border-box;-moz-box-sizing:border-box;box-sizing:border-box}html{font-size:10px}body{font-family:helvetica neue,Helvetica,Arial,sans-serif;font-size:14px;line-height:1.42857143;color:#333;background-color:#fff}input,button{font-family:inherit;font-size:inherit;line-height:inherit}a{color:#337ab7;text-decoration:none}hr{margin-top:20px;margin-bottom:20px;border:0;border-top:1px solid #eee}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}h1,h2{font-family:inherit;font-weight:500;line-height:1.1;color:inherit}h1,h2{margin-top:20px;margin-bottom:10px}h1{font-size:36px}h2{font-size:30px}p{margin:0 0 10px}.text-left{text-align:left}.text-right{text-align:right}.text-center{text-align:center}ul{margin-top:0;margin-bottom:10px}.container{padding-right:15px;padding-left:15px;margin-right:auto;margin-left:auto}@media (min-width:768px){.container{width:750px}}@media (min-width:992px){.container{width:970px}}@media (min-width:1200px){.container{width:1170px}}.row{margin-right:-15px;margin-left:-15px}.col-sm-6,.col-md-6,.col-lg-6,.col-lg-8,.col-sm-10,.col-md-10,.col-lg-10,.col-xs-12,.col-sm-12,.col-md-12,.col-lg-12{position:relative;min-height:1px;padding-right:15px;padding-left:15px}.col-xs-12{float:left}.col-xs-12{width:100%}.col-xs-offset-0{margin-left:0}@media (min-width:768px){.col-sm-6,.col-sm-10,.col-sm-12{float:left}.col-sm-12{width:100%}.col-sm-10{width:83.33333333%}.col-sm-6{width:50%}.col-sm-offset-1{margin-left:8.33333333%}.col-sm-offset-0{margin-left:0}}@media (min-width:992px){.col-md-6,.col-md-10,.col-md-12{float:left}.col-md-12{width:100%}.col-md-10{width:83.33333333%}.col-md-6{width:50%}.col-md-offset-1{margin-left:8.33333333%}.col-md-offset-0{margin-left:0}}@media (min-width:1200px){.col-lg-6,.col-lg-8,.col-lg-10,.col-lg-12{float:left}.col-lg-12{width:100%}.col-lg-10{width:83.33333333%}.col-lg-8{width:66.66666667%}.col-lg-6{width:50%}.col-lg-offset-1{margin-left:8.33333333%}.col-lg-offset-0{margin-left:0}}input[type=checkbox]{margin:4px 0 0;margin-top:1px;line-height:normal}.collapse{display:none}.nav{padding-left:0;margin-bottom:0;list-style:none}.nav>li{position:relative;display:block}.nav>li>a{position:relative;display:block;padding:10px 15px}.navbar{position:relative;min-height:50px;margin-bottom:20px;border:1px solid transparent;padding-left:30px;padding-right:30px}@media (min-width:768px){.navbar{border-radius:4px}}@media (min-width:768px){.navbar-header{float:left}}.navbar-collapse{padding-right:30px;padding-left:30px;overflow-x:visible;-webkit-overflow-scrolling:touch;border-top:1px solid transparent;-webkit-box-shadow:inset 0 1px 0 rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}@media (min-width:768px){.navbar-collapse{width:auto;border-top:0;-webkit-box-shadow:none;box-shadow:none}.navbar-collapse.collapse{display:block!important;height:auto!important;padding-bottom:0;overflow:visible!important}}.container>.navbar-header,.container>.navbar-collapse{margin-right:-15px;margin-left:-15px}@media (min-width:768px){.container>.navbar-header,.container>.navbar-collapse{margin-right:0;margin-left:0}}.navbar-brand{float:left;height:50px;padding:15px;font-size:20px;line-height:20px}@media (min-width:768px){.navbar>.container .navbar-brand{margin-left:45px}}.navbar-toggle{position:relative;float:right;padding:9px 10px;margin-top:8px;margin-right:15px;margin-bottom:8px;background-color:transparent;background-image:none;border:1px solid transparent;border-radius:4px}.navbar-toggle .icon-bar{display:block;width:22px;height:2px;border-radius:1px}.navbar-toggle .icon-bar+.icon-bar{margin-top:4px}@media (min-width:768px){.navbar-toggle{display:none}}.navbar-nav{margin:7.5px -15px}.navbar-nav>li>a{padding-top:10px;padding-bottom:10px;line-height:20px}@media (min-width:768px){.navbar-nav{float:left;margin:0}.navbar-nav>li{float:left}.navbar-nav>li>a{padding-top:15px;padding-bottom:15px}}.navbar-default{background-color:#fff;border-color:#fff;text-align:center}.navbar-default .navbar-brand{color:#000;font-weight:500}.navbar-default .navbar-nav>li>a{color:#000}.navbar-default .navbar-nav>.active>a{color:#CC4C00;background-color:rgba(0,0,0,.05);font-weight:700}.navbar-default .navbar-toggle{border-color:#ddd}.navbar-default .navbar-toggle .icon-bar{background-color:#888}.navbar-default .navbar-collapse{border-color:#fff}.well{min-height:20px;padding:19px;margin-bottom:20px;background-color:#f5f5f5;border:1px solid #e3e3e3;border-radius:4px;-webkit-box-shadow:inset 0 1px 1px rgba(0,0,0,.05);box-shadow:inset 0 1px 1px rgba(0,0,0,.05)}.container:before,.container:after,.row:before,.row:after,.nav:before,.nav:after,.navbar:before,.navbar:after,.navbar-header:before,.navbar-header:after,.navbar-collapse:before,.navbar-collapse:after{display:table;content:" "}.container:after,.row:after,.nav:after,.navbar:after,.navbar-header:after,.navbar-collapse:after{clear:both}.navbar{font-weight:300;text-transform:uppercase}.navbar-brand{padding-left:0}#myDefaultNavbar1 a:link{font-weight:400}#myDefaultNavbar1 .active a:link{font-weight:700}h1{font-weight:600;text-transform:uppercase;border-bottom:solid 4px}.footer{font-size:10px}.inner-background{width:100%;height:auto;background-image:url(https://www.lopp.net/images/bkg-1.webp)}.well{font-size:11px}li a{line-height:1.8}@media (min-width:60em){li a{line-height:1.2}}a:link{color:#CC4C00;text-decoration:none;font-weight:700}a:visited{color:red;text-decoration:none}.wrapper{text-align:center}.toggle{position:relative;display:inline-block;width:120px;height:60px;margin-left:100px;padding:4px;border-radius:40px}.toggle:before,.toggle:after{content:'';display:table}.toggle:after{clear:both}.toggle-bg{position:absolute;top:-4px;left:-4px;width:100%;height:100%;background-color:#c0e6f6;border-radius:40px;border:4px solid #81c0d5}.toggle-input{position:absolute;top:0;left:0;width:100%;height:100%;border:1px solid red;border-radius:40px;z-index:2;opacity:0}.toggle-switch{position:relative;width:40px;height:40px;margin-left:60px;background-color:#f5eb42;border:4px solid #e4c74d;border-radius:50%}.toggle-switch-figure{position:absolute;bottom:-14px;left:-50px;display:block;width:80px;height:40px;border:8px solid #d4d4d2;border-radius:20px;background-color:#fff;transform:scale(.6)}.toggle-switch-figure:after{content:'';display:block;position:relative;top:-45px;right:-32px;width:25px;height:15px;border:8px solid #d4d4d2;border-radius:100%;border-right-color:transparent;border-bottom-color:transparent;transform:rotateZ(50deg);background-color:#fff}.toggle-switch-figure:before{content:'';display:block;position:relative;top:-20px;right:-5px;width:35px;height:30px;border:8px solid #d4d4d2;border-radius:100%;border-right-color:transparent;border-bottom-color:transparent;transform:rotateZ(30deg);background-color:#fff}.toggle-switch-figureAlt{content:'';position:absolute;top:5px;left:2px;width:2px;height:2px;background-color:#efeeda;border-radius:100%;border:4px solid #dee1c5;box-shadow:42px -7px 0 -2px #fcfcfc,75px -10px 0 -2px #fcfcfc,54px 4px 0 -3px #fcfcfc,83px 7px 0 -1px #fcfcfc,63px 18px 0 -3px #fcfcfc,44px 28px 0 -1px #fcfcfc,78px 23px 0 -2px #fcfcfc;transform:scale(0)}.toggle-switch-figureAlt:before{content:'';position:absolute;top:-6px;left:18px;width:7px;height:7px;background-color:#efeeda;border-radius:100%;border:4px solid #dee1c5}.toggle-switch-figureAlt:after{content:'';position:absolute;top:19px;left:15px;width:2px;height:2px;background-color:#efeeda;border-radius:100%;border:4px solid #dee1c5}
+  .transcript-breadcrumb { font-size: 13px; margin: 16px 0 6px; color: #666; }
+  .transcript-venue { font-size: 16px; margin: 4px 0 8px; }
+  .transcript-meta-bar { font-size: 13px; color: #666; margin-bottom: 18px; line-height: 1.7; }
+  .transcript-media { max-width: 680px; margin: 18px 0 26px; }
+  .transcript-audio { margin: 16px 0 24px; }
+  .transcript-body { font-size: 16px; line-height: 1.75; max-width: 78ch; margin-top: 10px; margin-bottom: 36px; }
+  .transcript-body p { margin-bottom: 1.15em; }
+  .speaker-label { color: #CC4C00; }
+  .turn-marker { color: #CC4C00; font-weight: 700; margin-right: 4px; }
+  .transcript-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 0 32px; border-top: 1px solid #e3e3e3; font-size: 14px; max-width: 78ch; }
+  </style>
+  <link rel="stylesheet" href="/css/bootstrap.css">
+  <link id="mystyle" rel="stylesheet" href="/css/style.css">
+
+  <script async src="/js/ga4.js"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-V9T1MNTG7V');
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://www.lopp.net/transcripts/presentations/Bitcoin_Builders-The_Perils_of_Premature_Protocol_Ossification.html#transcript",
+        "headline": "The Perils of Premature Protocol Ossification — Transcript",
+        "name": "The Perils of Premature Protocol Ossification (Bitcoin Builders Conference) — Transcript | Jameson Lopp",
+        "description": "Transcript of Jameson Lopp's talk \"The Perils of Premature Protocol Ossification\" at Bitcoin Builders Conference: Our last keynote presentation of the morning...",
+        "url": "https://www.lopp.net/transcripts/presentations/Bitcoin_Builders-The_Perils_of_Premature_Protocol_Ossification.html",
+        "author": {
+          "@type": "Person",
+          "@id": "https://www.lopp.net/#jameson-lopp",
+          "name": "Jameson Lopp",
+          "url": "https://www.lopp.net/"
+        },
+        "publisher": {
+          "@type": "Person",
+          "@id": "https://www.lopp.net/#jameson-lopp",
+          "name": "Jameson Lopp",
+          "url": "https://www.lopp.net/"
+        },
+        "inLanguage": "en",
+        "isAccessibleForFree": true,
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "wordCount": 3251,
+        "encoding": {
+          "@type": "MediaObject",
+          "contentUrl": "https://www.lopp.net/transcripts/presentations/Bitcoin_Builders-The_Perils_of_Premature_Protocol_Ossification.txt",
+          "encodingFormat": "text/plain"
+        },
+        "datePublished": "2023-07-17",
+        "dateModified": "2026-12-26",
+        "about": {
+          "@id": "https://www.lopp.net/transcripts/presentations/Bitcoin_Builders-The_Perils_of_Premature_Protocol_Ossification.html#video"
+        }
+      },
+      {
+        "@type": "VideoObject",
+        "@id": "https://www.lopp.net/transcripts/presentations/Bitcoin_Builders-The_Perils_of_Premature_Protocol_Ossification.html#video",
+        "name": "The Perils of Premature Protocol Ossification",
+        "description": "Transcript of Jameson Lopp's talk \"The Perils of Premature Protocol Ossification\" at Bitcoin Builders Conference: Our last keynote presentation of the morning...",
+        "thumbnailUrl": [
+          "https://i.ytimg.com/vi/Fq5dwFfxvsM/hqdefault.jpg"
+        ],
+        "inLanguage": "en",
+        "uploadDate": "2023-07-17T00:00:00Z",
+        "contentUrl": "https://www.lopp.net/media-archive/presentations/Bitcoin_Builders-The_Perils_of_Premature_Protocol_Ossification.mp4",
+        "embedUrl": "https://www.youtube.com/embed/Fq5dwFfxvsM"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Jameson Lopp",
+            "item": "https://www.lopp.net/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Presentations",
+            "item": "https://www.lopp.net/presentations.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "The Perils of Premature Protocol Ossification",
+            "item": "https://www.lopp.net/transcripts/presentations/Bitcoin_Builders-The_Perils_of_Premature_Protocol_Ossification.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script async src="https://cse.google.com/cse.js?cx=02dc0a61dc7b64b05"></script>
+</head>
+
+<body>
+  <nav class="navbar navbar-default col-sm-offset-0 col-sm-12 col-md-offset-0 col-md-12 col-lg-offset-0 col-lg-12">
+    <div class="container">
+      <div class="navbar-header">
+        <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#myDefaultNavbar1" aria-expanded="false"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar"></span> <span class="icon-bar"></span> <span class="icon-bar"></span> </button>
+        <a class="navbar-brand" href="/">Jameson Lopp</a>
+      </div>
+      <div class="collapse navbar-collapse" id="myDefaultNavbar1">
+        <ul class="nav navbar-nav">
+          <li><a href="/articles.html" title="articles">Articles</a></li>
+          <li class="active"><a href="/presentations.html" title="presentations">Presentations</a></li>
+          <li><a href="/interviews.html" title="interviews">Interviews</a></li>
+          <li><a href="/projects.html" title="projects">Projects</a></li>
+          <li><a href="/bitcoin-information.html" title="bitcoin info">Bitcoin Info</a></li>
+          <li><a href="/lightning-information.html" title="lightning info">Lightning Info</a></li>
+          <li><a href="/contact.php" title="contact">Contact</a></li>
+          <li><input class="toggle-input" type="checkbox" aria-label="toggle dark mode" id="permanent"><label for="permanent"></label></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <section class="inner-background">
+    <div class="container">
+      <div class="row">
+        <div class="col-xs-12 text-left col-lg-offset-1 col-lg-10 col-md-10 col-md-offset-1 col-sm-10 col-sm-offset-1">
+          <p class="transcript-breadcrumb"><a href="/">Jameson Lopp</a> &rsaquo; <a href="/presentations.html">Presentations</a> &rsaquo; Transcript</p>
+          <h1>The Perils of Premature Protocol Ossification</h1>
+          <p class="transcript-venue"><strong>Bitcoin Builders Conference</strong> &middot; Presentation Transcript</p>
+          <br>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="container">
+      <div class="row">
+        <div class="col-xs-12 text-left col-lg-offset-1 col-lg-10 col-md-10 col-md-offset-1 col-sm-10 col-sm-offset-1">
+          <br>
+          <div class="transcript-meta-bar">
+            <span>3,251 words &middot; ~14 min read</span>
+            <br>
+            <a href="https://www.youtube.com/watch?v=Fq5dwFfxvsM" target="_blank" rel="noopener">Watch on YouTube</a> &middot; <a href="/media-archive/presentations/Bitcoin_Builders-The_Perils_of_Premature_Protocol_Ossification.mp4">Video Archive</a> &middot; <a href="/media-archive/presentations/Bitcoin_Builders-The_Perils_of_Premature_Protocol_Ossification.mp3">Audio Archive</a> &middot; <a href="/transcripts/presentations/Bitcoin_Builders-The_Perils_of_Premature_Protocol_Ossification.txt" title="Plain-text transcript">Raw .txt</a>
+          </div>
+          <div class="transcript-media">
+            <div class="videowrapper">
+              <div class="youtube-player" data-id="Fq5dwFfxvsM"></div>
+            </div>
+          </div>
+          <article class="transcript-body">
+          <p>Our last keynote presentation of the morning featuring co-founder and CTO of Casa, Jameson Lopp, talking about the perils of premature protocol ossification. And what I understand that means is will Bitcoin adapt? Can Bitcoin scale? Can we move into a future where we evolve with this technology? And I think the answer is yes. So I&#x27;m excited to introduce Jameson Lopp, who&#x27;s going to set up his presentation and then take it away. Everybody, warm welcome please.</p>
+          <p>All right. Can everybody hear me? Is my mic working? There we go. All right, now we&#x27;re in business. All right, I&#x27;m Jameson Lopp. Let&#x27;s dive right into it because we don&#x27;t have a lot of time.</p>
+          <p>So what is ossification? A protocol ossification is the loss of flexibility, extensibility, and really the ability for a network protocol to evolve. This is generally an issue of forward compatibility and it&#x27;s very difficult to write protocols that will still work. So it&#x27;s very difficult for protocols to evolve and be compatible with future versions of themselves because this requires the users to upgrade their software and communicate with the rest of the network using the same protocol, essentially the same language. As a network grows, this becomes more and more difficult because there&#x27;s no single authority that controls the entire network and can force everyone to upgrade to the new version of the protocol. Essentially what happens to network protocols is their ability to update is crushed under the weight and the inability to coordinate amongst all of the different users of that protocol.</p>
+          <p>So ossification is a major issue in all internet protocol design and deployment, and this can prevent updates from happening or it can place restrictions on the design of new protocols and the ways that you can make updates to already deployed protocols. Some good examples of this are the Transmission Control Protocol, TCP, or the User Datagram Protocol, which is UDP. As of today, these are the only two practical choices of ways to transport data across the internet, and they have both significantly ossified over the decades, making the extension and modification of them basically impossible. Now another protocol that&#x27;s ossified is SMTP, which you probably know as email.</p>
+          <p>And this ossification has had massive consequences, which we&#x27;ll get into now. We won&#x27;t talk about exactly how SMTP works, but you can see here that it&#x27;s a very simple client-server protocol, straightforward back-and-forth communication, messages going between the sender and the recipient. Early email treated all of these messages the same regardless of their content and every email user was essentially equal. As long as you followed the rules of the protocol, you could expect your message to reach its destination. We can see, you know, won&#x27;t go into all of the details, but it was a fairly simple back-and-forth like 10-step process. And as long as you did these things, it was going to work for you.</p>
+          <p>So what happened? Well, for the first few decades, email was only used by a few hundred, maybe a few thousand people. It was a very niche thing. But in the 90s, AOL came along and we had this massive surge, millions of adopters of email. And what came along with that? Well, spam. And as it turns out, email as a protocol was designed to ensure the delivery of mail, not to prevent it. The assumption that all messages would be desired by a recipient was something that changed. Really, the nature and the game of email changed.</p>
+          <p>So what happened? We had to adapt. With the rise of email abuse, ISPs started taking measures to try to stop the spam. One of the early things they did was naive content filtering. In some cases, Bayesian filtering, getting a little bit more complex, like looking for keywords, patterns, so on and so forth. And SpamAssassin, this is like a rule set from SpamAssassin, had over a thousand different rules to it. However, it was only partially effective. The effect of these measures was inaccurate. They created a lot of false positives. And emails were routinely being filtered and blocked, even though they were not spam. They were actually desired by the recipients. The ISPs, they tried their best to improve these things by either guessing what the users might want or by using attempts to create more convoluted filtering mechanisms. But all of these mechanisms ended up failing spectacularly. We ended up with an explosion of complexity as providers were scraping by with these ad hoc filters.</p>
+          <p>But then, what happened in the 2000s? Well, high speed residential internet connections came online. So spammers actually changed tactics. They started writing malware to infect people&#x27;s home computers and sending the email out of their residential networks. Because most ignorant users would have no idea their computer was affected.</p>
+          <p>So what happened as a result of that? ISPs started blocking all traffic on port 25, which was the SMTP port. That was the only way they could really figure out how to curtail this flood of spam. But of course, it didn&#x27;t end there.</p>
+          <p>We ended up having more and more complex stuff getting created, eventually settling on what was more of a reputation-based system. Email service providers and ISPs ended up teaming up to create reputation systems. I actually spent the first decade of my career working at an email service provider. It worked all right, but the abuse continued. It was often very difficult to be able to prove the claims of senders that they weren&#x27;t spammers. So we ended up developing these things called sender score, reputation systems that were built around different companies that created their own proprietary algorithms. You saw stuff around sender authentication mechanisms like Sender Policy Framework, Sender ID, DomainKeys. But if you&#x27;re familiar with any of this, or if you&#x27;re not, all of these technologies work in a similar way in that they are reliant upon centralized gatekeepers. These gatekeepers do things like assign IP addresses and domains, and none of them actually provide the email sender with any level of sovereignty. We essentially had this fatal flaw of choosing reputation as our delivery filtering mechanism. And the result of that is that we ended up adding a highly centralized meta protocol on top of the originally decentralized SMTP.</p>
+          <p>And what&#x27;s the result of that? Well, over 90% of email users are now captured by five companies. That&#x27;s because the level of complexity that&#x27;s required to run all of this infrastructure and maintain these reputation services, they just price out the average person. They even price out most companies and enterprises. So we ended up with these non-economic centralizing solutions to spam prevention. And as of today, you can abide by the SMTP protocol and try to send mail, and most of it is not even going to get to its destination. It&#x27;ll claim to be accepted by an email server, but what they&#x27;ll generally do is they&#x27;ll just immediately black hole it, drop it, and so we no longer have the reliability that people are expecting.</p>
+          <p>So people think of Gmail as email, but it&#x27;s actually this monstrous beast. The unfortunate path that we&#x27;ve taken, it&#x27;s due to many small decisions over many years, but it was a result of these decisions really bolting on solutions on top of the protocol rather than trying to fix the problem at the protocol layer itself, which was no longer really feasible due to the ossification effects. So it was a long multi-decade history to go down all of these different points, but we ended up at a very bad place.</p>
+          <p>Now, from the user&#x27;s perspective, email works great these days. However, if you want to be a sovereign email user, you are out of luck. It is just not possible. But I think the question is, and why have I spent this whole time talking about email, I think it should be a learning lesson for us. I don&#x27;t think that this was an inevitability. I think it was a default, easy, convenient path, and it was no single person&#x27;s fault, but people weren&#x27;t necessarily looking forward at the potential long-term consequences. So was it inevitable? I say absolutely not.</p>
+          <p>There was in fact a proposal by some dude called Adam Back back in 1997. He looked at this problem and he said, &quot;Hey, the problem with spam is not that we need to filter out content and all this stuff. The problem is economic. It&#x27;s that we need to find a way to make sending email not so insanely cheap. We create an economic solution.&quot; And he used proof of work to do that. Essentially, he said, &quot;You can just add a little header to your email that includes this proof of work hash-cash stamp that&#x27;s based on the content. It&#x27;s a unique fingerprint. It gives you some interesting properties, but essentially what it does is it tells you that whoever&#x27;s sending it puts some CPU time and resources into doing it. So who cares whether the recipient wants it or not? We know that we are able to curtail the flood of high-volume spammers by imposing an economic cost.&quot;</p>
+          <p>So this really gets to why is ossification desirable? I find it very odd that we see a lot of people in this space saying, &quot;Oh, Bitcoin must ossify right now.&quot; I think it&#x27;s more of an emotional than a logical argument. People want ossification because they say, &quot;Hey, look, Bitcoin&#x27;s working great. Let&#x27;s not change it. If we change it, we might screw it up.&quot;</p>
+          <p>This is a safety argument. We want to protect Bitcoin from potential unwanted changes, an obvious one being the change in the supply, the block subsidy, but less obvious ones, even. Now, you look at what&#x27;s been happening with Taproot, Tapscripts, inscriptions, the various token mechanisms that have been created using that. You can debate whether or not it&#x27;s good or bad or whatever, but what you can&#x27;t debate is that this is an unintended consequence, an unintended feature. Whenever you&#x27;re adding things to a protocol, especially when you&#x27;re allowing more programmability, there&#x27;s going to be unintended consequences. It&#x27;s not necessarily a bad thing, though. There are risks, which is really what I&#x27;m trying to get at. It&#x27;s that, especially from a security perspective, this is a dynamic environment. If you cannot change your protocol, sure, it becomes harder for some attacker to come in and break it. Well, the flip side of that is it becomes harder for the protocol itself to adapt and be modified in response to changes in the world, to changes in the environment and how the protocol is being used. You also can no longer adapt to solve new problems, at least at the protocol layer itself.</p>
+          <p>As we saw with SMTP, what happens? Well, there&#x27;s going to be more problems. There&#x27;s going to be demand for new solutions. If they can&#x27;t happen at the protocol layer, then they&#x27;re going to happen elsewhere. Do we want solutions to just get bolted on haphazardly? I would say probably not. We don&#x27;t want Bitcoin to morph into a similar monstrous protocol where there&#x27;s this meta layer outside of the protocol that is not even specified. It becomes a much more difficult environment for people to operate in.</p>
+          <p>What do we want? We want permissionless innovation. We want people to be able to play around, to extend the protocol and experiment. We want them to be able to fail and we want them to be able to succeed. Now, I think this chart is particularly interesting. First of all, it does show Bitcoin and Ethereum are nearly a third of all the developers in the entire space. But what I think got missed and is interesting to me is that it looks like Ethereum probably has four to five times more developers than Bitcoin. This should not surprise anyone who&#x27;s familiar with these different protocols because Ethereum is far more developer friendly. I would argue that Ethereum has a far more diverse developer ecosystem, a lot of different projects and even a much more diverse second layer ecosystem.</p>
+          <p>I was having a conversation last night. Maybe these numbers are completely wrong, but one person told me that the layer two Ethereum ecosystem is in the $50 billion range of market value and the layer two Bitcoin ecosystem is in the $2 billion range. But point being, probably an order of magnitude difference nearly between these different ecosystems. What happens if you want to try to do something more complicated on Bitcoin?</p>
+          <p>Here&#x27;s one particular case study of something called covenants, which basically means the ability to place restrictions upon the future flows of your Bitcoin. If you want to do that right now with the current Bitcoin protocol, you end up having to create every possible transaction and flow that that money could potentially go through, which means if you want to do something complicated with many different logical paths, you actually have to create a different transaction for every logical path. This is one example. You could potentially have dozens of different transactions that you have to pre-sign and in some cases to get certain security assumptions, you have to generate ephemeral private keys and then throw them away and securely delete them in order for the security model of this coin flow to actually be usable and be something that you can rely upon.</p>
+          <p>Long story short, nobody does this. You know why? It&#x27;s a pain. It&#x27;s not developer friendly. It&#x27;s not user friendly. It&#x27;s functionality that could certainly be highly valuable for certain situations, but it&#x27;s just too high of a cost to be able to implement. I don&#x27;t know if anybody remembers this is from like seven or eight years ago. The original vision of sidechains that we were pitched for Bitcoin was going to be a massive universe of different sidechains, and you can even have sidechains pegged to other sidechains. It doesn&#x27;t necessarily need to be a second layer. It could be a third, fourth, fifth, whatever arbitrary number of layers away from the Bitcoin base chain, but all still cryptographically linked together, having some ability to lean upon the security model of Bitcoin because you would be able to peg back and essentially use Bitcoin as this settlement layer.</p>
+          <p>I think some questions that we need to be asking ourselves are: do we want in the long term for Bitcoin to be able to provide sovereignty to the masses, not just financial stuff? Look at emails the same way. Email today, yeah, people can message each other, but you can no longer be a sovereign email user. Maybe that doesn&#x27;t matter. Sure, a lot of people probably don&#x27;t care, but I&#x27;m an idealist. I&#x27;m an optimist as well. I want us to be able to continue to provide that model. Also, how do we get a UTXO into the hands of eight billion people or something UTXO-like that can give them that same level of sovereignty? Or are we going to resign ourselves to just recreating a system of custodians because it&#x27;s not possible to scale Bitcoin that way? I think that it is possible. We need to be treating Bitcoin, at least at the base layer, as a cryptographic accumulator.</p>
+          <p>I also wanted to look more at what has happened to the sidechain ecosystem. I wanted to give you folks a lot of interesting charts and metrics and graphs. Guess what? They don&#x27;t exist. Nobody is charting sidechain metrics because they don&#x27;t think it&#x27;s worth their time. There&#x27;s not enough activity. This is not like a slam on anyone who&#x27;s working on sidechains. I&#x27;m just saying the vision has not gotten there. You have multiple services out there providing data and metrics for many different protocols and networks. As far as I can tell, none of them are doing it for any of the sidechains because they just don&#x27;t think it&#x27;s worth their time. There&#x27;s not demand for it.</p>
+          <p>You look at the money that has been pegged into sidechains. It&#x27;s like around 3,000 Bitcoin on Liquid, around 3,000 on Rootstock. It&#x27;s not nothing, but compared to some of these other networks and protocols, it&#x27;s just not keeping up a competitive pace. What else do we want? We want to be able to continue to evolve the security. Why should we settle for the security that&#x27;s currently available with Bitcoin? There&#x27;s so much more that we could do.</p>
+          <p>For example, key management still sucks. It&#x27;s very brutal. I&#x27;ve been working on that problem for eight years. There&#x27;s a completely missing side to Bitcoin security that we don&#x27;t have that&#x27;s related to the covenant stuff I was talking about. We don&#x27;t have the ability to react to degradations in our security in Bitcoin. Right now, you have to construct insanely high walls to keep an attacker away from getting your private keys, but if they manage to get enough of your private keys, it&#x27;s game over, man. It&#x27;s catastrophic loss. People don&#x27;t want to have to deal with that threat. If you had a way to claw back your funds because you had covenants, you had vaults, whatever, that would give people more peace of mind.</p>
+          <p>It would give people the confidence that they can be their own bank. We want to prevent ossification. There&#x27;s standard ways that people recommend doing this. One of them is to encrypt data so that it&#x27;s just not being verified. Of course, that&#x27;s a non-starter if we&#x27;re doing consensus protocols. You hear a lot of talk about extension points, extensions. That can work for a narrow portion of protocols, but in practice, you can never perfectly prevent ossification across the entire protocol. HTTP headers are one example that have avoided ossification, but that&#x27;s only because people just ignore the unrecognized ones. I think in terms of extensions, op-nops and soft forks, that&#x27;s what we&#x27;ve been doing, but it doesn&#x27;t work in the long term. It becomes harder and harder.</p>
+          <p>I think we need stuff like drive chains and roll-ups. We need the ability to have completely separate networks and environments that are tied to Bitcoin where people can do their innovation. And of course, there&#x27;s just a velocity problem. If we stop pushing forward, it becomes harder and harder to make changes. So what do we want? I&#x27;m not pushing for any one specific solution. I want all the solutions. We need optionality. We need builders to have a platform with many different types of functionality and extensibility and the ability to innovate and to take risks, and to take risks in a way that&#x27;s not going to be a risk to Bitcoin itself.</p>
+          <p>So we need to look at ossification as something that will happen, not something that we want to happen as soon as possible, because we could be shooting ourselves in the foot. What do we want? We want developers. We want to get those numbers up. Come on, folks. These numbers are not good. We&#x27;re not competing well on the developer side. So we need more developers. And in order to get more developers, we need to be more developer-friendly. So in conclusion, we have to keep building. We cannot rest upon our laurels. Bitcoin is not inevitable. It is not inevitable that Bitcoin will win all of the things, especially if we stop building on top.</p>
+          </article>
+          <nav class="transcript-nav" aria-label="Transcript navigation">
+            <div class="transcript-nav-prev">&larr; Newer: <a href="/transcripts/presentations/POW_Summit_-_Hunt_for_Real_Bitcoin_Hashrate.html">The Hunt for the Real Bitcoin Hashrate</a></div>
+            <div class="transcript-nav-hub"><a href="/presentations.html">All Presentations</a></div>
+            <div class="transcript-nav-next">Older: <a href="/transcripts/presentations/Bitcoin_2023-The_Art_of_Bitcoin_Banking.html">The Art of Bitcoin Banking</a> &rarr;</div>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="section well">
+    <div class="container">
+      <div class="row">
+        <div class="text-left col-xs-12 col-sm-6 col-lg-6 col-md-6">
+          <div id="cse">
+            <div class="gcse-search"></div>
+          </div>
+        </div>
+        <div class="text-right col-xs-12 col-sm-6 col-lg-6 col-md-6">
+          <a href="/contact.php" aria-label="Contact Jameson" class="icon-email"></a>
+          &nbsp;
+          <a href="/pgpkey.html" target="_blank" rel="noopener" aria-label="Jameson's PGP Key" class="icon-pgp"></a>
+          &nbsp;
+          <a href="https://t.me/statoshi" target="_blank" rel="noopener" aria-label="Jameson's Telegram Account" class="icon-telegram"></a>
+          &nbsp;
+          <a href="https://keybase.io/lopp" target="_blank" rel="noopener" aria-label="Jameson's Keybase Account" class="icon-keybase"></a>
+          &nbsp;
+          <a href="https://github.com/jlopp" target="_blank" rel="noopener" aria-label="Jameson's Github Account" class="icon-github"></a>
+          &nbsp;
+          <a href="https://nostr.directory/p/lopp" target="_blank" rel="noopener" aria-label="Jameson's nostr Account" class="icon-nostr"></a>
+          &nbsp;
+          <a href="https://x.com/lopp" target="_blank" rel="noopener" aria-label="Jameson's X Account" class="icon-x"></a>
+          &nbsp;
+          <a href="https://www.reddit.com/user/statoshi/" target="_blank" rel="noopener" aria-label="Jameson's Reddit Account" class="icon-reddit"></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="text-center">
+    <div class="container">
+      <div class="row">
+        <div class="col-xs-12">
+          <p class="footer">No copyright ever. No rights reserved.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="/js/combined.js"></script>
+</body>
+</html>

@@ -1,22 +1,27 @@
 #!/usr/bin/env python3
 """
-Generate AI search & agent-discovery artifacts for lopp.net:
+Generate AI search, SEO, & agent-discovery artifacts for lopp.net:
   1. Enhances HTML pages idempotently with:
      - <link rel="canonical"> & fixed og:url metadata
      - <link rel="alternate" type="text/markdown"> for Markdown mirrors / llms.txt
      - Rich schema.org JSON-LD (@graph with Person, CollectionPage, ItemList, BreadcrumbList, Article)
      - Direct "suggest changes on GitHub" + curation guide links on all 39 Bitcoin leaf resource pages
-  2. Generates clean Markdown mirrors (*.html.md) for all resource pages
-  3. Generates /llms.txt (concise index) and /llms-full.txt (complete curated resource corpus)
-  4. Generates /bitcoin-information/catalog.json (machine-readable page/section/GitHub schema for bots)
-  5. Generates /sitemap.xml with canonical URLs, missing pages, all 353+ transcripts, PDFs, and git <lastmod> dates
+  2. Generates semantic HTML pages (/transcripts/<category>/<slug>.html) for all 348 plain-text
+     transcripts with unique <title>, <meta name="description">, breadcrumbs, embedded media players,
+     raw .txt links, and VideoObject / PodcastEpisode / Article JSON-LD, and updates transcript links
+     on interviews.html and presentations.html to point to .html
+  3. Generates clean Markdown mirrors (*.html.md) for all resource pages
+  4. Generates /llms.txt (concise index) and /llms-full.txt (complete curated resource corpus)
+  5. Generates /bitcoin-information/catalog.json (machine-readable page/section/GitHub schema for bots)
+  6. Generates clean /sitemap.xml focused strictly on canonical, original HTML pages (core pages,
+     40 Bitcoin resource pages, and 348 HTML transcript pages), excluding raw .txt files and
+     third-party mirrored PDFs
 """
 
 from __future__ import annotations
 
-import glob
+import html
 import json
-import os
 import re
 import subprocess
 from pathlib import Path
@@ -61,10 +66,34 @@ AUTHOR_REF = {
     "url": f"{SITE_ORIGIN}/",
 }
 
+SPEAKER_PREFIX_RE = re.compile(
+    r"^([A-Z][A-Za-z0-9.'-]{1,22}(?:\s+[A-Z][A-Za-z0-9.'-]{1,22}){0,2}):\s+(.+)$",
+    re.DOTALL,
+)
+NON_SPEAKER_LABELS = {
+    "Note",
+    "Question",
+    "Answer",
+    "Example",
+    "Summary",
+    "Source",
+    "Rule",
+    "First",
+    "Second",
+    "Third",
+    "Point",
+    "Issue",
+    "Topic",
+    "Update",
+    "Warning",
+    "Disclaimer",
+}
 
-def get_git_lastmod_map() -> dict[str, str]:
-    """Build a map of repo-relative file path -> YYYY-MM-DD last commit date in one git pass."""
+
+def get_git_dates_maps() -> tuple[dict[str, str], dict[str, str]]:
+    """Build maps of repo-relative file path -> (last_modified YYYY-MM-DD, first_added YYYY-MM-DD)."""
     lastmod: dict[str, str] = {}
+    first_added: dict[str, str] = {}
     try:
         out = subprocess.check_output(
             ["git", "log", "--format=__COMMIT__%cs", "--name-only"],
@@ -78,11 +107,13 @@ def get_git_lastmod_map() -> dict[str, str]:
                 continue
             if line.startswith("__COMMIT__"):
                 current_date = line.removeprefix("__COMMIT__")
-            elif current_date and line not in lastmod:
-                lastmod[line] = current_date
+            elif current_date:
+                if line not in lastmod:
+                    lastmod[line] = current_date
+                first_added[line] = current_date
     except Exception:
         pass
-    return lastmod
+    return lastmod, first_added
 
 
 def canonical_url_for(rel_path: str) -> str:
@@ -93,6 +124,613 @@ def canonical_url_for(rel_path: str) -> str:
 
 def clean_ws(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
+
+
+def humanize_slug(slug: str) -> str:
+    cleaned = slug.replace("_-_", " — ").replace("-", " ").replace("_", " ")
+    return clean_ws(cleaned)
+
+
+def extract_inline_critical_css() -> str:
+    """Reuse the exact critical inline CSS block from interviews.html for zero-FOUC rendering."""
+    raw = (ROOT / "interviews.html").read_text(encoding="utf-8")
+    m = re.search(r"<style>\s*([\s\S]*?)\s*</style>", raw)
+    return m.group(1).strip() if m else ""
+
+
+def extract_transcript_hub_metadata() -> dict[str, dict]:
+    """
+    Extract rich metadata (title, show/event venue, YouTube ID/start, video/audio archive paths,
+    external URL, and neighboring prev/next links) from interviews.html and presentations.html.
+    Keyed by stem path without extension, e.g. 'transcripts/podcasts/Machine_Money-Bitcoin_Freeze_Debate'.
+    """
+    metadata: dict[str, dict] = {}
+
+    for hub_page in ["interviews.html", "presentations.html"]:
+        hub_text = (ROOT / hub_page).read_text(encoding="utf-8")
+        soup = bs4.BeautifulSoup(hub_text, "html.parser")
+        ordered_stems: list[str] = []
+
+        for a in soup.find_all("a", href=True):
+            href = a["href"].strip()
+            if "/transcripts/" not in href:
+                continue
+            rel_clean = href.lstrip("/")
+            if not (rel_clean.endswith(".txt") or rel_clean.endswith(".html")):
+                continue
+            stem_path = re.sub(r"\.(txt|html)$", "", rel_clean)
+
+            card = a.find_parent("div", class_=lambda c: c and ("vid" in c or "audio" in c))
+            title = ""
+            external_url = ""
+            venue = ""
+            video_file = ""
+            audio_file = ""
+            yt_id = ""
+            yt_start = ""
+
+            if card:
+                p_h4 = card.find("p", class_="h4")
+                if p_h4:
+                    title = clean_ws(p_h4.get_text())
+                    h4_link = p_h4.find("a", href=True)
+                    if h4_link:
+                        external_url = h4_link["href"].strip()
+
+                    sib = p_h4.next_sibling
+                    venue_parts: list[str] = []
+                    while sib and getattr(sib, "name", None) != "br":
+                        venue_parts.append(sib.get_text() if hasattr(sib, "get_text") else str(sib))
+                        sib = sib.next_sibling
+                    venue = clean_ws("".join(venue_parts))
+
+                for ca in card.find_all("a", href=True):
+                    ch = ca["href"].strip()
+                    label_lower = clean_ws(ca.get_text()).lower()
+                    if ch.endswith((".mp4", ".webm", ".mkv")) or "video file" in label_lower:
+                        video_file = "/" + ch.lstrip("/") if ch.startswith(("media-archive/", "/media-archive/")) else ch
+                    elif ch.endswith((".mp3", ".m4a", ".ogg")) or "audio file" in label_lower:
+                        audio_file = "/" + ch.lstrip("/") if ch.startswith(("media-archive/", "/media-archive/")) else ch
+
+                if not audio_file:
+                    aud_tag = card.find("audio")
+                    if aud_tag:
+                        src_tag = aud_tag.find("source", src=True)
+                        if src_tag:
+                            raw_src = src_tag["src"].strip()
+                            audio_file = "/" + raw_src.lstrip("/")
+
+                yt_div = card.find("div", class_="youtube-player")
+                if yt_div and yt_div.get("data-id"):
+                    yt_id = yt_div["data-id"].strip()
+                    if yt_div.get("data-start"):
+                        yt_start = yt_div["data-start"].strip()
+
+            ordered_stems.append(stem_path)
+            metadata[stem_path] = {
+                "stem_path": stem_path,
+                "hub_page": hub_page,
+                "title": title,
+                "venue": venue,
+                "external_url": external_url,
+                "video_file": video_file,
+                "audio_file": audio_file,
+                "yt_id": yt_id,
+                "yt_start": yt_start,
+                "prev_stem": None,
+                "next_stem": None,
+            }
+
+        for idx, stem in enumerate(ordered_stems):
+            if idx > 0:
+                metadata[stem]["prev_stem"] = ordered_stems[idx - 1]
+            if idx + 1 < len(ordered_stems):
+                metadata[stem]["next_stem"] = ordered_stems[idx + 1]
+
+    return metadata
+
+
+def update_hub_transcript_links(hub_page: str) -> bool:
+    """Point (/transcripts/<subdir>/<slug>.txt) links on interviews.html / presentations.html to .html."""
+    path = ROOT / hub_page
+    original = path.read_text(encoding="utf-8")
+    updated = re.sub(
+        r'(href="/transcripts/(?:interviews|podcasts|presentations)/[A-Za-z0-9_.-]+)\.txt(")',
+        r"\1.html\2",
+        original,
+    )
+    if updated != original:
+        path.write_text(updated, encoding="utf-8")
+        return True
+    return False
+
+
+def format_transcript_paragraph(para: str) -> str:
+    """Convert a plain-text paragraph into clean semantic HTML with speaker turn highlighting."""
+    cleaned = para.strip()
+    is_turn_marker = False
+    if cleaned.startswith(">>"):
+        cleaned = cleaned.lstrip(">").strip()
+        is_turn_marker = True
+    elif cleaned.startswith("- "):
+        cleaned = cleaned[2:].strip()
+        is_turn_marker = True
+
+    m = SPEAKER_PREFIX_RE.match(cleaned)
+    if m and m.group(1) not in NON_SPEAKER_LABELS:
+        speaker = html.escape(m.group(1))
+        rest = html.escape(m.group(2)).replace("\n", "<br>\n")
+        return f'          <p class="transcript-turn"><strong class="speaker-label">{speaker}:</strong> {rest}</p>'
+
+    escaped = html.escape(cleaned).replace("\n", "<br>\n")
+    if is_turn_marker:
+        return f'          <p class="transcript-turn"><span class="turn-marker" aria-hidden="true">&raquo;</span> {escaped}</p>'
+    return f"          <p>{escaped}</p>"
+
+
+def build_transcript_json_ld(
+    html_rel: str,
+    txt_rel: str,
+    subdir: str,
+    page_title: str,
+    headline: str,
+    venue: str,
+    description: str,
+    word_count: int,
+    date_published: str | None,
+    date_modified: str | None,
+    meta: dict,
+) -> dict:
+    url = canonical_url_for(html_rel)
+    hub_page = meta.get("hub_page") or ("presentations.html" if subdir == "presentations" else "interviews.html")
+    hub_name = "Presentations" if hub_page == "presentations.html" else "Interviews"
+    hub_url = f"{SITE_ORIGIN}/{hub_page}"
+
+    breadcrumbs = {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Jameson Lopp",
+                "item": f"{SITE_ORIGIN}/",
+            },
+            {
+                "@type": "ListItem",
+                "position": 2,
+                "name": hub_name,
+                "item": hub_url,
+            },
+            {
+                "@type": "ListItem",
+                "position": 3,
+                "name": headline,
+                "item": url,
+            },
+        ],
+    }
+
+    article_node: dict = {
+        "@type": "Article",
+        "@id": f"{url}#transcript",
+        "headline": f"{headline} — Transcript",
+        "name": page_title,
+        "description": description,
+        "url": url,
+        "author": AUTHOR_REF,
+        "publisher": AUTHOR_REF,
+        "inLanguage": "en",
+        "isAccessibleForFree": True,
+        "license": LICENSE_URL,
+        "wordCount": word_count,
+        "encoding": {
+            "@type": "MediaObject",
+            "contentUrl": f"{SITE_ORIGIN}/{txt_rel}",
+            "encodingFormat": "text/plain",
+        },
+    }
+    if date_published:
+        article_node["datePublished"] = date_published
+    if date_modified:
+        article_node["dateModified"] = date_modified
+
+    graph: list[dict] = [article_node]
+
+    yt_id = meta.get("yt_id", "")
+    video_file = meta.get("video_file", "")
+    audio_file = meta.get("audio_file", "")
+    upload_date = date_published or date_modified
+
+    if yt_id or video_file:
+        thumb_url = (
+            f"https://i.ytimg.com/vi/{yt_id}/hqdefault.jpg"
+            if yt_id
+            else f"{SITE_ORIGIN}/images/avatar.jpg"
+        )
+        video_node: dict = {
+            "@type": "VideoObject",
+            "@id": f"{url}#video",
+            "name": headline,
+            "description": description,
+            "thumbnailUrl": [thumb_url],
+            "inLanguage": "en",
+        }
+        if upload_date:
+            video_node["uploadDate"] = f"{upload_date}T00:00:00Z"
+        if video_file:
+            video_node["contentUrl"] = (
+                video_file if video_file.startswith("http") else f"{SITE_ORIGIN}{video_file}"
+            )
+        if yt_id:
+            embed_url = f"https://www.youtube.com/embed/{yt_id}"
+            if meta.get("yt_start"):
+                embed_url += f"?start={meta['yt_start']}"
+            video_node["embedUrl"] = embed_url
+        article_node["about"] = {"@id": f"{url}#video"}
+        graph.append(video_node)
+    elif audio_file:
+        audio_url = audio_file if audio_file.startswith("http") else f"{SITE_ORIGIN}{audio_file}"
+        ext = Path(audio_file).suffix.lower()
+        mime = "audio/mp4" if ext == ".m4a" else "audio/mpeg"
+        podcast_node: dict = {
+            "@type": "PodcastEpisode",
+            "@id": f"{url}#episode",
+            "name": headline,
+            "description": description,
+            "url": meta.get("external_url") or url,
+            "inLanguage": "en",
+            "associatedMedia": {
+                "@type": "AudioObject",
+                "contentUrl": audio_url,
+                "encodingFormat": mime,
+            },
+        }
+        if venue and not venue.startswith("("):
+            podcast_node["partOfSeries"] = {
+                "@type": "PodcastSeries",
+                "name": venue,
+            }
+        if upload_date:
+            podcast_node["datePublished"] = upload_date
+        article_node["about"] = {"@id": f"{url}#episode"}
+        graph.append(podcast_node)
+
+    graph.append(breadcrumbs)
+    return {"@context": "https://schema.org", "@graph": graph}
+
+
+def render_transcript_html_page(
+    txt_file: Path,
+    meta_map: dict[str, dict],
+    lastmod_map: dict[str, str],
+    first_added_map: dict[str, str],
+    critical_css: str,
+) -> tuple[str, bool]:
+    """Generate /transcripts/<subdir>/<slug>.html for a given .txt transcript. Returns (html_rel, changed)."""
+    txt_rel = txt_file.relative_to(ROOT).as_posix()
+    subdir = txt_file.parent.name  # interviews, podcasts, presentations
+    stem_path = f"transcripts/{subdir}/{txt_file.stem}"
+    html_rel = f"{stem_path}.html"
+    html_path = ROOT / html_rel
+
+    meta = meta_map.get(stem_path, {})
+    hub_page = meta.get("hub_page") or ("presentations.html" if subdir == "presentations" else "interviews.html")
+    is_presentation = hub_page == "presentations.html"
+    hub_label = "Presentations" if is_presentation else "Interviews"
+    category_badge = {
+        "presentations": "Presentation Transcript",
+        "podcasts": "Podcast Transcript",
+        "interviews": "Interview Transcript",
+    }.get(subdir, "Transcript")
+
+    raw_title = meta.get("title") or humanize_slug(txt_file.stem)
+    venue = meta.get("venue", "")
+
+    if venue and venue.startswith("(") and venue.endswith(")"):
+        headline = f"{raw_title} {venue}"
+        display_venue = ""
+    else:
+        headline = raw_title
+        display_venue = venue
+
+    if display_venue:
+        page_title = f"{headline} ({display_venue}) — Transcript | Jameson Lopp"
+    else:
+        page_title = f"{headline} — Transcript | Jameson Lopp"
+
+    raw_text = txt_file.read_text(encoding="utf-8").replace("\r\n", "\n").replace("\r", "\n")
+    paragraphs = [p.strip() for p in re.split(r"\n\s*\n", raw_text) if p.strip()]
+    words = raw_text.split()
+    word_count = len(words)
+    reading_minutes = max(1, round(word_count / 225))
+
+    # Build clean, unique ~155-character meta description from context + opening spoken text
+    opening_plain = clean_ws(paragraphs[0]) if paragraphs else ""
+    opening_plain = re.sub(r"^(?:>>\s*|-\s+)", "", opening_plain)
+    if is_presentation:
+        venue_clause = f" at {display_venue}" if display_venue else ""
+        desc_prefix = f'Transcript of Jameson Lopp\'s talk "{headline}"{venue_clause}: '
+    else:
+        venue_clause = f" on {display_venue}" if display_venue else ""
+        desc_prefix = f'Transcript of Jameson Lopp{venue_clause} ("{headline}"): '
+
+    avail_chars = max(55, 160 - len(desc_prefix))
+    if len(opening_plain) > avail_chars:
+        cut = opening_plain[: avail_chars - 3].rsplit(" ", 1)[0]
+        snippet = (cut or opening_plain[: avail_chars - 3]) + "..."
+    else:
+        snippet = opening_plain
+    meta_description = clean_ws(desc_prefix + snippet)
+
+    canon_url = canonical_url_for(html_rel)
+    txt_url = f"{SITE_ORIGIN}/{txt_rel}"
+    yt_id = meta.get("yt_id", "")
+    yt_start = meta.get("yt_start", "")
+    video_file = meta.get("video_file", "")
+    audio_file = meta.get("audio_file", "")
+    external_url = meta.get("external_url", "")
+    og_image = f"https://i.ytimg.com/vi/{yt_id}/hqdefault.jpg" if yt_id else f"{SITE_ORIGIN}/images/avatar.jpg"
+
+    date_modified = lastmod_map.get(txt_rel) or lastmod_map.get(html_rel)
+    date_published = first_added_map.get(txt_rel) or date_modified
+
+    ld_obj = build_transcript_json_ld(
+        html_rel=html_rel,
+        txt_rel=txt_rel,
+        subdir=subdir,
+        page_title=page_title,
+        headline=headline,
+        venue=display_venue,
+        description=meta_description,
+        word_count=word_count,
+        date_published=date_published,
+        date_modified=date_modified,
+        meta=meta,
+    )
+    ld_json_str = json.dumps(ld_obj, indent=2, ensure_ascii=False)
+    indented_ld = "\n".join("  " + line for line in ld_json_str.splitlines())
+
+    # Action links bar (original source, local video/audio archives, raw .txt)
+    resource_links: list[str] = []
+    if external_url:
+        ext_label = "Watch on YouTube" if ("youtube.com" in external_url or "youtu.be" in external_url) else "Original Source"
+        resource_links.append(
+            f'<a href="{html.escape(external_url, quote=True)}" target="_blank" rel="noopener">{ext_label}</a>'
+        )
+    if video_file:
+        resource_links.append(f'<a href="{html.escape(video_file, quote=True)}">Video Archive</a>')
+    if audio_file:
+        resource_links.append(f'<a href="{html.escape(audio_file, quote=True)}">Audio Archive</a>')
+    resource_links.append(
+        f'<a href="/{html.escape(txt_rel, quote=True)}" title="Plain-text transcript">Raw .txt</a>'
+    )
+    resource_links_html = " &middot; ".join(resource_links)
+
+    # Embedded media block (click-to-play YouTube thumbnail or native HTML5 audio player)
+    media_embed_html = ""
+    if yt_id:
+        start_attr = f' data-start="{html.escape(yt_start, quote=True)}"' if yt_start else ""
+        media_embed_html = (
+            '          <div class="transcript-media">\n'
+            '            <div class="videowrapper">\n'
+            f'              <div class="youtube-player" data-id="{html.escape(yt_id, quote=True)}"{start_attr}></div>\n'
+            "            </div>\n"
+            "          </div>\n"
+        )
+    elif audio_file:
+        ext = Path(audio_file).suffix.lower()
+        mime = "audio/mp4" if ext == ".m4a" else "audio/mpeg"
+        media_embed_html = (
+            '          <div class="transcript-audio">\n'
+            '            <audio controls preload="none" style="width:100%;max-width:560px;">\n'
+            f'              <source src="{html.escape(audio_file, quote=True)}" type="{mime}">\n'
+            "              Your browser does not support the audio element.\n"
+            "            </audio>\n"
+            "          </div>\n"
+        )
+
+    # Prev / Next navigation links within the same hub page
+    nav_parts: list[str] = []
+    prev_stem = meta.get("prev_stem")
+    next_stem = meta.get("next_stem")
+    if prev_stem and prev_stem in meta_map:
+        prev_title = meta_map[prev_stem].get("title") or humanize_slug(Path(prev_stem).name)
+        nav_parts.append(
+            f'<div class="transcript-nav-prev">&larr; Newer: <a href="/{html.escape(prev_stem, quote=True)}.html">{html.escape(prev_title)}</a></div>'
+        )
+    else:
+        nav_parts.append("<div></div>")
+
+    nav_parts.append(
+        f'<div class="transcript-nav-hub"><a href="/{hub_page}">All {hub_label}</a></div>'
+    )
+
+    if next_stem and next_stem in meta_map:
+        next_title = meta_map[next_stem].get("title") or humanize_slug(Path(next_stem).name)
+        nav_parts.append(
+            f'<div class="transcript-nav-next">Older: <a href="/{html.escape(next_stem, quote=True)}.html">{html.escape(next_title)}</a> &rarr;</div>'
+        )
+    else:
+        nav_parts.append("<div></div>")
+
+    nav_footer_html = "\n            ".join(nav_parts)
+    body_paragraphs_html = "\n".join(format_transcript_paragraph(p) for p in paragraphs)
+
+    pres_active = ' class="active"' if is_presentation else ""
+    int_active = ' class="active"' if not is_presentation else ""
+
+    venue_subtitle = (
+        f'          <p class="transcript-venue"><strong>{html.escape(display_venue)}</strong> &middot; {category_badge}</p>\n'
+        if display_venue
+        else f'          <p class="transcript-venue">{category_badge}</p>\n'
+    )
+
+    esc_page_title = html.escape(page_title, quote=True)
+    esc_headline = html.escape(headline, quote=True)
+    esc_desc = html.escape(meta_description, quote=True)
+    esc_canon = html.escape(canon_url, quote=True)
+    esc_og_img = html.escape(og_image, quote=True)
+
+    page_html = f"""<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>{esc_page_title}</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="keywords" content="jameson lopp, bitcoin, transcript, {html.escape(subdir, quote=True)}, cypherpunk">
+  <meta name="Robots" content="index,follow">
+  <meta name="description" content="{esc_desc}">
+
+  <meta name="twitter:card" content="{'summary_large_image' if yt_id else 'summary'}">
+  <meta name="twitter:description" content="{esc_desc}">
+  <meta name="twitter:title" content="{esc_page_title}">
+  <meta name="twitter:site" content="@lopp">
+  <meta name="twitter:creator" content="@lopp">
+  <meta name="twitter:image" content="{esc_og_img}">
+
+  <meta property="og:type" content="article">
+  <meta property="og:description" content="{esc_desc}">
+  <meta property="og:image" content="{esc_og_img}">
+  <meta property="og:url" content="{esc_canon}">
+  <meta property="og:title" content="{esc_page_title}">
+
+  <link rel="canonical" href="{esc_canon}">
+  <link rel="alternate" type="text/plain" href="{html.escape(txt_url, quote=True)}" title="{esc_headline} (Plain Text Transcript)">
+  <link rel="alternate" type="text/markdown" href="{SITE_ORIGIN}/llms.txt" title="LLM Site Index (llms.txt)">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link href="https://www.google-analytics.com" rel="preconnect" crossorigin>
+  <link href="https://stats.g.doubleclick.net" rel="preconnect" crossorigin>
+
+  <style>
+  {critical_css}
+  .transcript-breadcrumb {{ font-size: 13px; margin: 16px 0 6px; color: #666; }}
+  .transcript-venue {{ font-size: 16px; margin: 4px 0 8px; }}
+  .transcript-meta-bar {{ font-size: 13px; color: #666; margin-bottom: 18px; line-height: 1.7; }}
+  .transcript-media {{ max-width: 680px; margin: 18px 0 26px; }}
+  .transcript-audio {{ margin: 16px 0 24px; }}
+  .transcript-body {{ font-size: 16px; line-height: 1.75; max-width: 78ch; margin-top: 10px; margin-bottom: 36px; }}
+  .transcript-body p {{ margin-bottom: 1.15em; }}
+  .speaker-label {{ color: #CC4C00; }}
+  .turn-marker {{ color: #CC4C00; font-weight: 700; margin-right: 4px; }}
+  .transcript-nav {{ display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 0 32px; border-top: 1px solid #e3e3e3; font-size: 14px; max-width: 78ch; }}
+  </style>
+  <link rel="stylesheet" href="/css/bootstrap.css">
+  <link id="mystyle" rel="stylesheet" href="/css/style.css">
+
+  <script async src="/js/ga4.js"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){{dataLayer.push(arguments);}}
+    gtag('js', new Date());
+
+    gtag('config', 'G-V9T1MNTG7V');
+  </script>
+  <script type="application/ld+json">
+{indented_ld}
+  </script>
+  <script async src="https://cse.google.com/cse.js?cx=02dc0a61dc7b64b05"></script>
+</head>
+
+<body>
+  <nav class="navbar navbar-default col-sm-offset-0 col-sm-12 col-md-offset-0 col-md-12 col-lg-offset-0 col-lg-12">
+    <div class="container">
+      <div class="navbar-header">
+        <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#myDefaultNavbar1" aria-expanded="false"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar"></span> <span class="icon-bar"></span> <span class="icon-bar"></span> </button>
+        <a class="navbar-brand" href="/">Jameson Lopp</a>
+      </div>
+      <div class="collapse navbar-collapse" id="myDefaultNavbar1">
+        <ul class="nav navbar-nav">
+          <li><a href="/articles.html" title="articles">Articles</a></li>
+          <li{pres_active}><a href="/presentations.html" title="presentations">Presentations</a></li>
+          <li{int_active}><a href="/interviews.html" title="interviews">Interviews</a></li>
+          <li><a href="/projects.html" title="projects">Projects</a></li>
+          <li><a href="/bitcoin-information.html" title="bitcoin info">Bitcoin Info</a></li>
+          <li><a href="/lightning-information.html" title="lightning info">Lightning Info</a></li>
+          <li><a href="/contact.php" title="contact">Contact</a></li>
+          <li><input class="toggle-input" type="checkbox" aria-label="toggle dark mode" id="permanent"><label for="permanent"></label></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <section class="inner-background">
+    <div class="container">
+      <div class="row">
+        <div class="col-xs-12 text-left col-lg-offset-1 col-lg-10 col-md-10 col-md-offset-1 col-sm-10 col-sm-offset-1">
+          <p class="transcript-breadcrumb"><a href="/">Jameson Lopp</a> &rsaquo; <a href="/{hub_page}">{hub_label}</a> &rsaquo; Transcript</p>
+          <h1>{html.escape(headline)}</h1>
+{venue_subtitle}          <br>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="container">
+      <div class="row">
+        <div class="col-xs-12 text-left col-lg-offset-1 col-lg-10 col-md-10 col-md-offset-1 col-sm-10 col-sm-offset-1">
+          <br>
+          <div class="transcript-meta-bar">
+            <span>{word_count:,} words &middot; ~{reading_minutes} min read</span>
+            <br>
+            {resource_links_html}
+          </div>
+{media_embed_html}          <article class="transcript-body">
+{body_paragraphs_html}
+          </article>
+          <nav class="transcript-nav" aria-label="Transcript navigation">
+            {nav_footer_html}
+          </nav>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="section well">
+    <div class="container">
+      <div class="row">
+        <div class="text-left col-xs-12 col-sm-6 col-lg-6 col-md-6">
+          <div id="cse">
+            <div class="gcse-search"></div>
+          </div>
+        </div>
+        <div class="text-right col-xs-12 col-sm-6 col-lg-6 col-md-6">
+          <a href="/contact.php" aria-label="Contact Jameson" class="icon-email"></a>
+          &nbsp;
+          <a href="/pgpkey.html" target="_blank" rel="noopener" aria-label="Jameson's PGP Key" class="icon-pgp"></a>
+          &nbsp;
+          <a href="https://t.me/statoshi" target="_blank" rel="noopener" aria-label="Jameson's Telegram Account" class="icon-telegram"></a>
+          &nbsp;
+          <a href="https://keybase.io/lopp" target="_blank" rel="noopener" aria-label="Jameson's Keybase Account" class="icon-keybase"></a>
+          &nbsp;
+          <a href="https://github.com/jlopp" target="_blank" rel="noopener" aria-label="Jameson's Github Account" class="icon-github"></a>
+          &nbsp;
+          <a href="https://nostr.directory/p/lopp" target="_blank" rel="noopener" aria-label="Jameson's nostr Account" class="icon-nostr"></a>
+          &nbsp;
+          <a href="https://x.com/lopp" target="_blank" rel="noopener" aria-label="Jameson's X Account" class="icon-x"></a>
+          &nbsp;
+          <a href="https://www.reddit.com/user/statoshi/" target="_blank" rel="noopener" aria-label="Jameson's Reddit Account" class="icon-reddit"></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="text-center">
+    <div class="container">
+      <div class="row">
+        <div class="col-xs-12">
+          <p class="footer">No copyright ever. No rights reserved.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="/js/combined.js"></script>
+</body>
+</html>
+"""
+
+    if html_path.exists() and html_path.read_text(encoding="utf-8") == page_html:
+        return html_rel, False
+    html_path.write_text(page_html, encoding="utf-8")
+    return html_rel, True
 
 
 def extract_resource_sections(soup: bs4.BeautifulSoup, page_rel_path: str) -> list[dict]:
@@ -531,6 +1169,7 @@ def build_llms_txt(
     hub_categories: list[dict],
     page_summaries: dict[str, dict],
     transcript_counts: dict[str, int],
+    transcript_meta: dict[str, dict],
 ) -> str:
     total_btc_links = sum(
         info["total_items"]
@@ -545,7 +1184,7 @@ def build_llms_txt(
         "",
         "> Personal site of Jameson Lopp (cypherpunk, Bitcoin security researcher, Co-founder & CSO at Casa) and home to one of the longest-running, hand-curated, open-source directories of educational Bitcoin and Lightning Network resources.",
         "",
-        f"This site publishes {len(page_summaries) - 1} curated Bitcoin topic pages ({total_btc_links}+ vetted links), a comprehensive Lightning Network resource page ({ln_info['total_items']}+ vetted links across {len(ln_info['sections'])} sections), links to Jameson's articles, presentations, interviews, projects, local PDF archives, and {total_transcripts} plain-text transcripts of talks and podcasts.",
+        f"This site publishes {len(page_summaries) - 1} curated Bitcoin topic pages ({total_btc_links}+ vetted links), a comprehensive Lightning Network resource page ({ln_info['total_items']}+ vetted links across {len(ln_info['sections'])} sections), links to Jameson's articles, presentations, interviews, projects, local PDF archives, and {total_transcripts} full-text transcripts of talks and podcasts (available in both semantic `.html` and raw `.txt`).",
         "",
         "- Complete Markdown dump of all curated Bitcoin & Lightning links: [llms-full.txt](https://www.lopp.net/llms-full.txt)",
         "- Machine-readable resource catalog & section schema (JSON): [bitcoin-information/catalog.json](https://www.lopp.net/bitcoin-information/catalog.json)",
@@ -564,8 +1203,8 @@ def build_llms_txt(
         f"- [Lightning Network Resources]({SITE_ORIGIN}/lightning-information.html) ([Markdown]({SITE_ORIGIN}/lightning-information.html.md)): {ln_info['total_items']} curated links across {len(ln_info['sections'])} sections covering protocol specs, wallets, node tools, LSPs, and research.",
         f"- [Bitcoin Explained (Illustrated Guide)]({SITE_ORIGIN}/bitcoin-information/bitcoin-explained.html): Self-contained visual beginner guide to how Bitcoin works.",
         f"- [Articles]({SITE_ORIGIN}/articles.html): Complete index of essays and technical research written by Jameson Lopp.",
-        f"- [Presentations]({SITE_ORIGIN}/presentations.html): Conference talks and keynote recordings with local media and plain-text transcripts.",
-        f"- [Interviews]({SITE_ORIGIN}/interviews.html): Podcast and media appearances with local audio/video archives and plain-text transcripts.",
+        f"- [Presentations]({SITE_ORIGIN}/presentations.html): Conference talks and keynote recordings with local media and full transcripts.",
+        f"- [Interviews]({SITE_ORIGIN}/interviews.html): Podcast and media appearances with local audio/video archives and full transcripts.",
         f"- [Projects]({SITE_ORIGIN}/projects.html): Open-source tools, security tests, and Bitcoin resources created by Jameson Lopp.",
         "",
         "## Bitcoin Educational Resource Pages (Markdown & HTML)",
@@ -593,14 +1232,38 @@ def build_llms_txt(
     lines.extend(
         [
             "",
-            "## Optional: Plain-Text Transcripts & PDF Archives",
+            "## Transcripts & Whitepaper Archives",
             "",
-            f"- [Sitemap XML]({SITE_ORIGIN}/sitemap.xml): Full list of canonical URLs including {transcript_counts.get('presentations', 0)} presentation transcripts (`/transcripts/presentations/*.txt`), {transcript_counts.get('podcasts', 0)} podcast transcripts (`/transcripts/podcasts/*.txt`), {transcript_counts.get('interviews', 0)} interview transcripts (`/transcripts/interviews/*.txt`), and hosted whitepapers/books under `/pdf/`.",
+            f"- [Sitemap XML]({SITE_ORIGIN}/sitemap.xml): Canonical HTML URLs including {transcript_counts.get('presentations', 0)} presentation transcripts (`/transcripts/presentations/*.html`), {transcript_counts.get('podcasts', 0)} podcast transcripts (`/transcripts/podcasts/*.html`), and {transcript_counts.get('interviews', 0)} interview transcripts (`/transcripts/interviews/*.html`). Every `.html` transcript also has a companion plain-text `.txt` file at the same basename (`/transcripts/<category>/<slug>.txt`) for raw LLM ingestion.",
             f"- [Bitcoin Whitepaper (PDF)]({SITE_ORIGIN}/pdf/bitcoin.pdf): Satoshi Nakamoto's original 2008 paper.",
             f"- [Lightning Network Whitepaper (PDF)]({SITE_ORIGIN}/pdf/lightning-network-paper.pdf): Poon & Dryja's Lightning Network paper.",
             "",
+            f"### Plain-Text Transcript Corpus ({total_transcripts} files)",
+            "",
         ]
     )
+
+    for subdir, heading in [
+        ("presentations", "Presentations"),
+        ("interviews", "Interviews"),
+        ("podcasts", "Podcasts"),
+    ]:
+        t_dir = ROOT / "transcripts" / subdir
+        if not t_dir.exists():
+            continue
+        lines.append(f"#### {heading} ({transcript_counts.get(subdir, 0)})")
+        lines.append("")
+        for txt_p in sorted(t_dir.glob("*.txt")):
+            stem = f"transcripts/{subdir}/{txt_p.stem}"
+            m = transcript_meta.get(stem, {})
+            t_title = m.get("title") or humanize_slug(txt_p.stem)
+            t_venue = m.get("venue", "")
+            venue_str = f" ({t_venue})" if t_venue and not t_venue.startswith("(") else (f" {t_venue}" if t_venue else "")
+            lines.append(
+                f"- [{t_title}{venue_str}]({SITE_ORIGIN}/{stem}.html) ([Raw .txt]({SITE_ORIGIN}/{stem}.txt))"
+            )
+        lines.append("")
+
     return "\n".join(lines)
 
 
@@ -711,13 +1374,22 @@ def build_catalog_json(page_summaries: dict[str, dict], lastmod_map: dict[str, s
     }
 
 
-def build_sitemap_xml(lastmod_map: dict[str, str]) -> str:
+def build_sitemap_xml(lastmod_map: dict[str, str], head_date: str) -> str:
+    """
+    Generate sitemap.xml containing strictly canonical, original HTML/PHP web pages:
+      - Core site pages (9)
+      - All 40 /bitcoin-information/*.html pages
+      - All 348 semantic HTML transcript pages (/transcripts/<category>/<slug>.html)
+    Raw .txt files (llms.txt, llms-full.txt, *.txt transcripts) and mirrored third-party PDFs
+    under /pdf/ are intentionally omitted to maximize Google Search Console sitemap signal-to-noise.
+    """
     entries: list[tuple[str, str | None]] = []
 
-    def add_file(rel_path: str, loc_override: str | None = None):
+    def add_file(rel_path: str, loc_override: str | None = None, fallback_rel: str | None = None):
         url_path = quote(rel_path, safe="/-_.~")
         loc = loc_override or f"{SITE_ORIGIN}/{url_path}"
-        entries.append((loc, lastmod_map.get(rel_path)))
+        mod = lastmod_map.get(rel_path) or (lastmod_map.get(fallback_rel) if fallback_rel else None) or head_date
+        entries.append((loc, mod))
 
     # Core pages (canonical URLs that return 200 directly without 301 hops)
     add_file("index.html", f"{SITE_ORIGIN}/")
@@ -737,20 +1409,14 @@ def build_sitemap_xml(lastmod_map: dict[str, str]) -> str:
     for btc_file in sorted((ROOT / "bitcoin-information").glob("*.html")):
         add_file(btc_file.relative_to(ROOT).as_posix())
 
-    # LLM / machine-readable discovery endpoints
-    for ai_doc in ["llms.txt", "llms-full.txt", "bitcoin-information/catalog.json"]:
-        add_file(ai_doc)
-
-    # Hosted PDFs
-    for pdf_file in sorted((ROOT / "pdf").rglob("*.pdf")):
-        add_file(pdf_file.relative_to(ROOT).as_posix())
-
-    # Plain-text transcripts (interviews, podcasts, presentations)
+    # Semantic HTML transcript pages (interviews, podcasts, presentations)
     for subdir in ["interviews", "podcasts", "presentations"]:
         t_dir = ROOT / "transcripts" / subdir
         if t_dir.exists():
-            for txt_file in sorted(t_dir.glob("*.txt")):
-                add_file(txt_file.relative_to(ROOT).as_posix())
+            for html_file in sorted(t_dir.glob("*.html")):
+                rel_html = html_file.relative_to(ROOT).as_posix()
+                rel_txt = f"transcripts/{subdir}/{html_file.stem}.txt"
+                add_file(rel_html, fallback_rel=rel_txt)
 
     xml_lines = [
         '<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>',
@@ -779,7 +1445,37 @@ def build_sitemap_xml(lastmod_map: dict[str, str]) -> str:
 
 
 def main() -> None:
-    lastmod_map = get_git_lastmod_map()
+    lastmod_map, first_added_map = get_git_dates_maps()
+    head_date = subprocess.check_output(
+        ["git", "log", "-1", "--format=%cs"], cwd=ROOT, text=True
+    ).strip()
+
+    # 1. Extract metadata from interviews.html & presentations.html, update hub links to .html,
+    #    and generate semantic HTML pages for all .txt transcripts.
+    transcript_meta = extract_transcript_hub_metadata()
+    critical_css = extract_inline_critical_css()
+
+    generated_transcripts = 0
+    total_transcript_html = 0
+    for subdir in ["interviews", "podcasts", "presentations"]:
+        t_dir = ROOT / "transcripts" / subdir
+        if not t_dir.exists():
+            continue
+        for txt_file in sorted(t_dir.glob("*.txt")):
+            total_transcript_html += 1
+            _, changed = render_transcript_html_page(
+                txt_file=txt_file,
+                meta_map=transcript_meta,
+                lastmod_map=lastmod_map,
+                first_added_map=first_added_map,
+                critical_css=critical_css,
+            )
+            if changed:
+                generated_transcripts += 1
+
+    for hub_page in ["interviews.html", "presentations.html"]:
+        if update_hub_transcript_links(hub_page):
+            lastmod_map[hub_page] = head_date
 
     hub_soup = bs4.BeautifulSoup(
         (ROOT / "bitcoin-information.html").read_text(encoding="utf-8"),
@@ -787,7 +1483,7 @@ def main() -> None:
     )
     hub_categories = extract_hub_categories(hub_soup)
 
-    # Parse all resource list pages (39 Bitcoin leaf pages + lightning-information.html)
+    # 2. Parse all resource list pages (39 Bitcoin leaf pages + lightning-information.html)
     resource_pages = sorted(
         [
             p.relative_to(ROOT).as_posix()
@@ -839,7 +1535,7 @@ def main() -> None:
     hub_md = render_hub_markdown(hub_categories, lastmod_map.get("bitcoin-information.html"))
     (ROOT / "bitcoin-information.html.md").write_text(hub_md, encoding="utf-8")
 
-    # Update HTML/PHP pages with canonicals, JSON-LD, alternate markdown links, and GitHub edit links
+    # 3. Update HTML/PHP pages with canonicals, JSON-LD, alternate markdown links, and GitHub edit links
     all_site_pages = [
         "index.html",
         "articles.html",
@@ -858,41 +1554,35 @@ def main() -> None:
         if update_html_page(rel, lastmod_map.get(rel), sec_data):
             updated_html_count += 1
 
-    # Generate llms.txt & llms-full.txt
+    # 4. Generate llms.txt & llms-full.txt
     transcript_counts = {}
     for subdir in ["interviews", "podcasts", "presentations"]:
         t_dir = ROOT / "transcripts" / subdir
         transcript_counts[subdir] = len(list(t_dir.glob("*.txt"))) if t_dir.exists() else 0
 
-    llms_txt = build_llms_txt(hub_categories, page_summaries, transcript_counts)
+    llms_txt = build_llms_txt(hub_categories, page_summaries, transcript_counts, transcript_meta)
     (ROOT / "llms.txt").write_text(llms_txt, encoding="utf-8")
 
     llms_full_txt = build_llms_full_txt(hub_categories, page_summaries)
     (ROOT / "llms-full.txt").write_text(llms_full_txt, encoding="utf-8")
 
-    # Generate bitcoin-information/catalog.json
+    # 5. Generate bitcoin-information/catalog.json
     catalog = build_catalog_json(page_summaries, lastmod_map)
     (ROOT / "bitcoin-information" / "catalog.json").write_text(
         json.dumps(catalog, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
 
-    # Refresh lastmod_map fallback for newly created files to today's git HEAD date
-    head_date = subprocess.check_output(
-        ["git", "log", "-1", "--format=%cs"], cwd=ROOT, text=True
-    ).strip()
-    for generated in ["llms.txt", "llms-full.txt", "bitcoin-information/catalog.json"]:
-        lastmod_map.setdefault(generated, head_date)
-
-    # Generate sitemap.xml
-    sitemap_xml = build_sitemap_xml(lastmod_map)
+    # 6. Generate clean sitemap.xml (canonical HTML pages only)
+    sitemap_xml = build_sitemap_xml(lastmod_map, head_date)
     (ROOT / "sitemap.xml").write_text(sitemap_xml, encoding="utf-8")
 
     print(
-        f"Updated {updated_html_count} HTML/PHP pages, "
+        f"Updated {updated_html_count} core/resource HTML pages, "
+        f"wrote {generated_transcripts}/{total_transcript_html} transcript HTML pages, "
         f"generated {len(resource_pages) + 1} .md mirrors, "
         f"llms.txt, llms-full.txt, catalog.json ({catalog['total_curated_links']} curated links), "
-        f"and sitemap.xml ({sitemap_xml.count('<url>')} URLs)."
+        f"and sitemap.xml ({sitemap_xml.count('<url>')} canonical HTML URLs)."
     )
 
 

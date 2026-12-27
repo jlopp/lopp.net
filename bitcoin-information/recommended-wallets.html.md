@@ -3,7 +3,7 @@
 > Canonical URL: https://www.lopp.net/bitcoin-information/recommended-wallets.html
 > Source File on GitHub: https://github.com/jlopp/lopp.net/blob/master/bitcoin-information/recommended-wallets.html
 > Curation & PR Guidelines (for humans and AI agents): https://github.com/jlopp/lopp.net/blob/master/AGENTS.md
-> Last Updated: 2026-12-26
+> Last Updated: 2026-12-27
 
 There are dozens of wallets to choose from when it comes to securing your private keys. Hardware, software, metal, paper, each with their own trade-offs. Remember: if you aren't holding your own private keys, you don't actually own bitcoin - you just own an IOU for BTC!
 

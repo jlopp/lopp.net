@@ -3,7 +3,7 @@
 > Canonical URL: https://www.lopp.net/bitcoin-information/governance.html
 > Source File on GitHub: https://github.com/jlopp/lopp.net/blob/master/bitcoin-information/governance.html
 > Curation & PR Guidelines (for humans and AI agents): https://github.com/jlopp/lopp.net/blob/master/AGENTS.md
-> Last Updated: 2026-12-26
+> Last Updated: 2026-12-27
 
 The (lack of) governance of Bitcoin is highly misunderstood because it's informal and inverted in comparision to all traditional models of governance.
 
@@ -13,7 +13,7 @@ The (lack of) governance of Bitcoin is highly misunderstood because it's informa
 - [Bitcoin's Balance of Power](https://medium.com/@AudunGulbrands1/the-bitcoin-balance-of-power-poster-91271ab31b86)
 - [Bitcoin Governance](https://medium.com/@pierre_rochard/bitcoin-governance-37e86299470f)
 - [Bitcoin's Social Contract](https://uncommoncore.co/unpacking-bitcoins-social-contract/)
-- [Who Controls Bitcoin Core?](https://blog.lopp.net/who-controls-bitcoin-core-/)
+- [Who Controls Bitcoin Core?](https://blog.lopp.net/who-controls-bitcoin-core/)
 - [Invalid Blocks Need Not Apply](https://hackernoon.com/bitcoin-miners-beware-invalid-blocks-need-not-apply-51c293ee278b)
 - [Inverting Bureaucracy with Blockchains](https://youtu.be/_IMzSCSeM68)
 - [Why America Can't Regulate Bitcoin](https://hackernoon.com/why-america-cant-regulate-bitcoin-8c77cee8d794)

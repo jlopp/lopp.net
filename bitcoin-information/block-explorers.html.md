@@ -3,7 +3,7 @@
 > Canonical URL: https://www.lopp.net/bitcoin-information/block-explorers.html
 > Source File on GitHub: https://github.com/jlopp/lopp.net/blob/master/bitcoin-information/block-explorers.html
 > Curation & PR Guidelines (for humans and AI agents): https://github.com/jlopp/lopp.net/blob/master/AGENTS.md
-> Last Updated: 2026-12-26
+> Last Updated: 2026-12-27
 
 Explorers provide us with a view of the entire blockchain, enabling us to see the aggregate flow of money and also letting you drill down into specific transactions.
 

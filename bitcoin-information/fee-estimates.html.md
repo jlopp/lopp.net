@@ -3,7 +3,7 @@
 > Canonical URL: https://www.lopp.net/bitcoin-information/fee-estimates.html
 > Source File on GitHub: https://github.com/jlopp/lopp.net/blob/master/bitcoin-information/fee-estimates.html
 > Curation & PR Guidelines (for humans and AI agents): https://github.com/jlopp/lopp.net/blob/master/AGENTS.md
-> Last Updated: 2026-12-26
+> Last Updated: 2026-12-27
 
 Transactions get prioritized for confirmation by miners based upon which ones are offering the highest processing fees. Because the demand for transactions tends to fluctuate, it can be tricky to know what an appropriate fee is at the moment. A variety of fee estimation services have been developed to help users navigate the fee market.
 

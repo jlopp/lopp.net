@@ -3,7 +3,7 @@
 > Canonical URL: https://www.lopp.net/bitcoin-information/merchant-adoption.html
 > Source File on GitHub: https://github.com/jlopp/lopp.net/blob/master/bitcoin-information/merchant-adoption.html
 > Curation & PR Guidelines (for humans and AI agents): https://github.com/jlopp/lopp.net/blob/master/AGENTS.md
-> Last Updated: 2026-12-26
+> Last Updated: 2026-12-27
 
 Today there are innumerable merchants who will accept bitcoins in return for goods and services; there are also many tools and services available for existing merchants (both online and brick & mortar) to integrate bitcoin payments into their systems.
 

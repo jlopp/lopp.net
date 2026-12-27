@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Best Practices for Bitcoin Storage (Labitconf 2021) — Transcript | Jameson Lopp</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="keywords" content="jameson lopp, bitcoin, transcript, presentations, cypherpunk">
+  <meta name="Robots" content="index,follow">
+  <meta name="description" content="Transcript of Jameson Lopp&#x27;s talk &quot;Best Practices for Bitcoin Storage&quot; at Labitconf 2021: The next talk is the man here, Jameson Lopp, talking about the...">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:description" content="Transcript of Jameson Lopp&#x27;s talk &quot;Best Practices for Bitcoin Storage&quot; at Labitconf 2021: The next talk is the man here, Jameson Lopp, talking about the...">
+  <meta name="twitter:title" content="Best Practices for Bitcoin Storage (Labitconf 2021) — Transcript | Jameson Lopp">
+  <meta name="twitter:site" content="@lopp">
+  <meta name="twitter:creator" content="@lopp">
+  <meta name="twitter:image" content="https://i.ytimg.com/vi/xTAFTTzeuRE/hqdefault.jpg">
+
+  <meta property="og:type" content="article">
+  <meta property="og:description" content="Transcript of Jameson Lopp&#x27;s talk &quot;Best Practices for Bitcoin Storage&quot; at Labitconf 2021: The next talk is the man here, Jameson Lopp, talking about the...">
+  <meta property="og:image" content="https://i.ytimg.com/vi/xTAFTTzeuRE/hqdefault.jpg">
+  <meta property="og:url" content="https://www.lopp.net/transcripts/presentations/LaBitConf_2021_Best_Practices_for_Bitcoin_Storage.html">
+  <meta property="og:title" content="Best Practices for Bitcoin Storage (Labitconf 2021) — Transcript | Jameson Lopp">
+
+  <link rel="canonical" href="https://www.lopp.net/transcripts/presentations/LaBitConf_2021_Best_Practices_for_Bitcoin_Storage.html">
+  <link rel="alternate" type="text/plain" href="https://www.lopp.net/transcripts/presentations/LaBitConf_2021_Best_Practices_for_Bitcoin_Storage.txt" title="Best Practices for Bitcoin Storage (Plain Text Transcript)">
+  <link rel="alternate" type="text/markdown" href="https://www.lopp.net/llms.txt" title="LLM Site Index (llms.txt)">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link href="https://www.google-analytics.com" rel="preconnect" crossorigin>
+  <link href="https://stats.g.doubleclick.net" rel="preconnect" crossorigin>
+
+  <style>
+  html{font-family: -apple-system,system-ui,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";-webkit-font-smoothing: subpixel-antialiased;-ms-text-size-adjust:100%}body{margin:0}footer,nav,section{display:block}a{background-color:transparent}h1{margin:.67em 0;font-size:2em}hr{height:0;-webkit-box-sizing:content-box;-moz-box-sizing:content-box;box-sizing:content-box}button,input{margin:0;font:inherit;color:inherit}button{overflow:visible}button{text-transform:none}button{-webkit-appearance:button}button::-moz-focus-inner,input::-moz-focus-inner{padding:0;border:0}input{line-height:normal}input[type=checkbox]{-webkit-box-sizing:border-box;-moz-box-sizing:border-box;box-sizing:border-box;padding:0}*{-webkit-box-sizing:border-box;-moz-box-sizing:border-box;box-sizing:border-box}*:before,*:after{-webkit-box-sizing:border-box;-moz-box-sizing:border-box;box-sizing:border-box}html{font-size:10px}body{font-family:helvetica neue,Helvetica,Arial,sans-serif;font-size:14px;line-height:1.42857143;color:#333;background-color:#fff}input,button{font-family:inherit;font-size:inherit;line-height:inherit}a{color:#337ab7;text-decoration:none}hr{margin-top:20px;margin-bottom:20px;border:0;border-top:1px solid #eee}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}h1,h2{font-family:inherit;font-weight:500;line-height:1.1;color:inherit}h1,h2{margin-top:20px;margin-bottom:10px}h1{font-size:36px}h2{font-size:30px}p{margin:0 0 10px}.text-left{text-align:left}.text-right{text-align:right}.text-center{text-align:center}ul{margin-top:0;margin-bottom:10px}.container{padding-right:15px;padding-left:15px;margin-right:auto;margin-left:auto}@media (min-width:768px){.container{width:750px}}@media (min-width:992px){.container{width:970px}}@media (min-width:1200px){.container{width:1170px}}.row{margin-right:-15px;margin-left:-15px}.col-sm-6,.col-md-6,.col-lg-6,.col-lg-8,.col-sm-10,.col-md-10,.col-lg-10,.col-xs-12,.col-sm-12,.col-md-12,.col-lg-12{position:relative;min-height:1px;padding-right:15px;padding-left:15px}.col-xs-12{float:left}.col-xs-12{width:100%}.col-xs-offset-0{margin-left:0}@media (min-width:768px){.col-sm-6,.col-sm-10,.col-sm-12{float:left}.col-sm-12{width:100%}.col-sm-10{width:83.33333333%}.col-sm-6{width:50%}.col-sm-offset-1{margin-left:8.33333333%}.col-sm-offset-0{margin-left:0}}@media (min-width:992px){.col-md-6,.col-md-10,.col-md-12{float:left}.col-md-12{width:100%}.col-md-10{width:83.33333333%}.col-md-6{width:50%}.col-md-offset-1{margin-left:8.33333333%}.col-md-offset-0{margin-left:0}}@media (min-width:1200px){.col-lg-6,.col-lg-8,.col-lg-10,.col-lg-12{float:left}.col-lg-12{width:100%}.col-lg-10{width:83.33333333%}.col-lg-8{width:66.66666667%}.col-lg-6{width:50%}.col-lg-offset-1{margin-left:8.33333333%}.col-lg-offset-0{margin-left:0}}input[type=checkbox]{margin:4px 0 0;margin-top:1px;line-height:normal}.collapse{display:none}.nav{padding-left:0;margin-bottom:0;list-style:none}.nav>li{position:relative;display:block}.nav>li>a{position:relative;display:block;padding:10px 15px}.navbar{position:relative;min-height:50px;margin-bottom:20px;border:1px solid transparent;padding-left:30px;padding-right:30px}@media (min-width:768px){.navbar{border-radius:4px}}@media (min-width:768px){.navbar-header{float:left}}.navbar-collapse{padding-right:30px;padding-left:30px;overflow-x:visible;-webkit-overflow-scrolling:touch;border-top:1px solid transparent;-webkit-box-shadow:inset 0 1px 0 rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}@media (min-width:768px){.navbar-collapse{width:auto;border-top:0;-webkit-box-shadow:none;box-shadow:none}.navbar-collapse.collapse{display:block!important;height:auto!important;padding-bottom:0;overflow:visible!important}}.container>.navbar-header,.container>.navbar-collapse{margin-right:-15px;margin-left:-15px}@media (min-width:768px){.container>.navbar-header,.container>.navbar-collapse{margin-right:0;margin-left:0}}.navbar-brand{float:left;height:50px;padding:15px;font-size:20px;line-height:20px}@media (min-width:768px){.navbar>.container .navbar-brand{margin-left:45px}}.navbar-toggle{position:relative;float:right;padding:9px 10px;margin-top:8px;margin-right:15px;margin-bottom:8px;background-color:transparent;background-image:none;border:1px solid transparent;border-radius:4px}.navbar-toggle .icon-bar{display:block;width:22px;height:2px;border-radius:1px}.navbar-toggle .icon-bar+.icon-bar{margin-top:4px}@media (min-width:768px){.navbar-toggle{display:none}}.navbar-nav{margin:7.5px -15px}.navbar-nav>li>a{padding-top:10px;padding-bottom:10px;line-height:20px}@media (min-width:768px){.navbar-nav{float:left;margin:0}.navbar-nav>li{float:left}.navbar-nav>li>a{padding-top:15px;padding-bottom:15px}}.navbar-default{background-color:#fff;border-color:#fff;text-align:center}.navbar-default .navbar-brand{color:#000;font-weight:500}.navbar-default .navbar-nav>li>a{color:#000}.navbar-default .navbar-nav>.active>a{color:#CC4C00;background-color:rgba(0,0,0,.05);font-weight:700}.navbar-default .navbar-toggle{border-color:#ddd}.navbar-default .navbar-toggle .icon-bar{background-color:#888}.navbar-default .navbar-collapse{border-color:#fff}.well{min-height:20px;padding:19px;margin-bottom:20px;background-color:#f5f5f5;border:1px solid #e3e3e3;border-radius:4px;-webkit-box-shadow:inset 0 1px 1px rgba(0,0,0,.05);box-shadow:inset 0 1px 1px rgba(0,0,0,.05)}.container:before,.container:after,.row:before,.row:after,.nav:before,.nav:after,.navbar:before,.navbar:after,.navbar-header:before,.navbar-header:after,.navbar-collapse:before,.navbar-collapse:after{display:table;content:" "}.container:after,.row:after,.nav:after,.navbar:after,.navbar-header:after,.navbar-collapse:after{clear:both}.navbar{font-weight:300;text-transform:uppercase}.navbar-brand{padding-left:0}#myDefaultNavbar1 a:link{font-weight:400}#myDefaultNavbar1 .active a:link{font-weight:700}h1{font-weight:600;text-transform:uppercase;border-bottom:solid 4px}.footer{font-size:10px}.inner-background{width:100%;height:auto;background-image:url(https://www.lopp.net/images/bkg-1.webp)}.well{font-size:11px}li a{line-height:1.8}@media (min-width:60em){li a{line-height:1.2}}a:link{color:#CC4C00;text-decoration:none;font-weight:700}a:visited{color:red;text-decoration:none}.wrapper{text-align:center}.toggle{position:relative;display:inline-block;width:120px;height:60px;margin-left:100px;padding:4px;border-radius:40px}.toggle:before,.toggle:after{content:'';display:table}.toggle:after{clear:both}.toggle-bg{position:absolute;top:-4px;left:-4px;width:100%;height:100%;background-color:#c0e6f6;border-radius:40px;border:4px solid #81c0d5}.toggle-input{position:absolute;top:0;left:0;width:100%;height:100%;border:1px solid red;border-radius:40px;z-index:2;opacity:0}.toggle-switch{position:relative;width:40px;height:40px;margin-left:60px;background-color:#f5eb42;border:4px solid #e4c74d;border-radius:50%}.toggle-switch-figure{position:absolute;bottom:-14px;left:-50px;display:block;width:80px;height:40px;border:8px solid #d4d4d2;border-radius:20px;background-color:#fff;transform:scale(.6)}.toggle-switch-figure:after{content:'';display:block;position:relative;top:-45px;right:-32px;width:25px;height:15px;border:8px solid #d4d4d2;border-radius:100%;border-right-color:transparent;border-bottom-color:transparent;transform:rotateZ(50deg);background-color:#fff}.toggle-switch-figure:before{content:'';display:block;position:relative;top:-20px;right:-5px;width:35px;height:30px;border:8px solid #d4d4d2;border-radius:100%;border-right-color:transparent;border-bottom-color:transparent;transform:rotateZ(30deg);background-color:#fff}.toggle-switch-figureAlt{content:'';position:absolute;top:5px;left:2px;width:2px;height:2px;background-color:#efeeda;border-radius:100%;border:4px solid #dee1c5;box-shadow:42px -7px 0 -2px #fcfcfc,75px -10px 0 -2px #fcfcfc,54px 4px 0 -3px #fcfcfc,83px 7px 0 -1px #fcfcfc,63px 18px 0 -3px #fcfcfc,44px 28px 0 -1px #fcfcfc,78px 23px 0 -2px #fcfcfc;transform:scale(0)}.toggle-switch-figureAlt:before{content:'';position:absolute;top:-6px;left:18px;width:7px;height:7px;background-color:#efeeda;border-radius:100%;border:4px solid #dee1c5}.toggle-switch-figureAlt:after{content:'';position:absolute;top:19px;left:15px;width:2px;height:2px;background-color:#efeeda;border-radius:100%;border:4px solid #dee1c5}
+  .transcript-breadcrumb { font-size: 13px; margin: 16px 0 6px; color: #666; }
+  .transcript-venue { font-size: 16px; margin: 4px 0 8px; }
+  .transcript-meta-bar { font-size: 13px; color: #666; margin-bottom: 18px; line-height: 1.7; }
+  .transcript-media { max-width: 680px; margin: 18px 0 26px; }
+  .transcript-audio { margin: 16px 0 24px; }
+  .transcript-body { font-size: 16px; line-height: 1.75; max-width: 78ch; margin-top: 10px; margin-bottom: 36px; }
+  .transcript-body p { margin-bottom: 1.15em; }
+  .speaker-label { color: #CC4C00; }
+  .turn-marker { color: #CC4C00; font-weight: 700; margin-right: 4px; }
+  .transcript-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 0 32px; border-top: 1px solid #e3e3e3; font-size: 14px; max-width: 78ch; }
+  </style>
+  <link rel="stylesheet" href="/css/bootstrap.css">
+  <link id="mystyle" rel="stylesheet" href="/css/style.css">
+
+  <script async src="/js/ga4.js"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-V9T1MNTG7V');
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://www.lopp.net/transcripts/presentations/LaBitConf_2021_Best_Practices_for_Bitcoin_Storage.html#transcript",
+        "headline": "Best Practices for Bitcoin Storage — Transcript",
+        "name": "Best Practices for Bitcoin Storage (Labitconf 2021) — Transcript | Jameson Lopp",
+        "description": "Transcript of Jameson Lopp's talk \"Best Practices for Bitcoin Storage\" at Labitconf 2021: The next talk is the man here, Jameson Lopp, talking about the...",
+        "url": "https://www.lopp.net/transcripts/presentations/LaBitConf_2021_Best_Practices_for_Bitcoin_Storage.html",
+        "author": {
+          "@type": "Person",
+          "@id": "https://www.lopp.net/#jameson-lopp",
+          "name": "Jameson Lopp",
+          "url": "https://www.lopp.net/"
+        },
+        "publisher": {
+          "@type": "Person",
+          "@id": "https://www.lopp.net/#jameson-lopp",
+          "name": "Jameson Lopp",
+          "url": "https://www.lopp.net/"
+        },
+        "inLanguage": "en",
+        "isAccessibleForFree": true,
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "wordCount": 3173,
+        "encoding": {
+          "@type": "MediaObject",
+          "contentUrl": "https://www.lopp.net/transcripts/presentations/LaBitConf_2021_Best_Practices_for_Bitcoin_Storage.txt",
+          "encodingFormat": "text/plain"
+        },
+        "datePublished": "2022-12-27",
+        "dateModified": "2026-12-26",
+        "about": {
+          "@id": "https://www.lopp.net/transcripts/presentations/LaBitConf_2021_Best_Practices_for_Bitcoin_Storage.html#video"
+        }
+      },
+      {
+        "@type": "VideoObject",
+        "@id": "https://www.lopp.net/transcripts/presentations/LaBitConf_2021_Best_Practices_for_Bitcoin_Storage.html#video",
+        "name": "Best Practices for Bitcoin Storage",
+        "description": "Transcript of Jameson Lopp's talk \"Best Practices for Bitcoin Storage\" at Labitconf 2021: The next talk is the man here, Jameson Lopp, talking about the...",
+        "thumbnailUrl": [
+          "https://i.ytimg.com/vi/xTAFTTzeuRE/hqdefault.jpg"
+        ],
+        "inLanguage": "en",
+        "uploadDate": "2022-12-27T00:00:00Z",
+        "contentUrl": "https://www.lopp.net/media-archive/presentations/LaBitConf_2021_Best_Practices_for_Bitcoin_Storage.mp4",
+        "embedUrl": "https://www.youtube.com/embed/xTAFTTzeuRE"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Jameson Lopp",
+            "item": "https://www.lopp.net/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Presentations",
+            "item": "https://www.lopp.net/presentations.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Best Practices for Bitcoin Storage",
+            "item": "https://www.lopp.net/transcripts/presentations/LaBitConf_2021_Best_Practices_for_Bitcoin_Storage.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script async src="https://cse.google.com/cse.js?cx=02dc0a61dc7b64b05"></script>
+</head>
+
+<body>
+  <nav class="navbar navbar-default col-sm-offset-0 col-sm-12 col-md-offset-0 col-md-12 col-lg-offset-0 col-lg-12">
+    <div class="container">
+      <div class="navbar-header">
+        <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#myDefaultNavbar1" aria-expanded="false"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar"></span> <span class="icon-bar"></span> <span class="icon-bar"></span> </button>
+        <a class="navbar-brand" href="/">Jameson Lopp</a>
+      </div>
+      <div class="collapse navbar-collapse" id="myDefaultNavbar1">
+        <ul class="nav navbar-nav">
+          <li><a href="/articles.html" title="articles">Articles</a></li>
+          <li class="active"><a href="/presentations.html" title="presentations">Presentations</a></li>
+          <li><a href="/interviews.html" title="interviews">Interviews</a></li>
+          <li><a href="/projects.html" title="projects">Projects</a></li>
+          <li><a href="/bitcoin-information.html" title="bitcoin info">Bitcoin Info</a></li>
+          <li><a href="/lightning-information.html" title="lightning info">Lightning Info</a></li>
+          <li><a href="/contact.php" title="contact">Contact</a></li>
+          <li><input class="toggle-input" type="checkbox" aria-label="toggle dark mode" id="permanent"><label for="permanent"></label></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <section class="inner-background">
+    <div class="container">
+      <div class="row">
+        <div class="col-xs-12 text-left col-lg-offset-1 col-lg-10 col-md-10 col-md-offset-1 col-sm-10 col-sm-offset-1">
+          <p class="transcript-breadcrumb"><a href="/">Jameson Lopp</a> &rsaquo; <a href="/presentations.html">Presentations</a> &rsaquo; Transcript</p>
+          <h1>Best Practices for Bitcoin Storage</h1>
+          <p class="transcript-venue"><strong>Labitconf 2021</strong> &middot; Presentation Transcript</p>
+          <br>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="container">
+      <div class="row">
+        <div class="col-xs-12 text-left col-lg-offset-1 col-lg-10 col-md-10 col-md-offset-1 col-sm-10 col-sm-offset-1">
+          <br>
+          <div class="transcript-meta-bar">
+            <span>3,173 words &middot; ~14 min read</span>
+            <br>
+            <a href="https://www.youtube.com/watch?v=xTAFTTzeuRE" target="_blank" rel="noopener">Watch on YouTube</a> &middot; <a href="/media-archive/presentations/LaBitConf_2021_Best_Practices_for_Bitcoin_Storage.mp4">Video Archive</a> &middot; <a href="/media-archive/presentations/LaBitConf_2021_Best_Practices_for_Bitcoin_Storage.mp3">Audio Archive</a> &middot; <a href="/transcripts/presentations/LaBitConf_2021_Best_Practices_for_Bitcoin_Storage.txt" title="Plain-text transcript">Raw .txt</a>
+          </div>
+          <div class="transcript-media">
+            <div class="videowrapper">
+              <div class="youtube-player" data-id="xTAFTTzeuRE"></div>
+            </div>
+          </div>
+          <article class="transcript-body">
+          <p>The next talk is the man here, Jameson Lopp, talking about the best practice of Bitcoin storage, please. All right. I&#x27;m Jameson Lopp, co-founder, CTO of Casa, which is a self-custody cold storage solution. I&#x27;ve been focused on self-custody and multi-signature wallets for about six years now. And this is the great challenge that I&#x27;ve been given, is only 20 minutes to discuss Bitcoin security, because we could talk about this for hours or days.</p>
+          <p>But let&#x27;s get started with the basics. Why are we here? Well, hopefully you at least understand that Bitcoin, if you hold it yourself, allows you to have money that cannot be confiscated from you. It allows you to have money that cannot be censored. No one can tell you how you&#x27;re using your Bitcoin if you hold the keys yourself.</p>
+          <p>Now, the flip side to this is that if you screw up, there is no authority that you can go to that can get your money back. So, at the very high level, all of these wallets have public keys, they have private keys. We&#x27;re very interested in keeping those private keys safe. If you have the private keys, you can do what you want. If someone else gets the private keys, unfortunately, they can do what they want with your funds.</p>
+          <p>And when we&#x27;re talking about wallets, there&#x27;s a number of different ways you can categorize them, from hot wallets to cold wallets, single signature to multi-signature. The vast majority of wallets only require a single signature, which means there is one key that needs to be used, and whoever has that key can decide where the Bitcoin moves to. A multi-signature wallet is one where you have to have several different keys, and you have to have signatures created that essentially authorize that the Bitcoin can move. So, this is a bit more complicated, but also can be a lot more robust. And we can also decide to describe these different wallets from a perspective of self-custody, which is where you have the keys, or custodial, which is where someone else has them. The best way to think of custodial is that it&#x27;s like a bank. And with a bank, they have the money, and you have to ask for permission to use that money. If they want to, they can shut down your account for any reason. The funds can be seized. There&#x27;s a lot of additional risks here.</p>
+          <p>When it comes to self-custody wallets, generally, you can break those down into two different types. One is the software wallet, where you&#x27;re running some application on your phone or on a computer, and the keys are also on that machine. This can be very convenient, but it means that they are exposed to the internet and to a number of different risks, such as malware, hackers, and such. If you have a dedicated hardware device, however, it will still need to use a software wallet to manage different aspects of your funds, but the keys will never be on an internet-connected device. The keys are kept offline. They are very safe from hackers and malware. It protects you from a lot of different attacks.</p>
+          <p>So we can look at history, and if we look at what has happened in the Bitcoin space over the past decade, we can make some good estimates. We can&#x27;t know for sure, but from looking at the blockchain, there is a pretty good reason to believe that nearly 20% of all Bitcoins have been lost, because they have not been moved in many years. We can also look at the headlines from a lot of the large exchange hacks and other major losses at big companies over the years, that over 2 million Bitcoins have been stolen. The number is actually probably higher than that, because we don&#x27;t hear about all of the individuals who have money stolen from them. And I could spend hours just talking about some of these threats. Many Bitcoin have been lost due to any number of things on this list, which are trying to get to those private keys, which is very important information.</p>
+          <p>But since we don&#x27;t have time to go into every specific attack, we can talk about just the higher-level categories of what most of these attacks fall into, and therefore, some of the high-level security steps that you can take to protect yourself from it. Of course, not your keys, not your coins. This is the reason to have self-custody. This is just a few large hacks of exchanges, I think, in 2017 or 2018. The list, of course, is much longer, can&#x27;t even fit it all on the page.</p>
+          <p>Why is this an issue that we have to keep talking about over and over again? It&#x27;s because Bitcoin is different from any other system. Generally, people are used to having a service provider with a support service that they can call up. If something goes wrong, you call up your bank, your credit card, whatever institution that you&#x27;re working with, and they help fix your problem. But that doesn&#x27;t really exist in Bitcoin, especially if you&#x27;re holding your own keys.</p>
+          <p>People are not used to thinking about preventative measures, about essentially buying insurance upfront. The fact that this is a digital bearer asset, where if someone can steal it from you, there&#x27;s no way to get it back, it changes the incentives for attackers. And even if you may not have what you consider to be a lot of money in Bitcoin, it is still probably a very attractive target to somebody else out there in the world who wants to get into your setup and steal your money. Also, just from a very high level, if we fail at a general perspective to be able to self-custody and be able to be our own bank and be confident about it without being a highly technical, deep Bitcoin person, I don&#x27;t see how this space is going to be mainstream. We may end up falling back to a worse security model where we&#x27;re once again trusting third parties. And I believe that it&#x27;s our mission to make that not required. It is one of the fundamental reasons for this space existing.</p>
+          <p>If we look at some of the high-level categories of loss and attacks, a very simple one to think about, of course, is physical theft. This is something that humans have been dealing with for all of history. And so we have a pretty good idea of how to physically secure things. You can have safes. You can hire guards. This is what banks and other high-security institutions tend to do. When it comes to self-custody, you may think about putting your keys in a hiding place that is not an obvious target. If someone breaks into your house, just a crime of opportunity, and they&#x27;re not looking for Bitcoin-related stuff, then they may not find something that you have reasonably well hidden.</p>
+          <p>I&#x27;m more of a proponent of the distributed key model. This is a bit more technically complicated. But that&#x27;s one of the great things that this space allows us to do, is to actually distribute keys into multiple different locations so that even if one location is compromised, you&#x27;re not going to lose your money. Digital theft, of course, is also fairly simple to think about how to resolve. And that&#x27;s what we need the hardware devices for. We get those keys off your phone, off of your laptop, and make sure that someone can&#x27;t just hack into a device and steal everything. Physical disaster is actually a very boring data management problem. You have to have backups. And I think even highly technical people like myself tend to be lax about backing up their data. It&#x27;s not an attractive thing to think about. It&#x27;s basically like doing household cleaning. It&#x27;s just something that you have to do. Otherwise, after a very long period of time, you may end up regretting it.</p>
+          <p>I think one of the most difficult things to resolve in this space, which we certainly won&#x27;t be able to resolve in this talk, is the social engineering aspect. Over the years, I&#x27;ve seen the technical security aspects of Bitcoin wallets and key management improve to the point that now it seems instead of as many hacks at the big exchanges happening or many hacks of people who are keeping large amounts of money on their computer happening, it&#x27;s instead turned into spearfishing of very specific targeted individuals, crafting campaigns to do what I consider to be hacking your brain. And I believe that unfortunately there is no technical way to protect against this. You can put as many different security and authentication protocols in place, but if someone has been tricked and their brain has been hacked into going through all of the technical precautions to sign off on spending the coins, there&#x27;s not much you can do. So this is why we need education. We need people just to be more cautious when you&#x27;re doing things related to Bitcoin. Slow down, think about what you&#x27;re doing, because once you click those buttons, there&#x27;s no going back.</p>
+          <p>And finally, with collusion, this is related to custodial providers. If you&#x27;re not using a custodian provider, you don&#x27;t have to worry about it so much. But in other cases, you may have issues of inheritance or groups of people who are collectively owning things. And this is less of a technical issue and more of a game theory problem. You have to think about who has access to keys and how can you ensure that no single person can essentially run away with all of the money. So what are we trying to do? Obviously, protect people from third parties. That&#x27;s the entire point.</p>
+          <p>I think a lot of people tend to believe that protecting from attackers should be the next one. But just based on the statistics, based upon my own knowledge, what I&#x27;ve seen happen over the years, I do believe that if you are self-custodian, you are more likely to screw up and lose access to your own money than you are to have someone attack you and steal that money from you. This is a natural consequence, I believe, of pushing the security further away from the centralized exchanges and distributing it out amongst the individual users on the network. So what happens when you go and you create a Bitcoin wallet, even if it&#x27;s a hardware wallet, software wallet, whatever, the first thing it says is, write down this seed phrase and put it somewhere safe. Unfortunately, there&#x27;s an entire iceberg of security knowledge under that phrase, put it somewhere safe.</p>
+          <p>So you have to think of this key phrase, it&#x27;s like dynamite, it&#x27;s like toxic waste. It is incredibly important, it&#x27;s incredibly dangerous. You don&#x27;t want to be handling seed material at all. You want to minimize how much you&#x27;re touching your seed phrases. And here&#x27;s an example, is that there are many malicious websites out there that will pretend to be a wallet. And what this one here is doing, and even from a technical standpoint, it&#x27;s hard to tell that it&#x27;s fake, it looks like a Trezor web interface, but what will happen is they will try to scare you, they will try to trick you and hack your brain into thinking that something is wrong and you need to type in your seed phrase. And you should never ever type in your seed phrase, especially if you&#x27;re nervous about something. If you do that on a website like this, all of your money will be gone in a matter of seconds.</p>
+          <p>How do we protect these seed phrases and back them up? You may have heard of something called paper wallets. This was fairly common, I would say, in the 2014 era. As of today, paper wallets are not recommended. There are many problems that can happen with them, they can be stolen, they, of course, can burn or water can damage them, but there are also other technical issues where a lot of people have lost money because the actual process of spending money from a single key paper wallet can result in you losing it. I won&#x27;t go into the technical details, but unless you really know what you&#x27;re doing, this is not something that I recommend anyone using.</p>
+          <p>Metal backups for your seed phrases are better, but you still have to be careful. In many cases, people are still putting their seed phrases on there unencrypted, so if someone finds it, they can still take the money.</p>
+          <p>You may believe that it is going to survive a house fire or a flood or a collapse of a building, but you should not assume that, and that&#x27;s why I recommend that you go to my website here, which is a project dedicated to stress testing every one of these devices on the market, because about half of them do not hold up as well as I believe that they should. What are the best practices? I believe that if you have more than a small amount of money, you should be using a hardware device. Probably more than a few hundred dollars, it starts to make sense to pay 50 to 100 dollars to get one of these dedicated devices. And if you are at that level, then you should also be worrying about how do I back up the seed phrase for that device. And of all of the devices, the metal backups that I&#x27;ve tested, what it really comes down to is keeping it simple, and the simplest things that you&#x27;re going to find is a single steel plate that you use a center punch to essentially put the dots of the letters for the words into. It&#x27;s very, very difficult to destroy one of these devices.</p>
+          <p>If you&#x27;re going to the extreme, if you have a life-changing amount of wealth that it would be terrible for you to lose access to or to have someone take, this is when you want to start looking into a more complex setup.</p>
+          <p>This is where the multi-signature distributed key setup is what I believe allows Bitcoiners to get better than bank level security. Because even at a bank, even if, say, you take your seed phrase from your individual Trezor, Ledger, whatever, and you put it in a safety deposit box at a bank, which is highly physically secure, that is still a single location that could be compromised. It could be compromised by environmental disaster. It could be compromised by a government agent coming in. It could be compromised by an employee at the bank going rogue. You never know. And really what I have focused the past six years on is trying to figure out how do we eliminate single points of failure from systems like this.</p>
+          <p>So if you have keys, they are on multiple different devices, they are geographically spread out, then this will give you a level of protection not only against theft, because if an attacker gets into your house or one other location, they won&#x27;t have enough keys to spend your money, but it also automatically gets you that redundancy, that backup level, so that if a disaster happens, you don&#x27;t even have to plan for a specific one. If the keys are separated, then most likely you lose one key, that&#x27;s okay. You can still recover, you can move forward, you can replace it, and you can have more of a self-healing type of setup.</p>
+          <p>So there are a number of different wallet softwares that you can do this with, Casa on the left, Electrum in the middle, Specter on the right, and then there are also several others, and generally these all support the ability to also use the hardware key management devices in conjunction with them. So you can essentially travel around and add signatures to a transaction with your hardware devices whenever you need to move those funds.</p>
+          <p>But of course, this is very inconvenient. It is inconvenient by design, because this is supposed to be for funds that you almost never move. This is if you have a level of wealth where you are really storing a significant portion of your total savings, and you want to make sure that nothing can possibly go wrong. This is the level of security and the convenience trade-off that I think you need to make.</p>
+          <p>So once you get through all of these hoops, and you&#x27;re fairly confident that your keys can&#x27;t really be lost or stolen, there&#x27;s one final thing you have to worry about, inheritance. And inheritance is actually a friction when you try to introduce it into your own system, because when you are self-custodying, the goal is to ensure that only you have access to the keys to spend your money. The goal with inheritance is to ensure that someone other than you has access to the keys to spend your money, preferably only after you have passed away. So this is where it can get even more complex. Entire books have been written about this subject. I do recommend Pamela Morgan&#x27;s Cryptoasset Planning Guide, because it talks not only about the technical issues, but some of the social issues with inheritance.</p>
+          <p>And what we found is if you want to thread the needle in between these very different objectives, then you probably want some sort of multi-key setup, where there are some keys that can be accessed by both you and someone else, but never enough keys that can be accessed by someone else, of course, that they can spend the funds.</p>
+          <p>So the final thing, which is not really technical at all, is operational security. And the first rule of Bitcoin is to talk about Bitcoin to as many people as you feel comfortable doing so. But the second rule is to not talk about your Bitcoin specifically. And this is just one example, possibly hard to read, but someone, a Coinbase user, is posting about they lost all of their money because someone hacked into their Coinbase account and cleaned it out. And then on Twitter, this person says, &quot;Oh, this is terrible because I have all of my money on Coinbase, and it would be terrible if that happened to me.&quot; Within 24 hours, that person on Twitter got attacked. Their cell phone number was swapped out to an attacker, and all of their Bitcoin was withdrawn from their Coinbase account. So this is why you don&#x27;t talk about the specifics of how you are storing your Bitcoin, how you acquired it, how much you have, so on and so forth.</p>
+          <p>And this can be a scary subject, but you can do it. You can be your own bank. You can be safe and sovereign if you&#x27;re willing to put in the effort. Thank you.</p>
+          </article>
+          <nav class="transcript-nav" aria-label="Transcript navigation">
+            <div class="transcript-nav-prev">&larr; Newer: <a href="/transcripts/presentations/A_Treatise_on_Metal_Bitcoin_Seed_Storage_Design.html">A Treatise on Seed Backup Device Design</a></div>
+            <div class="transcript-nav-hub"><a href="/presentations.html">All Presentations</a></div>
+            <div class="transcript-nav-next">Older: <a href="/transcripts/presentations/LaBitConf_2021-The_challenging_road_towards_privacy_on_Bitcoin.html">The Challenging Road Towards Privacy on Bitcoin</a> &rarr;</div>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="section well">
+    <div class="container">
+      <div class="row">
+        <div class="text-left col-xs-12 col-sm-6 col-lg-6 col-md-6">
+          <div id="cse">
+            <div class="gcse-search"></div>
+          </div>
+        </div>
+        <div class="text-right col-xs-12 col-sm-6 col-lg-6 col-md-6">
+          <a href="/contact.php" aria-label="Contact Jameson" class="icon-email"></a>
+          &nbsp;
+          <a href="/pgpkey.html" target="_blank" rel="noopener" aria-label="Jameson's PGP Key" class="icon-pgp"></a>
+          &nbsp;
+          <a href="https://t.me/statoshi" target="_blank" rel="noopener" aria-label="Jameson's Telegram Account" class="icon-telegram"></a>
+          &nbsp;
+          <a href="https://keybase.io/lopp" target="_blank" rel="noopener" aria-label="Jameson's Keybase Account" class="icon-keybase"></a>
+          &nbsp;
+          <a href="https://github.com/jlopp" target="_blank" rel="noopener" aria-label="Jameson's Github Account" class="icon-github"></a>
+          &nbsp;
+          <a href="https://nostr.directory/p/lopp" target="_blank" rel="noopener" aria-label="Jameson's nostr Account" class="icon-nostr"></a>
+          &nbsp;
+          <a href="https://x.com/lopp" target="_blank" rel="noopener" aria-label="Jameson's X Account" class="icon-x"></a>
+          &nbsp;
+          <a href="https://www.reddit.com/user/statoshi/" target="_blank" rel="noopener" aria-label="Jameson's Reddit Account" class="icon-reddit"></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="text-center">
+    <div class="container">
+      <div class="row">
+        <div class="col-xs-12">
+          <p class="footer">No copyright ever. No rights reserved.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="/js/combined.js"></script>
+</body>
+</html>

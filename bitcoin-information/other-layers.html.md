@@ -3,13 +3,13 @@
 > Canonical URL: https://www.lopp.net/bitcoin-information/other-layers.html
 > Source File on GitHub: https://github.com/jlopp/lopp.net/blob/master/bitcoin-information/other-layers.html
 > Curation & PR Guidelines (for humans and AI agents): https://github.com/jlopp/lopp.net/blob/master/AGENTS.md
-> Last Updated: 2026-12-26
+> Last Updated: 2026-12-27
 
 Bitcoin's base layer is intentionally limited in its functionality and throughput in order to preserve highly valued attributes of the network such as independent verification and censorship resistance. In order to achieve better scalability, privacy, and versatility, developers build desired functionality as new layers of technology that anchor onto Bitcoin.
 
 ## Lightning Network (`#lightning`)
 
-- [Lightning Network Resources](https://www.lopp.net/lightning-information)
+- [Lightning Network Resources](https://www.lopp.net/lightning-information.html)
 
 ## Sidechains (`#sidechains`)
 

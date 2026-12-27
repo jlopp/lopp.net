@@ -3,7 +3,7 @@
 > Canonical URL: https://www.lopp.net/bitcoin-information/discussion-forums.html
 > Source File on GitHub: https://github.com/jlopp/lopp.net/blob/master/bitcoin-information/discussion-forums.html
 > Curation & PR Guidelines (for humans and AI agents): https://github.com/jlopp/lopp.net/blob/master/AGENTS.md
-> Last Updated: 2026-12-26
+> Last Updated: 2026-12-27
 
 Because Bitcoin is an open collaborative project, discussing current events and ideas for improving the ecosystem are crucial to its evolution.
 
@@ -23,7 +23,7 @@ Because Bitcoin is an open collaborative project, discussing current events and 
 - [Delving Bitcoin Forum](https://delvingbitcoin.org/)
 - [List of IRC Channels](https://en.bitcoin.it/wiki/IRC_channels)
 - [Nostr](https://nostr.directory/)
-- [X / Twitter](https://www.lopp.net/bitcoin-information/twitter)
+- [X / Twitter](https://www.lopp.net/bitcoin-information/twitter.html)
 
 ---
 

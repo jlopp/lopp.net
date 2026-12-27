@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>The Promise and Perils of Non-Deterministic Bitcoin Scripts (MIT Bitcoin Expo) — Transcript | Jameson Lopp</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="keywords" content="jameson lopp, bitcoin, transcript, presentations, cypherpunk">
+  <meta name="Robots" content="index,follow">
+  <meta name="description" content="Transcript of Jameson Lopp&#x27;s talk &quot;The Promise and Perils of Non-Deterministic Bitcoin Scripts&quot; at MIT Bitcoin Expo: Okay, so finally, Jameson Lopp. All right. Kudos to...">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:description" content="Transcript of Jameson Lopp&#x27;s talk &quot;The Promise and Perils of Non-Deterministic Bitcoin Scripts&quot; at MIT Bitcoin Expo: Okay, so finally, Jameson Lopp. All right. Kudos to...">
+  <meta name="twitter:title" content="The Promise and Perils of Non-Deterministic Bitcoin Scripts (MIT Bitcoin Expo) — Transcript | Jameson Lopp">
+  <meta name="twitter:site" content="@lopp">
+  <meta name="twitter:creator" content="@lopp">
+  <meta name="twitter:image" content="https://i.ytimg.com/vi/UXOwerjuQ9M/hqdefault.jpg">
+
+  <meta property="og:type" content="article">
+  <meta property="og:description" content="Transcript of Jameson Lopp&#x27;s talk &quot;The Promise and Perils of Non-Deterministic Bitcoin Scripts&quot; at MIT Bitcoin Expo: Okay, so finally, Jameson Lopp. All right. Kudos to...">
+  <meta property="og:image" content="https://i.ytimg.com/vi/UXOwerjuQ9M/hqdefault.jpg">
+  <meta property="og:url" content="https://www.lopp.net/transcripts/presentations/MIT_Bitcoin_Expo_2020_-_The_Promise_and_Perils_of_Non-Deterministic_Bitcoin_Scripts.html">
+  <meta property="og:title" content="The Promise and Perils of Non-Deterministic Bitcoin Scripts (MIT Bitcoin Expo) — Transcript | Jameson Lopp">
+
+  <link rel="canonical" href="https://www.lopp.net/transcripts/presentations/MIT_Bitcoin_Expo_2020_-_The_Promise_and_Perils_of_Non-Deterministic_Bitcoin_Scripts.html">
+  <link rel="alternate" type="text/plain" href="https://www.lopp.net/transcripts/presentations/MIT_Bitcoin_Expo_2020_-_The_Promise_and_Perils_of_Non-Deterministic_Bitcoin_Scripts.txt" title="The Promise and Perils of Non-Deterministic Bitcoin Scripts (Plain Text Transcript)">
+  <link rel="alternate" type="text/markdown" href="https://www.lopp.net/llms.txt" title="LLM Site Index (llms.txt)">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link href="https://www.google-analytics.com" rel="preconnect" crossorigin>
+  <link href="https://stats.g.doubleclick.net" rel="preconnect" crossorigin>
+
+  <style>
+  html{font-family: -apple-system,system-ui,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";-webkit-font-smoothing: subpixel-antialiased;-ms-text-size-adjust:100%}body{margin:0}footer,nav,section{display:block}a{background-color:transparent}h1{margin:.67em 0;font-size:2em}hr{height:0;-webkit-box-sizing:content-box;-moz-box-sizing:content-box;box-sizing:content-box}button,input{margin:0;font:inherit;color:inherit}button{overflow:visible}button{text-transform:none}button{-webkit-appearance:button}button::-moz-focus-inner,input::-moz-focus-inner{padding:0;border:0}input{line-height:normal}input[type=checkbox]{-webkit-box-sizing:border-box;-moz-box-sizing:border-box;box-sizing:border-box;padding:0}*{-webkit-box-sizing:border-box;-moz-box-sizing:border-box;box-sizing:border-box}*:before,*:after{-webkit-box-sizing:border-box;-moz-box-sizing:border-box;box-sizing:border-box}html{font-size:10px}body{font-family:helvetica neue,Helvetica,Arial,sans-serif;font-size:14px;line-height:1.42857143;color:#333;background-color:#fff}input,button{font-family:inherit;font-size:inherit;line-height:inherit}a{color:#337ab7;text-decoration:none}hr{margin-top:20px;margin-bottom:20px;border:0;border-top:1px solid #eee}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}h1,h2{font-family:inherit;font-weight:500;line-height:1.1;color:inherit}h1,h2{margin-top:20px;margin-bottom:10px}h1{font-size:36px}h2{font-size:30px}p{margin:0 0 10px}.text-left{text-align:left}.text-right{text-align:right}.text-center{text-align:center}ul{margin-top:0;margin-bottom:10px}.container{padding-right:15px;padding-left:15px;margin-right:auto;margin-left:auto}@media (min-width:768px){.container{width:750px}}@media (min-width:992px){.container{width:970px}}@media (min-width:1200px){.container{width:1170px}}.row{margin-right:-15px;margin-left:-15px}.col-sm-6,.col-md-6,.col-lg-6,.col-lg-8,.col-sm-10,.col-md-10,.col-lg-10,.col-xs-12,.col-sm-12,.col-md-12,.col-lg-12{position:relative;min-height:1px;padding-right:15px;padding-left:15px}.col-xs-12{float:left}.col-xs-12{width:100%}.col-xs-offset-0{margin-left:0}@media (min-width:768px){.col-sm-6,.col-sm-10,.col-sm-12{float:left}.col-sm-12{width:100%}.col-sm-10{width:83.33333333%}.col-sm-6{width:50%}.col-sm-offset-1{margin-left:8.33333333%}.col-sm-offset-0{margin-left:0}}@media (min-width:992px){.col-md-6,.col-md-10,.col-md-12{float:left}.col-md-12{width:100%}.col-md-10{width:83.33333333%}.col-md-6{width:50%}.col-md-offset-1{margin-left:8.33333333%}.col-md-offset-0{margin-left:0}}@media (min-width:1200px){.col-lg-6,.col-lg-8,.col-lg-10,.col-lg-12{float:left}.col-lg-12{width:100%}.col-lg-10{width:83.33333333%}.col-lg-8{width:66.66666667%}.col-lg-6{width:50%}.col-lg-offset-1{margin-left:8.33333333%}.col-lg-offset-0{margin-left:0}}input[type=checkbox]{margin:4px 0 0;margin-top:1px;line-height:normal}.collapse{display:none}.nav{padding-left:0;margin-bottom:0;list-style:none}.nav>li{position:relative;display:block}.nav>li>a{position:relative;display:block;padding:10px 15px}.navbar{position:relative;min-height:50px;margin-bottom:20px;border:1px solid transparent;padding-left:30px;padding-right:30px}@media (min-width:768px){.navbar{border-radius:4px}}@media (min-width:768px){.navbar-header{float:left}}.navbar-collapse{padding-right:30px;padding-left:30px;overflow-x:visible;-webkit-overflow-scrolling:touch;border-top:1px solid transparent;-webkit-box-shadow:inset 0 1px 0 rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}@media (min-width:768px){.navbar-collapse{width:auto;border-top:0;-webkit-box-shadow:none;box-shadow:none}.navbar-collapse.collapse{display:block!important;height:auto!important;padding-bottom:0;overflow:visible!important}}.container>.navbar-header,.container>.navbar-collapse{margin-right:-15px;margin-left:-15px}@media (min-width:768px){.container>.navbar-header,.container>.navbar-collapse{margin-right:0;margin-left:0}}.navbar-brand{float:left;height:50px;padding:15px;font-size:20px;line-height:20px}@media (min-width:768px){.navbar>.container .navbar-brand{margin-left:45px}}.navbar-toggle{position:relative;float:right;padding:9px 10px;margin-top:8px;margin-right:15px;margin-bottom:8px;background-color:transparent;background-image:none;border:1px solid transparent;border-radius:4px}.navbar-toggle .icon-bar{display:block;width:22px;height:2px;border-radius:1px}.navbar-toggle .icon-bar+.icon-bar{margin-top:4px}@media (min-width:768px){.navbar-toggle{display:none}}.navbar-nav{margin:7.5px -15px}.navbar-nav>li>a{padding-top:10px;padding-bottom:10px;line-height:20px}@media (min-width:768px){.navbar-nav{float:left;margin:0}.navbar-nav>li{float:left}.navbar-nav>li>a{padding-top:15px;padding-bottom:15px}}.navbar-default{background-color:#fff;border-color:#fff;text-align:center}.navbar-default .navbar-brand{color:#000;font-weight:500}.navbar-default .navbar-nav>li>a{color:#000}.navbar-default .navbar-nav>.active>a{color:#CC4C00;background-color:rgba(0,0,0,.05);font-weight:700}.navbar-default .navbar-toggle{border-color:#ddd}.navbar-default .navbar-toggle .icon-bar{background-color:#888}.navbar-default .navbar-collapse{border-color:#fff}.well{min-height:20px;padding:19px;margin-bottom:20px;background-color:#f5f5f5;border:1px solid #e3e3e3;border-radius:4px;-webkit-box-shadow:inset 0 1px 1px rgba(0,0,0,.05);box-shadow:inset 0 1px 1px rgba(0,0,0,.05)}.container:before,.container:after,.row:before,.row:after,.nav:before,.nav:after,.navbar:before,.navbar:after,.navbar-header:before,.navbar-header:after,.navbar-collapse:before,.navbar-collapse:after{display:table;content:" "}.container:after,.row:after,.nav:after,.navbar:after,.navbar-header:after,.navbar-collapse:after{clear:both}.navbar{font-weight:300;text-transform:uppercase}.navbar-brand{padding-left:0}#myDefaultNavbar1 a:link{font-weight:400}#myDefaultNavbar1 .active a:link{font-weight:700}h1{font-weight:600;text-transform:uppercase;border-bottom:solid 4px}.footer{font-size:10px}.inner-background{width:100%;height:auto;background-image:url(https://www.lopp.net/images/bkg-1.webp)}.well{font-size:11px}li a{line-height:1.8}@media (min-width:60em){li a{line-height:1.2}}a:link{color:#CC4C00;text-decoration:none;font-weight:700}a:visited{color:red;text-decoration:none}.wrapper{text-align:center}.toggle{position:relative;display:inline-block;width:120px;height:60px;margin-left:100px;padding:4px;border-radius:40px}.toggle:before,.toggle:after{content:'';display:table}.toggle:after{clear:both}.toggle-bg{position:absolute;top:-4px;left:-4px;width:100%;height:100%;background-color:#c0e6f6;border-radius:40px;border:4px solid #81c0d5}.toggle-input{position:absolute;top:0;left:0;width:100%;height:100%;border:1px solid red;border-radius:40px;z-index:2;opacity:0}.toggle-switch{position:relative;width:40px;height:40px;margin-left:60px;background-color:#f5eb42;border:4px solid #e4c74d;border-radius:50%}.toggle-switch-figure{position:absolute;bottom:-14px;left:-50px;display:block;width:80px;height:40px;border:8px solid #d4d4d2;border-radius:20px;background-color:#fff;transform:scale(.6)}.toggle-switch-figure:after{content:'';display:block;position:relative;top:-45px;right:-32px;width:25px;height:15px;border:8px solid #d4d4d2;border-radius:100%;border-right-color:transparent;border-bottom-color:transparent;transform:rotateZ(50deg);background-color:#fff}.toggle-switch-figure:before{content:'';display:block;position:relative;top:-20px;right:-5px;width:35px;height:30px;border:8px solid #d4d4d2;border-radius:100%;border-right-color:transparent;border-bottom-color:transparent;transform:rotateZ(30deg);background-color:#fff}.toggle-switch-figureAlt{content:'';position:absolute;top:5px;left:2px;width:2px;height:2px;background-color:#efeeda;border-radius:100%;border:4px solid #dee1c5;box-shadow:42px -7px 0 -2px #fcfcfc,75px -10px 0 -2px #fcfcfc,54px 4px 0 -3px #fcfcfc,83px 7px 0 -1px #fcfcfc,63px 18px 0 -3px #fcfcfc,44px 28px 0 -1px #fcfcfc,78px 23px 0 -2px #fcfcfc;transform:scale(0)}.toggle-switch-figureAlt:before{content:'';position:absolute;top:-6px;left:18px;width:7px;height:7px;background-color:#efeeda;border-radius:100%;border:4px solid #dee1c5}.toggle-switch-figureAlt:after{content:'';position:absolute;top:19px;left:15px;width:2px;height:2px;background-color:#efeeda;border-radius:100%;border:4px solid #dee1c5}
+  .transcript-breadcrumb { font-size: 13px; margin: 16px 0 6px; color: #666; }
+  .transcript-venue { font-size: 16px; margin: 4px 0 8px; }
+  .transcript-meta-bar { font-size: 13px; color: #666; margin-bottom: 18px; line-height: 1.7; }
+  .transcript-media { max-width: 680px; margin: 18px 0 26px; }
+  .transcript-audio { margin: 16px 0 24px; }
+  .transcript-body { font-size: 16px; line-height: 1.75; max-width: 78ch; margin-top: 10px; margin-bottom: 36px; }
+  .transcript-body p { margin-bottom: 1.15em; }
+  .speaker-label { color: #CC4C00; }
+  .turn-marker { color: #CC4C00; font-weight: 700; margin-right: 4px; }
+  .transcript-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 0 32px; border-top: 1px solid #e3e3e3; font-size: 14px; max-width: 78ch; }
+  </style>
+  <link rel="stylesheet" href="/css/bootstrap.css">
+  <link id="mystyle" rel="stylesheet" href="/css/style.css">
+
+  <script async src="/js/ga4.js"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-V9T1MNTG7V');
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://www.lopp.net/transcripts/presentations/MIT_Bitcoin_Expo_2020_-_The_Promise_and_Perils_of_Non-Deterministic_Bitcoin_Scripts.html#transcript",
+        "headline": "The Promise and Perils of Non-Deterministic Bitcoin Scripts — Transcript",
+        "name": "The Promise and Perils of Non-Deterministic Bitcoin Scripts (MIT Bitcoin Expo) — Transcript | Jameson Lopp",
+        "description": "Transcript of Jameson Lopp's talk \"The Promise and Perils of Non-Deterministic Bitcoin Scripts\" at MIT Bitcoin Expo: Okay, so finally, Jameson Lopp. All right. Kudos to...",
+        "url": "https://www.lopp.net/transcripts/presentations/MIT_Bitcoin_Expo_2020_-_The_Promise_and_Perils_of_Non-Deterministic_Bitcoin_Scripts.html",
+        "author": {
+          "@type": "Person",
+          "@id": "https://www.lopp.net/#jameson-lopp",
+          "name": "Jameson Lopp",
+          "url": "https://www.lopp.net/"
+        },
+        "publisher": {
+          "@type": "Person",
+          "@id": "https://www.lopp.net/#jameson-lopp",
+          "name": "Jameson Lopp",
+          "url": "https://www.lopp.net/"
+        },
+        "inLanguage": "en",
+        "isAccessibleForFree": true,
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "wordCount": 3878,
+        "encoding": {
+          "@type": "MediaObject",
+          "contentUrl": "https://www.lopp.net/transcripts/presentations/MIT_Bitcoin_Expo_2020_-_The_Promise_and_Perils_of_Non-Deterministic_Bitcoin_Scripts.txt",
+          "encodingFormat": "text/plain"
+        },
+        "datePublished": "2022-12-26",
+        "dateModified": "2026-12-26",
+        "about": {
+          "@id": "https://www.lopp.net/transcripts/presentations/MIT_Bitcoin_Expo_2020_-_The_Promise_and_Perils_of_Non-Deterministic_Bitcoin_Scripts.html#video"
+        }
+      },
+      {
+        "@type": "VideoObject",
+        "@id": "https://www.lopp.net/transcripts/presentations/MIT_Bitcoin_Expo_2020_-_The_Promise_and_Perils_of_Non-Deterministic_Bitcoin_Scripts.html#video",
+        "name": "The Promise and Perils of Non-Deterministic Bitcoin Scripts",
+        "description": "Transcript of Jameson Lopp's talk \"The Promise and Perils of Non-Deterministic Bitcoin Scripts\" at MIT Bitcoin Expo: Okay, so finally, Jameson Lopp. All right. Kudos to...",
+        "thumbnailUrl": [
+          "https://i.ytimg.com/vi/UXOwerjuQ9M/hqdefault.jpg"
+        ],
+        "inLanguage": "en",
+        "uploadDate": "2022-12-26T00:00:00Z",
+        "contentUrl": "https://www.lopp.net/media-archive/presentations/MIT_Bitcoin_Expo_2020_-_The_Promise_and_Perils_of_Non-Deterministic_Bitcoin_Scripts.mp4",
+        "embedUrl": "https://www.youtube.com/embed/UXOwerjuQ9M"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Jameson Lopp",
+            "item": "https://www.lopp.net/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Presentations",
+            "item": "https://www.lopp.net/presentations.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "The Promise and Perils of Non-Deterministic Bitcoin Scripts",
+            "item": "https://www.lopp.net/transcripts/presentations/MIT_Bitcoin_Expo_2020_-_The_Promise_and_Perils_of_Non-Deterministic_Bitcoin_Scripts.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script async src="https://cse.google.com/cse.js?cx=02dc0a61dc7b64b05"></script>
+</head>
+
+<body>
+  <nav class="navbar navbar-default col-sm-offset-0 col-sm-12 col-md-offset-0 col-md-12 col-lg-offset-0 col-lg-12">
+    <div class="container">
+      <div class="navbar-header">
+        <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#myDefaultNavbar1" aria-expanded="false"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar"></span> <span class="icon-bar"></span> <span class="icon-bar"></span> </button>
+        <a class="navbar-brand" href="/">Jameson Lopp</a>
+      </div>
+      <div class="collapse navbar-collapse" id="myDefaultNavbar1">
+        <ul class="nav navbar-nav">
+          <li><a href="/articles.html" title="articles">Articles</a></li>
+          <li class="active"><a href="/presentations.html" title="presentations">Presentations</a></li>
+          <li><a href="/interviews.html" title="interviews">Interviews</a></li>
+          <li><a href="/projects.html" title="projects">Projects</a></li>
+          <li><a href="/bitcoin-information.html" title="bitcoin info">Bitcoin Info</a></li>
+          <li><a href="/lightning-information.html" title="lightning info">Lightning Info</a></li>
+          <li><a href="/contact.php" title="contact">Contact</a></li>
+          <li><input class="toggle-input" type="checkbox" aria-label="toggle dark mode" id="permanent"><label for="permanent"></label></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <section class="inner-background">
+    <div class="container">
+      <div class="row">
+        <div class="col-xs-12 text-left col-lg-offset-1 col-lg-10 col-md-10 col-md-offset-1 col-sm-10 col-sm-offset-1">
+          <p class="transcript-breadcrumb"><a href="/">Jameson Lopp</a> &rsaquo; <a href="/presentations.html">Presentations</a> &rsaquo; Transcript</p>
+          <h1>The Promise and Perils of Non-Deterministic Bitcoin Scripts</h1>
+          <p class="transcript-venue"><strong>MIT Bitcoin Expo</strong> &middot; Presentation Transcript</p>
+          <br>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="container">
+      <div class="row">
+        <div class="col-xs-12 text-left col-lg-offset-1 col-lg-10 col-md-10 col-md-offset-1 col-sm-10 col-sm-offset-1">
+          <br>
+          <div class="transcript-meta-bar">
+            <span>3,878 words &middot; ~17 min read</span>
+            <br>
+            <a href="https://www.youtube.com/watch?v=UXOwerjuQ9M" target="_blank" rel="noopener">Watch on YouTube</a> &middot; <a href="/media-archive/presentations/MIT_Bitcoin_Expo_2020_-_The_Promise_and_Perils_of_Non-Deterministic_Bitcoin_Scripts.mp4">Video Archive</a> &middot; <a href="/media-archive/presentations/MIT_Bitcoin_Expo_2020_-_The_Promise_and_Perils_of_Non-Deterministic_Bitcoin_Scripts.mp3">Audio Archive</a> &middot; <a href="/transcripts/presentations/MIT_Bitcoin_Expo_2020_-_The_Promise_and_Perils_of_Non-Deterministic_Bitcoin_Scripts.txt" title="Plain-text transcript">Raw .txt</a>
+          </div>
+          <div class="transcript-media">
+            <div class="videowrapper">
+              <div class="youtube-player" data-id="UXOwerjuQ9M"></div>
+            </div>
+          </div>
+          <article class="transcript-body">
+          <p>Okay, so finally, Jameson Lopp. All right. Kudos to all of you brave souls who are still here in meatspace with us. Hello to everyone out there in the digital realm on the live stream and a special welcome to those of you currently in virtual reality. I&#x27;ll be meeting up with you shortly after.</p>
+          <p>My name is Jameson Lopp. I am the co-founder and CTO of Casa, and I have been doing Bitcoin security wallet infrastructure for about five years now full time. It&#x27;s not particularly glamorous work. It&#x27;s not cutting edge stuff. I generally tend to steer clear of most of the really cool stuff that you&#x27;ve seen throughout this conference, and that&#x27;s really what this presentation is about. It&#x27;s the promises that we&#x27;re seeing in all of these new complex features and functions that are being developed for Bitcoin and other crypto protocols, and then the balance that we as application developers have to worry about with regard to usability and security.</p>
+          <p>So we&#x27;ll start somewhat near the beginning. I&#x27;m trying not to make too many assumptions about your level of understanding of Bitcoin, but as many of us probably know, there is no such thing as a Bitcoin. There are just transaction outputs, and those outputs can be either spent or unspent, and the way that we control the spending or spendability of these outputs is with scripts, and Bitcoin has a scripting language. It&#x27;s fairly limited. It&#x27;s not quite as easy to work with as some more full featured languages like you see on other networks like Ethereum, but it generally gets the job done, and for most interactions on the Bitcoin network, you&#x27;re using fairly simple scripts that just say, I need to have one single signature in order to redeem this output, and without going too deeply into it, this is basically how the operation of a single signature script works. You&#x27;ve got a signature, a pub key, and you&#x27;re essentially performing operations that eventually result in you actually doing a check of the signature against the hash of the pub key that actually gets placed on the blockchain when you&#x27;re creating that UTXO.</p>
+          <p>Now this isn&#x27;t a great diagram, but just to show you, it gets a little more complex when we start doing multiple signature outputs. Essentially we have more data that&#x27;s going into these scripts that&#x27;s saying, I need M out of N different signatures, and then we are verifying by seeing, do we have the correct threshold of signatures in the redeemed script at the point in time when someone tries to actually spend that output. If we&#x27;re actually looking at how these scripts are set up, you can see that a single signature script is fairly simple and straightforward. Multisig script, about the same, but then you have up to N number of pub keys, but it doesn&#x27;t stop there.</p>
+          <p>You can actually have a wide variety of different conditionals, and you can start creating much more complex scripts, but a simple next step, for example, from a multisig escrow type of script would be some sort of escape hatch, basically saying, I&#x27;m going to put my money into an escrow between three people, and if for some reason they can&#x27;t come to an agreement to spend from it, then after a certain amount of time, the original owner of that money can just have a single signature to get their money back.</p>
+          <p>Throughout some of these slides, I&#x27;m putting what I believe are some of the more important op codes in green, and some of the potentially dangerous op codes in red, which we&#x27;ll get into later. One interesting thing that has been theorized — I&#x27;m not aware of this actually being used yet — but for example, in mixing operations, there&#x27;s often an issue when you&#x27;re creating a completely decentralized, trustless mixing market where a surveiller could come in essentially acting like a whale and try to mix with everyone else who is trying to improve their privacy on the network. This is a similar type of problem that you actually run into with Bitcoin and creating blocks. If there&#x27;s no cost to doing the operation, or a very low cost to doing the operation, then you can be subject to Sybil attacks and other malfeasance.</p>
+          <p>One thing that has been theorized is, well, someone who is trying to act as a market maker could essentially say, hey, I&#x27;ve also set aside a lot of other bitcoins that I&#x27;m provably locking up for a long period of time just to show you that I&#x27;m really dedicated to this. I&#x27;ve put a provable high cost onto it. That might be a way for you to gain a bit more trust that your counterparty is not just trying to de-anonymize everyone in the mixing software. This is actually from Arwen.</p>
+          <p>One of the interesting things that we also start to get into is when we chain lots of transactions together, you&#x27;ll mainly see things like escrow, multisig, and then various time locking operations go on. Just a few presentations ago, we actually had an in-depth discussion of how Arwen works, how it allows you to create a protocol where two people can have an atomic swap that they are both confident they won&#x27;t get their funds stolen by the counterparty. I don&#x27;t think it&#x27;s obvious from this particular diagram, but there are multiple time locking operations that are going into this. Also you&#x27;re getting some puzzle data with some hashes and pre-images that are going on. We&#x27;re putting in some other data that is just come up with on the fly at the time that we&#x27;re engaging in this operation. It gets even more complex.</p>
+          <p>This was actually from Jeremy Rubin on UTXOs.org where we can create incredibly complex control flows of value via a variety of different UTXOs that have different levels of security, single sig versus multisig. We may even have pre-signed transactions that only go to certain well-known whitelisted addresses in deep storage, cold storage, and essentially the point that we&#x27;re getting to here is you&#x27;re only really limited by your creativity when it comes to the constructions that you can create even from this very limited scripting language.</p>
+          <p>We won&#x27;t even try to delve into HTLCs if you can even read any of that, but this is the fundamental underpinning of Lightning Network.</p>
+          <p>It is creating a fairly complex game theory via a number of time locked transactions and various escape hatches that allow people to assure themselves that if the counterparty tries to cheat them that they can actually have the final say and get all of their money back. I think someone said it earlier in the conference, but it may have just been a side conversation, but essentially one way to look at public blockchain networks is that what we&#x27;re trying to do is to guarantee that cheaters never win. While I was creating this presentation, Jimmy Song actually put out a question of why can&#x27;t I just get a multisig timelock wallet that works with hardware?</p>
+          <p>Apologies to Jimmy for my snarky and not very insightful reply because I didn&#x27;t want to spill the beans on anything, but this is in fact something that I have wanted to do for a long time, but we&#x27;ll go into some details as to why I ended up deciding against implementing it at least with the current tools that are available. So we talked a little bit about multisig, fairly straightforward from a scripting standpoint. So what happens if you want to have an additional timelock on your multisig funds? Well, you just have the same script and then you throw in an additional timelocking operation into that script, and with CheckLockTimeVerify I think you can either put in a block height or you can put in a timestamp. Basically the number gets interpreted in different ways depending on the range of the value you put in there.</p>
+          <p>And this is the type of thing that I would like to see. There&#x27;s a couple different ways you could do it where essentially you start off with your regular best case threshold, say three out of five, and then you have some conditionals that basically say, well, okay, if for some reason these funds don&#x27;t get spent for some long time period, say a year, then we can turn that from a three out of five to maybe a two out of five. Maybe you lost some keys, maybe something went wrong and you don&#x27;t have that threshold anymore. And then maybe at the extreme case after several years we say, okay, we&#x27;re actually going to make it a single sig operation because something has obviously gone terribly wrong and we can&#x27;t successfully get to the threshold of keys that we need to spend from our wallet.</p>
+          <p>You could also go the other way where you start out at a threshold and then you just add more pub keys. So you could turn it into a three out of six or three out of seven and basically have more redundant keys geographically dispersed around the world. And I don&#x27;t know if there&#x27;s any particular appreciable difference between these two things. The total script size on the first one would be a little bit smaller. Maybe you could discuss some game theory implications around them. But you get essentially the same level of degradation. And as you can see, these scripts start to become really complex. One of the reasons I didn&#x27;t like the idea of implementing them was because it would use a lot more data on the blockchain. It would make every single transaction in that wallet a lot more expensive.</p>
+          <p>Also there&#x27;s privacy implications. It would be a fairly unique script. And the nice thing, though, is that hopefully before too long we&#x27;ll have a solution for some of those privacy and scalability issues and we&#x27;ll be able to have much more complex scripts and logical branches of scripts that are essentially hidden through Taproot. Now that solves a lot of the scalability and privacy problems, but it doesn&#x27;t solve one final problem that I&#x27;m still going to go into now.</p>
+          <p>And that is essentially disaster recovery for a wallet. What happens if all of the hardware and software that you are using on a regular basis to run your wallet disappears? Say you have some sort of catastrophic loss due to any number of different reasons. How do you reconstitute that wallet from initial data?</p>
+          <p>And usually this means you go, you get your 24-word seed, you load it into some common wallet software, and it just magically finds all your Bitcoins. Well, unfortunately in reality it tends not to work that well. And this is in fact why we now have a repository that you can check out on walletsrecovery.org. This is run by Rodolfo Novak and Janine because they were running into this issue all the time. The problem is that we have many different standards and even though a lot of wallets will follow one of those standards, many wallets don&#x27;t follow any standard at all. And the even worse part is that in many cases they don&#x27;t very well document what they have done, and so you get into a lot of cases where a user may have had a catastrophic loss. They have their recovery seed phrase, and then they start plugging it into other software, and they have no Bitcoin.</p>
+          <p>And the reason for that is actually due to the way that Bitcoin wallets discover addresses. If you are familiar with BIP32, this is, to my knowledge, pretty much every wallet out there does follow BIP32, but even if it follows a lot of the standard paths that are generally expected and will be searched by wallet software when it&#x27;s initializing a new wallet, one of the final points that I want to get to is that it&#x27;s not as simple as you might see here where, oh, you just get to the end of all of your derivation paths and then poof, you&#x27;ve got an address.</p>
+          <p>The problem is that that is true for a simple single sig address, but once you start creating arbitrarily complex scripts, the entire script itself is actually going to become a part of this address. And there&#x27;s different address formats out there, and the addresses themselves are more for humans than for the software, but the point being, in order to find where your funds may be, you have to have some idea of what that script actually looks like. So we saw the HTLCs and how complex they are, and that in fact, most of the things on this screen never even get broadcast to the blockchain; they&#x27;re just privately sent back and forth between different nodes on the network.</p>
+          <p>And if you&#x27;ve ever gone and tried to do a disaster recovery on a Lightning wallet, which I&#x27;ve unfortunately had to do a number of times, both for myself and other people, a lot of people who were longtime Bitcoiners, they had their seed phrase and so they felt like they were safe, but then they loaded it up into the wallet software and let it scan the blockchain, and then they discovered that not all of their funds were actually there. This is because the seed phrase is only able to discover the funds that are on chain in the addresses that are managed by that single sig wallet. The funds that are actually in channels that are being sent to outputs that are in these HTLCs that aren&#x27;t broadcast to the blockchain — they are created with more complex scripts that have time locks and have new values for the UTXOs that nobody knows about other than those two people.</p>
+          <p>So the only way to really ensure a 100% recovery of your funds, both on chain and off chain with Lightning, is to back up every single HTLC, every single transaction, even the ones that you&#x27;re not broadcasting out onto the network. And that&#x27;s why we have the concept of watchtowers, the idea that we will have redundant backups and in fact incentivize other parties to be looking out for anyone who&#x27;s trying to cheat us, and would also be able to help us recover if for some reason we lost that data.</p>
+          <p>So what do we want to do if we want to leverage all of these awesome new features but we don&#x27;t want to get into a situation where users are not able to have disaster recovery very easily? The easy thing is just to use sane scripts that are very predictable so that you can have a very simple guide or a template. But if you need to put arbitrary data, which is usually going to be like time locks or something like that, into these transactions, then you need to have a guide. Whether that is your own special recovery software or your own mechanism for backing up the data, it&#x27;s really going to be up to you. I think this is one of the things where over time we&#x27;re going to discover what the best ways to do this are, and perhaps we&#x27;ll get some standards, perhaps not.</p>
+          <p>But there are at least some ways that we are able to describe scripts well. I don&#x27;t know a lot about descriptors which have been worked on and have been added to Core. I&#x27;m not sure how well we can perhaps extend those and have templates that make it more obvious of how we might be putting arbitrary data into these scripts.</p>
+          <p>But I think the most important thing that there&#x27;s really no excuse for any wallet not to do is to have a well documented and tested recovery process. And so if there are any wallets that are not documented on walletsrecovery.org, I think that&#x27;s the absolute minimum that we should be expecting from them. And what I really want to get to the point that we can do recoveries as well as Electrum does right now for multisig, the optimal way I think that we should be able to allow someone to completely recover a wallet from nothing but their original seed data is via a GUI that is essentially creating a wizard that anyone can just click through a few different options that should be very well documented or obvious to them if they understand how their wallet works so that under the hood, the wallet can then generate all of those scripts and do the address derivation, do the discovery of UTXOs and then allow you to once again spend them.</p>
+          <p>So it&#x27;s not a particularly fun topic to talk about, but losing money is a lot less fun I think than putting in a lot of good work ahead of time. So this is one of the things that is always in the back of my mind, I think whenever someone who is building software in this space is looking towards leveraging amazing new functionality, they also need to think about how do I ensure that I&#x27;m not creating a foot gun where users who are excited about using this functionality end up losing money because of some edge case disaster scenario.</p>
+          <p>Questions?</p>
+          <p>Hello, so one of the things I&#x27;ve thought about just a little bit, and I&#x27;m wondering if you&#x27;ve thought about it more, is giving users a unique seed if they set up a multisig and then encoding all your derivation requirements into the seed, so instead of 12 words, maybe you have 14. I think the AEZ, for example, is like one step in a similar direction. I think the AEZ only really encodes the birth date of the wallet, but having other standards, we have to have the data somewhere. It does seem like it would make more sense to just encode it all in one big package. And of course, we get to have a lot of arguments about another standard for all of this.</p>
+          <p>But that is ultimately what I would like to see is you just have one data blob, and you tell the user this is the important data blob, store it in as many redundant locations as possible, and then the optimal thing is they can just load that into standard wallet software and click a button, and it works. But yeah, I would love to see that.</p>
+          <p>The only problem, of course, is backwards compatibility, and I know that even in some of my own experience of working on wallets that were very long lived, and as things develop as standards change, you can have one wallet that started out as a legacy wallet, and then you don&#x27;t want to change all the seeds around, so you start just adding a bunch of other derivation paths for SegWit or whatever. It can get a little nasty over the long term. Thank you.</p>
+          <p>I just wanted to comment further on that, if I can. I think at least if you think about the slightly more advanced cases than just single user single key situations, you probably want to separate the actual key material, the seed or private key, from the information on derivation on the wallet. One particular reason is I might have one hardware wallet, which I want to have the seed backed up somewhere, but simultaneously I want to participate with that device in some multisig setup. If you want to use the device for multiple things, you don&#x27;t want every backup for every application to include the private key material. This is a complication to users because you now have two levels of things, but one is like the actual secret thing, and the other is if you leak it, it&#x27;s just a privacy issue, which you can back up anywhere. I hope work around descriptor wallets and Miniscript will help with that.</p>
+          <p>Fair enough. What we&#x27;re doing at Casa right now is our users keep most of their keys on hardware devices, and Casa never even knows anything about those. We just generate a guide that&#x27;s personalized for each wallet that says, this is all the pub key and derivation path data, but unfortunately it&#x27;s still probably more complicated than we would like it to be because I have to go through and write like a three-page document that says, click this in Electrum and then click that in Electrum. It&#x27;s doable, but we can definitely improve upon it. Thanks for helping to build these things so people can actually keep their keys safe.</p>
+          <p>You mentioned that all these different wallets have created their own different standards for HD. Do you know if there&#x27;s any particular reason why they might have done that, or if anyone could be better than any other, or if anyone has said this is definitely the standard that they should all move to in the future?</p>
+          <p>I think part of it is just the nature of the freedom of the protocol. We can say this is the best practice, but developers may not be familiar with the standards. There are a lot of BIPs out there. Very few people even know all of the BIPs, and they may just start developing without reading everything.</p>
+          <p>There can also be issues, I guess, with some confusion, especially when you start getting down into some of the different address formats and then what the recommendations are between things like different formats of extended public keys versus different derivation paths versus SegWit versus non-SegWit. It can actually get kind of confusing. Part I think of the problem is that you can make almost anything work. The protocol generally doesn&#x27;t care how you&#x27;re deriving stuff, and so it&#x27;s very easy to create a non-standard wallet, and nobody really even knows what you&#x27;ve done until they try to load it into some other software and all of a sudden nothing works.</p>
+          <p>There is no great overseeing maintainer of the entire ecosystem. It&#x27;s not until people like Rodolfo come together and start actually centralizing a single source of information of how different all of these things are that it&#x27;s not even obvious to a lot of us. I think you really would have to go and ask each of these teams of developers why you chose a certain thing. For us, for example, we had to make some decisions around the fact that we only have one out of N private keys for the wallets that we&#x27;re creating for users. We actually went into, from my understanding, a non-standard path in the sense that we actually have this concept of device and key rotation built into our wallets, and so that actually results in us incrementing the derivation paths, I think, at a rate that you generally don&#x27;t see happen in most wallets, and that can also result in the derivation paths between some of the different devices actually being different. It&#x27;s pretty weird, but we were creating a situation that I don&#x27;t think any other wallet provider out there had tried to do before.</p>
+          <p>Great. Thank you, Jason. Thanks. Thanks for having me.</p>
+          </article>
+          <nav class="transcript-nav" aria-label="Transcript navigation">
+            <div class="transcript-nav-prev">&larr; Newer: <a href="/transcripts/presentations/Futureproof_Summit-Attack_Vectors_IRL.html">Attack Vectors IRL: Being Your Own Bank</a></div>
+            <div class="transcript-nav-hub"><a href="/presentations.html">All Presentations</a></div>
+            <div class="transcript-nav-next">Older: <a href="/transcripts/presentations/Building_an_Enterprise_Grade_Bitcoin_Wallet___Jameson_Lopp.html">Building an Enterprise Grade Bitcoin Wallet</a> &rarr;</div>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="section well">
+    <div class="container">
+      <div class="row">
+        <div class="text-left col-xs-12 col-sm-6 col-lg-6 col-md-6">
+          <div id="cse">
+            <div class="gcse-search"></div>
+          </div>
+        </div>
+        <div class="text-right col-xs-12 col-sm-6 col-lg-6 col-md-6">
+          <a href="/contact.php" aria-label="Contact Jameson" class="icon-email"></a>
+          &nbsp;
+          <a href="/pgpkey.html" target="_blank" rel="noopener" aria-label="Jameson's PGP Key" class="icon-pgp"></a>
+          &nbsp;
+          <a href="https://t.me/statoshi" target="_blank" rel="noopener" aria-label="Jameson's Telegram Account" class="icon-telegram"></a>
+          &nbsp;
+          <a href="https://keybase.io/lopp" target="_blank" rel="noopener" aria-label="Jameson's Keybase Account" class="icon-keybase"></a>
+          &nbsp;
+          <a href="https://github.com/jlopp" target="_blank" rel="noopener" aria-label="Jameson's Github Account" class="icon-github"></a>
+          &nbsp;
+          <a href="https://nostr.directory/p/lopp" target="_blank" rel="noopener" aria-label="Jameson's nostr Account" class="icon-nostr"></a>
+          &nbsp;
+          <a href="https://x.com/lopp" target="_blank" rel="noopener" aria-label="Jameson's X Account" class="icon-x"></a>
+          &nbsp;
+          <a href="https://www.reddit.com/user/statoshi/" target="_blank" rel="noopener" aria-label="Jameson's Reddit Account" class="icon-reddit"></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="text-center">
+    <div class="container">
+      <div class="row">
+        <div class="col-xs-12">
+          <p class="footer">No copyright ever. No rights reserved.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="/js/combined.js"></script>
+</body>
+</html>

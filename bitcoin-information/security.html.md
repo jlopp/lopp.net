@@ -3,7 +3,7 @@
 > Canonical URL: https://www.lopp.net/bitcoin-information/security.html
 > Source File on GitHub: https://github.com/jlopp/lopp.net/blob/master/bitcoin-information/security.html
 > Curation & PR Guidelines (for humans and AI agents): https://github.com/jlopp/lopp.net/blob/master/AGENTS.md
-> Last Updated: 2026-12-26
+> Last Updated: 2026-12-27
 
 Managing private keys securely in order to "be your own bank" can involve some complex processes if you want to protect against every possible threat. There's also a balance against making it so complex that you lose access to your own keys - keep it as simple as possible!
 

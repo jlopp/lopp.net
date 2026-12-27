@@ -3,7 +3,7 @@
 > Canonical URL: https://www.lopp.net/bitcoin-information/trading.html
 > Source File on GitHub: https://github.com/jlopp/lopp.net/blob/master/bitcoin-information/trading.html
 > Curation & PR Guidelines (for humans and AI agents): https://github.com/jlopp/lopp.net/blob/master/AGENTS.md
-> Last Updated: 2026-12-26
+> Last Updated: 2026-12-27
 
 WARNING: a great way to lose your bitcoins is by playing the trading game as an amatuer! Just as you should not invest more into BTC than you can afford to lose, neither should you trade more BTC than you are willing to lose.
 

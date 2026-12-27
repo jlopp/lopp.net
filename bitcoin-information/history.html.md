@@ -3,7 +3,7 @@
 > Canonical URL: https://www.lopp.net/bitcoin-information/history.html
 > Source File on GitHub: https://github.com/jlopp/lopp.net/blob/master/bitcoin-information/history.html
 > Curation & PR Guidelines (for humans and AI agents): https://github.com/jlopp/lopp.net/blob/master/AGENTS.md
-> Last Updated: 2026-12-26
+> Last Updated: 2026-12-27
 
 Bitcoin didn't simply appear out of thin air - it was built upon decades of work and came after many failed digital currency projects. Understanding how we got here will help you understand where we're going.
 

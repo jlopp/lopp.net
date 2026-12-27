@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>The Death of Decentralization in SMTP (Lugano Plan B Forum) — Transcript | Jameson Lopp</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="keywords" content="jameson lopp, bitcoin, transcript, presentations, cypherpunk">
+  <meta name="Robots" content="index,follow">
+  <meta name="description" content="Transcript of Jameson Lopp&#x27;s talk &quot;The Death of Decentralization in SMTP&quot; at Lugano Plan B Forum: So this next talk is a bit of a eulogy and a warning. It&#x27;s...">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:description" content="Transcript of Jameson Lopp&#x27;s talk &quot;The Death of Decentralization in SMTP&quot; at Lugano Plan B Forum: So this next talk is a bit of a eulogy and a warning. It&#x27;s...">
+  <meta name="twitter:title" content="The Death of Decentralization in SMTP (Lugano Plan B Forum) — Transcript | Jameson Lopp">
+  <meta name="twitter:site" content="@lopp">
+  <meta name="twitter:creator" content="@lopp">
+  <meta name="twitter:image" content="https://i.ytimg.com/vi/_-eqkiJMnUc/hqdefault.jpg">
+
+  <meta property="og:type" content="article">
+  <meta property="og:description" content="Transcript of Jameson Lopp&#x27;s talk &quot;The Death of Decentralization in SMTP&quot; at Lugano Plan B Forum: So this next talk is a bit of a eulogy and a warning. It&#x27;s...">
+  <meta property="og:image" content="https://i.ytimg.com/vi/_-eqkiJMnUc/hqdefault.jpg">
+  <meta property="og:url" content="https://www.lopp.net/transcripts/presentations/Plan_B_Forum_2022-The_Death_of_Decentralization_in_SMTP.html">
+  <meta property="og:title" content="The Death of Decentralization in SMTP (Lugano Plan B Forum) — Transcript | Jameson Lopp">
+
+  <link rel="canonical" href="https://www.lopp.net/transcripts/presentations/Plan_B_Forum_2022-The_Death_of_Decentralization_in_SMTP.html">
+  <link rel="alternate" type="text/plain" href="https://www.lopp.net/transcripts/presentations/Plan_B_Forum_2022-The_Death_of_Decentralization_in_SMTP.txt" title="The Death of Decentralization in SMTP (Plain Text Transcript)">
+  <link rel="alternate" type="text/markdown" href="https://www.lopp.net/llms.txt" title="LLM Site Index (llms.txt)">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link href="https://www.google-analytics.com" rel="preconnect" crossorigin>
+  <link href="https://stats.g.doubleclick.net" rel="preconnect" crossorigin>
+
+  <style>
+  html{font-family: -apple-system,system-ui,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";-webkit-font-smoothing: subpixel-antialiased;-ms-text-size-adjust:100%}body{margin:0}footer,nav,section{display:block}a{background-color:transparent}h1{margin:.67em 0;font-size:2em}hr{height:0;-webkit-box-sizing:content-box;-moz-box-sizing:content-box;box-sizing:content-box}button,input{margin:0;font:inherit;color:inherit}button{overflow:visible}button{text-transform:none}button{-webkit-appearance:button}button::-moz-focus-inner,input::-moz-focus-inner{padding:0;border:0}input{line-height:normal}input[type=checkbox]{-webkit-box-sizing:border-box;-moz-box-sizing:border-box;box-sizing:border-box;padding:0}*{-webkit-box-sizing:border-box;-moz-box-sizing:border-box;box-sizing:border-box}*:before,*:after{-webkit-box-sizing:border-box;-moz-box-sizing:border-box;box-sizing:border-box}html{font-size:10px}body{font-family:helvetica neue,Helvetica,Arial,sans-serif;font-size:14px;line-height:1.42857143;color:#333;background-color:#fff}input,button{font-family:inherit;font-size:inherit;line-height:inherit}a{color:#337ab7;text-decoration:none}hr{margin-top:20px;margin-bottom:20px;border:0;border-top:1px solid #eee}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}h1,h2{font-family:inherit;font-weight:500;line-height:1.1;color:inherit}h1,h2{margin-top:20px;margin-bottom:10px}h1{font-size:36px}h2{font-size:30px}p{margin:0 0 10px}.text-left{text-align:left}.text-right{text-align:right}.text-center{text-align:center}ul{margin-top:0;margin-bottom:10px}.container{padding-right:15px;padding-left:15px;margin-right:auto;margin-left:auto}@media (min-width:768px){.container{width:750px}}@media (min-width:992px){.container{width:970px}}@media (min-width:1200px){.container{width:1170px}}.row{margin-right:-15px;margin-left:-15px}.col-sm-6,.col-md-6,.col-lg-6,.col-lg-8,.col-sm-10,.col-md-10,.col-lg-10,.col-xs-12,.col-sm-12,.col-md-12,.col-lg-12{position:relative;min-height:1px;padding-right:15px;padding-left:15px}.col-xs-12{float:left}.col-xs-12{width:100%}.col-xs-offset-0{margin-left:0}@media (min-width:768px){.col-sm-6,.col-sm-10,.col-sm-12{float:left}.col-sm-12{width:100%}.col-sm-10{width:83.33333333%}.col-sm-6{width:50%}.col-sm-offset-1{margin-left:8.33333333%}.col-sm-offset-0{margin-left:0}}@media (min-width:992px){.col-md-6,.col-md-10,.col-md-12{float:left}.col-md-12{width:100%}.col-md-10{width:83.33333333%}.col-md-6{width:50%}.col-md-offset-1{margin-left:8.33333333%}.col-md-offset-0{margin-left:0}}@media (min-width:1200px){.col-lg-6,.col-lg-8,.col-lg-10,.col-lg-12{float:left}.col-lg-12{width:100%}.col-lg-10{width:83.33333333%}.col-lg-8{width:66.66666667%}.col-lg-6{width:50%}.col-lg-offset-1{margin-left:8.33333333%}.col-lg-offset-0{margin-left:0}}input[type=checkbox]{margin:4px 0 0;margin-top:1px;line-height:normal}.collapse{display:none}.nav{padding-left:0;margin-bottom:0;list-style:none}.nav>li{position:relative;display:block}.nav>li>a{position:relative;display:block;padding:10px 15px}.navbar{position:relative;min-height:50px;margin-bottom:20px;border:1px solid transparent;padding-left:30px;padding-right:30px}@media (min-width:768px){.navbar{border-radius:4px}}@media (min-width:768px){.navbar-header{float:left}}.navbar-collapse{padding-right:30px;padding-left:30px;overflow-x:visible;-webkit-overflow-scrolling:touch;border-top:1px solid transparent;-webkit-box-shadow:inset 0 1px 0 rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}@media (min-width:768px){.navbar-collapse{width:auto;border-top:0;-webkit-box-shadow:none;box-shadow:none}.navbar-collapse.collapse{display:block!important;height:auto!important;padding-bottom:0;overflow:visible!important}}.container>.navbar-header,.container>.navbar-collapse{margin-right:-15px;margin-left:-15px}@media (min-width:768px){.container>.navbar-header,.container>.navbar-collapse{margin-right:0;margin-left:0}}.navbar-brand{float:left;height:50px;padding:15px;font-size:20px;line-height:20px}@media (min-width:768px){.navbar>.container .navbar-brand{margin-left:45px}}.navbar-toggle{position:relative;float:right;padding:9px 10px;margin-top:8px;margin-right:15px;margin-bottom:8px;background-color:transparent;background-image:none;border:1px solid transparent;border-radius:4px}.navbar-toggle .icon-bar{display:block;width:22px;height:2px;border-radius:1px}.navbar-toggle .icon-bar+.icon-bar{margin-top:4px}@media (min-width:768px){.navbar-toggle{display:none}}.navbar-nav{margin:7.5px -15px}.navbar-nav>li>a{padding-top:10px;padding-bottom:10px;line-height:20px}@media (min-width:768px){.navbar-nav{float:left;margin:0}.navbar-nav>li{float:left}.navbar-nav>li>a{padding-top:15px;padding-bottom:15px}}.navbar-default{background-color:#fff;border-color:#fff;text-align:center}.navbar-default .navbar-brand{color:#000;font-weight:500}.navbar-default .navbar-nav>li>a{color:#000}.navbar-default .navbar-nav>.active>a{color:#CC4C00;background-color:rgba(0,0,0,.05);font-weight:700}.navbar-default .navbar-toggle{border-color:#ddd}.navbar-default .navbar-toggle .icon-bar{background-color:#888}.navbar-default .navbar-collapse{border-color:#fff}.well{min-height:20px;padding:19px;margin-bottom:20px;background-color:#f5f5f5;border:1px solid #e3e3e3;border-radius:4px;-webkit-box-shadow:inset 0 1px 1px rgba(0,0,0,.05);box-shadow:inset 0 1px 1px rgba(0,0,0,.05)}.container:before,.container:after,.row:before,.row:after,.nav:before,.nav:after,.navbar:before,.navbar:after,.navbar-header:before,.navbar-header:after,.navbar-collapse:before,.navbar-collapse:after{display:table;content:" "}.container:after,.row:after,.nav:after,.navbar:after,.navbar-header:after,.navbar-collapse:after{clear:both}.navbar{font-weight:300;text-transform:uppercase}.navbar-brand{padding-left:0}#myDefaultNavbar1 a:link{font-weight:400}#myDefaultNavbar1 .active a:link{font-weight:700}h1{font-weight:600;text-transform:uppercase;border-bottom:solid 4px}.footer{font-size:10px}.inner-background{width:100%;height:auto;background-image:url(https://www.lopp.net/images/bkg-1.webp)}.well{font-size:11px}li a{line-height:1.8}@media (min-width:60em){li a{line-height:1.2}}a:link{color:#CC4C00;text-decoration:none;font-weight:700}a:visited{color:red;text-decoration:none}.wrapper{text-align:center}.toggle{position:relative;display:inline-block;width:120px;height:60px;margin-left:100px;padding:4px;border-radius:40px}.toggle:before,.toggle:after{content:'';display:table}.toggle:after{clear:both}.toggle-bg{position:absolute;top:-4px;left:-4px;width:100%;height:100%;background-color:#c0e6f6;border-radius:40px;border:4px solid #81c0d5}.toggle-input{position:absolute;top:0;left:0;width:100%;height:100%;border:1px solid red;border-radius:40px;z-index:2;opacity:0}.toggle-switch{position:relative;width:40px;height:40px;margin-left:60px;background-color:#f5eb42;border:4px solid #e4c74d;border-radius:50%}.toggle-switch-figure{position:absolute;bottom:-14px;left:-50px;display:block;width:80px;height:40px;border:8px solid #d4d4d2;border-radius:20px;background-color:#fff;transform:scale(.6)}.toggle-switch-figure:after{content:'';display:block;position:relative;top:-45px;right:-32px;width:25px;height:15px;border:8px solid #d4d4d2;border-radius:100%;border-right-color:transparent;border-bottom-color:transparent;transform:rotateZ(50deg);background-color:#fff}.toggle-switch-figure:before{content:'';display:block;position:relative;top:-20px;right:-5px;width:35px;height:30px;border:8px solid #d4d4d2;border-radius:100%;border-right-color:transparent;border-bottom-color:transparent;transform:rotateZ(30deg);background-color:#fff}.toggle-switch-figureAlt{content:'';position:absolute;top:5px;left:2px;width:2px;height:2px;background-color:#efeeda;border-radius:100%;border:4px solid #dee1c5;box-shadow:42px -7px 0 -2px #fcfcfc,75px -10px 0 -2px #fcfcfc,54px 4px 0 -3px #fcfcfc,83px 7px 0 -1px #fcfcfc,63px 18px 0 -3px #fcfcfc,44px 28px 0 -1px #fcfcfc,78px 23px 0 -2px #fcfcfc;transform:scale(0)}.toggle-switch-figureAlt:before{content:'';position:absolute;top:-6px;left:18px;width:7px;height:7px;background-color:#efeeda;border-radius:100%;border:4px solid #dee1c5}.toggle-switch-figureAlt:after{content:'';position:absolute;top:19px;left:15px;width:2px;height:2px;background-color:#efeeda;border-radius:100%;border:4px solid #dee1c5}
+  .transcript-breadcrumb { font-size: 13px; margin: 16px 0 6px; color: #666; }
+  .transcript-venue { font-size: 16px; margin: 4px 0 8px; }
+  .transcript-meta-bar { font-size: 13px; color: #666; margin-bottom: 18px; line-height: 1.7; }
+  .transcript-media { max-width: 680px; margin: 18px 0 26px; }
+  .transcript-audio { margin: 16px 0 24px; }
+  .transcript-body { font-size: 16px; line-height: 1.75; max-width: 78ch; margin-top: 10px; margin-bottom: 36px; }
+  .transcript-body p { margin-bottom: 1.15em; }
+  .speaker-label { color: #CC4C00; }
+  .turn-marker { color: #CC4C00; font-weight: 700; margin-right: 4px; }
+  .transcript-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 0 32px; border-top: 1px solid #e3e3e3; font-size: 14px; max-width: 78ch; }
+  </style>
+  <link rel="stylesheet" href="/css/bootstrap.css">
+  <link id="mystyle" rel="stylesheet" href="/css/style.css">
+
+  <script async src="/js/ga4.js"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-V9T1MNTG7V');
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://www.lopp.net/transcripts/presentations/Plan_B_Forum_2022-The_Death_of_Decentralization_in_SMTP.html#transcript",
+        "headline": "The Death of Decentralization in SMTP — Transcript",
+        "name": "The Death of Decentralization in SMTP (Lugano Plan B Forum) — Transcript | Jameson Lopp",
+        "description": "Transcript of Jameson Lopp's talk \"The Death of Decentralization in SMTP\" at Lugano Plan B Forum: So this next talk is a bit of a eulogy and a warning. It's...",
+        "url": "https://www.lopp.net/transcripts/presentations/Plan_B_Forum_2022-The_Death_of_Decentralization_in_SMTP.html",
+        "author": {
+          "@type": "Person",
+          "@id": "https://www.lopp.net/#jameson-lopp",
+          "name": "Jameson Lopp",
+          "url": "https://www.lopp.net/"
+        },
+        "publisher": {
+          "@type": "Person",
+          "@id": "https://www.lopp.net/#jameson-lopp",
+          "name": "Jameson Lopp",
+          "url": "https://www.lopp.net/"
+        },
+        "inLanguage": "en",
+        "isAccessibleForFree": true,
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "wordCount": 3936,
+        "encoding": {
+          "@type": "MediaObject",
+          "contentUrl": "https://www.lopp.net/transcripts/presentations/Plan_B_Forum_2022-The_Death_of_Decentralization_in_SMTP.txt",
+          "encodingFormat": "text/plain"
+        },
+        "datePublished": "2022-12-27",
+        "dateModified": "2026-12-26",
+        "about": {
+          "@id": "https://www.lopp.net/transcripts/presentations/Plan_B_Forum_2022-The_Death_of_Decentralization_in_SMTP.html#video"
+        }
+      },
+      {
+        "@type": "VideoObject",
+        "@id": "https://www.lopp.net/transcripts/presentations/Plan_B_Forum_2022-The_Death_of_Decentralization_in_SMTP.html#video",
+        "name": "The Death of Decentralization in SMTP",
+        "description": "Transcript of Jameson Lopp's talk \"The Death of Decentralization in SMTP\" at Lugano Plan B Forum: So this next talk is a bit of a eulogy and a warning. It's...",
+        "thumbnailUrl": [
+          "https://i.ytimg.com/vi/_-eqkiJMnUc/hqdefault.jpg"
+        ],
+        "inLanguage": "en",
+        "uploadDate": "2022-12-27T00:00:00Z",
+        "contentUrl": "https://www.lopp.net/media-archive/presentations/Plan_B_Forum_2022-The_Death_of_Decentralization_in_SMTP.webm",
+        "embedUrl": "https://www.youtube.com/embed/_-eqkiJMnUc"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Jameson Lopp",
+            "item": "https://www.lopp.net/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Presentations",
+            "item": "https://www.lopp.net/presentations.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "The Death of Decentralization in SMTP",
+            "item": "https://www.lopp.net/transcripts/presentations/Plan_B_Forum_2022-The_Death_of_Decentralization_in_SMTP.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script async src="https://cse.google.com/cse.js?cx=02dc0a61dc7b64b05"></script>
+</head>
+
+<body>
+  <nav class="navbar navbar-default col-sm-offset-0 col-sm-12 col-md-offset-0 col-md-12 col-lg-offset-0 col-lg-12">
+    <div class="container">
+      <div class="navbar-header">
+        <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#myDefaultNavbar1" aria-expanded="false"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar"></span> <span class="icon-bar"></span> <span class="icon-bar"></span> </button>
+        <a class="navbar-brand" href="/">Jameson Lopp</a>
+      </div>
+      <div class="collapse navbar-collapse" id="myDefaultNavbar1">
+        <ul class="nav navbar-nav">
+          <li><a href="/articles.html" title="articles">Articles</a></li>
+          <li class="active"><a href="/presentations.html" title="presentations">Presentations</a></li>
+          <li><a href="/interviews.html" title="interviews">Interviews</a></li>
+          <li><a href="/projects.html" title="projects">Projects</a></li>
+          <li><a href="/bitcoin-information.html" title="bitcoin info">Bitcoin Info</a></li>
+          <li><a href="/lightning-information.html" title="lightning info">Lightning Info</a></li>
+          <li><a href="/contact.php" title="contact">Contact</a></li>
+          <li><input class="toggle-input" type="checkbox" aria-label="toggle dark mode" id="permanent"><label for="permanent"></label></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <section class="inner-background">
+    <div class="container">
+      <div class="row">
+        <div class="col-xs-12 text-left col-lg-offset-1 col-lg-10 col-md-10 col-md-offset-1 col-sm-10 col-sm-offset-1">
+          <p class="transcript-breadcrumb"><a href="/">Jameson Lopp</a> &rsaquo; <a href="/presentations.html">Presentations</a> &rsaquo; Transcript</p>
+          <h1>The Death of Decentralization in SMTP</h1>
+          <p class="transcript-venue"><strong>Lugano Plan B Forum</strong> &middot; Presentation Transcript</p>
+          <br>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="container">
+      <div class="row">
+        <div class="col-xs-12 text-left col-lg-offset-1 col-lg-10 col-md-10 col-md-offset-1 col-sm-10 col-sm-offset-1">
+          <br>
+          <div class="transcript-meta-bar">
+            <span>3,936 words &middot; ~17 min read</span>
+            <br>
+            <a href="https://www.youtube.com/watch?v=_-eqkiJMnUc" target="_blank" rel="noopener">Watch on YouTube</a> &middot; <a href="/media-archive/presentations/Plan_B_Forum_2022-The_Death_of_Decentralization_in_SMTP.webm">Video Archive</a> &middot; <a href="/media-archive/presentations/Plan_B_Forum_2022-The_Death_of_Decentralization_in_SMTP.mp3">Audio Archive</a> &middot; <a href="/transcripts/presentations/Plan_B_Forum_2022-The_Death_of_Decentralization_in_SMTP.txt" title="Plain-text transcript">Raw .txt</a>
+          </div>
+          <div class="transcript-media">
+            <div class="videowrapper">
+              <div class="youtube-player" data-id="_-eqkiJMnUc"></div>
+            </div>
+          </div>
+          <article class="transcript-body">
+          <p>So this next talk is a bit of a eulogy and a warning. It&#x27;s the death of decentralization in SMTP. Please welcome Jameson Lopp, co-founder and CTO at Casa. Let&#x27;s give him a warm welcome. Ciao, Lugano. I&#x27;m Jameson Lopp. I&#x27;m the CTO and co-founder of Casa. And it is often said that those who do not learn from history are doomed to repeat it.</p>
+          <p>So today we&#x27;re going to review 40 years of history of SMTP. And this is an abbreviation for Simple Mail Transfer Protocol. It&#x27;s the standard for sending email from one server to another. And SMTP has proven itself to be quite successful and has reached mainstream adoption decades ago. It&#x27;s used by billions of people on a daily basis. So you probably know me as a Bitcoin educator and engineer, but my previous career involved working on software and infrastructure for an email marketing company called Bronto Software. When I started working there, our clients sent out about 100,000 emails a day through our servers. By the time I left a decade later, that number was over 100 million emails per day. So I had a front row seat to the challenges of scaling email infrastructure to massive levels. And what I learned was that email deliverability is an incredibly complex problem that can only be partially solved by technical means.</p>
+          <p>So let&#x27;s start at the beginning. In 1982, Jonathan Postel published RFC 821. It defined the SMTP protocol. Now in the 1980s, the internet had not yet been commercialized, and it was comprised of a small collection of military installations, universities, and corporate research laboratories. Connections on this network were slow and unreliable, and the number of hosts was small enough that all of the participants on the network could recognize each other. The first email was actually sent between these two different machines that were in the same room that were connected to ARPANET.</p>
+          <p>Now ARPANET was the predecessor of the modern-day internet. In this early setting, SMTP&#x27;s emphasis on reliability instead of security was reasonable, and it contributed to its wide adoption. As you can see here, there were only maybe 1 to 200 different entities connected to the network at the time. Back then, most of the users of the network, they&#x27;d help each other out by configuring mail servers as open relays. That meant that each of these cooperative hosts would accept mail that was meant for other systems and would forward it on to the final destination. This way, email transfer on this fledgling network had a reasonable chance of eventual delivery, and most of the administrators of the machines on this network were happy to help their peers and receive help in return.</p>
+          <p>In other words, despite originally being designed as a communications network that could survive a nuclear attack, the early internet was not an adversarial network. Due to the difficulty of getting connected and the cost of adding hardware to this network, the administrators tended to act altruistically. Here we can see that SMTP, as a protocol, it&#x27;s a client-server protocol that&#x27;s fairly straightforward. It&#x27;s back-and-forth messages that are sent and received between a client and a server. SMTP originally only supported unauthenticated, unencrypted text connections. These were vulnerable to things like man-in-the-middle attacks, spoofing, and spam, and early email was treated the same regardless of the content and regardless of where it came from. As long as you followed these very basic rules displayed on the screen, you could expect that your message was going to reach its destination.</p>
+          <p>Now in 1995, another RFC 1869 defined the extensible simple mail transfer protocol, and that established a general architecture for current and future extensions to SMTP because there were a lot of missing features. Some of these features were things like messaging and authentication. Those were introduced in the late 90s, and they described new trends in email delivery. Now originally, SMTP servers were internal to an organization and primarily used within an organization, but over time, they found themselves relaying more and more mail that was external to the organization.</p>
+          <p>So the problem here, as a result of the rapid expansion of internet adoption and World Wide Web in the 90s, it meant that SMTP needed some additional rules for relaying mail and authenticating users to prevent the relaying of unwanted spam. Now as spam became more prevalent, these rules were seen as a way to provide permission to send mail from an organization as well as to add some traceability. So what is spam? It&#x27;s just mail that the recipient doesn&#x27;t want to get. It&#x27;s existed since 1978 when this guy, Gary Thuerk, earned the title Father of Spam. After sending the first unsolicited email marketing message to hundreds of ARPANET users, he was promoting a new product for his company, the Digital Equipment Corporation, and he claims that this one email earned him $13 million in sales. The resulting outcry was sufficient to dissuade any other users from sending a spam email for many years.</p>
+          <p>However, this changed in the 1990s, millions of individuals discovered the internet and they signed up for inexpensive personal accounts.</p>
+          <p>When that happened and the size of the connectivity of the network exploded, advertisers realized that there was a very large and willing audience that they could now reach very cheaply through this new communications channel. So the helpful nature of open relays was one of the first victims of the spam influx from these marketers. In the young commercial internet, high-speed connections were prohibitively expensive for individuals and generally only businesses had them. So spammers quickly learned that it was very easy to send a small number of messages with recipient lists thousands and thousands of addresses long. They would send that to a corporate server, which would then happily relay the message to all of their targets. Now the administrators of these corporate email servers noticed the sudden spikes from their metered service bills and, of course, an uptick in complaints from users and they realized that they could no longer help their peers altruistically without incurring some significant monetary cost and ill will from other users of the network. So SMTP, which was designed with reliability as a feature, it now found itself needing to be redesigned to purposefully discard certain messages. This was a foreign concept and no one was quite sure how to proceed.</p>
+          <p>The first step was to close these open relays and email server administrators argued, they argued loudly and at great length about whether this was a necessary move or even a good idea. In the end, though, there was consensus that the trusting nature of the old internet was gone and it was harmful to make that assumption in this new setting. Now the Internet Mail Consortium reported in 1998 that 55% of email servers were open relay servers. By the year 2002, that was down to 1%.</p>
+          <p>Some email users took this idea a step further and they decided not only would they close their systems as relays but they would no longer accept incoming messages from other servers that were acting as open relays. They eventually began to share these lists of open relays with their peers by adding specifically formatted entries into their domain name servers and allowing for anyone to query the servers for that data.</p>
+          <p>This was the beginning of the first DNS black hole lists and they were highly controversial. For example, administrators debated whether it was acceptable to actively test other servers to see if they were open relays and then they discussed what procedures a system administrator should have to follow to remove their server from these blacklists after they disabled their open relay. One of the earliest blacklists was the Mail Abuse Prevention System, or MAPS. MAPS is actually &quot;spam&quot; spelled backwards. Now being certain that there was an absolute right to publish anti-spam blacklists, MAPS even published this &quot;How to Sue Us&quot; page because they were inviting spammers to sue them in order to create case law around this issue. In 2000, MAPS was a defendant in no fewer than three different lawsuits from marketing companies. In 2001, they actually started requiring a paid subscription in order to access their blacklists, making it one step further and more expensive for people to be a part of this network.</p>
+          <p>Now their stated purpose was to educate users to relay mail through a quote unquote acknowledged internet service provider rather than running their own email servers because doing this would bring various advantages. ISPs can in general better afford to monitor the traffic going through their systems and help avoid viruses and hijackers and other threats. And furthermore, it paved the way for more effectively enforcing new policies like SPF, the Sender Policy Framework, which relied upon end user SMTP authentication to block email address abuse. But this can also prevent people from using and publishing their own proper SPF policies. So the first victim of collateral damage from this was actually the mail servers who were blocked through no fault of their own. This often happened when overzealous blacklist administrators would add entire blocks of IP addresses to their lists rather than going through and getting only the specific IP addresses that were abusing the spam. So a group of operators argued that these lists should err on the side of caution in order to prevent such problems. But others believed that they should actually put extra pressure on open relay administrators to stop doing that.</p>
+          <p>In the early 2000s, the United States started to set standards for regulating commercial email with the CAN-SPAM Act. This was signed into law by President George W. Bush 32 years after SMTP was first defined. Some critics said the law didn&#x27;t go far enough because while it makes it a misdemeanor to spoof the &quot;from&quot; address field and it requires you to have a way of opting out of email, it doesn&#x27;t actually make it illegal to send unsolicited email. So many, in fact, called this the You Can Spam Act because it essentially said that it was legalizing unsolicited email as long as you followed those several rules.</p>
+          <p>Now over the next 20 years, we saw Canada come in with their CASL anti-spam legislation and Europe came through with their General Data Protection Regulation. It&#x27;s unclear how much these laws have actually helped. Due to the international nature of the internet, it can be very difficult to prosecute criminals who are acting as spammers from other countries. I&#x27;ve only been able to find a couple dozen instances over the past 20 years of spammers actually being prosecuted. And we can see that the volumes of spam have remained quite high. So the United States has several large anti-spam companies that have tracked email volume over the years. It&#x27;s hard to get consistent, accurate data on it given the peer-to-peer nature of email.</p>
+          <p>But we can see that in the mid-2000s, what happened is that botnets really rose up and came of age. And this spiked the volume of spam to over 80% of all email, eventually peaking at close to 90% of all email in 2010. In 2011, the spam rate dropped to 75%. And this was due to the takedown of three massive botnets as well as some unrest amongst the pharmaceutical spammer gangs. Other significant declines happened in 2015, but that was less due to any technical changes or law enforcement and rather was a result of a lot of these spammer criminal rings switching from email spam to malware and ransomware because it was far more profitable.</p>
+          <p>So as you can see, this is a never-ending battle. And even today, it&#x27;s estimated that over 50% of all email is spam. So with this email abuse rising, ISPs had to take measures into their own hands to avoid cluttering the inboxes of their customers with all of this unwanted, irrelevant email. To counter this, they started using these crude filters of keywords or patterns or special characters. Over time, that software evolved into more complex Bayesian filters that were somewhat self-learning and could adjust. SpamAssassin was the most widely adopted project that had over 1,000 rules, some of which are described here. While it was partially effective, these measures were still highly inaccurate and caused a lot of false positives. So there were a lot of emails that were filtered or blocked even though they were actually desired by the recipients.</p>
+          <p>The ISPs tried their best to improve these matters by guessing what their users actually wanted. But early attempts to do this were not great. They failed pretty spectacularly. Machine learning, AI, all of that stuff was nonexistent at the time. When open relays died off in the 1990s, providers generally scraped by with those terrible content-based filters.</p>
+          <p>But as high-speed residential internet connections became more readily available, spammers started to write malware that would infect the computers on residential networks and use them as botnets to send out high volumes of spam quite cheaply. Most ignorant residential users would have no idea that their machines had even been infected. The ISPs saw themselves struggling against this flood of traffic from their own users. And the only thing that they could come up with to stem the tide was to completely block all Internet traffic on port 25, which is the port that is defined to be used by SMTP. So the fact that email spam filtering was so inaccurate led ISPs to start offering channels of communication between senders and other ISPs. This resulted in the creation of whitelisting for legitimate senders to try to get around the limitations of these content-based inaccurate spam filters. In other words, this was the beginning of the quote-unquote postmaster department at ISPs. It worked pretty well for a while. But of course, in order to get senders to deliver their emails, even this new way was not bulletproof.</p>
+          <p>This started to be abused. And the ISPs often still didn&#x27;t have enough data to really understand which senders were legitimate and which emails were really wanted by the recipients. Having a good relationship with the ISPs actually started to become a very crucial part of being an email sender because these decisions were now human rather than machine-automated.</p>
+          <p>The next major development that happened in email deliverability was actually the standardization of reputation scores, things like sender score and reputation systems emerged at this time. These were done to further reduce false positives, and they started adding things like authentication mechanisms with sender policy framework, sender ID, domain keys, identified mail. If you&#x27;re familiar with how any of these technologies work, you might see that most of them are reliant upon centralized gatekeepers, gatekeepers that assign IP addresses, gatekeepers that control domain registrations. None of these actually provide email senders with any type of self-sovereignty.</p>
+          <p>The fatal flaw with choosing to implement reputation that was based upon delivery filtering is that there is no decentralized online reputation service. So as such, what this created was a new industry of highly centralized meta protocol layer reputation services that were essentially on top of the decentralized simple mail transfer protocol. As spam became a bigger and bigger problem over the years and the quote-unquote accepted solution was this reputation and identity, it imposed a really high cost on being able to process large volumes of incoming email. It did not scale for the average user. The complexity required to maintain these lists had to be outsourced to specialists, and thus it increased the cost of doing this to basically the biggest businesses in the game.</p>
+          <p>Now, as a result, where are we today? Over 90% of email users are captured by five corporations. This centralization ended up producing non-economic solutions to spam prevention, and today&#x27;s email servers will actually, at a protocol level, claim to accept incoming mail but will actually delete it as soon as it is received, and this is called black-holing or hell-banning. It is not actually a part of the SMTP protocol. The email servers that are operated by the tech giants permanently blacklist wide swaths of IP addresses and delete these emails without processing them, without giving any notice of what actually happened. The backend infrastructure that is required to do this runs algorithms across massive data sets so that most of the spam that is sent doesn&#x27;t end up in your inbox. Does this work? Sure, but it comes at great costs, a cost that few even realize is being paid.</p>
+          <p>Now, in 1997, Adam Back realized that the root problem of spam was that it was cheap to send. He published the Hashcash whitepaper as a solution to impose a cost upon sending email as opposed to receiving it. I won&#x27;t go into all of the details, but Hashcash is a cryptographic hash-based proof-of-work algorithm that requires an amount of computational work in order to compute this puzzle. The proof, however, can be verified efficiently and with very low computational costs. What do you do? You essentially add this Hashcash stamp to the header of the email that you&#x27;re sending to prove that you have expended some modest amount of CPU cycles to calculate the stamp before you sent the email.</p>
+          <p>In other words, because it is mathematically proven that the sender has taken some certain amount of computational effort and energy to generate this stamp, then it&#x27;s unlikely that they are a spammer because in order to do that at an extremely high volume would be computationally prohibitive. SpamAssassin actually implemented Hashcash in version 2.7 many years ago and would assign a negative score to any email that came in, making it less likely to be filtered out. However, even though this Hashcash plugin existed in SpamAssassin, it still needs to be manually configured by server operators to look for certain address patterns. As a result, the vast majority of servers, even those that use SpamAssassin, don&#x27;t actually use Hashcash.</p>
+          <p>You can actually see here a very rare glimpse at some software that implemented Hashcash on a server. Not many server software ended up implementing it. Why not? Well, one reason is that there was a bit of a chicken and egg problem for Hashcash adoption to work at a global level. In order for it to really work without massive disruption, you would want almost all email users, both senders and receivers, to nearly simultaneously upgrade their clients and servers to require Hashcash. Of course, this is a nearly intractable problem when you have millions and millions of people that are using a protocol.</p>
+          <p>So what happened? Instead, we ended up with a piecemeal solution that evolved over the decades. To recap what happened, the unfortunate path that we took is that due to the hacky content and reputation filters that were adopted piecemeal by administrators over many decades, we ended up with a highly centralized solution. This was essentially a multi-decade decline and degradation of the email network as the proverbial frog was slowly boiled in the pot. Individual server administrators would eventually throw up their hands and give in to the new email overlord tech giants because they found themselves pushed out of being able to afford to operate sovereignly within the network just by following the actual protocol.</p>
+          <p>So what are we left with? As of today, you cannot successfully run your own email server at home. You cannot successfully run an email server on a cloud virtual server. You cannot even successfully run an email server on your own bare metal machine hosted in a data center because at some point, perhaps even before you plug in your machine, your IP address is bound to be blacklisted and it may be due to a compromised IP address neighbor of yours that is sending spam. It may be because one of your user&#x27;s machines gets pwned and starts sending out spam or arbitrary reasons, some mistake. It doesn&#x27;t matter. It&#x27;s not a matter of if, it&#x27;s when. One wrong move or unfortunate circumstance and you could say goodbye to your email deliverability. Game over. No recourse.</p>
+          <p>Nowadays, if you want to build services on top of email, you need to pay an email service provider to secure access to an API that has been blessed by others in the industry. And this concept may sound familiar to you. It&#x27;s called a racket. It&#x27;s an industry of middlemen grifters who are incentivized to continue gatekeeping in order to sustain their anti-competitive moat.</p>
+          <p>As such, it&#x27;s my distinct displeasure to declare the death of SMTP. The protocol is no longer usable. As we can see, this devolution occurred organically. There was no grand conspiracy to capture the network by some malevolent authority. There was no single inflection point at which everything went wrong, but rather it was the compounding effects of many minor engineering decisions over several decades that did not make any effort to prioritize preserving the low cost of operating your own email server. You could perhaps call this commercial capture. I&#x27;m ashamed to admit that I was part of the problem. I never even saw it as a problem at the time because I wasn&#x27;t looking at the big picture. I was a single engineer. I was focused on my own problems and my job of making our business and our systems and our infrastructure work by whatever means were necessary.</p>
+          <p>What does this have to do with Bitcoin? If you haven&#x27;t seen the pattern yet, it&#x27;s all about the cost of being sovereign. This chart, I consider this to be a thing of beauty. What is this? This is a view of a single Bitcoin transaction being propagated across the peer-to-peer network of Bitcoin nodes. This is a bird&#x27;s eye view of self-governance in a voluntary system. What we see is when you have one of these systems, it comes down to the cost of the individual being able to operate on their own. If that cost becomes too high, it&#x27;s logical for the individual to outsource their operations to third parties, and eventually the number of peers on the network will shrink to the point that only a handful of entities become gatekeepers and they can dictate the governance and the rules of the network, even without formally changing the underlying protocol.</p>
+          <p>This is why, if we are to preserve Bitcoin&#x27;s valuable properties, we must reject any changes to the ecosystem that substantially raise the cost of using the protocol. This includes things like running a fully validating node, securing your wealth, being able to transact freely. It is not a stretch to imagine similar draconian mechanisms ring-fencing the Bitcoin protocol over a period of decades. We already see it being done under the names anti-money laundering and know your customer. And you can be sure that any such measures will be marketed to the world as being for our own good. If you think about it, much of Bitcoin&#x27;s scaling debate was a fight against an attack by large companies seeking to capture the network and improve the user experience for our own good.</p>
+          <p>So I am optimistic that we can fight, that we can win these battles. But my fellow Bitcoiners, we must remain ever vigilant. We must push back against the creeping advance of tyranny, because if we become complacent, if we settle for convenience over security, then we can expect that this elegant protocol will morph into a monster. Thank you.</p>
+          </article>
+          <nav class="transcript-nav" aria-label="Transcript navigation">
+            <div class="transcript-nav-prev">&larr; Newer: <a href="/transcripts/presentations/Plan_B_Forum_2022_-_Bitcoin_Custody_and_Security.html">Self Custody &amp; Security Class</a></div>
+            <div class="transcript-nav-hub"><a href="/presentations.html">All Presentations</a></div>
+            <div class="transcript-nav-next">Older: <a href="/transcripts/presentations/A_Treatise_on_Metal_Bitcoin_Seed_Storage_Design.html">A Treatise on Seed Backup Device Design</a> &rarr;</div>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="section well">
+    <div class="container">
+      <div class="row">
+        <div class="text-left col-xs-12 col-sm-6 col-lg-6 col-md-6">
+          <div id="cse">
+            <div class="gcse-search"></div>
+          </div>
+        </div>
+        <div class="text-right col-xs-12 col-sm-6 col-lg-6 col-md-6">
+          <a href="/contact.php" aria-label="Contact Jameson" class="icon-email"></a>
+          &nbsp;
+          <a href="/pgpkey.html" target="_blank" rel="noopener" aria-label="Jameson's PGP Key" class="icon-pgp"></a>
+          &nbsp;
+          <a href="https://t.me/statoshi" target="_blank" rel="noopener" aria-label="Jameson's Telegram Account" class="icon-telegram"></a>
+          &nbsp;
+          <a href="https://keybase.io/lopp" target="_blank" rel="noopener" aria-label="Jameson's Keybase Account" class="icon-keybase"></a>
+          &nbsp;
+          <a href="https://github.com/jlopp" target="_blank" rel="noopener" aria-label="Jameson's Github Account" class="icon-github"></a>
+          &nbsp;
+          <a href="https://nostr.directory/p/lopp" target="_blank" rel="noopener" aria-label="Jameson's nostr Account" class="icon-nostr"></a>
+          &nbsp;
+          <a href="https://x.com/lopp" target="_blank" rel="noopener" aria-label="Jameson's X Account" class="icon-x"></a>
+          &nbsp;
+          <a href="https://www.reddit.com/user/statoshi/" target="_blank" rel="noopener" aria-label="Jameson's Reddit Account" class="icon-reddit"></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="text-center">
+    <div class="container">
+      <div class="row">
+        <div class="col-xs-12">
+          <p class="footer">No copyright ever. No rights reserved.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="/js/combined.js"></script>
+</body>
+</html>

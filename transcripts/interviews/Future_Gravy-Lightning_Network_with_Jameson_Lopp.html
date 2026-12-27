@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Lightning Network (Future Gravy) — Transcript | Jameson Lopp</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="keywords" content="jameson lopp, bitcoin, transcript, interviews, cypherpunk">
+  <meta name="Robots" content="index,follow">
+  <meta name="description" content="Transcript of Jameson Lopp on Future Gravy (&quot;Lightning Network&quot;): Okay, guys, we&#x27;re live. This is the Future Gravy Channel with Rod Rojas, and our guest...">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:description" content="Transcript of Jameson Lopp on Future Gravy (&quot;Lightning Network&quot;): Okay, guys, we&#x27;re live. This is the Future Gravy Channel with Rod Rojas, and our guest...">
+  <meta name="twitter:title" content="Lightning Network (Future Gravy) — Transcript | Jameson Lopp">
+  <meta name="twitter:site" content="@lopp">
+  <meta name="twitter:creator" content="@lopp">
+  <meta name="twitter:image" content="https://i.ytimg.com/vi/UULNfNjlZ5w/hqdefault.jpg">
+
+  <meta property="og:type" content="article">
+  <meta property="og:description" content="Transcript of Jameson Lopp on Future Gravy (&quot;Lightning Network&quot;): Okay, guys, we&#x27;re live. This is the Future Gravy Channel with Rod Rojas, and our guest...">
+  <meta property="og:image" content="https://i.ytimg.com/vi/UULNfNjlZ5w/hqdefault.jpg">
+  <meta property="og:url" content="https://www.lopp.net/transcripts/interviews/Future_Gravy-Lightning_Network_with_Jameson_Lopp.html">
+  <meta property="og:title" content="Lightning Network (Future Gravy) — Transcript | Jameson Lopp">
+
+  <link rel="canonical" href="https://www.lopp.net/transcripts/interviews/Future_Gravy-Lightning_Network_with_Jameson_Lopp.html">
+  <link rel="alternate" type="text/plain" href="https://www.lopp.net/transcripts/interviews/Future_Gravy-Lightning_Network_with_Jameson_Lopp.txt" title="Lightning Network (Plain Text Transcript)">
+  <link rel="alternate" type="text/markdown" href="https://www.lopp.net/llms.txt" title="LLM Site Index (llms.txt)">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link href="https://www.google-analytics.com" rel="preconnect" crossorigin>
+  <link href="https://stats.g.doubleclick.net" rel="preconnect" crossorigin>
+
+  <style>
+  html{font-family: -apple-system,system-ui,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";-webkit-font-smoothing: subpixel-antialiased;-ms-text-size-adjust:100%}body{margin:0}footer,nav,section{display:block}a{background-color:transparent}h1{margin:.67em 0;font-size:2em}hr{height:0;-webkit-box-sizing:content-box;-moz-box-sizing:content-box;box-sizing:content-box}button,input{margin:0;font:inherit;color:inherit}button{overflow:visible}button{text-transform:none}button{-webkit-appearance:button}button::-moz-focus-inner,input::-moz-focus-inner{padding:0;border:0}input{line-height:normal}input[type=checkbox]{-webkit-box-sizing:border-box;-moz-box-sizing:border-box;box-sizing:border-box;padding:0}*{-webkit-box-sizing:border-box;-moz-box-sizing:border-box;box-sizing:border-box}*:before,*:after{-webkit-box-sizing:border-box;-moz-box-sizing:border-box;box-sizing:border-box}html{font-size:10px}body{font-family:helvetica neue,Helvetica,Arial,sans-serif;font-size:14px;line-height:1.42857143;color:#333;background-color:#fff}input,button{font-family:inherit;font-size:inherit;line-height:inherit}a{color:#337ab7;text-decoration:none}hr{margin-top:20px;margin-bottom:20px;border:0;border-top:1px solid #eee}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}h1,h2{font-family:inherit;font-weight:500;line-height:1.1;color:inherit}h1,h2{margin-top:20px;margin-bottom:10px}h1{font-size:36px}h2{font-size:30px}p{margin:0 0 10px}.text-left{text-align:left}.text-right{text-align:right}.text-center{text-align:center}ul{margin-top:0;margin-bottom:10px}.container{padding-right:15px;padding-left:15px;margin-right:auto;margin-left:auto}@media (min-width:768px){.container{width:750px}}@media (min-width:992px){.container{width:970px}}@media (min-width:1200px){.container{width:1170px}}.row{margin-right:-15px;margin-left:-15px}.col-sm-6,.col-md-6,.col-lg-6,.col-lg-8,.col-sm-10,.col-md-10,.col-lg-10,.col-xs-12,.col-sm-12,.col-md-12,.col-lg-12{position:relative;min-height:1px;padding-right:15px;padding-left:15px}.col-xs-12{float:left}.col-xs-12{width:100%}.col-xs-offset-0{margin-left:0}@media (min-width:768px){.col-sm-6,.col-sm-10,.col-sm-12{float:left}.col-sm-12{width:100%}.col-sm-10{width:83.33333333%}.col-sm-6{width:50%}.col-sm-offset-1{margin-left:8.33333333%}.col-sm-offset-0{margin-left:0}}@media (min-width:992px){.col-md-6,.col-md-10,.col-md-12{float:left}.col-md-12{width:100%}.col-md-10{width:83.33333333%}.col-md-6{width:50%}.col-md-offset-1{margin-left:8.33333333%}.col-md-offset-0{margin-left:0}}@media (min-width:1200px){.col-lg-6,.col-lg-8,.col-lg-10,.col-lg-12{float:left}.col-lg-12{width:100%}.col-lg-10{width:83.33333333%}.col-lg-8{width:66.66666667%}.col-lg-6{width:50%}.col-lg-offset-1{margin-left:8.33333333%}.col-lg-offset-0{margin-left:0}}input[type=checkbox]{margin:4px 0 0;margin-top:1px;line-height:normal}.collapse{display:none}.nav{padding-left:0;margin-bottom:0;list-style:none}.nav>li{position:relative;display:block}.nav>li>a{position:relative;display:block;padding:10px 15px}.navbar{position:relative;min-height:50px;margin-bottom:20px;border:1px solid transparent;padding-left:30px;padding-right:30px}@media (min-width:768px){.navbar{border-radius:4px}}@media (min-width:768px){.navbar-header{float:left}}.navbar-collapse{padding-right:30px;padding-left:30px;overflow-x:visible;-webkit-overflow-scrolling:touch;border-top:1px solid transparent;-webkit-box-shadow:inset 0 1px 0 rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}@media (min-width:768px){.navbar-collapse{width:auto;border-top:0;-webkit-box-shadow:none;box-shadow:none}.navbar-collapse.collapse{display:block!important;height:auto!important;padding-bottom:0;overflow:visible!important}}.container>.navbar-header,.container>.navbar-collapse{margin-right:-15px;margin-left:-15px}@media (min-width:768px){.container>.navbar-header,.container>.navbar-collapse{margin-right:0;margin-left:0}}.navbar-brand{float:left;height:50px;padding:15px;font-size:20px;line-height:20px}@media (min-width:768px){.navbar>.container .navbar-brand{margin-left:45px}}.navbar-toggle{position:relative;float:right;padding:9px 10px;margin-top:8px;margin-right:15px;margin-bottom:8px;background-color:transparent;background-image:none;border:1px solid transparent;border-radius:4px}.navbar-toggle .icon-bar{display:block;width:22px;height:2px;border-radius:1px}.navbar-toggle .icon-bar+.icon-bar{margin-top:4px}@media (min-width:768px){.navbar-toggle{display:none}}.navbar-nav{margin:7.5px -15px}.navbar-nav>li>a{padding-top:10px;padding-bottom:10px;line-height:20px}@media (min-width:768px){.navbar-nav{float:left;margin:0}.navbar-nav>li{float:left}.navbar-nav>li>a{padding-top:15px;padding-bottom:15px}}.navbar-default{background-color:#fff;border-color:#fff;text-align:center}.navbar-default .navbar-brand{color:#000;font-weight:500}.navbar-default .navbar-nav>li>a{color:#000}.navbar-default .navbar-nav>.active>a{color:#CC4C00;background-color:rgba(0,0,0,.05);font-weight:700}.navbar-default .navbar-toggle{border-color:#ddd}.navbar-default .navbar-toggle .icon-bar{background-color:#888}.navbar-default .navbar-collapse{border-color:#fff}.well{min-height:20px;padding:19px;margin-bottom:20px;background-color:#f5f5f5;border:1px solid #e3e3e3;border-radius:4px;-webkit-box-shadow:inset 0 1px 1px rgba(0,0,0,.05);box-shadow:inset 0 1px 1px rgba(0,0,0,.05)}.container:before,.container:after,.row:before,.row:after,.nav:before,.nav:after,.navbar:before,.navbar:after,.navbar-header:before,.navbar-header:after,.navbar-collapse:before,.navbar-collapse:after{display:table;content:" "}.container:after,.row:after,.nav:after,.navbar:after,.navbar-header:after,.navbar-collapse:after{clear:both}.navbar{font-weight:300;text-transform:uppercase}.navbar-brand{padding-left:0}#myDefaultNavbar1 a:link{font-weight:400}#myDefaultNavbar1 .active a:link{font-weight:700}h1{font-weight:600;text-transform:uppercase;border-bottom:solid 4px}.footer{font-size:10px}.inner-background{width:100%;height:auto;background-image:url(https://www.lopp.net/images/bkg-1.webp)}.well{font-size:11px}li a{line-height:1.8}@media (min-width:60em){li a{line-height:1.2}}a:link{color:#CC4C00;text-decoration:none;font-weight:700}a:visited{color:red;text-decoration:none}.wrapper{text-align:center}.toggle{position:relative;display:inline-block;width:120px;height:60px;margin-left:100px;padding:4px;border-radius:40px}.toggle:before,.toggle:after{content:'';display:table}.toggle:after{clear:both}.toggle-bg{position:absolute;top:-4px;left:-4px;width:100%;height:100%;background-color:#c0e6f6;border-radius:40px;border:4px solid #81c0d5}.toggle-input{position:absolute;top:0;left:0;width:100%;height:100%;border:1px solid red;border-radius:40px;z-index:2;opacity:0}.toggle-switch{position:relative;width:40px;height:40px;margin-left:60px;background-color:#f5eb42;border:4px solid #e4c74d;border-radius:50%}.toggle-switch-figure{position:absolute;bottom:-14px;left:-50px;display:block;width:80px;height:40px;border:8px solid #d4d4d2;border-radius:20px;background-color:#fff;transform:scale(.6)}.toggle-switch-figure:after{content:'';display:block;position:relative;top:-45px;right:-32px;width:25px;height:15px;border:8px solid #d4d4d2;border-radius:100%;border-right-color:transparent;border-bottom-color:transparent;transform:rotateZ(50deg);background-color:#fff}.toggle-switch-figure:before{content:'';display:block;position:relative;top:-20px;right:-5px;width:35px;height:30px;border:8px solid #d4d4d2;border-radius:100%;border-right-color:transparent;border-bottom-color:transparent;transform:rotateZ(30deg);background-color:#fff}.toggle-switch-figureAlt{content:'';position:absolute;top:5px;left:2px;width:2px;height:2px;background-color:#efeeda;border-radius:100%;border:4px solid #dee1c5;box-shadow:42px -7px 0 -2px #fcfcfc,75px -10px 0 -2px #fcfcfc,54px 4px 0 -3px #fcfcfc,83px 7px 0 -1px #fcfcfc,63px 18px 0 -3px #fcfcfc,44px 28px 0 -1px #fcfcfc,78px 23px 0 -2px #fcfcfc;transform:scale(0)}.toggle-switch-figureAlt:before{content:'';position:absolute;top:-6px;left:18px;width:7px;height:7px;background-color:#efeeda;border-radius:100%;border:4px solid #dee1c5}.toggle-switch-figureAlt:after{content:'';position:absolute;top:19px;left:15px;width:2px;height:2px;background-color:#efeeda;border-radius:100%;border:4px solid #dee1c5}
+  .transcript-breadcrumb { font-size: 13px; margin: 16px 0 6px; color: #666; }
+  .transcript-venue { font-size: 16px; margin: 4px 0 8px; }
+  .transcript-meta-bar { font-size: 13px; color: #666; margin-bottom: 18px; line-height: 1.7; }
+  .transcript-media { max-width: 680px; margin: 18px 0 26px; }
+  .transcript-audio { margin: 16px 0 24px; }
+  .transcript-body { font-size: 16px; line-height: 1.75; max-width: 78ch; margin-top: 10px; margin-bottom: 36px; }
+  .transcript-body p { margin-bottom: 1.15em; }
+  .speaker-label { color: #CC4C00; }
+  .turn-marker { color: #CC4C00; font-weight: 700; margin-right: 4px; }
+  .transcript-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 0 32px; border-top: 1px solid #e3e3e3; font-size: 14px; max-width: 78ch; }
+  </style>
+  <link rel="stylesheet" href="/css/bootstrap.css">
+  <link id="mystyle" rel="stylesheet" href="/css/style.css">
+
+  <script async src="/js/ga4.js"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-V9T1MNTG7V');
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://www.lopp.net/transcripts/interviews/Future_Gravy-Lightning_Network_with_Jameson_Lopp.html#transcript",
+        "headline": "Lightning Network — Transcript",
+        "name": "Lightning Network (Future Gravy) — Transcript | Jameson Lopp",
+        "description": "Transcript of Jameson Lopp on Future Gravy (\"Lightning Network\"): Okay, guys, we're live. This is the Future Gravy Channel with Rod Rojas, and our guest...",
+        "url": "https://www.lopp.net/transcripts/interviews/Future_Gravy-Lightning_Network_with_Jameson_Lopp.html",
+        "author": {
+          "@type": "Person",
+          "@id": "https://www.lopp.net/#jameson-lopp",
+          "name": "Jameson Lopp",
+          "url": "https://www.lopp.net/"
+        },
+        "publisher": {
+          "@type": "Person",
+          "@id": "https://www.lopp.net/#jameson-lopp",
+          "name": "Jameson Lopp",
+          "url": "https://www.lopp.net/"
+        },
+        "inLanguage": "en",
+        "isAccessibleForFree": true,
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "wordCount": 7648,
+        "encoding": {
+          "@type": "MediaObject",
+          "contentUrl": "https://www.lopp.net/transcripts/interviews/Future_Gravy-Lightning_Network_with_Jameson_Lopp.txt",
+          "encodingFormat": "text/plain"
+        },
+        "datePublished": "2023-01-02",
+        "dateModified": "2026-12-26",
+        "about": {
+          "@id": "https://www.lopp.net/transcripts/interviews/Future_Gravy-Lightning_Network_with_Jameson_Lopp.html#video"
+        }
+      },
+      {
+        "@type": "VideoObject",
+        "@id": "https://www.lopp.net/transcripts/interviews/Future_Gravy-Lightning_Network_with_Jameson_Lopp.html#video",
+        "name": "Lightning Network",
+        "description": "Transcript of Jameson Lopp on Future Gravy (\"Lightning Network\"): Okay, guys, we're live. This is the Future Gravy Channel with Rod Rojas, and our guest...",
+        "thumbnailUrl": [
+          "https://i.ytimg.com/vi/UULNfNjlZ5w/hqdefault.jpg"
+        ],
+        "inLanguage": "en",
+        "uploadDate": "2023-01-02T00:00:00Z",
+        "contentUrl": "https://www.lopp.net/media-archive/videos/Future_Gravy-Lightning_Network_with_Jameson_Lopp.mkv",
+        "embedUrl": "https://www.youtube.com/embed/UULNfNjlZ5w"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Jameson Lopp",
+            "item": "https://www.lopp.net/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Interviews",
+            "item": "https://www.lopp.net/interviews.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Lightning Network",
+            "item": "https://www.lopp.net/transcripts/interviews/Future_Gravy-Lightning_Network_with_Jameson_Lopp.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script async src="https://cse.google.com/cse.js?cx=02dc0a61dc7b64b05"></script>
+</head>
+
+<body>
+  <nav class="navbar navbar-default col-sm-offset-0 col-sm-12 col-md-offset-0 col-md-12 col-lg-offset-0 col-lg-12">
+    <div class="container">
+      <div class="navbar-header">
+        <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#myDefaultNavbar1" aria-expanded="false"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar"></span> <span class="icon-bar"></span> <span class="icon-bar"></span> </button>
+        <a class="navbar-brand" href="/">Jameson Lopp</a>
+      </div>
+      <div class="collapse navbar-collapse" id="myDefaultNavbar1">
+        <ul class="nav navbar-nav">
+          <li><a href="/articles.html" title="articles">Articles</a></li>
+          <li><a href="/presentations.html" title="presentations">Presentations</a></li>
+          <li class="active"><a href="/interviews.html" title="interviews">Interviews</a></li>
+          <li><a href="/projects.html" title="projects">Projects</a></li>
+          <li><a href="/bitcoin-information.html" title="bitcoin info">Bitcoin Info</a></li>
+          <li><a href="/lightning-information.html" title="lightning info">Lightning Info</a></li>
+          <li><a href="/contact.php" title="contact">Contact</a></li>
+          <li><input class="toggle-input" type="checkbox" aria-label="toggle dark mode" id="permanent"><label for="permanent"></label></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <section class="inner-background">
+    <div class="container">
+      <div class="row">
+        <div class="col-xs-12 text-left col-lg-offset-1 col-lg-10 col-md-10 col-md-offset-1 col-sm-10 col-sm-offset-1">
+          <p class="transcript-breadcrumb"><a href="/">Jameson Lopp</a> &rsaquo; <a href="/interviews.html">Interviews</a> &rsaquo; Transcript</p>
+          <h1>Lightning Network</h1>
+          <p class="transcript-venue"><strong>Future Gravy</strong> &middot; Interview Transcript</p>
+          <br>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="container">
+      <div class="row">
+        <div class="col-xs-12 text-left col-lg-offset-1 col-lg-10 col-md-10 col-md-offset-1 col-sm-10 col-sm-offset-1">
+          <br>
+          <div class="transcript-meta-bar">
+            <span>7,648 words &middot; ~34 min read</span>
+            <br>
+            <a href="https://www.youtube.com/watch?v=UULNfNjlZ5w" target="_blank" rel="noopener">Watch on YouTube</a> &middot; <a href="/media-archive/videos/Future_Gravy-Lightning_Network_with_Jameson_Lopp.mkv">Video Archive</a> &middot; <a href="/media-archive/videos/Future_Gravy-Lightning_Network_with_Jameson_Lopp.mp3">Audio Archive</a> &middot; <a href="/transcripts/interviews/Future_Gravy-Lightning_Network_with_Jameson_Lopp.txt" title="Plain-text transcript">Raw .txt</a>
+          </div>
+          <div class="transcript-media">
+            <div class="videowrapper">
+              <div class="youtube-player" data-id="UULNfNjlZ5w"></div>
+            </div>
+          </div>
+          <article class="transcript-body">
+          <p>Okay, guys, we&#x27;re live. This is the Future Gravy Channel with Rod Rojas, and our guest today is Jameson Lopp. He&#x27;s the infrastructure team lead at BitGo. Can you tell us a little bit more about yourself, Jameson?</p>
+          <p>Sure. So I&#x27;ve been interested in Bitcoin and crypto assets for a number of years and have been fortunate enough to be doing it full-time for about two and a half years now and run a variety of meetup groups and online discussion groups and have been doing a little bit of dabbling in open source, have a few projects in this space. The first one that I really got up and running was Toshi, which is a fork of Bitcoin Core and is basically just providing a lot of metrics to give you some insight into what&#x27;s actually happening inside of a Bitcoin node on the network.</p>
+          <p>Excellent. Is there a GitHub repository that you would like to plug or invite people to check out?</p>
+          <p>Also, you can see the main dashboards at statoshi.info. It&#x27;s S-T-A-S-I. Let&#x27;s see. It&#x27;s just Satoshi with an extra T. So it&#x27;s like statoshi.info.</p>
+          <p>Okay, awesome. So today we&#x27;re going to be talking about the Lightning Network. Could you give us a rundown of what the Lightning Network is?</p>
+          <p>So basically a second layer network where we&#x27;re trying to use some of the base level functionality of Bitcoin itself to then create ways of doing faster and higher speed, higher transaction volume interactions or transactions on this new network. So Bitcoin itself is fairly slow. It can take anywhere from minutes to hours to actually get a transaction that is confirmed to the point that you&#x27;re sure that it&#x27;s not going to be reversed. And that makes it hard to do a lot of things like internet of things, micropayments, and even just brick and mortar retail transactions, accepting unconfirmed transactions carries a whole set of new risks.</p>
+          <p>And so these second layer networks provide additional cryptographic guarantees that allow you to accept instant transactions. And then they also provide some new levels of scalability regarding transaction volume simply because instead of doing a broadcast to the entire world of your transaction, you&#x27;re only really sending the transaction information through a minimal set of network participants.</p>
+          <p>So it&#x27;s actually very much like the architecture of the internet itself, where the internet is generally considered to be comprised of this seven layer stack of different hardware and software technologies. And at the very, very low level, it&#x27;s doing broadcast, broadcasting data to everyone on your local network. But if you were trying to scale that up to the internet, as we know it today, that would never work. The reason that the internet as we know it today works is because we have lots of routing technologies that allow the data that you are sending and receiving to only go through a small set of other network participants.</p>
+          <p>Interesting. So a lot of people are scared of the off-chain part of the Lightning Network. But what you&#x27;re saying is that actually we may be improving the security of the transactions by making them instant and not depending on confirmations. Is that what you&#x27;re saying?</p>
+          <p>Yes. So people are scared of anything that&#x27;s new and they tend to be scared of additional complexities and actually talking about the low level architecture of Lightning Network technology is even more difficult than talking about Bitcoin because it is based upon Bitcoin and now you have an additional set of game theory and cryptography that gets added on top of that. So you are, in a sense, you still have the same base security that the Bitcoin blockchain itself gives you, but you are using some additional locking and game theoretic encryption ability to then create these off-chain transactions. And so you&#x27;re essentially creating data and swapping data with people in a very real-time and low-latency fashion. But the data that you&#x27;re swapping back and forth is all valid like Bitcoin on-chain transaction data. It&#x27;s just instead of broadcasting it out on the main Bitcoin network and putting it into the blockchain, you&#x27;re only sending it back and forth between a few people that really care about it.</p>
+          <p>Sounds great. So you&#x27;re taking a regular Bitcoin transaction and making it do more things in between before it gets confirmed at the end.</p>
+          <p>Yeah. And so we can still harness the same security of Bitcoin itself. We&#x27;re not losing anything that you would normally have from doing traditional on-chain payments. We&#x27;re just adding additional functionality that gives us some better speed and better scale.</p>
+          <p>Is it decentralized?</p>
+          <p>And that&#x27;s a loaded question because there is no black and white way to describe centralized versus decentralized. It&#x27;s always this matter of a spectrum. And then people will argue about whether it&#x27;s on one end of the spectrum or the other. And it is especially hard to argue about this type of stuff considering that the Lightning Network doesn&#x27;t actually exist yet. So you&#x27;re basically speculating.</p>
+          <p>And the speculation that I settled on after doing a lot of research and ended up writing an article on CoinDesk a year or so ago was that it seems like the most likely topographical shape of a Lightning Network is going to be something that&#x27;s called scale-free. And this means that it will have both centralized and decentralized aspects. And so yes, there likely will be some well-connected, well-capitalized nodes on the Lightning Network that have lots of channels coming into them. And they are handling a large amount of traffic. But that will be like this tight cluster in the middle of the more well-connected part of the network. And then you&#x27;ll see this mesh expanding out from that of slightly less well-connected nodes. And then at the very edges of it will just be single participants here and there that are only connecting at one or two places into the network. So I think it will be both centralized and decentralized depending upon how you&#x27;re looking at it. And of course, we want it to be as decentralized as possible just to make it more robust against different types of failures.</p>
+          <p>If I made a comparison to our viewers, let me know if you think that would be a good comparison. Could it be you said like, for example, email where you have a few participants that are very dominant like Google and Hotmail and so on. But at any time you can roll up your own email server. You can choose to patronize a privacy-centric email. You have all those options but you still have market dominance.</p>
+          <p>Yes, that&#x27;s a very good metaphor is probably going to look something like that.</p>
+          <p>Okay, awesome. And so there is no possibility that we know of of a monopoly of somebody just taking over the entire thing. You can always roll up your own hub, your own Lightning Network node. Nobody can prevent you from doing so, right?</p>
+          <p>Yeah, it would be very hard to maintain a monopoly on a permissionless network where anyone else can join the network and compete. And so I think the reason why someone would of course want a monopoly is so that they can then control the fees and control the flows of data and money on the network. And as soon as someone got to the point that they were able to raise the fees, then that&#x27;s going to create an environment where competition can come in and undercut. And so I think there will be a natural free market equilibrium there.</p>
+          <p>There are going to be costs to running a Lightning Network node that is routing money. You are going to be putting capital at risk. It&#x27;s going to be online and potentially hackable. And then the potential payoffs are that you will be able to collect tiny transaction fees that should add up over time if you&#x27;re able to do high transaction volumes.</p>
+          <p>I&#x27;ll touch on that later, but on the node running and why you need to have bitcoins in order to run a hub and so on. But for now, how high a volume of transactions can we have on the Lightning Network? Are there limits?</p>
+          <p>So it also depends on what you are considering a transaction. So within the context of a single payment channel, you can update the state of a single payment channel and you&#x27;re only going to be limited by the latency of your network connection between those two participants. So you could theoretically be updating the payment channel every few milliseconds if you want to look at a naive way of saying this is the theoretical limit of transaction volume. On the other hand, there will be limitations in terms of liquidity. There may be times at which you want to send so much value that you may not be able to find a route through the network. That&#x27;s going to be one of the challenges to building out this network. Especially at the beginning, right?</p>
+          <p>Oh yeah.</p>
+          <p>At the beginning, most of the payment channels I think are going to be very small in value simply because we don&#x27;t want anybody to risk too much money while it&#x27;s still in an experimental phase. But then on the other hand, if you&#x27;re looking at more of a macro view of the network, the payment channels are not necessarily going to be able to be sustained forever because the act of taking fees when you&#x27;re routing payments kind of degrades the payment channel and that fee that you&#x27;re taking is no longer available for being routed around the network. So eventually payment channels will be closed out, an on-chain transaction will be created, but then they may be immediately reopened as well if that person just wants to reinvest their profits back into routing more liquidity around the network.</p>
+          <p>When you&#x27;re talking about losing money, you&#x27;re talking about the Lightning Network node operators, right? Not the actual consumer.</p>
+          <p>Right. So as the node operator is taking fees while they&#x27;re routing the payments, my understanding is that those fees cannot then be routed on. They&#x27;re holding them onto their end of the payment channel and eventually will have to close and reopen the channel.</p>
+          <p>I see. Great. How low is the cost of transactions expected to be? Has anybody made any calculations?</p>
+          <p>So the crazy thing from the research that I did and just talking to the Lightning developers is that there&#x27;s actually going to be a range of fees and in some cases they actually may be negative fees. So suffice to say that I think in general they&#x27;re going to be extremely low, whether that means just a few satoshis or a hundred satoshis.</p>
+          <p>I think that one of the differences that you will see right off the bat is that the fees will probably not be based on the same type of mechanism that we see in Bitcoin where a Bitcoin transaction fee, you&#x27;re basically bidding for blocks. Like that&#x27;s the limited resource. So you end up paying fees that are related to the data size of your transaction. That&#x27;s not really the case on Lightning Network. There is no scarce space other than I guess bandwidth, but the bandwidth use is going to be negligible. So the fees are probably either...</p>
+          <p>Sorry, Jimson. I think we dropped a few packets there and we lost you.</p>
+          <p>Okay. So suffice to say that the fee situation is going to be different from what you see in Bitcoin. They&#x27;re probably either going to be flat fees of like so many satoshis for doing a single channel update or maybe really, really low percentage of value fees. But as I said with the negative fee situation, if there are cases where payment channels are incredibly unbalanced, then it would make sense for a node operator to actually offer a negative fee if you are able to rebalance the channel because you will be saving the node operator money by preventing them from having to do the on-chain transaction, which is going to have a much higher fee. So an unbalanced node would be a node that is only sending transactions in one direction as opposed to having bi-directional activity.</p>
+          <p>Is that right?</p>
+          <p>Yeah. Wherever they&#x27;ve had a lot more activity in one direction on the channels than the other.</p>
+          <p>Right. So you would have a monetary imbalance towards one side that would force you to eventually settle the transaction on-chain, which is the expensive part, right?</p>
+          <p>Yeah. And to avoid this settlement and to keep that channel running, the node operators might be incentivized to give out free transactions or negative transaction fees in order to even out the other side of their channel.</p>
+          <p>Exactly.</p>
+          <p>And that&#x27;s assuming that they don&#x27;t have other channels open where they could rebalance themselves. The potential operations theory gets pretty complicated, but there could also be cases where if you have a very well-connected node with lots of channels, then you might just be sending out of one and putting it back into another, routing around back into yourself.</p>
+          <p>I see. And people are concerned that there won&#x27;t be enough on-chain fees for miners. Is that a reasonable concern?</p>
+          <p>So I think that the concerns here are overblown for a few reasons. One of which is that miners are actually some of the most well-capitalized people in the industry. And if for some reason miners were no longer able to make a lot of money by mining blocks, which I highly doubt, they could always take some of the bitcoins that they have accrued and actually use them to start running Lightning nodes and making more money by competing on the Lightning Network.</p>
+          <p>But apart from that, the major things are that as we said, payment channels cannot stay open indefinitely, so they will have to close them out, which means they will have to make on-chain transactions and they will have to pay fees for those on-chain transactions. Then the speculation comes down to how does that fee situation work? And I think that it will be like a trickle down type of effect. So if we think about this network, what would happen if Lightning Network really becomes extremely popular?</p>
+          <p>Then from a user point of view, if the Lightning Network allows you to reduce your on-chain transactions by a factor of X, say like 100, then it makes economic sense for a user to be willing to pay any fee that is less than the average on-chain transaction fee times X minus the average Lightning transaction fee times X. So as a result, I think you will see that within that differential that with a popular network, the on-chain transaction fees could actually go up significantly. Because if you are saving 100 times of your fees by doing all this stuff on the Lightning Network, then you would be more than happy to pay 2X or 3X multiple times more in on-chain transaction fees than you were before the Lightning Network even existed. Because you can do so much more on Lightning that it would be worth it.</p>
+          <p>Yeah, so essentially it&#x27;s Lightning Network creating a lot of utility, creating a lot of value, and as a result the base layer, the blockchain, also becomes more valuable. So I think it&#x27;s a win-win situation for everybody. And ultimately miners can refuse to put a transaction into a block if it doesn&#x27;t have a fee, am I right? So there could be a competition there.</p>
+          <p>Oh yeah, miners can always choose any number of attributes of what type of transactions they want to put into blocks.</p>
+          <p>Another concern of people is they think, do I have to open a channel with everybody, with my friends or things like that? I think people have not really understood the routing system, how things will hop, how transactions will hop. Can you explain a little bit?</p>
+          <p>So I think you&#x27;ll probably see the average wallet under the hood, it should be doing this without the user needing to worry about it, but I would expect the average wallet will probably open three or four payment channels. That should be plenty. Once you get connected to different parts of the network mesh that you would then be able to find paths with sufficient liquidity to be able to route your money around. You definitely don&#x27;t have to connect to the entire network or even 100 people. It&#x27;s really going to come down to what the distribution of the liquidity around the network looks like.</p>
+          <p>And it is conceivable that you could just connect to one very well-connected hub and that&#x27;s it, right?</p>
+          <p>Yeah, and the main reasons that you would want to avoid that are just for redundancy. Because you can never be sure that any of those nodes out there are going to remain online indefinitely. I think over time, various nodes will basically gain reputations for how reliable they are. But at least at first, you should basically assume that the other end of that payment channel might disappear. So you&#x27;ll want to have multiple different liquidity paths that you can use.</p>
+          <p>And what you said just now, I think is very important. So the user will probably not even know that this is happening. So could we expect that a Lightning wallet will look just like a regular wallet where you just send and nothing else?</p>
+          <p>Definitely. I think that&#x27;s one of the main goals that all of us who are working on software in this space should be going for is the security aspects first, and then second, the usability aspects where you want to push as much of the details and complexity under the hood as possible. Just provide a nice clean interface so that people can push a button and have things work.</p>
+          <p>Awesome. And the transactions would be instant.</p>
+          <p>That&#x27;s right.</p>
+          <p>Excellent. Give me just a second. What does it mean that the payments are atomic?</p>
+          <p>So when you&#x27;re doing an update of a channel, you&#x27;re creating your new Bitcoin. It is a Bitcoin transaction, which you are then using what&#x27;s called the hash time lock contract, encrypting this data that you&#x27;re sending, sending it only along a simple path between you and your final destination counterparty, which then receives that data and then sends a message back along that path all the way to you that is proving that they did receive your data and your money. And this entire process is able to happen in a matter of milliseconds, based upon the network latency. And so once your message has gone all the way and come back, then both of the parties now have new updated states of their payment channel at the same time. So that&#x27;s really the atomic aspect of it, where you&#x27;re both updating your payment channel space.</p>
+          <p>Okay. So that has to do with the latency of the network. That&#x27;s what it is. Okay. Thank you. And can users lose their money? Do they have to trust the node operators?</p>
+          <p>So the way that it&#x27;s set up is that the intermediaries that are routing the money cannot actually take it. The routed hash time lock contract has to go all the way from the initial creator to the recipient. And then the initial creator gets the acknowledgement that it went through before everybody updates their channel state.</p>
+          <p>But in terms of can people lose money, that&#x27;s where the game theory aspects of this come into play. And it&#x27;s one of the reasons why Lightning Network is a lot more complicated just to think about. But essentially these transactions that are getting created and updated within the payment channel have a number of different logical paths of what could happen, of what the recipients could be spending the outputs of the transactions. And they&#x27;re using various things like time locks using the check sequence verify functionality of Bitcoin.</p>
+          <p>And that basically allows you to, if your counterparty tries to close a transaction or close a payment channel and take money out of the payment channel using a previous state of the payment channel where they had more money at that time, then it is possible for you to then detect that by seeing that they spent that specific output and put it out on the main Bitcoin network.</p>
+          <p>And then there is actually another transaction that you can broadcast, which is called the breach remedy transaction, which basically says no, I&#x27;m overriding you. Now that you tried to spend that and you were no longer allowed to do that, I can actually take that money back in a different transaction. And it gets complicated, the different logical branches of what could happen in an adversarial situation. But suffice to say that in a cooperative situation where both of the counterparties on the payment channel are cooperating with each other and doing the optimal set of steps back and forth, everything is really fast and is basically limited by network latency. If you get into some of the adversarial scenarios where someone is trying to steal money from another person, then basically things slow down a lot and you start having to drop back onto the Bitcoin blockchain and wait for confirmations to happen before you can be sure that your money is safe again.</p>
+          <p>So what you&#x27;re saying is basically they cannot take your coins, but if there is some sort of an attack, you may have to wait.</p>
+          <p>Yeah. The worst case scenario is if your counterparty on the other end of the payment channel tries to steal money from you by broadcasting a no longer valid state and you&#x27;re not paying attention for several days, then they could steal money from you. So one of the things that is required in order for the game theory of the Lightning Network to work is that you need to be listening for attempts of theft or fraud. And it doesn&#x27;t even necessarily need to be you. You can actually outsource this service to other entities and have them listen for those transactions on the network. But basically someone has to be listening. You just have to be checking each other&#x27;s work.</p>
+          <p>So, and this would be done automatically by the wallets probably?</p>
+          <p>I imagine so. Yeah. If it had to be a manual effort, then I don&#x27;t think many people would do it.</p>
+          <p>Exactly. How about the use case scenario for point of sale terminals? Would this be compatible?</p>
+          <p>Yeah. I think this is really one of the first cases where point of sale actually becomes feasible. We had some point of sale attempts in previous years and those were trying to use analytics of the network itself to try to guard against double spending. And they could get a pretty high degree of certainty, but it was never cryptographically provable that an unconfirmed transaction received at point of sale would not be double spent. So this is actually providing much better security, I would say, for instant transactions at brick-and-mortar businesses.</p>
+          <p>And how about machine-to-machine payments like subscriptions and things like that?</p>
+          <p>Yeah. In fact, Internet of Things and machine-to-machine payments is one of the more interesting aspects, I guess, from an economic theory point of view of we can actually unlock this entire new economy that never really existed before. And it&#x27;s interesting to hear some people theorize about what that might look like.</p>
+          <p>We have already seen some attempts at doing that with 21 and their micropayment network that uses payment channels, but not Lightning Network yet, though I&#x27;m sure they will eventually add Lightning Network support. And we even see other entities with other technologies like Hyperledger I know is very keen on Internet of Things interactions. And I&#x27;ve seen a number of talks from their folks about the type of new economies that you can create where, for example, you have millions of very dumb sensors situated around the world that are collecting data, where each individual sensor on its own is not particularly valuable. But once you figure out a way to combine them all and make that available in mass, such that you can sell data using smart contracts, essentially, time-based or data-based contracts, then now you can have other machines that would like to ingest that data that can actually just go back, go out onto the Internet and look at what would be a new type of information market and buy the information that they want, ingest it, and if they like it, set up a contract to continue buying it and whatnot.</p>
+          <p>It&#x27;s really like the Internet itself, where we managed to create a new way of communicating with each other, which has resulted in the creation of a great deal of value. And now we&#x27;re instead building new types of networks that enable us to communicate economically with each other. So I think it&#x27;s just unlocking more value that has just been laying dormant.</p>
+          <p>And part of this that you&#x27;re talking about has to do with how small the transactions can be, right?</p>
+          <p>Yeah. And so if you&#x27;re trying to sell data or access to something where you&#x27;re basically metering it, the current payment networks where they might have an overhead of five or 10 cents to do a transaction, that actually makes it infeasible to do transactions where the value is for something that is far less than a penny. And now that we get onto these new types of networks, actually the value of what you can be transacting can even be far below one Satoshi. You can subdivide it out to be as small as you want.</p>
+          <p>Interesting. So sub-Satoshi transactions. That&#x27;s very, very cool. Can channels stay open indefinitely, theoretically speaking?</p>
+          <p>Yeah, well, between two parties, you could do that. You mainly have to be worrying more about the fee situation, degrading channels that are routing value. I think for a number of different reasons, including channel rebalancing stuff, the average channel is not going to stay open for that long. It&#x27;ll be interesting to see how long they stay open. But I don&#x27;t know, I would be surprised if channels are able to stay open for longer than weeks or months at a time.</p>
+          <p>And is there anybody controlling Lightning? Like there are conspiracy theories about Blockstream. Are there competing implementations?</p>
+          <p>Well, there are competing implementations on the same protocol. Last I checked, there were five or six different implementations. And only one of them is being developed by Blockstream developers. There&#x27;s the Lightning team, which is Elizabeth Stark and Olalu and maybe a couple of other people. And then there&#x27;s the Blockstream team with, I think, Christian Decker and Rusty Russell. And there are some European teams as well. And we&#x27;ve even got a developer at BitGo who is working on his own Lightning wallet. So I think more and more people are getting interested in the technology and creating their own open source projects. So there&#x27;s not going to be, I think, any type of monopoly over the software or over the operations of the network.</p>
+          <p>That&#x27;s excellent. And when we&#x27;re using the Lightning network, are we delegating ownership of our bitcoins to anybody?</p>
+          <p>No. So it&#x27;s completely non-custodial. And that&#x27;s really the magical part about the way that the hash time lock contracts allow you to route this value securely through third parties. You are routing it through third parties, but the third parties don&#x27;t actually take custody of that money until the entire channel update has happened, until both of the ends of the sender and the receiver on the channel are satisfied with it.</p>
+          <p>Now, you&#x27;re talking about routing payments hopping around. Can I prove to somebody that I made a payment? Or can they say, oh, I never received it?</p>
+          <p>Yeah. So you can almost think of it as the same way that low-level internet packets are sent. When you&#x27;re opening a connection on the internet and you&#x27;re sending some packets, you actually have to get a response back before you&#x27;re going to send any more packets. And it&#x27;s the same type of thing with the Lightning network, where if you just try to send some money across the network to somebody and you don&#x27;t get the correct response back that proves that they received the data, then you don&#x27;t update your channel state and you consider that a failed send and then you might try to route around in a different way.</p>
+          <p>So even if we used an anonymizing technique, like a type of onion routing to obfuscate connections, you would still have some sort of a proof that you made a payment. Yeah, definitely. So each time that you make a payment and you update that channel state, you will keep track of some of the values that were used to update it. That is one of the additional things that&#x27;s required of a Lightning wallet or a Lightning node is that you do need to keep a local copy of some of that data around. And that&#x27;s slightly different from Bitcoin, where because you&#x27;re broadcasting it on the network and it&#x27;s going into a block on everybody&#x27;s computer, you don&#x27;t necessarily have to keep redundant copies of it around.</p>
+          <p>Sounds great. Now, some people are saying that now with the Lightning network, Bitcoin will no longer be peer to peer. My thoughts on that was that in the regular Bitcoin network, it&#x27;s not, I&#x27;m not sending money straight to you like it&#x27;s going, the transactions are being put into the blocks by the miners, they&#x27;re being relayed by the nodes and SPV wallet operators are also involved. It is still peer to peer, but you have different participants participating in the maintenance of the running of the network. Is Lightning any different?</p>
+          <p>I would argue that Lightning is more peer to peer than what we&#x27;re seeing currently in Bitcoin, where the vast majority of Bitcoin users are not using Bitcoin in a peer to peer way. They&#x27;re probably using a centralized service like Coinbase or an exchange and just using a web interface or using a mobile wallet that uses a centralized API. Only really the users that are running their own nodes or running an SPV client, I guess, would be considered to be using the peer-to-peer Bitcoin. Even a lot of BitGo users, for example, are just using our API and then they&#x27;re relying upon our nodes to do the peer-to-peer aspects. There are ways where you can still be running your own Bitcoin node and using a centralized API and then having that double check to make sure that you&#x27;re not trusting anybody.</p>
+          <p>But if you&#x27;re using the Lightning Network, then you really are having to get onto the peer-to-peer network. Though I suspect there will still, that&#x27;s if you&#x27;re using a Lightning wallet, though there will be people who, I guess, unintentionally use the Lightning network. For example, I expect that a lot of these exchanges will end up hopping onto the Lightning Network themselves and so there will be users of centralized services that are doing stuff on the centralized service and then the centralized service actually sends out transactions via the Lightning Network if it&#x27;s deemed possible to do so.</p>
+          <p>Awesome. Another fear that people have is that their Bitcoins will be locked for a certain amount of time. Can a channel be closed at any time or can you pull out an agreement with a channel with a hub?</p>
+          <p>Yes. So like we mentioned earlier, there are multiple paths for closing channels. There&#x27;s the cooperative way of doing a channel closure and then there&#x27;s uncooperative, like fraudulent ways. But at any given time, if your counterparty of the channel is online and responding to you, then you can cooperatively close the channel instantly and create that closing Bitcoin transaction that you broadcast out and then you just have to wait for it to get confirmed on the network.</p>
+          <p>But regarding the view of Bitcoins being locked into the Lightning channels, there are two different ways where you can look at this and one of them is that you&#x27;re locking up your Bitcoins on the Lightning Network. Another way of looking at it is you&#x27;re freeing up your Bitcoins to be available on the Lightning Network. In the early days, it will probably feel more like you&#x27;re locking them up because there may not be as much value and utility and the network effect of the Lightning Network is probably going to be a lot smaller than Bitcoin itself. But eventually, if Lightning becomes as well accepted and as popular as we hope, then in fact, the Lightning Network should have greater utility and value and so you&#x27;ll actually be freeing up your Bitcoins to be more useful by putting them into payment channels. And when you pull them out of Lightning, you&#x27;ll be locking them up or putting them in cold storage or something like that.</p>
+          <p>Exactly. Okay, cool. Now talking about privacy a little bit, how will Lightning improve privacy? Specifically, we&#x27;ve seen that Chainalysis is selling data to the IRS and things like that and some people are concerned about that.</p>
+          <p>Yeah, so there will still be the same type of on-chain privacy problems where you will have services that are trying to analyze what&#x27;s happening on-chain. There are a couple different potential things we can speculate about is that first of all, when you&#x27;re doing a Lightning Network transaction, you aren&#x27;t telling the entire world about it. You&#x27;re only telling a small subset of maybe 3 to 5 to 10 users on the network. But even those hops along the network that are routing the money for you, they don&#x27;t know the original destination or the origination and the final destination. Each hop that is routing money only knows the previous hop and the next hop. So that&#x27;s where the onion routing comes into play with encrypting that data.</p>
+          <p>But there will also be some new potential in terms of privacy for cross-chain atomic swaps. So if you could do an atomic swap between Bitcoin and Monero or Zcash or Litecoin or whatever, then there&#x27;s not really going to be any way that I&#x27;m aware of that a third party global surveillance actor would be able to detect that unless they were the counterparty that was doing the swap with you. So I think there will be some interesting new technologies. We may even see new types of mixers pop up or new types of atomic swap mixers pop up. It will be interesting to see how it evolves.</p>
+          <p>So for those viewers that don&#x27;t know, an atomic swap is when you can do a currency swap without an exchange, right?</p>
+          <p>Yes. It&#x27;s completely cryptographic based swap without any third party required.</p>
+          <p>That&#x27;s really exciting. Could that be done in the background? You just choose to patronize a privacy centric Lightning wallet and your payments get routed and obfuscated that way?</p>
+          <p>Yeah. I don&#x27;t know how much you would want to automate the actual atomic swaps across chains. I would think that in general, it would be more of a one time or occasional thing where you might want to swap into a cryptocurrency that has better privacy on chain, potentially move around some there and then eventually come back to Bitcoin or whatever.</p>
+          <p>Cool. And how about we briefly touched on it, but how about onion routing?</p>
+          <p>Yeah. So that&#x27;s one of the strong privacy aspects that were built into the low level Lightning Network. So it&#x27;s built in already. Yeah. I forget. I think it&#x27;s based upon Sphinx, if I recall correctly, which is this other onion routing protocol. It&#x27;s how we&#x27;re encrypting the data inside of each transaction and it&#x27;s getting forwarded along that routed chain of nodes that is hop by hop sending it closer to your final destination, but it&#x27;s using some secret values so that along the way each hop only knows the one previous hop before and the next hop, but not the entire full path of the chain itself. So much harder for an actor that is sitting on the network and trying to listen to data to be able to tell what the full flow of money is on the network.</p>
+          <p>And would this type of routing be potentially vulnerable to like, I don&#x27;t know if you remember that hack. I don&#x27;t remember if it was the CIA or the FBI that owned a bunch of Tor nodes and then they were able to unmask certain traffic.</p>
+          <p>So I don&#x27;t think it would be as bad because I think that the issue with Tor is that if you had enough exit nodes, then you can help. You can de-anonymize a lot of traffic, but because there isn&#x27;t that concept of like entry into the network and exit from the network, I don&#x27;t think that particular type of attack would be true. However, if an attacker, I guess, was running the vast majority of routing nodes on the network, then they could potentially start to figure out more of the paths by trying to fill in the gaps, I guess, of the flow of money. But I think that would require running quite a few nodes, not just exit nodes, but taking over the entire network.</p>
+          <p>I see. And you touched upon the atomic swaps. Does that mean that you could actually make payments in altcoins to third parties?</p>
+          <p>I don&#x27;t think that anyone has actually written that quite yet to be fully automated. We&#x27;re still at the stage where a lot of the atomic swaps are being very manually constructed, but I think it&#x27;s only a matter of time before we see that type of payment processor where I could, like I know there are already some on-chain payment processors that accept any altcoin and will automatically convert it for you. I think ShapeShift may even do payment processing like that, and it would not be a stretch of the imagination for them or other payment processors to offer the same type of service but through Lightning Network instead.</p>
+          <p>Cool. And in general, how far along in development are we? When can we expect to see a live Lightning wallet?</p>
+          <p>Yeah. Well, there are already live Lightning wallets on testnet, so we&#x27;re pretty far along in that regard. I would expect that we&#x27;ll start to see people playing around with them on the main network within the next few months.</p>
+          <p>But then the real question is when is Lightning going to be ready for mainstream consumer day-to-day use? And that is a more difficult question to answer. From that perspective, I think it&#x27;s very early. I would be surprised if Lightning Network is extremely popular and well-used in less than a year. We&#x27;re talking more along the year, two-year, multi-year timeframe simply because we&#x27;re building a new network and there&#x27;s going to be problems and we&#x27;re going to have to fix problems and just incrementally improve it until everyone is comfortable enough with both the cryptography and the game theory and the operational aspects of it that we&#x27;re confident that it&#x27;s a production-ready network.</p>
+          <p>Yeah, it seems like people want to hear a date, but it seems like it&#x27;s going to be more of a gradual thing, just like with Bitcoin, right? That it was hard to use at the beginning and then slowly things become easier to use. But there are already testnet wallets that we can use, right?</p>
+          <p>Yeah. And so it&#x27;ll be easy to make it work in the optimal scenarios, but it&#x27;s the edge cases where you see hardware or software failures and being able to gracefully handle those failures, like that&#x27;s the hard part where I think most of the engineering effort will end up being is to make sure that we can have graceful degradation of the network and make automatic maintenance to fix problems with the network.</p>
+          <p>And so Bitcoin itself has not grown and matured on its own automatically. Like there has been a lot of engineering effort over the years to improve Bitcoin to get where we are today. And I know that a lot of people are dissatisfied with the current state of Bitcoin because of high fees or full blocks, slow confirmations, whatever. But if we had not had the massive amount of effort that had been put into it over the past few years, it would actually be a lot worse than it is right now. So we&#x27;re going to see that same type of thing happen with Lightning Network where over the years, more and more engineers manage to basically button up all of the edge cases to make sure that is really a production quality reliable network.</p>
+          <p>Well, I really hope that we end up having success problems like in Bitcoin, like the problems that we&#x27;re having in Bitcoin have to do with the success that it has had. So that&#x27;s my personal preference, right? So now when it comes to implementing the Lightning project, do we need consensus? Are we going to need any sort of Bitcoin network consensus into a soft fork or hard fork to achieve this?</p>
+          <p>Well, so it was using the payment channels on the Lightning Network were using various functionality like check sequence verify, lock time functionality, where that got activated over a year ago, I believe. And then the only thing that it was waiting on was for segregated witness to get activated so that we had the third party transaction malleability fix. So at this time, all of the functionality that is required at the Bitcoin blockchain level is there. We don&#x27;t need any more changes to Bitcoin itself in order for Lightning Network to function as intended.</p>
+          <p>Cool. And why would you need to have capital in BTC in order to run a Lightning node?</p>
+          <p>Well, because essentially what you&#x27;re doing is you&#x27;re creating this channel that has a value at two different ends of the channel. And it can start out with zero at one end and a lot at the other end. But I think preferably you&#x27;re going to want to see it more like a 50-50 weight. And then as you&#x27;re making these transactions over time, what you&#x27;re really doing is you&#x27;re updating the channel and saying, I&#x27;m moving this amount of value over here, or I&#x27;m moving this amount of value back over here. And so all you&#x27;re really doing is moving value back and forth between two different points.</p>
+          <p>And this type of technology has been around since 2011, I think, when it was implemented in BitcoinJ. And it&#x27;s not that particularly interesting. But what&#x27;s interesting about Lightning Network is it takes that low-level concept and then creates other channels that are connected. And so now you have this whole network of channels that are doing that same very simple updating back and forth, back and forth, but in a way that you can say, update this and then update this and route it all the way around. So it&#x27;s just a requirement at a very low level for the network to be able to have a flow of value.</p>
+          <p>I see. And how about let&#x27;s say that you have all your money in a Bitcoin wallet, sorry, in a Lightning wallet, and for some reason, you need to make an on-chain transaction. Would there be a way with a third-party service to generate such a transaction where it settles actually on-chain?</p>
+          <p>Yeah. So there&#x27;s multiple different things that you can do. I think the most obvious one would be that we&#x27;ll probably see services where they will accept a Lightning payment and then create an on-chain transaction for you. They may, I could envision someone running a service that is well-connected that accepts all kinds of Lightning transactions and then creates a bulk, many output on-chain transaction. And then they&#x27;ll probably take a fee for the ability to do so. There&#x27;s also more complicated ways that are more theoretical that I&#x27;ve only heard about recently of ideas of ways that you might be able to shave off some value from the payment channel itself and create an on-chain transaction.</p>
+          <p>And would you need a certain level of trust, just like we do with Coinbase or ShapeShift or whatever, in order to achieve this?</p>
+          <p>So for the first one, I would say so, yes, because essentially what you would be doing is sending your money to a custodian with the expectation that they would then create the on-chain transaction. With the second one, which is going to be more complicated, you would just be doing it yourself. So that would be trustless.</p>
+          <p>Cool. Well, Jameson, I don&#x27;t know if there&#x27;s anything else you wanted to add to this interview. I thoroughly enjoyed it. I think there&#x27;s a lot of misinformation about Lightning and it&#x27;s great that you have come on to clarify a lot of these things. Is there anything else you want to add?</p>
+          <p>No. I mean, it pretty much comes down to what we were just talking about of this is an ongoing project. You hear a lot of fear and pessimistic worst-case scenario type of situations that are highly speculative. But I think that those of us who are going to be working on this technology are going to be aware of those worst-case scenarios and actively working to prevent them from happening.</p>
+          <p>Sounds great. Well, again, thank you so much for participating. Take care. It&#x27;s been a pleasure. Bye.</p>
+          </article>
+          <nav class="transcript-nav" aria-label="Transcript navigation">
+            <div class="transcript-nav-prev">&larr; Newer: <a href="/transcripts/interviews/Consensus_2017-Trading_Gold_on_the_Blockchain.html">Trading Gold on the Blockchain</a></div>
+            <div class="transcript-nav-hub"><a href="/interviews.html">All Interviews</a></div>
+            <div class="transcript-nav-next">Older: <a href="/transcripts/interviews/Future_Gravy-Segwit_2x_with_Jameson_Lopp.html">SegWit2X</a> &rarr;</div>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="section well">
+    <div class="container">
+      <div class="row">
+        <div class="text-left col-xs-12 col-sm-6 col-lg-6 col-md-6">
+          <div id="cse">
+            <div class="gcse-search"></div>
+          </div>
+        </div>
+        <div class="text-right col-xs-12 col-sm-6 col-lg-6 col-md-6">
+          <a href="/contact.php" aria-label="Contact Jameson" class="icon-email"></a>
+          &nbsp;
+          <a href="/pgpkey.html" target="_blank" rel="noopener" aria-label="Jameson's PGP Key" class="icon-pgp"></a>
+          &nbsp;
+          <a href="https://t.me/statoshi" target="_blank" rel="noopener" aria-label="Jameson's Telegram Account" class="icon-telegram"></a>
+          &nbsp;
+          <a href="https://keybase.io/lopp" target="_blank" rel="noopener" aria-label="Jameson's Keybase Account" class="icon-keybase"></a>
+          &nbsp;
+          <a href="https://github.com/jlopp" target="_blank" rel="noopener" aria-label="Jameson's Github Account" class="icon-github"></a>
+          &nbsp;
+          <a href="https://nostr.directory/p/lopp" target="_blank" rel="noopener" aria-label="Jameson's nostr Account" class="icon-nostr"></a>
+          &nbsp;
+          <a href="https://x.com/lopp" target="_blank" rel="noopener" aria-label="Jameson's X Account" class="icon-x"></a>
+          &nbsp;
+          <a href="https://www.reddit.com/user/statoshi/" target="_blank" rel="noopener" aria-label="Jameson's Reddit Account" class="icon-reddit"></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="text-center">
+    <div class="container">
+      <div class="row">
+        <div class="col-xs-12">
+          <p class="footer">No copyright ever. No rights reserved.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="/js/combined.js"></script>
+</body>
+</html>

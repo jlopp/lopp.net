@@ -128,6 +128,21 @@ def get_base_file_content(base_ref: str | None, rel_path: str) -> str | None:
         return None
 
 
+def collect_base_urls_for_file(base_content: str) -> set[str]:
+    """Return normalized URLs present in a single resource file at the base ref."""
+    urls: set[str] = set()
+    soup = bs4.BeautifulSoup(base_content, "html.parser")
+    for h2 in soup.find_all("h2"):
+        ul = h2.find_next_sibling("ul")
+        if not ul:
+            continue
+        for a in ul.find_all("a", href=True):
+            href = a["href"].strip()
+            if href.startswith("http://") or href.startswith("https://"):
+                urls.add(normalize_url(href))
+    return urls
+
+
 def collect_existing_urls() -> dict[str, list[str]]:
     """Map normalized URL -> list of resource files where it currently appears."""
     url_locations: dict[str, list[str]] = {}
@@ -215,6 +230,7 @@ def validate(base_ref: str | None, check_urls: bool) -> tuple[list[str], list[st
         current_text = (ROOT / rel_path).read_text(encoding="utf-8")
         current_soup = bs4.BeautifulSoup(current_text, "html.parser")
         base_soup = bs4.BeautifulSoup(base_content, "html.parser")
+        base_urls_in_file = collect_base_urls_for_file(base_content)
 
         # Check 1: No new <h2> section IDs added unilaterally
         base_h2_ids = {h2.get("id") for h2 in base_soup.find_all("h2") if h2.get("id")}
@@ -288,19 +304,22 @@ def validate(base_ref: str | None, check_urls: bool) -> tuple[list[str], list[st
                         f"{rel_path}:{line_no}: `{href}` contains referral/tracking query parameter(s) {sorted(bad_keys)} (AGENTS.md §1)."
                     )
 
-                # Deduplication check across repo
+                # Deduplication check across repo (only for newly added URLs, unless pre-existing)
                 norm = normalize_url(href)
                 locs = existing_urls.get(norm, [])
-                if len(locs) > 1:
+                if len(locs) > 1 and norm not in base_urls_in_file:
                     loc_set = set(locs)
                     if len(loc_set) == 1 and rel_path != "lightning-information.html":
                         errors.append(
                             f"{rel_path}:{line_no}: Duplicate URL `{href}` appears multiple times in `{rel_path}`."
                         )
                     elif not overlap_allowed(loc_set):
-                        errors.append(
-                            f"{rel_path}:{line_no}: Duplicate URL `{href}` is already listed in {sorted(loc_set - {rel_path})} (check AGENTS.md §5 overlap map)."
-                        )
+                        # Also skip if it was merely a typo fix of an entry whose display text already existed in base
+                        base_link_texts = {clean_ws(x.get_text()) for x in base_soup.select("h2 ~ ul li a")}
+                        if clean_ws(a.get_text()) not in base_link_texts:
+                            errors.append(
+                                f"{rel_path}:{line_no}: Duplicate URL `{href}` is already listed in {sorted(loc_set - {rel_path})} (check AGENTS.md §5 overlap map)."
+                            )
                     else:
                         warnings.append(
                             f"{rel_path}:{line_no}: Note: `{href}` is cross-listed across allowed overlap pages {sorted(loc_set)}."

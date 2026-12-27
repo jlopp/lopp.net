@@ -3,7 +3,7 @@
 > Canonical URL: https://www.lopp.net/bitcoin-information/getting-started.html
 > Source File on GitHub: https://github.com/jlopp/lopp.net/blob/master/bitcoin-information/getting-started.html
 > Curation & PR Guidelines (for humans and AI agents): https://github.com/jlopp/lopp.net/blob/master/AGENTS.md
-> Last Updated: 2026-12-26
+> Last Updated: 2026-12-27
 
 Bitcoin is a revolutionary system that is quite complex and has a steep learning curve. Make sure you have a decent grasp of the system before you store a significant amount of value in it. If you make a critical mistake such as losing your keys or sending your money to a scammer, no one can fix it!
 
@@ -57,7 +57,7 @@ Bitcoin is a revolutionary system that is quite complex and has a steep learning
 - [Square Crypto's Book of Bitcoin Mythology](https://bitcoinmythology.org/)
 - [Bitcoin Can't be Copied](https://unchained-capital.com/blog/bitcoin-cant-be-copied/)
 - [Bitcoin's Distribution Was Fair](https://danhedl.medium.com/bitcoins-distribution-was-fair-e2ef7bbbc892)
-- [Bitcoin Has Intrinsic Value](https://www.lopp.net/pdf/Bitcoin-Intrinsic-Value.pdf)
+- [Bitcoin Has Intrinsic Value](https://www.lopp.net/pdf/theses/Bitcoin-Intrinsic-Value-Kraken.pdf)
 - [Bitcoin is Not a Ponzi Scheme](https://www.lynalden.com/bitcoin-ponzi-scheme/)
 - [Bitcoin is not for Criminals](https://unchained-capital.com/blog/bitcoin-is-not-for-criminals/)
 - [Bitcoin is Not Too Slow](https://unchained-capital.com/blog/bitcoin-is-not-too-slow/)

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Extreme OPSEC for the Modern Cypherpunk (Baltic Honeybadger) — Transcript | Jameson Lopp</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="keywords" content="jameson lopp, bitcoin, transcript, presentations, cypherpunk">
+  <meta name="Robots" content="index,follow">
+  <meta name="description" content="Transcript of Jameson Lopp&#x27;s talk &quot;Extreme OPSEC for the Modern Cypherpunk&quot; at Baltic Honeybadger: And also the creator of Statoshi.info and founder of...">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:description" content="Transcript of Jameson Lopp&#x27;s talk &quot;Extreme OPSEC for the Modern Cypherpunk&quot; at Baltic Honeybadger: And also the creator of Statoshi.info and founder of...">
+  <meta name="twitter:title" content="Extreme OPSEC for the Modern Cypherpunk (Baltic Honeybadger) — Transcript | Jameson Lopp">
+  <meta name="twitter:site" content="@lopp">
+  <meta name="twitter:creator" content="@lopp">
+  <meta name="twitter:image" content="https://i.ytimg.com/vi/66ZoGUAnY9s/hqdefault.jpg">
+
+  <meta property="og:type" content="article">
+  <meta property="og:description" content="Transcript of Jameson Lopp&#x27;s talk &quot;Extreme OPSEC for the Modern Cypherpunk&quot; at Baltic Honeybadger: And also the creator of Statoshi.info and founder of...">
+  <meta property="og:image" content="https://i.ytimg.com/vi/66ZoGUAnY9s/hqdefault.jpg">
+  <meta property="og:url" content="https://www.lopp.net/transcripts/presentations/Baltic_Honeybadger_2018_-_Extreme_OPSEC_for_the_Modern_Cypherpunk.html">
+  <meta property="og:title" content="Extreme OPSEC for the Modern Cypherpunk (Baltic Honeybadger) — Transcript | Jameson Lopp">
+
+  <link rel="canonical" href="https://www.lopp.net/transcripts/presentations/Baltic_Honeybadger_2018_-_Extreme_OPSEC_for_the_Modern_Cypherpunk.html">
+  <link rel="alternate" type="text/plain" href="https://www.lopp.net/transcripts/presentations/Baltic_Honeybadger_2018_-_Extreme_OPSEC_for_the_Modern_Cypherpunk.txt" title="Extreme OPSEC for the Modern Cypherpunk (Plain Text Transcript)">
+  <link rel="alternate" type="text/markdown" href="https://www.lopp.net/llms.txt" title="LLM Site Index (llms.txt)">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link href="https://www.google-analytics.com" rel="preconnect" crossorigin>
+  <link href="https://stats.g.doubleclick.net" rel="preconnect" crossorigin>
+
+  <style>
+  html{font-family: -apple-system,system-ui,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";-webkit-font-smoothing: subpixel-antialiased;-ms-text-size-adjust:100%}body{margin:0}footer,nav,section{display:block}a{background-color:transparent}h1{margin:.67em 0;font-size:2em}hr{height:0;-webkit-box-sizing:content-box;-moz-box-sizing:content-box;box-sizing:content-box}button,input{margin:0;font:inherit;color:inherit}button{overflow:visible}button{text-transform:none}button{-webkit-appearance:button}button::-moz-focus-inner,input::-moz-focus-inner{padding:0;border:0}input{line-height:normal}input[type=checkbox]{-webkit-box-sizing:border-box;-moz-box-sizing:border-box;box-sizing:border-box;padding:0}*{-webkit-box-sizing:border-box;-moz-box-sizing:border-box;box-sizing:border-box}*:before,*:after{-webkit-box-sizing:border-box;-moz-box-sizing:border-box;box-sizing:border-box}html{font-size:10px}body{font-family:helvetica neue,Helvetica,Arial,sans-serif;font-size:14px;line-height:1.42857143;color:#333;background-color:#fff}input,button{font-family:inherit;font-size:inherit;line-height:inherit}a{color:#337ab7;text-decoration:none}hr{margin-top:20px;margin-bottom:20px;border:0;border-top:1px solid #eee}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}h1,h2{font-family:inherit;font-weight:500;line-height:1.1;color:inherit}h1,h2{margin-top:20px;margin-bottom:10px}h1{font-size:36px}h2{font-size:30px}p{margin:0 0 10px}.text-left{text-align:left}.text-right{text-align:right}.text-center{text-align:center}ul{margin-top:0;margin-bottom:10px}.container{padding-right:15px;padding-left:15px;margin-right:auto;margin-left:auto}@media (min-width:768px){.container{width:750px}}@media (min-width:992px){.container{width:970px}}@media (min-width:1200px){.container{width:1170px}}.row{margin-right:-15px;margin-left:-15px}.col-sm-6,.col-md-6,.col-lg-6,.col-lg-8,.col-sm-10,.col-md-10,.col-lg-10,.col-xs-12,.col-sm-12,.col-md-12,.col-lg-12{position:relative;min-height:1px;padding-right:15px;padding-left:15px}.col-xs-12{float:left}.col-xs-12{width:100%}.col-xs-offset-0{margin-left:0}@media (min-width:768px){.col-sm-6,.col-sm-10,.col-sm-12{float:left}.col-sm-12{width:100%}.col-sm-10{width:83.33333333%}.col-sm-6{width:50%}.col-sm-offset-1{margin-left:8.33333333%}.col-sm-offset-0{margin-left:0}}@media (min-width:992px){.col-md-6,.col-md-10,.col-md-12{float:left}.col-md-12{width:100%}.col-md-10{width:83.33333333%}.col-md-6{width:50%}.col-md-offset-1{margin-left:8.33333333%}.col-md-offset-0{margin-left:0}}@media (min-width:1200px){.col-lg-6,.col-lg-8,.col-lg-10,.col-lg-12{float:left}.col-lg-12{width:100%}.col-lg-10{width:83.33333333%}.col-lg-8{width:66.66666667%}.col-lg-6{width:50%}.col-lg-offset-1{margin-left:8.33333333%}.col-lg-offset-0{margin-left:0}}input[type=checkbox]{margin:4px 0 0;margin-top:1px;line-height:normal}.collapse{display:none}.nav{padding-left:0;margin-bottom:0;list-style:none}.nav>li{position:relative;display:block}.nav>li>a{position:relative;display:block;padding:10px 15px}.navbar{position:relative;min-height:50px;margin-bottom:20px;border:1px solid transparent;padding-left:30px;padding-right:30px}@media (min-width:768px){.navbar{border-radius:4px}}@media (min-width:768px){.navbar-header{float:left}}.navbar-collapse{padding-right:30px;padding-left:30px;overflow-x:visible;-webkit-overflow-scrolling:touch;border-top:1px solid transparent;-webkit-box-shadow:inset 0 1px 0 rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}@media (min-width:768px){.navbar-collapse{width:auto;border-top:0;-webkit-box-shadow:none;box-shadow:none}.navbar-collapse.collapse{display:block!important;height:auto!important;padding-bottom:0;overflow:visible!important}}.container>.navbar-header,.container>.navbar-collapse{margin-right:-15px;margin-left:-15px}@media (min-width:768px){.container>.navbar-header,.container>.navbar-collapse{margin-right:0;margin-left:0}}.navbar-brand{float:left;height:50px;padding:15px;font-size:20px;line-height:20px}@media (min-width:768px){.navbar>.container .navbar-brand{margin-left:45px}}.navbar-toggle{position:relative;float:right;padding:9px 10px;margin-top:8px;margin-right:15px;margin-bottom:8px;background-color:transparent;background-image:none;border:1px solid transparent;border-radius:4px}.navbar-toggle .icon-bar{display:block;width:22px;height:2px;border-radius:1px}.navbar-toggle .icon-bar+.icon-bar{margin-top:4px}@media (min-width:768px){.navbar-toggle{display:none}}.navbar-nav{margin:7.5px -15px}.navbar-nav>li>a{padding-top:10px;padding-bottom:10px;line-height:20px}@media (min-width:768px){.navbar-nav{float:left;margin:0}.navbar-nav>li{float:left}.navbar-nav>li>a{padding-top:15px;padding-bottom:15px}}.navbar-default{background-color:#fff;border-color:#fff;text-align:center}.navbar-default .navbar-brand{color:#000;font-weight:500}.navbar-default .navbar-nav>li>a{color:#000}.navbar-default .navbar-nav>.active>a{color:#CC4C00;background-color:rgba(0,0,0,.05);font-weight:700}.navbar-default .navbar-toggle{border-color:#ddd}.navbar-default .navbar-toggle .icon-bar{background-color:#888}.navbar-default .navbar-collapse{border-color:#fff}.well{min-height:20px;padding:19px;margin-bottom:20px;background-color:#f5f5f5;border:1px solid #e3e3e3;border-radius:4px;-webkit-box-shadow:inset 0 1px 1px rgba(0,0,0,.05);box-shadow:inset 0 1px 1px rgba(0,0,0,.05)}.container:before,.container:after,.row:before,.row:after,.nav:before,.nav:after,.navbar:before,.navbar:after,.navbar-header:before,.navbar-header:after,.navbar-collapse:before,.navbar-collapse:after{display:table;content:" "}.container:after,.row:after,.nav:after,.navbar:after,.navbar-header:after,.navbar-collapse:after{clear:both}.navbar{font-weight:300;text-transform:uppercase}.navbar-brand{padding-left:0}#myDefaultNavbar1 a:link{font-weight:400}#myDefaultNavbar1 .active a:link{font-weight:700}h1{font-weight:600;text-transform:uppercase;border-bottom:solid 4px}.footer{font-size:10px}.inner-background{width:100%;height:auto;background-image:url(https://www.lopp.net/images/bkg-1.webp)}.well{font-size:11px}li a{line-height:1.8}@media (min-width:60em){li a{line-height:1.2}}a:link{color:#CC4C00;text-decoration:none;font-weight:700}a:visited{color:red;text-decoration:none}.wrapper{text-align:center}.toggle{position:relative;display:inline-block;width:120px;height:60px;margin-left:100px;padding:4px;border-radius:40px}.toggle:before,.toggle:after{content:'';display:table}.toggle:after{clear:both}.toggle-bg{position:absolute;top:-4px;left:-4px;width:100%;height:100%;background-color:#c0e6f6;border-radius:40px;border:4px solid #81c0d5}.toggle-input{position:absolute;top:0;left:0;width:100%;height:100%;border:1px solid red;border-radius:40px;z-index:2;opacity:0}.toggle-switch{position:relative;width:40px;height:40px;margin-left:60px;background-color:#f5eb42;border:4px solid #e4c74d;border-radius:50%}.toggle-switch-figure{position:absolute;bottom:-14px;left:-50px;display:block;width:80px;height:40px;border:8px solid #d4d4d2;border-radius:20px;background-color:#fff;transform:scale(.6)}.toggle-switch-figure:after{content:'';display:block;position:relative;top:-45px;right:-32px;width:25px;height:15px;border:8px solid #d4d4d2;border-radius:100%;border-right-color:transparent;border-bottom-color:transparent;transform:rotateZ(50deg);background-color:#fff}.toggle-switch-figure:before{content:'';display:block;position:relative;top:-20px;right:-5px;width:35px;height:30px;border:8px solid #d4d4d2;border-radius:100%;border-right-color:transparent;border-bottom-color:transparent;transform:rotateZ(30deg);background-color:#fff}.toggle-switch-figureAlt{content:'';position:absolute;top:5px;left:2px;width:2px;height:2px;background-color:#efeeda;border-radius:100%;border:4px solid #dee1c5;box-shadow:42px -7px 0 -2px #fcfcfc,75px -10px 0 -2px #fcfcfc,54px 4px 0 -3px #fcfcfc,83px 7px 0 -1px #fcfcfc,63px 18px 0 -3px #fcfcfc,44px 28px 0 -1px #fcfcfc,78px 23px 0 -2px #fcfcfc;transform:scale(0)}.toggle-switch-figureAlt:before{content:'';position:absolute;top:-6px;left:18px;width:7px;height:7px;background-color:#efeeda;border-radius:100%;border:4px solid #dee1c5}.toggle-switch-figureAlt:after{content:'';position:absolute;top:19px;left:15px;width:2px;height:2px;background-color:#efeeda;border-radius:100%;border:4px solid #dee1c5}
+  .transcript-breadcrumb { font-size: 13px; margin: 16px 0 6px; color: #666; }
+  .transcript-venue { font-size: 16px; margin: 4px 0 8px; }
+  .transcript-meta-bar { font-size: 13px; color: #666; margin-bottom: 18px; line-height: 1.7; }
+  .transcript-media { max-width: 680px; margin: 18px 0 26px; }
+  .transcript-audio { margin: 16px 0 24px; }
+  .transcript-body { font-size: 16px; line-height: 1.75; max-width: 78ch; margin-top: 10px; margin-bottom: 36px; }
+  .transcript-body p { margin-bottom: 1.15em; }
+  .speaker-label { color: #CC4C00; }
+  .turn-marker { color: #CC4C00; font-weight: 700; margin-right: 4px; }
+  .transcript-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 0 32px; border-top: 1px solid #e3e3e3; font-size: 14px; max-width: 78ch; }
+  </style>
+  <link rel="stylesheet" href="/css/bootstrap.css">
+  <link id="mystyle" rel="stylesheet" href="/css/style.css">
+
+  <script async src="/js/ga4.js"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-V9T1MNTG7V');
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://www.lopp.net/transcripts/presentations/Baltic_Honeybadger_2018_-_Extreme_OPSEC_for_the_Modern_Cypherpunk.html#transcript",
+        "headline": "Extreme OPSEC for the Modern Cypherpunk — Transcript",
+        "name": "Extreme OPSEC for the Modern Cypherpunk (Baltic Honeybadger) — Transcript | Jameson Lopp",
+        "description": "Transcript of Jameson Lopp's talk \"Extreme OPSEC for the Modern Cypherpunk\" at Baltic Honeybadger: And also the creator of Statoshi.info and founder of...",
+        "url": "https://www.lopp.net/transcripts/presentations/Baltic_Honeybadger_2018_-_Extreme_OPSEC_for_the_Modern_Cypherpunk.html",
+        "author": {
+          "@type": "Person",
+          "@id": "https://www.lopp.net/#jameson-lopp",
+          "name": "Jameson Lopp",
+          "url": "https://www.lopp.net/"
+        },
+        "publisher": {
+          "@type": "Person",
+          "@id": "https://www.lopp.net/#jameson-lopp",
+          "name": "Jameson Lopp",
+          "url": "https://www.lopp.net/"
+        },
+        "inLanguage": "en",
+        "isAccessibleForFree": true,
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "wordCount": 5729,
+        "encoding": {
+          "@type": "MediaObject",
+          "contentUrl": "https://www.lopp.net/transcripts/presentations/Baltic_Honeybadger_2018_-_Extreme_OPSEC_for_the_Modern_Cypherpunk.txt",
+          "encodingFormat": "text/plain"
+        },
+        "datePublished": "2022-12-27",
+        "dateModified": "2026-12-26",
+        "about": {
+          "@id": "https://www.lopp.net/transcripts/presentations/Baltic_Honeybadger_2018_-_Extreme_OPSEC_for_the_Modern_Cypherpunk.html#video"
+        }
+      },
+      {
+        "@type": "VideoObject",
+        "@id": "https://www.lopp.net/transcripts/presentations/Baltic_Honeybadger_2018_-_Extreme_OPSEC_for_the_Modern_Cypherpunk.html#video",
+        "name": "Extreme OPSEC for the Modern Cypherpunk",
+        "description": "Transcript of Jameson Lopp's talk \"Extreme OPSEC for the Modern Cypherpunk\" at Baltic Honeybadger: And also the creator of Statoshi.info and founder of...",
+        "thumbnailUrl": [
+          "https://i.ytimg.com/vi/66ZoGUAnY9s/hqdefault.jpg"
+        ],
+        "inLanguage": "en",
+        "uploadDate": "2022-12-27T00:00:00Z",
+        "contentUrl": "https://www.lopp.net/media-archive/presentations/Baltic_Honeybadger_2018_-_Extreme_OPSEC_for_the_Modern_Cypherpunk.mp4",
+        "embedUrl": "https://www.youtube.com/embed/66ZoGUAnY9s?start=20890"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Jameson Lopp",
+            "item": "https://www.lopp.net/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Presentations",
+            "item": "https://www.lopp.net/presentations.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Extreme OPSEC for the Modern Cypherpunk",
+            "item": "https://www.lopp.net/transcripts/presentations/Baltic_Honeybadger_2018_-_Extreme_OPSEC_for_the_Modern_Cypherpunk.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script async src="https://cse.google.com/cse.js?cx=02dc0a61dc7b64b05"></script>
+</head>
+
+<body>
+  <nav class="navbar navbar-default col-sm-offset-0 col-sm-12 col-md-offset-0 col-md-12 col-lg-offset-0 col-lg-12">
+    <div class="container">
+      <div class="navbar-header">
+        <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#myDefaultNavbar1" aria-expanded="false"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar"></span> <span class="icon-bar"></span> <span class="icon-bar"></span> </button>
+        <a class="navbar-brand" href="/">Jameson Lopp</a>
+      </div>
+      <div class="collapse navbar-collapse" id="myDefaultNavbar1">
+        <ul class="nav navbar-nav">
+          <li><a href="/articles.html" title="articles">Articles</a></li>
+          <li class="active"><a href="/presentations.html" title="presentations">Presentations</a></li>
+          <li><a href="/interviews.html" title="interviews">Interviews</a></li>
+          <li><a href="/projects.html" title="projects">Projects</a></li>
+          <li><a href="/bitcoin-information.html" title="bitcoin info">Bitcoin Info</a></li>
+          <li><a href="/lightning-information.html" title="lightning info">Lightning Info</a></li>
+          <li><a href="/contact.php" title="contact">Contact</a></li>
+          <li><input class="toggle-input" type="checkbox" aria-label="toggle dark mode" id="permanent"><label for="permanent"></label></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <section class="inner-background">
+    <div class="container">
+      <div class="row">
+        <div class="col-xs-12 text-left col-lg-offset-1 col-lg-10 col-md-10 col-md-offset-1 col-sm-10 col-sm-offset-1">
+          <p class="transcript-breadcrumb"><a href="/">Jameson Lopp</a> &rsaquo; <a href="/presentations.html">Presentations</a> &rsaquo; Transcript</p>
+          <h1>Extreme OPSEC for the Modern Cypherpunk</h1>
+          <p class="transcript-venue"><strong>Baltic Honeybadger</strong> &middot; Presentation Transcript</p>
+          <br>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="container">
+      <div class="row">
+        <div class="col-xs-12 text-left col-lg-offset-1 col-lg-10 col-md-10 col-md-offset-1 col-sm-10 col-sm-offset-1">
+          <br>
+          <div class="transcript-meta-bar">
+            <span>5,729 words &middot; ~25 min read</span>
+            <br>
+            <a href="https://youtu.be/66ZoGUAnY9s?t=5h48m10s" target="_blank" rel="noopener">Watch on YouTube</a> &middot; <a href="/media-archive/presentations/Baltic_Honeybadger_2018_-_Extreme_OPSEC_for_the_Modern_Cypherpunk.mp4">Video Archive</a> &middot; <a href="/media-archive/presentations/Baltic_Honeybadger_2018_-_Extreme_OPSEC_for_the_Modern_Cypherpunk.mp3">Audio Archive</a> &middot; <a href="/transcripts/presentations/Baltic_Honeybadger_2018_-_Extreme_OPSEC_for_the_Modern_Cypherpunk.txt" title="Plain-text transcript">Raw .txt</a>
+          </div>
+          <div class="transcript-media">
+            <div class="videowrapper">
+              <div class="youtube-player" data-id="66ZoGUAnY9s" data-start="20890"></div>
+            </div>
+          </div>
+          <article class="transcript-body">
+          <p>And also the creator of Statoshi.info and founder of Mensa Special Interest Bitcoin Group. Please welcome Jameson Lopp. My fellow cypherpunks, we are under attack. Nations and nation states in their quest for omniscience have slowly stripped away our privacy. We are the frogs being boiled in the pot of so-called progress. We cannot expect governments, corporations or other large faceless organisations to grant us privacy out of their beneficence. Our failures in this are our own fault. As privacy only extends as far as the cooperation of one&#x27;s fellows in society. And it is up to us to push the boundaries of what is possible.</p>
+          <p>After being swatted a year ago, I set out on a mission to start my life over with a renewed focus on privacy. This journey has been long and arduous because there simply are not many resources out there for how to achieve what I wanted. It&#x27;s important to note that the goal of this presentation is not how to disappear. Though that is a good book that I recommend reading. If I wanted perfect privacy, I would have closed all of my online accounts and resurfaced as a pseudonym and stopped appearing in public at events such as this. But rather my goal here is to achieve the best possible privacy while still retaining my reputation. And I want to be able to openly participate in this ecosystem as myself.</p>
+          <p>Now I will neither have the time to discuss physical aspects of security. That could be an entirely separate presentation unto itself. And another thing to note is that a lot of this advice is specific to your jurisdiction. So I will reveal I do live in the United States of America somewhere, therefore a lot of this is U.S. specific. But in general, when you&#x27;re looking at privacy resources, you&#x27;ll find that most of them are written for Americans. And this is because Americans are under more attacks with frivolous lawsuits. They&#x27;re tracked by more private investigators. They&#x27;re targeted for more civil asset seizures and jailed for more homeland security charges than any other country that I can think of.</p>
+          <p>In December 2013, Justine Sacco, a woman with a mere 170 Twitter followers, tweeted out a very bad joke as she was boarding an airplane. Sacco slept during her 11-hour plane trip and woke up to find out that she was the number one Twitter topic worldwide. With celebrities and bloggers all over the world denouncing her and encouraging their followers to do the same. Sacco&#x27;s employer, a New York Internet firm, IAC, declared that she lost her job as director of communications. And at least one Twitter user showed up at the Cape Town airport to photograph her upon her arrival. Upon getting at her family&#x27;s house shortly thereafter, she was nearly disowned. The point being, in the information age, it does not take much for you to attract the ire of millions of people.</p>
+          <p>In Bitcoin, we actually have a long history of physical attacks against Bitcoiners dating back to the first contributor who worked with Satoshi, Hal Finney, who was harassed for many months and extorted for quite a bit of money, culminating in finally the swatting which resulted in him having to be outside in a cold winter night while he was dealing with ALS and was basically paraplegic, possibly quadriplegic.</p>
+          <p>Here you can see there are quite a few other more recent attacks that have happened as the Bitcoin price has gone up, as mainstream adoption has gotten more awareness. And in fact, we can see this is the results of an open source repository that I&#x27;ve been running. This is not a scientific study by any means, but there does seem to be a correlation between physical attacks against crypto owners and the price and awareness of the Bitcoin space. So it seems to be pretty common sense that as the Bitcoin and crypto ecosystem becomes more mainstream, that criminals are going to be becoming aware of this, they&#x27;re going to be trying to figure out what their risk and reward ratio is, and they&#x27;re going to be perpetuating more attacks against people who publicly talk about crypto. Because catch 22 is actually a result of the fact that once you get into this space, you are incentivized to want to talk about it to many other people. You want to understand it better. You want to build upon it. And unfortunately, the result is as soon as you start talking about it, you become a target.</p>
+          <p>After doing this for a number of years, you have public posts that are three, four, five, six years old, and criminals out there start scouring the internet and doing the mental math saying, oh, this person got in when Bitcoin was only X dollars. They must have Y dollars worth of it by now. They&#x27;re probably a pretty juicy target. So in looking into physical privacy, it really seems like there&#x27;s about four different levels, and most of this comes down to how much resources is your attacker going to be interested in putting into trying to find you? Or how much effort do you want to put in to trying to require that level of resources to be spent?</p>
+          <p>So of course, the ultimate level is going to be a nation-state attack. Basically unlimited resources. If you&#x27;re hiding from a nation-state attacker, I&#x27;m not going to be able to help you.</p>
+          <p>But I think that we can come to an understanding of how to make it reasonably difficult for the average person, the average troll out on the internet who knows how to get into various leaked databases to make it difficult for you to be found. And some of the resources that I used for this guide were books such as How to Disappear, How to Be Invisible. My primary takeaways were that we end up giving a lot of personal information up, because every time you&#x27;re interacting with a different service provider, you&#x27;re probably giving them name, address, other personal information, that&#x27;s going into a database, eventually over your lifetime you&#x27;ve interacted with hundreds or thousands of these. And so just as a result of the sheer magnitude of different replicas of your information that are over the internet, some of those are going to get leaked and end up in various databases that can be either searchable by people on the dark net or searchable by private investigators who use various services that suck up as much data as possible.</p>
+          <p>So the goal here is to try to prevent any of that data that connects your name, your identity and your residence, your physical address, to keep them out of any of these databases. The general solution to these data leaks is to use proxies of all kinds. That&#x27;s electronic, legal and human proxies.</p>
+          <p>So if you need to protect your physical location, you need to have the ownership of your residence be in someone else&#x27;s name. Maybe that&#x27;s because you&#x27;re renting or leasing, maybe that&#x27;s because you let a friend or family member who is not really connected to you own the place that you&#x27;re living in, or what is more common, at least in America, is creating legal entities, limited liability corporations, trusts, some sort of legal entity to shield your name from being listed on various public documents of ownership of these things.</p>
+          <p>So you will actually find that I spoke to a bunch of the European speakers last night. This is highly jurisdictionally relevant, so you probably need to consult with a lawyer if you&#x27;re going to be looking into this because it seems like Europe does not have very good privacy protections with regard to creating legal entities. Even in America, it&#x27;s not that great. You&#x27;ll find that really there are only two states in America that have good privacy protection for corporations, and that is Nevada and Wyoming. Here you can actually see one privacy-centric lawyer that does Wyoming-specific entities. This is their ultimate protection package where they&#x27;re actually creating three different LLCs and a trust, and they&#x27;re really wrapping them inside of each other, basically creating shell corporations that make it hard for anyone to puncture through multiple barriers there. If you are in Europe, I hear that Liechtenstein may have some good options, but I don&#x27;t know all the details, but just trying to point you in a direction there.</p>
+          <p>Also, with regard to living in a place that is owned by some other person, this works well for a lot of people who are transient or don&#x27;t have specific attackers that they think are coming after them. They&#x27;re just trying to protect themselves in general, but if you&#x27;re in a situation such as myself where you think someone may actually be trying to cause you harm, then you probably don&#x27;t want to put somebody else in harm&#x27;s way, and, of course, you should not receive any deliveries or any other services in your name at this residence. Same for utilities.</p>
+          <p>You also need to worry about, of course, any documents that are at your house. You don&#x27;t want to just put them in the trash without shredding them. And then other public registrations, so voter registration being one of them, is definitely a no-no. So, if you really care about your privacy, you will probably have to give up on being in the voter records. Once you do get into a physical location that is secure, and, by the way, you cannot backdate any of this. It&#x27;s not possible to apply this to your current location. Your current location is already burned. You will have to start over and move somewhere else with these protections in place.</p>
+          <p>Once you do get into a spot that has better privacy, then you have to worry about not leaking any other data, and so that can be stuff as simple as audio-video data. If you&#x27;re doing audio calls, you might want to use a portable sound-proof box that basically prevents any outside noise that might give away your location. You would also think about photo metadata, such as the EXIF metadata can have basically GPS and location coordinates built into it. There are various tools to strip that out. If you want to get really extreme, then you will even have to worry about temporal analysis, so in the bottom left here is from OXT.me showing temporal analysis of Bitcoin transactions, which show that whoever is making these is probably in Japan, and, in fact, that it does belong to a Japanese exchange.</p>
+          <p>Now, this is something that you only really need to worry about if you&#x27;re living in a longitude that does not have a lot of land mass on it. So if you&#x27;re on an island or in Alaska or something where everywhere else on that longitude is ocean, then you&#x27;re creating a more concentrated area if you are not spreading out your time of doing various public events, like social media tweets or whatever. And then, of course, you don&#x27;t want to make any public posts about any physical locations or businesses that are near you.</p>
+          <p>And you may think that this is all overboard, but a good example is actually you may remember a few years ago, Shia LaBeouf had this secret art installation that he had a video camera feed on, and 4chan managed to crowdsource and track it down in about 24 hours. And the way that they did that was first they looked at the planes that were flying overhead, and they cross-checked that with public flight path information. Next, when it went into nighttime, they looked at the positions of stars and managed to get it narrowed down a little bit more. And then the final piece of info that gave it away was some random 4channer who was driving around that general area honking their car horn every few seconds, just waiting until eventually somebody picked it up on the feed. And that&#x27;s how they were actually able to find it.</p>
+          <p>So don&#x27;t underestimate the power of the internet. So the main thing here is you never want to associate your real name and identity with your residence if you want to retain your privacy, because once this association gets made and put in any database, then you should consider that to be compromised.</p>
+          <p>So there&#x27;s a number of different things you can do from more expensive to least expensive. There&#x27;s actually a lot of good data on RV forums, like traveler forums, for people who legitimately don&#x27;t have a permanent physical address, and they need to figure out how to get around some various legal issues with having a residence that they can prove. So you might want to get a really cheap apartment or an RV lot if you want to have ultimate privacy without paying a ton of money. But alternatively, you can talk to an attorney or you can look into these virtual addresses and remailing services. Now the downside to the remailing services is that they are in databases themselves, and you&#x27;re not going to be able to use a commercial remailing service address as a proof of residence, because it&#x27;s just going to get rejected. That&#x27;s why you end up needing to use something like an apartment or an RV lot that is not in one of those databases.</p>
+          <p>Then it gets really tricky when we&#x27;re talking about going around in the real world. The proliferation of CCTV is pretty terrible. We of course are all walking around with phones in our pockets. You definitely want to disable as many location and tracking services on your phone as possible, though we&#x27;ve seen that that may or may not actually happen if you turn it off. Of course, keep GPS turned off. But then CCTV countermeasures. There&#x27;s a number of different products out there. Upper right is something called the Justice Cap, which is just a cap with infrared pointed out at it to try to blind any cameras. The bottom right is something called Reflectacles, which is a more passive thing. It doesn&#x27;t emit any infrared. It actually just reflects the infrared of cameras right back at them to cause blurring. And then we actually see infrared glasses that are being tested out over here just to try to screw with facial recognition.</p>
+          <p>Now the problem with really all of these is that they only tend to work in low light conditions. So if you&#x27;re a night owl and you only go out at night, then maybe this would be fine. But for daytime stuff, the only real option you have is pretty low tech cap, sunglasses, hoodie. You don&#x27;t really want to be walking around with a mask on because that&#x27;s going to get some stares and is actually illegal in quite a few jurisdictions. So next we have real property. Other than just your house, you&#x27;ve got to have protection for your Lambos. So this is because, at least in America, any of this publicly registered property is easily searchable on websites of local municipalities. And so you want to have legal entities that own all of these different things, except you don&#x27;t want one legal entity to own everything. You actually want a different legal entity for every piece of property you have.</p>
+          <p>And you may ask, why is that the case? It&#x27;s because, say you&#x27;re at the Bitcoin conference and you get in your Lambo and you drive away and somebody tails you and they get your license info, they give it to a private investigator who starts to do the search to figure out who owns this car and where is it registered, blah, blah, blah. They might then find out, oh, this is owned by LLCZ. And so then they do another search to try to find everything that&#x27;s owned by LLCZ. And if your house is also owned by LLCZ, then congratulations, they just found where you live even though you have all of these legal entities set up.</p>
+          <p>At least in America, tax records are generally not public information. But there are 60,000 IRS employees who have access to it. So I wouldn&#x27;t exactly call it private information either. So you probably don&#x27;t want to have your real residence on your tax records. And as far as I&#x27;m aware, that is legal.</p>
+          <p>Bottom right is not just another Lambo, that&#x27;s actually the Cheetah. This is because in many jurisdictions, pets are also considered real property that have to be licensed and taxed and thus also create public paper trails that people can use to try to find you. One other thing to note is that when you have vehicles that are owned by corporations, if you don&#x27;t want to get personal insurance on the policy, then you need to get commercial fleet insurance and that tends to be about twice as expensive in my experience. So then with your real name, when you&#x27;re going around wherever you live and you&#x27;re going to have to interact with people and service providers, you&#x27;re probably going to have some come to your house and do different things, there&#x27;s no reason to give them your real name. So you might as well come up with a pseudonym.</p>
+          <p>And the main thing that is really important when you&#x27;re having a pseudonym is that you want it to be common to whatever area you&#x27;re living in. You want it to be basically unmemorable. The best thing that you can do is to look at census data and try to figure out what are the most common names and just pick one. And pick one and use it with everyone because otherwise you&#x27;re going to get confused about which pseudonym you gave to which provider. And there&#x27;s actually this namey, if you&#x27;re in the United States, that uses the U.S. census data, makes it very easy to find. And in my experience, it&#x27;s not like any of these service providers are going to ask you for your government ID. I&#x27;ve told dozens of people my pseudonym and never had them question me on it. Unless you&#x27;re doing something where you&#x27;re actually trying to purchase like an age-restricted item, then don&#x27;t expect to get carded.</p>
+          <p>Other than proxies, a very common privacy strategy is to hide in the crowd. So you don&#x27;t want to stand out. As such, if you have a mohawk or blue hair or a foot-long beard, you should probably think about getting rid of it. Don&#x27;t wear flashy clothes. Don&#x27;t drive a Lambo around. Don&#x27;t even do any stupid modifications to your car like crazy wheels or Bitcoin stickers or anything like that. That&#x27;s just going to attract attention. You want to have a run-of-the-mill lifestyle that nobody else even has a second glance. When we start talking about privacy online, this is a whole other can of worms that could be its own separate presentation. Just a few thoughts. Use a better search engine than Google or Yahoo or whatever. Use a privacy-centric one like DuckDuckGo or StartPage or several others. Hide as many of these privacy-protecting browser extensions as you can. Privacy Badger, uBlock Origin, HTTPS Everywhere.</p>
+          <p>Get a better email provider that is privacy-centric. ProtonMail, Tutanota, good examples. And of course, use a VPN. Use a VPN all the time. Why not use a VPN? You should definitely use a VPN if you&#x27;re on a Wi-Fi connection that is owned by someone other than you. But in general, I&#x27;m using a VPN all of the time just to mask where my geographic location is. It&#x27;s not just for the encryption and the tunneling to prevent people from snooping on the actual traffic. This is a very complex topic of deciding which VPN is good for you, and I&#x27;ll have a lot more resources on that.</p>
+          <p>More advanced VPN usage, I actually recommend that you set up your VPN on your home router. This saves you a lot of time versus having to configure it on every single device. Also, your VPN server is probably going to have a hiccup every now and then, and having to restart your VPN client on every device gets really annoying.</p>
+          <p>There&#x27;s a number of aftermarket firmwares. I&#x27;m a big fan of the Asus Merlin firmware. Makes it very easy to set up multiple different VPN providers. And the really important thing, though, is to set up a kill switch. And basically that means if the VPN goes down, your router stops routing anything. Otherwise, the default is it will just start sending it over clearnet. And this will happen, and you won&#x27;t notice for days or weeks until all of a sudden you notice you&#x27;re not getting all of those cool &quot;identify this car&quot; or &quot;identify this street sign&quot; captures coming up whenever you&#x27;re trying to log into stuff. If you care a lot about the bandwidth that&#x27;s going through your home connection, you will find that even with the really high-end consumer routers, I have this dual-CPU router over here. It&#x27;s going to max out at probably around 30 megabits per second.</p>
+          <p>So if you need more than that, you&#x27;re going to want to either buy a VPN accelerator or spend a lot more time actually buying a beefy standalone Linux box that you set up to be a router itself. It will be able to do the compression and decompression a lot faster than even these expensive at-home routers. So as we said, phones really are terrible for privacy. But they&#x27;re really convenient.</p>
+          <p>And so the best option is not to carry one, but if you must have one, then you should probably go the prepaid route. And this basically means using cash or some other anonymous form of purchasing a prepaid phone that is not a subscription plan, that does not have your name or address connected to it. It can actually be tricky to do. I&#x27;m a big fan of The Wire. So I figured I&#x27;d just be able to go into any gas station and get my burner and I&#x27;d be done. But at least in my area, that was not the case. I went into a few different places and asked for prepaid plans and they asked me for ID. And apparently, homeland security and all of that stuff.</p>
+          <p>So I actually ended up having to go online and was able to get a TracFone without giving any identifying information. It&#x27;s also worth noting that if you are using these virtual phone services, like Number Proxy, Tossable Digits, et cetera, what you can then do is basically have a second proxy for your phone. So you never give out your burner phone number. You actually give out burner virtual numbers that then forward to your actual burner phone. And by doing this, you&#x27;re actually protecting yourself even more and should protect you from SIM swapping because even if someone manages to find a phone number that&#x27;s associated with you, they still have no idea which service they would go to to even try to social engineer to steal your phone number.</p>
+          <p>For more online protections, pretty common stuff. Hopefully everyone in here knows this and this is preaching to the crowd. The only password you should know is the password to unlock your password manager, which, by the way, you should also be securing with additional hardware two-factor authentication. All of your passwords should be really, really long and complex. Email accounts are big points of failure. Really any online account that supports hardware 2FA, you should have hardware 2FA on and never reuse passwords because after all, everything that goes into a database on the Internet is probably eventually going to get compromised.</p>
+          <p>Same thing here, though, like for Trezor and Ledger owners is that they support FIDO U2F standards, so you can actually use those as a hardware 2FA if you&#x27;re not a YubiKey fan. And for general communications, there are a few products out there, Signal, Telegram, WhatsApp that provide pretty decent encryption. I&#x27;m not saying these are perfect. I&#x27;m sure they all have their flaws and trade-offs. For sending emails, Cisco has a registered email service that&#x27;s encrypted, SendSafely, allows you to send larger encrypted files. You may notice that I don&#x27;t have PGP on here and that&#x27;s because I can count on one hand the number of people that I routinely contact via PGP encrypted emails. It&#x27;s just way too difficult for the average person and you shouldn&#x27;t expect other people to have to use that.</p>
+          <p>Finally, with financial data, everyone in America is familiar with these top three, but there&#x27;s actually quite a few more credit reporting agencies and they have a lot of your information. They get hacked. This results in identity theft. And if you&#x27;re in America, you should go to every one of these and request a security freeze. I&#x27;ll have links to all of that later.</p>
+          <p>For buying stuff, cash, of course, is king, but I&#x27;ve actually found over the past year that a lot of places don&#x27;t have enough cash on hand to give me the right change.</p>
+          <p>I think cash is dying out a lot in first world countries. Really, the next best thing is prepaid debit cards. You can buy those in a lot of different stores. You can also get a number of different virtual prepaid debit card services. Privacy.com is an interesting one because they let you create an unlimited number of cards and set different spending policies and even create burner cards. One side to privacy is that it hooks up to your checking account, so, of course, that itself is a privacy leak. The way you get around that is you actually set up using an anonymous LLC or other entity set up a checking account with them and then hook up the Privacy.com to your anonymous checking account.</p>
+          <p>This actually works. It takes them a few days to approve it, but I haven&#x27;t had any problems with it. And there are a lot of other gotchas. People run into various issues with some of these services because some merchants just don&#x27;t accept prepaid debit cards. Driver&#x27;s license in America is a big problem because it requires us to have Real ID, which means it has our residence on there and we have to provide multiple proofs of residence to get our driver&#x27;s license in America. I think this is not the case in a number of other countries, but if you find yourself in this situation, if you&#x27;ve done all the other stuff I talked about, you can&#x27;t prove your residence. So what you end up having to do, once again, is either go to a friend, but if you don&#x27;t want to make them a target, you need to go find some other really cheap room or RV lot or something like that that you can use because you have to be able to get utility bills and bank statements and other stuff at that address to prove that you live there.</p>
+          <p>In terms of general data leakage prevention, because there are places that ask you for your ID, you can actually get a passport card and that will not have an address on it or even a state that you live in. Protecting your vehicle a little bit more. There are some products you can get. They may be legal or illegal in various jurisdictions. Of course, if you have a car that is owned by an anonymous LLC, that&#x27;s probably the best thing to do.</p>
+          <p>You can also think about the fact that a lot of these newer cars basically have tracking services built into them. I&#x27;m not sure how easy it is to disable some of them. You may want to end up going with an older vehicle or a cheaper one that doesn&#x27;t have that. Or finally, just don&#x27;t get one in the first place. I have found that I&#x27;ve been able to use these anonymous LLCs to set up accounts with various peer-to-peer ride sharing services so I can still use Uber and Lyft and whatnot without actually having my identity associated with that account and thus my movements being tracked. Protecting data at borders.</p>
+          <p>There&#x27;s a couple of different schools of thought here. One is you just encrypt everything and go through and pray they don&#x27;t ask to get in because then you might have an issue. The other one is you don&#x27;t encrypt or don&#x27;t carry any data or are willing to log into your device because there&#x27;s nothing on it. If you&#x27;re going that route, then the trick is to figure out how you&#x27;re actually going to get the data across the border. You could physically mail an encrypted drive to wherever you&#x27;re going. You could have it hosted somewhere on a secure server that you then download once you get to your place, but hopefully there&#x27;s enough bandwidth for you to do that. Or you could actually run it on a virtual private server and just use your laptop as a thin client that you&#x27;re basically remoting into the server itself.</p>
+          <p>Stretch goal. If you get through all this stuff and you&#x27;re just raring to do even more, misdirection. So go around like when you&#x27;re getting ready to move, talk to various people, tell them, yeah, I&#x27;m getting ready to move to and pick your favorite plausible location, and heck, you can even make a trip out of it. Go check out that location. Maybe check out a few houses, apartments, open a small bank account that won&#x27;t cost you very much. Get a ping on your credit report that you&#x27;re basically setting up shop in that area before you lock down your credit, of course. And the idea here being that, once again, what we&#x27;re trying to do is make it cost more resources for someone to find you. So if you end up sending them down the wrong path, then hopefully they&#x27;ll waste enough time there and realize that you&#x27;re just screwing around with them and it&#x27;s not worth their time to keep going.</p>
+          <p>Finally, you need to stress test your setup. The only way that you know if it works is if someone actually tries to find you. So I&#x27;ve hired private investigators, hired white hat hackers, and that&#x27;s how I&#x27;ve learned a few of these things.</p>
+          <p>Like I thought that my driver&#x27;s license wouldn&#x27;t be a big deal until a private investigator gave me a data dump with all of my driver&#x27;s license info, and that&#x27;s when I learned that the majority of states in the U.S. have been selling driver&#x27;s license data for decades at this point. So you get, I have not done this, but if you really want to go all out bonus points for social engineering friends and family, because they will be the weak points. The limitations here are going to be the other people that you&#x27;re working with to try to set up your privacy, because bankers, lawyers, pretty much everybody has no clue how to do this stuff. It&#x27;s still a very rare thing. And so they&#x27;re going to make mistakes. You can ask them to only use these encrypted channels, but they&#x27;ll probably screw up just out of habit and submit things unencrypted. So you have to watch your back, watch everybody else who you&#x27;re working with.</p>
+          <p>So this is only a tiny sliver of the information that I have. I will actually be posting the in-depth write-up on my Medium in the next few days. And as I said, I am not omniscient. I have learned a lot while doing this over the past year, and there are probably a lot of other things that some of you in the audience have learned. And if we can collaborate, I would be happy to learn more from you as well. Can we get a microphone?</p>
+          <p>Money you can get as well, but your identity you cannot store elsewhere. Have you thought about storing an identity on the blockchain? Because I did some investigation into it during my study. And lots of companies are breaking brains on this subject.</p>
+          <p>So please give me your view, thoughts, etc. Well, in general, blockchains are pretty terrible for privacy. So I&#x27;m actually kind of worried about what type of identity or tracking products might come out of trying to apply blockchain to the identity space, mainly because it&#x27;s very hard to go back. If you have data that&#x27;s on a blockchain that gets leaked, how do you undo that? How do you take it back? How do you secure it? It&#x27;s not something that I would want to do unless I had a lot of details of what the implementation was, but we&#x27;ll see.</p>
+          <p>I don&#x27;t want to be the one who puts a price on privacy, but I&#x27;m wondering how much it costs you if you want to say a magnitude and what&#x27;s the percentage cost increasing or decreasing on your daily or yearly budget?</p>
+          <p>Yeah, and this is something that I talk about in the post, but one of the terrible things about this is that poor people are priced out of privacy. I have had to spend close to $20,000 in attorney&#x27;s fees to do a lot of the research to figure this out, because as I said, it&#x27;s jurisdiction specific. There&#x27;s a lot of this that you can do on your own, but it&#x27;s going that extra mile, you know, that last 5%, that last 1% is when it gets really expensive. So all in all, I&#x27;ve probably spent close to $30,000, and my ongoing costs, mainly for maintenance of these legal entities and maintenance of these other properties that are basically ghost addresses, is going to be in the realm of like $10,000 to $15,000 a year. So that level of extreme privacy is not something that the average person is able to afford, and it really sucks that we&#x27;re in a situation like this. But I&#x27;m afraid I can&#x27;t answer the rest of your questions, but I will be available on the Internet as usual. I&#x27;ll catch you later. Thank you.</p>
+          </article>
+          <nav class="transcript-nav" aria-label="Transcript navigation">
+            <div class="transcript-nav-prev">&larr; Newer: <a href="/transcripts/presentations/Baltic_Honeybadger_2018_-_Bitcoin_Security_Panel.html">Bitcoin Security Panel</a></div>
+            <div class="transcript-nav-hub"><a href="/presentations.html">All Presentations</a></div>
+            <div class="transcript-nav-next">Older: <a href="/transcripts/presentations/Building_Your_Own_Bank.html">Building Your Own Bank</a> &rarr;</div>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="section well">
+    <div class="container">
+      <div class="row">
+        <div class="text-left col-xs-12 col-sm-6 col-lg-6 col-md-6">
+          <div id="cse">
+            <div class="gcse-search"></div>
+          </div>
+        </div>
+        <div class="text-right col-xs-12 col-sm-6 col-lg-6 col-md-6">
+          <a href="/contact.php" aria-label="Contact Jameson" class="icon-email"></a>
+          &nbsp;
+          <a href="/pgpkey.html" target="_blank" rel="noopener" aria-label="Jameson's PGP Key" class="icon-pgp"></a>
+          &nbsp;
+          <a href="https://t.me/statoshi" target="_blank" rel="noopener" aria-label="Jameson's Telegram Account" class="icon-telegram"></a>
+          &nbsp;
+          <a href="https://keybase.io/lopp" target="_blank" rel="noopener" aria-label="Jameson's Keybase Account" class="icon-keybase"></a>
+          &nbsp;
+          <a href="https://github.com/jlopp" target="_blank" rel="noopener" aria-label="Jameson's Github Account" class="icon-github"></a>
+          &nbsp;
+          <a href="https://nostr.directory/p/lopp" target="_blank" rel="noopener" aria-label="Jameson's nostr Account" class="icon-nostr"></a>
+          &nbsp;
+          <a href="https://x.com/lopp" target="_blank" rel="noopener" aria-label="Jameson's X Account" class="icon-x"></a>
+          &nbsp;
+          <a href="https://www.reddit.com/user/statoshi/" target="_blank" rel="noopener" aria-label="Jameson's Reddit Account" class="icon-reddit"></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="text-center">
+    <div class="container">
+      <div class="row">
+        <div class="col-xs-12">
+          <p class="footer">No copyright ever. No rights reserved.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="/js/combined.js"></script>
+</body>
+</html>

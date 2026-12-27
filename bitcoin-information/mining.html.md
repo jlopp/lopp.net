@@ -3,7 +3,7 @@
 > Canonical URL: https://www.lopp.net/bitcoin-information/mining.html
 > Source File on GitHub: https://github.com/jlopp/lopp.net/blob/master/bitcoin-information/mining.html
 > Curation & PR Guidelines (for humans and AI agents): https://github.com/jlopp/lopp.net/blob/master/AGENTS.md
-> Last Updated: 2026-12-26
+> Last Updated: 2026-12-27
 
 Mining is an important aspect of Bitcoin's security - timestamping batches of transactions and making it expensive to reverse transactions that have been confirmed. These days the time, skills, and capital investment required to mine profitably is out of reach for most hobbyists.
 

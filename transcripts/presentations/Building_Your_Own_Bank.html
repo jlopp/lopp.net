@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Building Your Own Bank (Building on Bitcoin) — Transcript | Jameson Lopp</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="keywords" content="jameson lopp, bitcoin, transcript, presentations, cypherpunk">
+  <meta name="Robots" content="index,follow">
+  <meta name="description" content="Transcript of Jameson Lopp&#x27;s talk &quot;Building Your Own Bank&quot; at Building on Bitcoin: I&#x27;m Jameson Lopp. I&#x27;ve been doing Bitcoin and crypto asset security for a...">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:description" content="Transcript of Jameson Lopp&#x27;s talk &quot;Building Your Own Bank&quot; at Building on Bitcoin: I&#x27;m Jameson Lopp. I&#x27;ve been doing Bitcoin and crypto asset security for a...">
+  <meta name="twitter:title" content="Building Your Own Bank (Building on Bitcoin) — Transcript | Jameson Lopp">
+  <meta name="twitter:site" content="@lopp">
+  <meta name="twitter:creator" content="@lopp">
+  <meta name="twitter:image" content="https://i.ytimg.com/vi/3q6PiJp1h-I/hqdefault.jpg">
+
+  <meta property="og:type" content="article">
+  <meta property="og:description" content="Transcript of Jameson Lopp&#x27;s talk &quot;Building Your Own Bank&quot; at Building on Bitcoin: I&#x27;m Jameson Lopp. I&#x27;ve been doing Bitcoin and crypto asset security for a...">
+  <meta property="og:image" content="https://i.ytimg.com/vi/3q6PiJp1h-I/hqdefault.jpg">
+  <meta property="og:url" content="https://www.lopp.net/transcripts/presentations/Building_Your_Own_Bank.html">
+  <meta property="og:title" content="Building Your Own Bank (Building on Bitcoin) — Transcript | Jameson Lopp">
+
+  <link rel="canonical" href="https://www.lopp.net/transcripts/presentations/Building_Your_Own_Bank.html">
+  <link rel="alternate" type="text/plain" href="https://www.lopp.net/transcripts/presentations/Building_Your_Own_Bank.txt" title="Building Your Own Bank (Plain Text Transcript)">
+  <link rel="alternate" type="text/markdown" href="https://www.lopp.net/llms.txt" title="LLM Site Index (llms.txt)">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link href="https://www.google-analytics.com" rel="preconnect" crossorigin>
+  <link href="https://stats.g.doubleclick.net" rel="preconnect" crossorigin>
+
+  <style>
+  html{font-family: -apple-system,system-ui,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";-webkit-font-smoothing: subpixel-antialiased;-ms-text-size-adjust:100%}body{margin:0}footer,nav,section{display:block}a{background-color:transparent}h1{margin:.67em 0;font-size:2em}hr{height:0;-webkit-box-sizing:content-box;-moz-box-sizing:content-box;box-sizing:content-box}button,input{margin:0;font:inherit;color:inherit}button{overflow:visible}button{text-transform:none}button{-webkit-appearance:button}button::-moz-focus-inner,input::-moz-focus-inner{padding:0;border:0}input{line-height:normal}input[type=checkbox]{-webkit-box-sizing:border-box;-moz-box-sizing:border-box;box-sizing:border-box;padding:0}*{-webkit-box-sizing:border-box;-moz-box-sizing:border-box;box-sizing:border-box}*:before,*:after{-webkit-box-sizing:border-box;-moz-box-sizing:border-box;box-sizing:border-box}html{font-size:10px}body{font-family:helvetica neue,Helvetica,Arial,sans-serif;font-size:14px;line-height:1.42857143;color:#333;background-color:#fff}input,button{font-family:inherit;font-size:inherit;line-height:inherit}a{color:#337ab7;text-decoration:none}hr{margin-top:20px;margin-bottom:20px;border:0;border-top:1px solid #eee}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}h1,h2{font-family:inherit;font-weight:500;line-height:1.1;color:inherit}h1,h2{margin-top:20px;margin-bottom:10px}h1{font-size:36px}h2{font-size:30px}p{margin:0 0 10px}.text-left{text-align:left}.text-right{text-align:right}.text-center{text-align:center}ul{margin-top:0;margin-bottom:10px}.container{padding-right:15px;padding-left:15px;margin-right:auto;margin-left:auto}@media (min-width:768px){.container{width:750px}}@media (min-width:992px){.container{width:970px}}@media (min-width:1200px){.container{width:1170px}}.row{margin-right:-15px;margin-left:-15px}.col-sm-6,.col-md-6,.col-lg-6,.col-lg-8,.col-sm-10,.col-md-10,.col-lg-10,.col-xs-12,.col-sm-12,.col-md-12,.col-lg-12{position:relative;min-height:1px;padding-right:15px;padding-left:15px}.col-xs-12{float:left}.col-xs-12{width:100%}.col-xs-offset-0{margin-left:0}@media (min-width:768px){.col-sm-6,.col-sm-10,.col-sm-12{float:left}.col-sm-12{width:100%}.col-sm-10{width:83.33333333%}.col-sm-6{width:50%}.col-sm-offset-1{margin-left:8.33333333%}.col-sm-offset-0{margin-left:0}}@media (min-width:992px){.col-md-6,.col-md-10,.col-md-12{float:left}.col-md-12{width:100%}.col-md-10{width:83.33333333%}.col-md-6{width:50%}.col-md-offset-1{margin-left:8.33333333%}.col-md-offset-0{margin-left:0}}@media (min-width:1200px){.col-lg-6,.col-lg-8,.col-lg-10,.col-lg-12{float:left}.col-lg-12{width:100%}.col-lg-10{width:83.33333333%}.col-lg-8{width:66.66666667%}.col-lg-6{width:50%}.col-lg-offset-1{margin-left:8.33333333%}.col-lg-offset-0{margin-left:0}}input[type=checkbox]{margin:4px 0 0;margin-top:1px;line-height:normal}.collapse{display:none}.nav{padding-left:0;margin-bottom:0;list-style:none}.nav>li{position:relative;display:block}.nav>li>a{position:relative;display:block;padding:10px 15px}.navbar{position:relative;min-height:50px;margin-bottom:20px;border:1px solid transparent;padding-left:30px;padding-right:30px}@media (min-width:768px){.navbar{border-radius:4px}}@media (min-width:768px){.navbar-header{float:left}}.navbar-collapse{padding-right:30px;padding-left:30px;overflow-x:visible;-webkit-overflow-scrolling:touch;border-top:1px solid transparent;-webkit-box-shadow:inset 0 1px 0 rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}@media (min-width:768px){.navbar-collapse{width:auto;border-top:0;-webkit-box-shadow:none;box-shadow:none}.navbar-collapse.collapse{display:block!important;height:auto!important;padding-bottom:0;overflow:visible!important}}.container>.navbar-header,.container>.navbar-collapse{margin-right:-15px;margin-left:-15px}@media (min-width:768px){.container>.navbar-header,.container>.navbar-collapse{margin-right:0;margin-left:0}}.navbar-brand{float:left;height:50px;padding:15px;font-size:20px;line-height:20px}@media (min-width:768px){.navbar>.container .navbar-brand{margin-left:45px}}.navbar-toggle{position:relative;float:right;padding:9px 10px;margin-top:8px;margin-right:15px;margin-bottom:8px;background-color:transparent;background-image:none;border:1px solid transparent;border-radius:4px}.navbar-toggle .icon-bar{display:block;width:22px;height:2px;border-radius:1px}.navbar-toggle .icon-bar+.icon-bar{margin-top:4px}@media (min-width:768px){.navbar-toggle{display:none}}.navbar-nav{margin:7.5px -15px}.navbar-nav>li>a{padding-top:10px;padding-bottom:10px;line-height:20px}@media (min-width:768px){.navbar-nav{float:left;margin:0}.navbar-nav>li{float:left}.navbar-nav>li>a{padding-top:15px;padding-bottom:15px}}.navbar-default{background-color:#fff;border-color:#fff;text-align:center}.navbar-default .navbar-brand{color:#000;font-weight:500}.navbar-default .navbar-nav>li>a{color:#000}.navbar-default .navbar-nav>.active>a{color:#CC4C00;background-color:rgba(0,0,0,.05);font-weight:700}.navbar-default .navbar-toggle{border-color:#ddd}.navbar-default .navbar-toggle .icon-bar{background-color:#888}.navbar-default .navbar-collapse{border-color:#fff}.well{min-height:20px;padding:19px;margin-bottom:20px;background-color:#f5f5f5;border:1px solid #e3e3e3;border-radius:4px;-webkit-box-shadow:inset 0 1px 1px rgba(0,0,0,.05);box-shadow:inset 0 1px 1px rgba(0,0,0,.05)}.container:before,.container:after,.row:before,.row:after,.nav:before,.nav:after,.navbar:before,.navbar:after,.navbar-header:before,.navbar-header:after,.navbar-collapse:before,.navbar-collapse:after{display:table;content:" "}.container:after,.row:after,.nav:after,.navbar:after,.navbar-header:after,.navbar-collapse:after{clear:both}.navbar{font-weight:300;text-transform:uppercase}.navbar-brand{padding-left:0}#myDefaultNavbar1 a:link{font-weight:400}#myDefaultNavbar1 .active a:link{font-weight:700}h1{font-weight:600;text-transform:uppercase;border-bottom:solid 4px}.footer{font-size:10px}.inner-background{width:100%;height:auto;background-image:url(https://www.lopp.net/images/bkg-1.webp)}.well{font-size:11px}li a{line-height:1.8}@media (min-width:60em){li a{line-height:1.2}}a:link{color:#CC4C00;text-decoration:none;font-weight:700}a:visited{color:red;text-decoration:none}.wrapper{text-align:center}.toggle{position:relative;display:inline-block;width:120px;height:60px;margin-left:100px;padding:4px;border-radius:40px}.toggle:before,.toggle:after{content:'';display:table}.toggle:after{clear:both}.toggle-bg{position:absolute;top:-4px;left:-4px;width:100%;height:100%;background-color:#c0e6f6;border-radius:40px;border:4px solid #81c0d5}.toggle-input{position:absolute;top:0;left:0;width:100%;height:100%;border:1px solid red;border-radius:40px;z-index:2;opacity:0}.toggle-switch{position:relative;width:40px;height:40px;margin-left:60px;background-color:#f5eb42;border:4px solid #e4c74d;border-radius:50%}.toggle-switch-figure{position:absolute;bottom:-14px;left:-50px;display:block;width:80px;height:40px;border:8px solid #d4d4d2;border-radius:20px;background-color:#fff;transform:scale(.6)}.toggle-switch-figure:after{content:'';display:block;position:relative;top:-45px;right:-32px;width:25px;height:15px;border:8px solid #d4d4d2;border-radius:100%;border-right-color:transparent;border-bottom-color:transparent;transform:rotateZ(50deg);background-color:#fff}.toggle-switch-figure:before{content:'';display:block;position:relative;top:-20px;right:-5px;width:35px;height:30px;border:8px solid #d4d4d2;border-radius:100%;border-right-color:transparent;border-bottom-color:transparent;transform:rotateZ(30deg);background-color:#fff}.toggle-switch-figureAlt{content:'';position:absolute;top:5px;left:2px;width:2px;height:2px;background-color:#efeeda;border-radius:100%;border:4px solid #dee1c5;box-shadow:42px -7px 0 -2px #fcfcfc,75px -10px 0 -2px #fcfcfc,54px 4px 0 -3px #fcfcfc,83px 7px 0 -1px #fcfcfc,63px 18px 0 -3px #fcfcfc,44px 28px 0 -1px #fcfcfc,78px 23px 0 -2px #fcfcfc;transform:scale(0)}.toggle-switch-figureAlt:before{content:'';position:absolute;top:-6px;left:18px;width:7px;height:7px;background-color:#efeeda;border-radius:100%;border:4px solid #dee1c5}.toggle-switch-figureAlt:after{content:'';position:absolute;top:19px;left:15px;width:2px;height:2px;background-color:#efeeda;border-radius:100%;border:4px solid #dee1c5}
+  .transcript-breadcrumb { font-size: 13px; margin: 16px 0 6px; color: #666; }
+  .transcript-venue { font-size: 16px; margin: 4px 0 8px; }
+  .transcript-meta-bar { font-size: 13px; color: #666; margin-bottom: 18px; line-height: 1.7; }
+  .transcript-media { max-width: 680px; margin: 18px 0 26px; }
+  .transcript-audio { margin: 16px 0 24px; }
+  .transcript-body { font-size: 16px; line-height: 1.75; max-width: 78ch; margin-top: 10px; margin-bottom: 36px; }
+  .transcript-body p { margin-bottom: 1.15em; }
+  .speaker-label { color: #CC4C00; }
+  .turn-marker { color: #CC4C00; font-weight: 700; margin-right: 4px; }
+  .transcript-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 0 32px; border-top: 1px solid #e3e3e3; font-size: 14px; max-width: 78ch; }
+  </style>
+  <link rel="stylesheet" href="/css/bootstrap.css">
+  <link id="mystyle" rel="stylesheet" href="/css/style.css">
+
+  <script async src="/js/ga4.js"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-V9T1MNTG7V');
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://www.lopp.net/transcripts/presentations/Building_Your_Own_Bank.html#transcript",
+        "headline": "Building Your Own Bank — Transcript",
+        "name": "Building Your Own Bank (Building on Bitcoin) — Transcript | Jameson Lopp",
+        "description": "Transcript of Jameson Lopp's talk \"Building Your Own Bank\" at Building on Bitcoin: I'm Jameson Lopp. I've been doing Bitcoin and crypto asset security for a...",
+        "url": "https://www.lopp.net/transcripts/presentations/Building_Your_Own_Bank.html",
+        "author": {
+          "@type": "Person",
+          "@id": "https://www.lopp.net/#jameson-lopp",
+          "name": "Jameson Lopp",
+          "url": "https://www.lopp.net/"
+        },
+        "publisher": {
+          "@type": "Person",
+          "@id": "https://www.lopp.net/#jameson-lopp",
+          "name": "Jameson Lopp",
+          "url": "https://www.lopp.net/"
+        },
+        "inLanguage": "en",
+        "isAccessibleForFree": true,
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "wordCount": 4953,
+        "encoding": {
+          "@type": "MediaObject",
+          "contentUrl": "https://www.lopp.net/transcripts/presentations/Building_Your_Own_Bank.txt",
+          "encodingFormat": "text/plain"
+        },
+        "datePublished": "2022-12-27",
+        "dateModified": "2026-12-26",
+        "about": {
+          "@id": "https://www.lopp.net/transcripts/presentations/Building_Your_Own_Bank.html#video"
+        }
+      },
+      {
+        "@type": "VideoObject",
+        "@id": "https://www.lopp.net/transcripts/presentations/Building_Your_Own_Bank.html#video",
+        "name": "Building Your Own Bank",
+        "description": "Transcript of Jameson Lopp's talk \"Building Your Own Bank\" at Building on Bitcoin: I'm Jameson Lopp. I've been doing Bitcoin and crypto asset security for a...",
+        "thumbnailUrl": [
+          "https://i.ytimg.com/vi/3q6PiJp1h-I/hqdefault.jpg"
+        ],
+        "inLanguage": "en",
+        "uploadDate": "2022-12-27T00:00:00Z",
+        "contentUrl": "https://www.lopp.net/media-archive/presentations/Building_Your_Own_Bank.mp4",
+        "embedUrl": "https://www.youtube.com/embed/3q6PiJp1h-I?start=3988"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Jameson Lopp",
+            "item": "https://www.lopp.net/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Presentations",
+            "item": "https://www.lopp.net/presentations.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Building Your Own Bank",
+            "item": "https://www.lopp.net/transcripts/presentations/Building_Your_Own_Bank.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script async src="https://cse.google.com/cse.js?cx=02dc0a61dc7b64b05"></script>
+</head>
+
+<body>
+  <nav class="navbar navbar-default col-sm-offset-0 col-sm-12 col-md-offset-0 col-md-12 col-lg-offset-0 col-lg-12">
+    <div class="container">
+      <div class="navbar-header">
+        <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#myDefaultNavbar1" aria-expanded="false"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar"></span> <span class="icon-bar"></span> <span class="icon-bar"></span> </button>
+        <a class="navbar-brand" href="/">Jameson Lopp</a>
+      </div>
+      <div class="collapse navbar-collapse" id="myDefaultNavbar1">
+        <ul class="nav navbar-nav">
+          <li><a href="/articles.html" title="articles">Articles</a></li>
+          <li class="active"><a href="/presentations.html" title="presentations">Presentations</a></li>
+          <li><a href="/interviews.html" title="interviews">Interviews</a></li>
+          <li><a href="/projects.html" title="projects">Projects</a></li>
+          <li><a href="/bitcoin-information.html" title="bitcoin info">Bitcoin Info</a></li>
+          <li><a href="/lightning-information.html" title="lightning info">Lightning Info</a></li>
+          <li><a href="/contact.php" title="contact">Contact</a></li>
+          <li><input class="toggle-input" type="checkbox" aria-label="toggle dark mode" id="permanent"><label for="permanent"></label></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <section class="inner-background">
+    <div class="container">
+      <div class="row">
+        <div class="col-xs-12 text-left col-lg-offset-1 col-lg-10 col-md-10 col-md-offset-1 col-sm-10 col-sm-offset-1">
+          <p class="transcript-breadcrumb"><a href="/">Jameson Lopp</a> &rsaquo; <a href="/presentations.html">Presentations</a> &rsaquo; Transcript</p>
+          <h1>Building Your Own Bank</h1>
+          <p class="transcript-venue"><strong>Building on Bitcoin</strong> &middot; Presentation Transcript</p>
+          <br>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="container">
+      <div class="row">
+        <div class="col-xs-12 text-left col-lg-offset-1 col-lg-10 col-md-10 col-md-offset-1 col-sm-10 col-sm-offset-1">
+          <br>
+          <div class="transcript-meta-bar">
+            <span>4,953 words &middot; ~22 min read</span>
+            <br>
+            <a href="https://youtu.be/3q6PiJp1h-I?t=3988" target="_blank" rel="noopener">Watch on YouTube</a> &middot; <a href="/media-archive/presentations/Building_Your_Own_Bank.mp4">Video Archive</a> &middot; <a href="/media-archive/presentations/Building_Your_Own_Bank.mp3">Audio Archive</a> &middot; <a href="/transcripts/presentations/Building_Your_Own_Bank.txt" title="Plain-text transcript">Raw .txt</a>
+          </div>
+          <div class="transcript-media">
+            <div class="videowrapper">
+              <div class="youtube-player" data-id="3q6PiJp1h-I" data-start="3988"></div>
+            </div>
+          </div>
+          <article class="transcript-body">
+          <p>I&#x27;m Jameson Lopp. I&#x27;ve been doing Bitcoin and crypto asset security for a little over three years now. Three years at BitGo and now for four or five months at Casa. And really what I want to try to do today is just do a general brain dump of a lot of the concepts that I&#x27;ve come to believe are important that anyone who&#x27;s building systems that are basically protecting private keys should be thinking about. So just going to give you a lot of design principles and ideas that hopefully you can ingest and use whenever you decide to build one of these systems.</p>
+          <p>So if you&#x27;ve been in this space for long at all, then you&#x27;re well aware that there&#x27;s a lot of risks. There&#x27;s risks to trusting third parties. This is something that we are always fighting against as various entities are trying to centralize aspects of the system. And really I think the next problem once we have successfully pushed back against trusted third parties is recognizing that users securing their own keys, their own assets. It costs a lot of time and money for users to do this. They have to deal with a lot of headaches because users are not security experts.</p>
+          <p>And as a result, we have a lot of different types of losses and Chainalysis is estimating around four million bitcoins have been lost and at least two million bitcoins have been stolen. And these numbers are actually probably higher in reality because at least with the stolen number, that&#x27;s mainly looking at well-known publicized hacks of like centralized services. There&#x27;s no way to really keep track of all of the different individuals that have lost money. So there&#x27;s some issues here. For much of human history, we have seen this structure of our society evolve in a way where we are using specialists and we are outsourcing a lot of pieces of our lives to specialists because it allows us to be more efficient. But the problem here, of course, is that we&#x27;re generally coming to trust these third parties. And as a result, a lot of users are fairly lackadaisical with regard to both their digital and physical security. And I&#x27;m seeing this resulting in people trusting their bitcoin and other private keys to third parties.</p>
+          <p>So I think that a lot of people are not really keeping self-defense at the top of their mind, usually because they just don&#x27;t think that they&#x27;re much of a target. And they may be correct, but as I&#x27;ve found personally, you can not be a target for your entire life and then become a target in a fairly quick, unexpected fashion. And as a result, we see from having these systems that are basically creating liquid bearer assets, the attackers tend to have different profiles than we see in traditional real world situations. So attackers are seeing this as a juicier target because if they can get away with it, it&#x27;s less likely that they&#x27;re going to be caught.</p>
+          <p>And this actually creates a bit of a problem at a meta level because if a lot of people are failing to secure their own assets, it&#x27;s almost like a herd immunity type of problem. I think that that&#x27;s going to invite more and more attackers. And I&#x27;m particularly interested in seeing the evolution of what&#x27;s happening with physical attacks in this space, because from my perspective, it seems to be accelerating. And I think we should all try to help each other out by helping ourselves first and trying to disincentivize these types of attacks. So if you&#x27;re building these types of systems, there are some high level types of attacks and defenses that you need to worry about. We really have to build this software with the assumption that the average user is going to put minimal effort into securing their own assets. And we need to do everything that we can to be proactive about helping the users help themselves and help educate them.</p>
+          <p>So with physical theft, that&#x27;s a pretty well known problem humans have been dealing with for the entire sum of human history. Digital theft is also easy to fix. All you have to do is take it off the internet. So we have hardware devices that make it fairly easy to do that these days. Physical disaster, that&#x27;s really just an IT problem. But of course, most people are terrible at doing good IT practices. So we need to try to help people automatically have redundant storage.</p>
+          <p>The bigger problem, I think long term, of course, is going to be social engineering. And that&#x27;s where education comes in, helping users understand that they are constantly under threat of being hacked. Not just in a digital sense, but having their brain hacked by social engineers.</p>
+          <p>And of course, collusion, that really comes down to having trusted third parties and really minimizing the trust in these systems. So if we&#x27;re talking about private keys and how we&#x27;re managing them, there&#x27;s an infinite number of different ways you can set this up. But traditionally, if it&#x27;s just the user holding a key, there&#x27;s a lot of different problems. They can get malware that steals it. They might have a weak password that gets brute forced. They can be coerced, of course. We heard about the $5 wrench attacks. The death of owners, end of life issues is something that a lot of people have not thought about. I&#x27;m a big fan of Pamela Morgan and her book that she put out recently talking about these issues. I learned a lot from it myself. Of course, data loss, just due to bad IT practices. Forgotten password, of course, another type of data loss. And phishing, of course, the hacking of the brain is always going to be a problem.</p>
+          <p>Or if we go the other route where the service&#x27;s custodial has the keys, they could also get malware and viruses. They are actually creating juicy targets where they&#x27;re creating a honeypot where hackers only need to go get in through one door to get a lot of money rather than a lot of different doors. Insider theft, once again a trust issue. Fractional reserve, we saw that with Mt. Gox and possibly some other services. You just don&#x27;t know what&#x27;s happening if you can&#x27;t audit it. Government seizure hasn&#x27;t seemed to be a big problem yet, but you never know.</p>
+          <p>Data loss should not be as big of a problem, presumably, if there&#x27;s an entire team of people that are managing it, but it&#x27;s still a possibility. And of course, confiscation by the service. And this is happening pretty often at a lot of the AML KYC places that are arbitrarily seizing people&#x27;s accounts and requiring them to provide all kinds of outrageous information to get their money. And even phishing can happen on the enterprise service side. In fact, at BitGo, we saw some of the most sophisticated spear phishing attacks against our own employees that I&#x27;ve ever seen in my entire career. So just because you&#x27;re creating those honeypots, attackers are going to put a lot more effort into it.</p>
+          <p>Now, if we take this to the next level and turn it into a two of two situation, we can start to get rid of some of these weaknesses because you&#x27;ve got two different parties and they&#x27;re kind of watching each other&#x27;s backs. But you see there&#x27;s a lot of stuff that we still haven&#x27;t fixed, mostly around data loss, and that&#x27;s because we don&#x27;t really have much redundancy. Now you have a situation where if either one of these parties screws up, then you can potentially lose access to the assets.</p>
+          <p>So I think the next logical step is, well, you give the user multiple keys. So this allows the user to be in full control. They are the custodian. They&#x27;re not using a third party as a custodian. They&#x27;re just using a third party as a service provider, a facilitator. And that third party can provide different functions around recovery and around preventing things like fractional reserve from happening Because in a situation like this, the user can actually audit what&#x27;s going on because the wallets are segregated rather than all pulled together. And really, fundamentally, while we can&#x27;t 100% solve all of these problems, we&#x27;re bringing down the risk quite a bit.</p>
+          <p>But the main risk that is going to still be there, of course, is phishing on both sides. So from a high-level objective standpoint, of course, we want to get rid of third parties and attackers. But one thing that I&#x27;m going to try to push here is that I think that the user is their own worst enemy in these systems.</p>
+          <p>And a principle that we had at BitGo, which I thought worked pretty well, was that it&#x27;s preferable for the user to temporarily get locked out than for an attacker to get in even momentarily. And what I think that we should do when we&#x27;re engineering the system is actually flip it. Personally, I have seen far more users lose access due to negligence than I have seen them lose access due to an attacker stealing money from them. And of course, if we look back to that first slide, those estimates, which you could argue about how accurate they are, tend to suggest that data loss is probably a bigger problem than attackers. But especially when we&#x27;re getting to the point now where we do have a number of options in these systems where we&#x27;ve pushed the security out to the edges and the users have more sovereignty, then I think that they&#x27;re more likely to experience loss due to their negligence.</p>
+          <p>So how do we actually build a Bitcoin bank? Well, if you&#x27;ve ever used Bitcoin, it&#x27;s pretty familiar. All you have to do, step one, write down that 24-word seed phrase and keep it safe. This probably seems normal to most of us who have operated in the system, but from an outsider, this is actually kind of insane. I mean, it&#x27;s like saying, here, have some radioactive material, put it in a safe place. A safe place, what normal person really knows how to properly store even a small amount of digital data? We&#x27;ve opened up a whole can of worms with this very simple suggestion that a lot of wallets give you when you&#x27;re first initializing them. I think that we can agree that at least outside of this room, there are very few security experts who know how to properly manage this system.</p>
+          <p>So I&#x27;m actually going to consider this a fail. And this may be a bit controversial, but I believe that we won&#x27;t really be able to get to a level of mainstream adoption if we are requiring people to keep even small amounts of data perfectly safe where they have no recourse if they don&#x27;t have great IT practices. And here&#x27;s an interesting thing, and I&#x27;m not trying to rag on Trezor or anything. This is really part of a thesis that we have at Casa that if a user should not be entrusted to be managing and manipulating raw private keys by hand, then logically it doesn&#x27;t really make any sense that we should be requiring users to hold on to the seeds, which are really the roots to all of these keys. And just a few days ago, we saw this phishing attack against Trezor users that was trying to exploit this vulnerability. And last I heard, it&#x27;s not clear if this was like a DNS poisoning or BGP attack or whatever. It doesn&#x27;t really matter.</p>
+          <p>The point is that we&#x27;re in a phase now where we have fairly secure hardware. And so this proliferation of secure hardware has made it more obvious that the weakest point is, in fact, the user. And unfortunately, it&#x27;s very difficult to get rid of the user out of these systems. I&#x27;ve tried it for my entire career, but the user just keeps coming back and managing to find new vulnerabilities to create.</p>
+          <p>So there&#x27;s a number, well, probably even an infinite number of ways that you can store and recover data. And it&#x27;s only really limited to your imagination. At Casa, we&#x27;ve actually created a fairly easy-to-use wizard where the user can rotate the keys in their wallets. And this works well due to the multisig, multi-device, multi-location aspect of our vault product that we&#x27;ve set up.</p>
+          <p>There&#x27;s also another seedless account recovery that I&#x27;m aware of. The Edge wallet has a setup, which is basically a two-of-two scheme where you have a key that is sent to your email and then you have another key that is encrypted and on the Edge servers. And the way that you decrypt it is through account recovery questions that you have to answer. And I would like to see a lot more work happening in this space. I can give you a little preview here of the way that it works in Casa. So you go in, you hit a device, you mark it as compromised because you&#x27;ve lost it, and then you begin the process. You go buy a new Trezor, you plug it in, and we get the xpub off of there. So we now have the new set of public keys that we&#x27;re going to rotate your wallet over to.</p>
+          <p>And once we have that new set of public keys, then you see we need to transfer the funds. So you select the account that you want to rotate and you then just have to start adding signatures as a three-of-five multisig scheme. This in reality would take a lot longer because your hardware should be geographically separated. But once you have added all of your signatures, let&#x27;s see, this should be the second signature, and then add the final signature, you will have a fully complete and valid Bitcoin transaction that you can then broadcast.</p>
+          <p>And due to testnet, of course, always having fun time, you then have to duplicate that process for any account that you have. But it should be a lot more simple than having to go dig out private key seed phrase from somewhere that you may have issues with how you&#x27;ve stored it, how you&#x27;ve recovered it. This entire process allows you to visualize fairly seamlessly a way to recover your private keys without ever having to physically touch any of that sensitive data.</p>
+          <p>And I think this is an interesting first step towards allowing users to operate in a system like this without having to touch the private keys. There&#x27;s a lot of people out there who say, oh, well, it&#x27;s so easy, just create a paper wallet, send your money to it, and you&#x27;re good to go. But we&#x27;ve seen a lot of people lose money in paper wallets. A, it&#x27;s hard to generate those private keys securely. Also, if it&#x27;s an unencrypted paper wallet, you suddenly have physical attackers could easily get it and sweep your wallet. Paper wallets are not particularly robust against environmental disaster. And then there&#x27;s also this weird edge issue that some people have hit where if it&#x27;s a paper wallet with a single private key, sometimes people will load that into their digital wallet and create a transaction that only sends part of the value, and then the rest of the value gets sent to a change address. And that change address isn&#x27;t actually, the private key isn&#x27;t stored anywhere, and then they don&#x27;t understand what&#x27;s happening, they throw it away, and they have accidentally lost the vast majority of the money in that wallet.</p>
+          <p>Metal wallets are better. They still have the physical attacker problem if they&#x27;re unencrypted. They are more robust against environmental factors. A month from now, I&#x27;m going to be publishing an in-depth stress test of all of the popular metal wallets. It&#x27;s going to be interesting to see how they stand up. I actually managed to get access to a 20-ton hydraulic press, so I really mean stress test when I say stress test. And then the improper transaction construction is not a problem if you&#x27;re putting down a whole seed phrase, but there are some metal wallets where people just put a single private key on them.</p>
+          <p>So really, we need more redundancy. Once we&#x27;ve succeeded in protecting the users from trusted third parties, it becomes more of this redundancy IT problem where we&#x27;re just trying to keep the users from losing their own keys. Users should not be relied upon to perform even the most basic IT practices, and so we need to help them do that. And I think we can all agree that five RICs are better than one. So this was my personal solution before we started doing Casa.</p>
+          <p>I would basically have to spend an entire day every year doing this, where I would get an air-gapped computer. I&#x27;d create a VeraCrypt partition that I generated with an insanely long randomly generated passphrase. I then put all my private key data into that, basically all the recovery data that was necessary for my heirs to know. Then I&#x27;d use Shamir&#x27;s secret sharing scheme to take that insanely long decryption passphrase and shard it into an M of N setup based upon how many heirs I had and how much redundancy I wanted. Then copy this encrypted file onto N different USB drives and put a text file with the one Shamir shard on that drive for that person, along with a text document, of course, of the instructions. Hand out these USB drives and Faraday bags to each of my executors and update annually to protect against bit rot.</p>
+          <p>Now, then, of course, the process of writing down and testing the entire instruction set was what took up even more of my time, because if you don&#x27;t test it, you&#x27;re almost guaranteed to have a failure. And this is because complexity is the enemy of security. And when we&#x27;re thinking about end-of-life issues especially, we need to realize that these applications that we&#x27;re creating, we&#x27;re not just creating them for the people who are in this room, the enthusiastic early adopters who are probably pretty nerdy and are willing to put a fair amount of effort into making these things work.</p>
+          <p>We also need to make sure that our heirs can navigate these systems, because they&#x27;re going to be pretty upset if you get hit by a truck and they can&#x27;t access anything. So how to actually build a Bitcoin bank or Crypto Castle is this concept that I came up with after I actually submitted the talk. Using some of these basic building blocks of air gapping to protect you from the digital attackers, and hardware devices are good at that. Using strong crypto and multisig as basic building blocks to add redundancy and also add more layers of protection against someone who might get a single key. Hardware managers are protected by pins, making it very difficult for someone to get at those private keys as well. And then the wallet software really being this overarching gatehouse, if you will, managing all the different complexities of what&#x27;s going on under the hood, trying to abstract away the complexities to bring some usability, user-friendliness into it.</p>
+          <p>Automated alerts are also helpful so that people don&#x27;t have to be constantly checking on the status of their wallets. And duress kill switches are something that I think we could also use some more investigation and development in. And so we&#x27;re actually in the design phase of better duress switches at Casa. And we&#x27;re just thinking about ways that we can leverage the software that is now available on mobile devices. And this especially is interesting if you start looking at some of the improved object detection and facial expression detection software that you can get out there.</p>
+          <p>We&#x27;re even thinking about playing around with potentially developing a way that you can facially signal to your wallet that you&#x27;re under duress. Imagine being able to blink an SOS or stick out your tongue or flare your nostrils or something like that in a way that you could, even if you&#x27;re under duress with a physical attacker right in your face, they would not really be able to say, oh, you just disabled your wallet. But that&#x27;s more of a long-term thing. So trust minimization, of course, is a big deal if we&#x27;re trying to build systems where we&#x27;re using third parties, but we don&#x27;t want them to be trusted because us building a team enables us to come together and build software at a pace that wouldn&#x27;t be possible if we were all just working on little things by ourselves. But the problem is you can easily centralize it in a way that makes failure scenarios much more likely.</p>
+          <p>So really what we&#x27;re trying to do is make a balance between low trust and convenience versus high trust and convenience. And by pushing the security out to the edges, I think that we can allow for untrusted third parties to help facilitate bank-like relationships where we are providing financial services without actually being custodians. And that&#x27;s important when you can actually do things like having a key on a device that you are then physically or you&#x27;re cryptographically signing data with that gets stored on the server so that you can actually be protected against insider attacks. If a hacker manages to get into that third party server and screw with the data, as long as you have integrity checks and signatures on that data that are checked on the client side, then you can throw up alarms and basically shut down any operations before you get deceived by whatever data is on that third party service.</p>
+          <p>And of course, as several people yesterday noted, I think that a full stack integration where you can have a node or a miniature server running at home in your own trusted environment is going to be something long term that we&#x27;re going to see a number of people try to work on and hopefully get plug and play going. So Bitcoin is this new paradigm. It throws a lot of users for a loop because they&#x27;ve been conditioned to trust third party specialists to fix whatever problems have happened in the system that they&#x27;re using. You lose your password, you get it reset, you have a fraudulent charge, you have someone step in and basically reverse it for you. But not so much in this system.</p>
+          <p>So if the average user is not going to read the manual, they&#x27;re not going to make any sufficient effort to try to secure their own data, then we need to do what we can to build guide rails to kind of force the user to go through educational processes. And really what we&#x27;re trying to do at Casa is do that in a user friendly visual format where we&#x27;re actually trying to visualize the security in real time or at least as well as we can to let people have a better understanding of what&#x27;s going on with their wallet. And of course, once again, we come back to the hacking of the brains is that people are going to get tricked. You can&#x27;t save everybody even with the strongest technical back end security. But there are some things that you can do.</p>
+          <p>And one thing that I&#x27;ve seen in some wallets that&#x27;s very helpful is if you&#x27;re sending a large amount of money, just have a little pop up that says, hey, this is a lot. You should not be pasting this address in from your clipboard. You should be calling up or using out of band communications to verify the address manually with the recipient to make sure that it&#x27;s actually going where you want.</p>
+          <p>I&#x27;m also interested in seeing check lock time verify get used more because after all, if you&#x27;re cryptographically prevented from spending your money, then you can&#x27;t be socially engineered out of it. This does pose a few trade-offs, though, if you&#x27;re trying to implement it with a multisig system because it becomes an issue if your funds are all locked up, but then you&#x27;ve lost a key or two and you need to do a recovery. So I&#x27;m hoping that we can figure out some ways to do a graceful degradation of multisig where we say, OK, we&#x27;re locking it up for the next year, but we can degrade from three out of five to two out of five after a year and from two out of five to one out of five after a couple of years if nobody is touching this money. Really, whatever makes the user comfortable.</p>
+          <p>This, of course, gets more complicated on the technical side. I&#x27;m hoping that MAST or something like that is going to be able to make these more complicated scripting solutions possible and also more private. And malware blacklist.</p>
+          <p>So blacklist is a loaded term. A lot of people get triggered by this. But we actually successfully implemented malware blacklist at BitGo where what we were doing is going out and finding all that clipboard malware that&#x27;s just listening for addresses and swapping it out with the attacker&#x27;s addresses. And whenever we saw a transaction that was going to one of those addresses, we would just refuse to co-sign it. And we managed to save tens of thousands of dollars from going into these malware authors&#x27; pockets.</p>
+          <p>And then finally, long-term solutions. I&#x27;m hoping to see more KYC. But by KYC, I mean know your counterparty. Better reputation features, basically. I think a lot of people here are well aware that we need a better web of trust slash reputation systems. A number of people are working on that. And, of course, Bitcoin covenants. I believe they have actually been implemented on the Elements side chain. And hopefully someday we will see those on the main net as well. So hopefully, if you&#x27;re able to ingest a lot of these things, then you&#x27;ll have a little bit better preparation for starting to build your own crypto castle and build crypto castles for the rest of the world. If we have any time, hopefully I can take some questions.</p>
+          <p>Thanks. Thank you.</p>
+          <p>Where were you getting the sources for those blacklists? Were you scanning like Chrome extensions or?</p>
+          <p>I believe it was actually from Kaspersky and other security researchers that had looked into the binaries to find those addresses.</p>
+          <p>So you bought data from them or a blog post or something that listed the data?</p>
+          <p>They were posting their findings. Yeah, it was publicly available data.</p>
+          <p>Thanks for the talk. One question: you mentioned that you do kind of rotate the keys when some action or event happened. How about the privacy implications? I mean, if the user is going to think, OK, everything is OK, but then you forward all the funds to a single new address, did you make any thoughts about how to prevent the whole history or how to not hurt the privacy?</p>
+          <p>Yeah, so actually I posted a blog about the privacy features at Casa. And to be honest, if you want really good privacy, you should not use our solution. It&#x27;s really meant to be more of a vaulting product with very low volume. So it&#x27;s not going to be easy to obscure the TXOs because we expect there&#x27;s only going to be a handful of them in the first place. And also, whenever you&#x27;re using a third party service, even if it&#x27;s non-custodial, if they&#x27;re just facilitating stuff, it&#x27;s very hard to have strong privacy because you have to interact with them.</p>
+          <p>So the only way to get true strong privacy in these systems is to operate in a way that you are fully self-contained. You&#x27;re running all of your software and hardware yourself and not interacting with any third parties who might know your IP address or your identity or what have you. So it&#x27;s tradeoffs. And really what we&#x27;re going for is more convenience and security. And of course, that is at the expense of privacy. But you are more than welcome to sign up with us using a pseudonym and pay anonymously. It&#x27;s just not going to be perfect privacy.</p>
+          <p>Thanks for the talk. It was super. I was just wondering if you&#x27;d seen any interesting solutions to recipient verification, because once you&#x27;ve optimized the storage and the transaction side, it feels to me like the weakest point for the funds is whenever you&#x27;re making a transaction. And especially when you&#x27;re sending to organizations, how do you ensure that the address belongs to those people without having to make a Skype call or phone call or a video call or something like that?</p>
+          <p>Well, I think that at least the first time that you are sending a transaction to an entity, you should do some sort of out of band communication. Now, if you&#x27;re then making multiple recurring payments, you can be pretty well assured that that address is going to continue to work. But it almost comes down to an identity problem once again, right? And so these decentralized identity services that are popping up, some of them, or at least I believe on Blockstack, you can associate your Bitcoin address with your identity. So I would think it would have to be something like that, where you&#x27;re actually tying the addresses to an identity that is at least somewhat immutable.</p>
+          <p>Thanks.</p>
+          </article>
+          <nav class="transcript-nav" aria-label="Transcript navigation">
+            <div class="transcript-nav-prev">&larr; Newer: <a href="/transcripts/presentations/Baltic_Honeybadger_2018_-_Extreme_OPSEC_for_the_Modern_Cypherpunk.html">Extreme OPSEC for the Modern Cypherpunk</a></div>
+            <div class="transcript-nav-hub"><a href="/presentations.html">All Presentations</a></div>
+            <div class="transcript-nav-next">Older: <a href="/transcripts/presentations/Zcon0_Keynote_Panel_-_Cryptocurrency_Governance.html">Cryptocurrency Governance Panel</a> &rarr;</div>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="section well">
+    <div class="container">
+      <div class="row">
+        <div class="text-left col-xs-12 col-sm-6 col-lg-6 col-md-6">
+          <div id="cse">
+            <div class="gcse-search"></div>
+          </div>
+        </div>
+        <div class="text-right col-xs-12 col-sm-6 col-lg-6 col-md-6">
+          <a href="/contact.php" aria-label="Contact Jameson" class="icon-email"></a>
+          &nbsp;
+          <a href="/pgpkey.html" target="_blank" rel="noopener" aria-label="Jameson's PGP Key" class="icon-pgp"></a>
+          &nbsp;
+          <a href="https://t.me/statoshi" target="_blank" rel="noopener" aria-label="Jameson's Telegram Account" class="icon-telegram"></a>
+          &nbsp;
+          <a href="https://keybase.io/lopp" target="_blank" rel="noopener" aria-label="Jameson's Keybase Account" class="icon-keybase"></a>
+          &nbsp;
+          <a href="https://github.com/jlopp" target="_blank" rel="noopener" aria-label="Jameson's Github Account" class="icon-github"></a>
+          &nbsp;
+          <a href="https://nostr.directory/p/lopp" target="_blank" rel="noopener" aria-label="Jameson's nostr Account" class="icon-nostr"></a>
+          &nbsp;
+          <a href="https://x.com/lopp" target="_blank" rel="noopener" aria-label="Jameson's X Account" class="icon-x"></a>
+          &nbsp;
+          <a href="https://www.reddit.com/user/statoshi/" target="_blank" rel="noopener" aria-label="Jameson's Reddit Account" class="icon-reddit"></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="text-center">
+    <div class="container">
+      <div class="row">
+        <div class="col-xs-12">
+          <p class="footer">No copyright ever. No rights reserved.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="/js/combined.js"></script>
+</body>
+</html>

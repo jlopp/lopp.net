@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Security and Scaling (The Alden Report) — Transcript | Jameson Lopp</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="keywords" content="jameson lopp, bitcoin, transcript, podcasts, cypherpunk">
+  <meta name="Robots" content="index,follow">
+  <meta name="description" content="Transcript of Jameson Lopp on The Alden Report (&quot;Security and Scaling&quot;): Well, I hope you&#x27;re enjoying the Alden Report as much as I am. I&#x27;m having so much...">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:description" content="Transcript of Jameson Lopp on The Alden Report (&quot;Security and Scaling&quot;): Well, I hope you&#x27;re enjoying the Alden Report as much as I am. I&#x27;m having so much...">
+  <meta name="twitter:title" content="Security and Scaling (The Alden Report) — Transcript | Jameson Lopp">
+  <meta name="twitter:site" content="@lopp">
+  <meta name="twitter:creator" content="@lopp">
+  <meta name="twitter:image" content="https://www.lopp.net/images/avatar.jpg">
+
+  <meta property="og:type" content="article">
+  <meta property="og:description" content="Transcript of Jameson Lopp on The Alden Report (&quot;Security and Scaling&quot;): Well, I hope you&#x27;re enjoying the Alden Report as much as I am. I&#x27;m having so much...">
+  <meta property="og:image" content="https://www.lopp.net/images/avatar.jpg">
+  <meta property="og:url" content="https://www.lopp.net/transcripts/podcasts/Alden_Report.html">
+  <meta property="og:title" content="Security and Scaling (The Alden Report) — Transcript | Jameson Lopp">
+
+  <link rel="canonical" href="https://www.lopp.net/transcripts/podcasts/Alden_Report.html">
+  <link rel="alternate" type="text/plain" href="https://www.lopp.net/transcripts/podcasts/Alden_Report.txt" title="Security and Scaling (Plain Text Transcript)">
+  <link rel="alternate" type="text/markdown" href="https://www.lopp.net/llms.txt" title="LLM Site Index (llms.txt)">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link href="https://www.google-analytics.com" rel="preconnect" crossorigin>
+  <link href="https://stats.g.doubleclick.net" rel="preconnect" crossorigin>
+
+  <style>
+  html{font-family: -apple-system,system-ui,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";-webkit-font-smoothing: subpixel-antialiased;-ms-text-size-adjust:100%}body{margin:0}footer,nav,section{display:block}a{background-color:transparent}h1{margin:.67em 0;font-size:2em}hr{height:0;-webkit-box-sizing:content-box;-moz-box-sizing:content-box;box-sizing:content-box}button,input{margin:0;font:inherit;color:inherit}button{overflow:visible}button{text-transform:none}button{-webkit-appearance:button}button::-moz-focus-inner,input::-moz-focus-inner{padding:0;border:0}input{line-height:normal}input[type=checkbox]{-webkit-box-sizing:border-box;-moz-box-sizing:border-box;box-sizing:border-box;padding:0}*{-webkit-box-sizing:border-box;-moz-box-sizing:border-box;box-sizing:border-box}*:before,*:after{-webkit-box-sizing:border-box;-moz-box-sizing:border-box;box-sizing:border-box}html{font-size:10px}body{font-family:helvetica neue,Helvetica,Arial,sans-serif;font-size:14px;line-height:1.42857143;color:#333;background-color:#fff}input,button{font-family:inherit;font-size:inherit;line-height:inherit}a{color:#337ab7;text-decoration:none}hr{margin-top:20px;margin-bottom:20px;border:0;border-top:1px solid #eee}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}h1,h2{font-family:inherit;font-weight:500;line-height:1.1;color:inherit}h1,h2{margin-top:20px;margin-bottom:10px}h1{font-size:36px}h2{font-size:30px}p{margin:0 0 10px}.text-left{text-align:left}.text-right{text-align:right}.text-center{text-align:center}ul{margin-top:0;margin-bottom:10px}.container{padding-right:15px;padding-left:15px;margin-right:auto;margin-left:auto}@media (min-width:768px){.container{width:750px}}@media (min-width:992px){.container{width:970px}}@media (min-width:1200px){.container{width:1170px}}.row{margin-right:-15px;margin-left:-15px}.col-sm-6,.col-md-6,.col-lg-6,.col-lg-8,.col-sm-10,.col-md-10,.col-lg-10,.col-xs-12,.col-sm-12,.col-md-12,.col-lg-12{position:relative;min-height:1px;padding-right:15px;padding-left:15px}.col-xs-12{float:left}.col-xs-12{width:100%}.col-xs-offset-0{margin-left:0}@media (min-width:768px){.col-sm-6,.col-sm-10,.col-sm-12{float:left}.col-sm-12{width:100%}.col-sm-10{width:83.33333333%}.col-sm-6{width:50%}.col-sm-offset-1{margin-left:8.33333333%}.col-sm-offset-0{margin-left:0}}@media (min-width:992px){.col-md-6,.col-md-10,.col-md-12{float:left}.col-md-12{width:100%}.col-md-10{width:83.33333333%}.col-md-6{width:50%}.col-md-offset-1{margin-left:8.33333333%}.col-md-offset-0{margin-left:0}}@media (min-width:1200px){.col-lg-6,.col-lg-8,.col-lg-10,.col-lg-12{float:left}.col-lg-12{width:100%}.col-lg-10{width:83.33333333%}.col-lg-8{width:66.66666667%}.col-lg-6{width:50%}.col-lg-offset-1{margin-left:8.33333333%}.col-lg-offset-0{margin-left:0}}input[type=checkbox]{margin:4px 0 0;margin-top:1px;line-height:normal}.collapse{display:none}.nav{padding-left:0;margin-bottom:0;list-style:none}.nav>li{position:relative;display:block}.nav>li>a{position:relative;display:block;padding:10px 15px}.navbar{position:relative;min-height:50px;margin-bottom:20px;border:1px solid transparent;padding-left:30px;padding-right:30px}@media (min-width:768px){.navbar{border-radius:4px}}@media (min-width:768px){.navbar-header{float:left}}.navbar-collapse{padding-right:30px;padding-left:30px;overflow-x:visible;-webkit-overflow-scrolling:touch;border-top:1px solid transparent;-webkit-box-shadow:inset 0 1px 0 rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}@media (min-width:768px){.navbar-collapse{width:auto;border-top:0;-webkit-box-shadow:none;box-shadow:none}.navbar-collapse.collapse{display:block!important;height:auto!important;padding-bottom:0;overflow:visible!important}}.container>.navbar-header,.container>.navbar-collapse{margin-right:-15px;margin-left:-15px}@media (min-width:768px){.container>.navbar-header,.container>.navbar-collapse{margin-right:0;margin-left:0}}.navbar-brand{float:left;height:50px;padding:15px;font-size:20px;line-height:20px}@media (min-width:768px){.navbar>.container .navbar-brand{margin-left:45px}}.navbar-toggle{position:relative;float:right;padding:9px 10px;margin-top:8px;margin-right:15px;margin-bottom:8px;background-color:transparent;background-image:none;border:1px solid transparent;border-radius:4px}.navbar-toggle .icon-bar{display:block;width:22px;height:2px;border-radius:1px}.navbar-toggle .icon-bar+.icon-bar{margin-top:4px}@media (min-width:768px){.navbar-toggle{display:none}}.navbar-nav{margin:7.5px -15px}.navbar-nav>li>a{padding-top:10px;padding-bottom:10px;line-height:20px}@media (min-width:768px){.navbar-nav{float:left;margin:0}.navbar-nav>li{float:left}.navbar-nav>li>a{padding-top:15px;padding-bottom:15px}}.navbar-default{background-color:#fff;border-color:#fff;text-align:center}.navbar-default .navbar-brand{color:#000;font-weight:500}.navbar-default .navbar-nav>li>a{color:#000}.navbar-default .navbar-nav>.active>a{color:#CC4C00;background-color:rgba(0,0,0,.05);font-weight:700}.navbar-default .navbar-toggle{border-color:#ddd}.navbar-default .navbar-toggle .icon-bar{background-color:#888}.navbar-default .navbar-collapse{border-color:#fff}.well{min-height:20px;padding:19px;margin-bottom:20px;background-color:#f5f5f5;border:1px solid #e3e3e3;border-radius:4px;-webkit-box-shadow:inset 0 1px 1px rgba(0,0,0,.05);box-shadow:inset 0 1px 1px rgba(0,0,0,.05)}.container:before,.container:after,.row:before,.row:after,.nav:before,.nav:after,.navbar:before,.navbar:after,.navbar-header:before,.navbar-header:after,.navbar-collapse:before,.navbar-collapse:after{display:table;content:" "}.container:after,.row:after,.nav:after,.navbar:after,.navbar-header:after,.navbar-collapse:after{clear:both}.navbar{font-weight:300;text-transform:uppercase}.navbar-brand{padding-left:0}#myDefaultNavbar1 a:link{font-weight:400}#myDefaultNavbar1 .active a:link{font-weight:700}h1{font-weight:600;text-transform:uppercase;border-bottom:solid 4px}.footer{font-size:10px}.inner-background{width:100%;height:auto;background-image:url(https://www.lopp.net/images/bkg-1.webp)}.well{font-size:11px}li a{line-height:1.8}@media (min-width:60em){li a{line-height:1.2}}a:link{color:#CC4C00;text-decoration:none;font-weight:700}a:visited{color:red;text-decoration:none}.wrapper{text-align:center}.toggle{position:relative;display:inline-block;width:120px;height:60px;margin-left:100px;padding:4px;border-radius:40px}.toggle:before,.toggle:after{content:'';display:table}.toggle:after{clear:both}.toggle-bg{position:absolute;top:-4px;left:-4px;width:100%;height:100%;background-color:#c0e6f6;border-radius:40px;border:4px solid #81c0d5}.toggle-input{position:absolute;top:0;left:0;width:100%;height:100%;border:1px solid red;border-radius:40px;z-index:2;opacity:0}.toggle-switch{position:relative;width:40px;height:40px;margin-left:60px;background-color:#f5eb42;border:4px solid #e4c74d;border-radius:50%}.toggle-switch-figure{position:absolute;bottom:-14px;left:-50px;display:block;width:80px;height:40px;border:8px solid #d4d4d2;border-radius:20px;background-color:#fff;transform:scale(.6)}.toggle-switch-figure:after{content:'';display:block;position:relative;top:-45px;right:-32px;width:25px;height:15px;border:8px solid #d4d4d2;border-radius:100%;border-right-color:transparent;border-bottom-color:transparent;transform:rotateZ(50deg);background-color:#fff}.toggle-switch-figure:before{content:'';display:block;position:relative;top:-20px;right:-5px;width:35px;height:30px;border:8px solid #d4d4d2;border-radius:100%;border-right-color:transparent;border-bottom-color:transparent;transform:rotateZ(30deg);background-color:#fff}.toggle-switch-figureAlt{content:'';position:absolute;top:5px;left:2px;width:2px;height:2px;background-color:#efeeda;border-radius:100%;border:4px solid #dee1c5;box-shadow:42px -7px 0 -2px #fcfcfc,75px -10px 0 -2px #fcfcfc,54px 4px 0 -3px #fcfcfc,83px 7px 0 -1px #fcfcfc,63px 18px 0 -3px #fcfcfc,44px 28px 0 -1px #fcfcfc,78px 23px 0 -2px #fcfcfc;transform:scale(0)}.toggle-switch-figureAlt:before{content:'';position:absolute;top:-6px;left:18px;width:7px;height:7px;background-color:#efeeda;border-radius:100%;border:4px solid #dee1c5}.toggle-switch-figureAlt:after{content:'';position:absolute;top:19px;left:15px;width:2px;height:2px;background-color:#efeeda;border-radius:100%;border:4px solid #dee1c5}
+  .transcript-breadcrumb { font-size: 13px; margin: 16px 0 6px; color: #666; }
+  .transcript-venue { font-size: 16px; margin: 4px 0 8px; }
+  .transcript-meta-bar { font-size: 13px; color: #666; margin-bottom: 18px; line-height: 1.7; }
+  .transcript-media { max-width: 680px; margin: 18px 0 26px; }
+  .transcript-audio { margin: 16px 0 24px; }
+  .transcript-body { font-size: 16px; line-height: 1.75; max-width: 78ch; margin-top: 10px; margin-bottom: 36px; }
+  .transcript-body p { margin-bottom: 1.15em; }
+  .speaker-label { color: #CC4C00; }
+  .turn-marker { color: #CC4C00; font-weight: 700; margin-right: 4px; }
+  .transcript-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 0 32px; border-top: 1px solid #e3e3e3; font-size: 14px; max-width: 78ch; }
+  </style>
+  <link rel="stylesheet" href="/css/bootstrap.css">
+  <link id="mystyle" rel="stylesheet" href="/css/style.css">
+
+  <script async src="/js/ga4.js"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-V9T1MNTG7V');
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://www.lopp.net/transcripts/podcasts/Alden_Report.html#transcript",
+        "headline": "Security and Scaling — Transcript",
+        "name": "Security and Scaling (The Alden Report) — Transcript | Jameson Lopp",
+        "description": "Transcript of Jameson Lopp on The Alden Report (\"Security and Scaling\"): Well, I hope you're enjoying the Alden Report as much as I am. I'm having so much...",
+        "url": "https://www.lopp.net/transcripts/podcasts/Alden_Report.html",
+        "author": {
+          "@type": "Person",
+          "@id": "https://www.lopp.net/#jameson-lopp",
+          "name": "Jameson Lopp",
+          "url": "https://www.lopp.net/"
+        },
+        "publisher": {
+          "@type": "Person",
+          "@id": "https://www.lopp.net/#jameson-lopp",
+          "name": "Jameson Lopp",
+          "url": "https://www.lopp.net/"
+        },
+        "inLanguage": "en",
+        "isAccessibleForFree": true,
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "wordCount": 7540,
+        "encoding": {
+          "@type": "MediaObject",
+          "contentUrl": "https://www.lopp.net/transcripts/podcasts/Alden_Report.txt",
+          "encodingFormat": "text/plain"
+        },
+        "datePublished": "2022-12-26",
+        "dateModified": "2026-12-26",
+        "about": {
+          "@id": "https://www.lopp.net/transcripts/podcasts/Alden_Report.html#episode"
+        }
+      },
+      {
+        "@type": "PodcastEpisode",
+        "@id": "https://www.lopp.net/transcripts/podcasts/Alden_Report.html#episode",
+        "name": "Security and Scaling",
+        "description": "Transcript of Jameson Lopp on The Alden Report (\"Security and Scaling\"): Well, I hope you're enjoying the Alden Report as much as I am. I'm having so much...",
+        "url": "https://thealdenreport.com/jameson-lopp/",
+        "inLanguage": "en",
+        "associatedMedia": {
+          "@type": "AudioObject",
+          "contentUrl": "https://www.lopp.net/media-archive/podcasts/Alden_Report.mp3",
+          "encodingFormat": "audio/mpeg"
+        },
+        "partOfSeries": {
+          "@type": "PodcastSeries",
+          "name": "The Alden Report"
+        },
+        "datePublished": "2022-12-26"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Jameson Lopp",
+            "item": "https://www.lopp.net/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Interviews",
+            "item": "https://www.lopp.net/interviews.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Security and Scaling",
+            "item": "https://www.lopp.net/transcripts/podcasts/Alden_Report.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script async src="https://cse.google.com/cse.js?cx=02dc0a61dc7b64b05"></script>
+</head>
+
+<body>
+  <nav class="navbar navbar-default col-sm-offset-0 col-sm-12 col-md-offset-0 col-md-12 col-lg-offset-0 col-lg-12">
+    <div class="container">
+      <div class="navbar-header">
+        <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#myDefaultNavbar1" aria-expanded="false"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar"></span> <span class="icon-bar"></span> <span class="icon-bar"></span> </button>
+        <a class="navbar-brand" href="/">Jameson Lopp</a>
+      </div>
+      <div class="collapse navbar-collapse" id="myDefaultNavbar1">
+        <ul class="nav navbar-nav">
+          <li><a href="/articles.html" title="articles">Articles</a></li>
+          <li><a href="/presentations.html" title="presentations">Presentations</a></li>
+          <li class="active"><a href="/interviews.html" title="interviews">Interviews</a></li>
+          <li><a href="/projects.html" title="projects">Projects</a></li>
+          <li><a href="/bitcoin-information.html" title="bitcoin info">Bitcoin Info</a></li>
+          <li><a href="/lightning-information.html" title="lightning info">Lightning Info</a></li>
+          <li><a href="/contact.php" title="contact">Contact</a></li>
+          <li><input class="toggle-input" type="checkbox" aria-label="toggle dark mode" id="permanent"><label for="permanent"></label></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <section class="inner-background">
+    <div class="container">
+      <div class="row">
+        <div class="col-xs-12 text-left col-lg-offset-1 col-lg-10 col-md-10 col-md-offset-1 col-sm-10 col-sm-offset-1">
+          <p class="transcript-breadcrumb"><a href="/">Jameson Lopp</a> &rsaquo; <a href="/interviews.html">Interviews</a> &rsaquo; Transcript</p>
+          <h1>Security and Scaling</h1>
+          <p class="transcript-venue"><strong>The Alden Report</strong> &middot; Podcast Transcript</p>
+          <br>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="container">
+      <div class="row">
+        <div class="col-xs-12 text-left col-lg-offset-1 col-lg-10 col-md-10 col-md-offset-1 col-sm-10 col-sm-offset-1">
+          <br>
+          <div class="transcript-meta-bar">
+            <span>7,540 words &middot; ~34 min read</span>
+            <br>
+            <a href="https://thealdenreport.com/jameson-lopp/" target="_blank" rel="noopener">Original Source</a> &middot; <a href="/media-archive/podcasts/Alden_Report.mp3">Audio Archive</a> &middot; <a href="/transcripts/podcasts/Alden_Report.txt" title="Plain-text transcript">Raw .txt</a>
+          </div>
+          <div class="transcript-audio">
+            <audio controls preload="none" style="width:100%;max-width:560px;">
+              <source src="/media-archive/podcasts/Alden_Report.mp3" type="audio/mpeg">
+              Your browser does not support the audio element.
+            </audio>
+          </div>
+          <article class="transcript-body">
+          <p>Well, I hope you&#x27;re enjoying the Alden Report as much as I am. I&#x27;m having so much fun bringing you cutting edge information from entrepreneurs, from thought leaders, from authors all over the world. And I&#x27;m really excited to announce something. I&#x27;m speaking this September, September of 2018 at the Future Tech Expo in Dallas, Texas. It&#x27;s actually September 14th, 15th and 16th. And I&#x27;m speaking there. It&#x27;s an amazing event. It&#x27;s one of the biggest blockchain, Bitcoin and tech expos in the world. People like Tim Draper and Randi Zuckerberg are going to be there. And you can rub elbows with some of the smartest people in this world, September 14th, 15th and 16th.</p>
+          <p>If you text Blue Vase, again, text Blue Vase to 555-888. You can be my VIP. I&#x27;m going to give you some discounted tickets, but you can also be my VIP. There&#x27;s an opportunity as well to have dinner with me and my team. And we&#x27;re going to sit down and we&#x27;re going to talk about this world of cryptocurrency, of Bitcoin, of blockchain and the future of technology. Again, text Blue Vase to 555-888. If you want to be involved in this world, if you want to grow in this world, if you want to take advantage of the biggest opportunity of your life, then you need to be at events like the Future Tech Expo. Again, text Blue Vase to 555-888. I&#x27;ll see you there. All right.</p>
+          <p>Well, my name is Michael Alden. We are here in Blue Vase Studios and I start out every podcast like this and I say I am super excited for my next guest. Again, if you&#x27;re following me on Twitter, Snapchat, Instagram, Facebook, you know that I&#x27;ve been spending a lot of time talking about the world of cryptocurrency. And I&#x27;m really excited about not only this world of cryptocurrency, but this blockchain world, a world that a lot of people would call me a noob and I&#x27;m sure my next guest will maybe also agree with what some of the people who have accused me of being since I&#x27;m new to this world. But it&#x27;s an exciting world as an entrepreneur, as a business person, as someone who processes millions a year in credit card transactions and seeing the fees and things like this and also seeing the benefits of the blockchain world. I&#x27;m excited and it&#x27;s a great time to be alive.</p>
+          <p>So my next guest, he&#x27;s an early adopter of Bitcoin, he&#x27;s an engineer, he&#x27;s been with a few different innovative companies, he&#x27;s got his own company right now that&#x27;s in the world of security and protection of your Bitcoin and also other cryptocurrencies. I just recently saw him present at an event down in North Carolina and I was really impressed with him. He&#x27;s got a huge following on Twitter, he&#x27;s a self-proclaimed cypherpunk and I would call him as what we would say here in Massachusetts, wicked smart, Jameson Lopp, thanks so much for being my guest.</p>
+          <p>Pleasure to be here. Thanks for having me.</p>
+          <p>All right, cool. So for those of my, now again, I opened up and I said, look, I&#x27;m definitely a noob and I know what that means, but at the same time, I do see it. Tell us about your background, pre-cryptocurrency, how did you get involved in crypto? Have you always been on the behind-the-scenes development side? Tell us a little bit about your history.</p>
+          <p>Yeah, I graduated from UNC Chapel Hill with a computer science degree and spent the first eight years of my career working for an email marketing company, basically doing backend data analysis. When you have a hundred million emails a day going out of a system, you&#x27;re getting a lot of interesting data coming back in that needs to be ingested. And so I was just doing large-scale, multi-petabyte, highly parallelized cloud computing, was actually one of the first people in the quote-unquote cloud computing scene. So it was very interesting. I see a lot of parallels being early to that, to what I&#x27;m seeing today with cryptocurrency and crypto assets and blockchain technology and all of that. And I was never particularly passionate about marketing or email marketing. It just happened to provide some interesting computer science problems to keep me busy.</p>
+          <p>And then when I heard about Bitcoin and started looking into it, I got sucked into it pretty quickly. And after a couple of years of doing some side projects in it, I realized that I had the opportunity to just do it full time. And so I&#x27;ve been full time for about three and a half years now.</p>
+          <p>So what year was that when you discovered Bitcoin and started to really just dive into it?</p>
+          <p>I stopped dismissing Bitcoin in 2012. I&#x27;m sure I had heard about it before then, but that&#x27;s when I started actually reading the whitepaper, looking at the source code and learning more about why the system was actually more robust than I had originally anticipated.</p>
+          <p>Yeah, it&#x27;s interesting too. So I&#x27;ve read Satoshi&#x27;s whitepaper, it&#x27;s only eight pages long, right? Is that right?</p>
+          <p>Yeah. Because I read it. So you look at some of these other whitepapers and they&#x27;re like 60 pages long. Is the genius in blockchain also the simplicity at the same time? I mean, it seems so esoteric to guys like me that aren&#x27;t tech guys and somewhat confusing, but is the genius really in the simplicity of it?</p>
+          <p>I would say it&#x27;s pretty complicated and the genius is just that all of the various complications tend to balance out and that the game theory behind the system that Satoshi cobbled together ended up working. And one thing that I tend to say a lot is that Satoshi didn&#x27;t actually create any fundamental new technologies. What they did is they combined a bunch of technologies in a way that had never been done before. And it just happened to create a system that was self-sustaining and quite robust against attack.</p>
+          <p>And is it fair to say that I know that there were some attempts obviously prior to late 2008, 2009, to get into this world of digital currency and things like this? I think it was even in the late eighties, early nineties where it started to really develop. But is it safe to say that it really took hold as a result of the world economy crashing? Is that your take on it?</p>
+          <p>It just happened to be extremely fortuitous timing. According to a few things that Satoshi said, they said that they started working on it earnestly in 2007. So I&#x27;m assuming they just got to a point where they happened to have the idea fully fleshed out and it was ready to go shortly after the financial crash of 2008. Like that&#x27;s when they put the whitepaper out there. And then within I think six months or so, the system was actually ready to go. Like the code existed and the first blocks were created.</p>
+          <p>So you&#x27;re referring to Satoshi as the they, right? So this mysterious character or group, do you know something that we don&#x27;t know? Is Satoshi an actual group?</p>
+          <p>I try to use non-gender specific pronouns because it could be a man, it could be a woman or it could be a group or it could be an artificial intelligence from the future for all we know.</p>
+          <p>Isn&#x27;t that crazy? So this whole world is created in, I&#x27;m an attorney by trade and I&#x27;m taught to think worst case scenario. And so I think about what if this whole thing is like a big ruse to somehow just bring the world to its knees? Has anyone thought, I&#x27;m sure they have, but isn&#x27;t that scary in a way or is or is it so far beyond what Bitcoin was now that what it was then to something that is just really obviously of use now? Do people think about that?</p>
+          <p>Certainly, at this point, I think worst case scenario is that it could be a ruse to bring banks and nation states to their knees, but I don&#x27;t think that it&#x27;s a ruse to try to move the entire world economy onto a system that has a fundamental flaw or exploit behind it. There are some theories that maybe this group of people was actually a bunch of NSA contractors and they somehow know something about all the underlying cryptography that nobody else knows, but it&#x27;s just highly unlikely that that&#x27;s the case. And even if it were, I think the ramifications would be a lot greater than just Bitcoin failing.</p>
+          <p>Right. Yeah. No, I guess that makes sense.</p>
+          <p>And so I love that your background started out in marketing. I&#x27;m a marketer, obviously, actually I don&#x27;t do much in the digital space. We are still kind of dinosaurs the way we market. So the marketing aspect of this world of cryptocurrency, kind of how I got involved was because of my background in credit card processing and how we, in the things we sell and we started to notice just really how we were being taken advantage of and I&#x27;ve had millions of dollars literally grabbed from us.</p>
+          <p>And so I started looking at this world of crypto and saying, wow, it provides solutions. But I feel like there is a huge need for legitimate outreach into the world of crypto because you get it and understand, you get it more so than anybody, because all the way down to the source code itself, where it&#x27;s guys like me, I see the big picture.</p>
+          <p>But do you feel like there&#x27;s a big disconnect right between the average person, Mary Smith, and Rally North Carolina, right? And me and you, do you feel like the gap is being bridged or is it still difficult for people to grasp?</p>
+          <p>Oh, it&#x27;s still quite difficult and I would say that I get a lot of aspects of it, but I had an article that I wrote a year or two ago about why nobody understands Bitcoin. And that was more philosophical and also looking at the sociological aspects of the system and the governance or lack of governance. And that&#x27;s one of the things that we&#x27;re still trying to figure out, we&#x27;re wandering around blind testing the system from those aspects.</p>
+          <p>But I think this is going to be like any other type of technology, you can make a lot of parallels to the internet itself and almost nobody who uses the internet today actually knows how it works. It&#x27;s just we&#x27;ve built so many layers of abstraction on top of the fundamental internet technology that it&#x27;s easy to use. And so that&#x27;s, I expect, Bitcoin really gets to mainstream global adoption. That&#x27;s the only path. If we have to explain the system to people, it&#x27;s just not going to get adopted.</p>
+          <p>Yeah, I guess that makes sense. I think of it the same thing, like the beginnings of using this piece of plastic to transact, I remember the early days of a debit card, my mom using that or credit card, and it was just foreign to people and there was resistance, right? But now here we are, call it 30 years later. And now it&#x27;s pretty much common practice. In fact, when I was in North Carolina, I went across the street to a bagel shop, right? And I tried to pay in cash and she looked at me like I was crazy. It threw her off. She didn&#x27;t know what to do. It was really kind of wild. I was like, here I am at a cryptocurrency blockchain conference, and I tried to pay in cash and she was confused.</p>
+          <p>Folks, we are on with Jameson Lopp. He&#x27;s an early adopter of Bitcoin. He&#x27;s been with a lot of different companies. He&#x27;s really at the forefront of this stuff and has a great following, a lot of great information.</p>
+          <p>He&#x27;s also the co-founder of a company called Casa, which we&#x27;re going to get into that really focuses on the security, which is a big deal, obviously, in this world. Recently, even as of this morning, I think it was BitThumb admitted that they just had 30 million stolen. And so we hear a lot about hacking, which I think creates a lot of fear. So we&#x27;re going to talk about what his company does in a minute. But if you&#x27;d like some more information about Jameson, you could just go right to his website. It&#x27;s Lopp.net. And you can also find him on Twitter. He&#x27;s got a lot of great information there. It&#x27;s at LOPP on Twitter.</p>
+          <p>So Bitcoin, it was the first, we all know that, right? Well, at least for all intents and purposes, it was the first big one that people know about. And you talk about and you post stuff about some of the things you can, you have the source code, you can, you&#x27;re looking at it, you&#x27;re seeing the transactions, things like this. What&#x27;s going on with Bitcoin in particular that&#x27;s going to hopefully continue to keep it as the top in it? Or is it really going to be what people just say it&#x27;s just going to be a store of wealth? Is it going to be able to rival some of these other cryptos out there that are trying to be used for everyday transactions?</p>
+          <p>I believe so, and we&#x27;ve got groups of engineers that have spent the past three years working on these second layer technologies. And I think the second layer is only the beginning, eventually we&#x27;re going to see third, maybe even fourth layers. This actually goes back to the internet itself, where if you look at the way the internet was designed, it actually has seven distinct layers to it from a technological standpoint. And those layers are actually what allows this decentralized permissionless network to scale and be able to accommodate everything that we&#x27;re doing, including right now streaming audio around.</p>
+          <p>So if you actually look at the way that Bitcoin itself works, it&#x27;s actually very similar to the lowest layer of the internet, the ethernet layer, which is this global broadcast data mechanism. And if you tried to scale out the internet by just using that layer, it just wouldn&#x27;t work because you would have to be streaming everybody else&#x27;s audio and video simultaneously with your own, and the hardware just wouldn&#x27;t be able to handle it. So we&#x27;re building these layers on top, which do things like route the data specifically through the fewest number of nodes on the network so that you&#x27;re then able to utilize the hardware and bandwidth of the network in a more efficient way. And there are a lot of people that push back on this because they say that it adds complexity or centralization or whatnot, and it certainly does add complexity.</p>
+          <p>So then the next thing that is required is to add user-friendly layers of abstraction on top of the apps so that people can interface with all of these complex things under the hood and not actually know what they&#x27;re doing. So like what I was saying before, people that are generally using Facebook, they don&#x27;t know anything about all of the complex routing protocols and stuff that&#x27;s going on under the hood. They&#x27;re just tapping buttons on a screen, and the rest is just digital magic. And so that&#x27;s really what we&#x27;re trying to do with Bitcoin.</p>
+          <p>Boy, that was a great explanation, man. I was like, wow, I&#x27;m so glad you said that. So all right, so where are we then right now with Bitcoin? Are we at the ethernet stage with Bitcoin?</p>
+          <p>Yeah. We&#x27;re building the TCP/IP layers right now.</p>
+          <p>I actually know that. I was a hardware software recruiter back in the day, so I used to hear that a lot. But as I&#x27;ve said, I&#x27;ve been working with space for a while. But despite all of the really cool cutting-edge stuff that&#x27;s going on, I&#x27;m not actually working on any of that. I am still focused on very low-level, simple private key management. And that&#x27;s because I think this is a problem that has yet to be fully solved and made user-friendly. And that&#x27;s just another one of the aspects of the system that needs to have extra layers of abstraction built on top of it if we want the average person to be able to deal with it. Yeah.</p>
+          <p>That&#x27;s a great segue into what you&#x27;re doing with Casa.</p>
+          <p>In the world in general, human nature, fear is not a bad thing. It&#x27;s a natural instinct. And so the challenge with fear is it paralyzes us a lot of times. And so because of people&#x27;s fear, they&#x27;re unable to move forward or even see something that is revolutionary.</p>
+          <p>Just like me and a lot of other people, I was introduced to it in 2014. I didn&#x27;t understand it then, and I was fearful of it. So therefore, I didn&#x27;t get involved in it and probably lost out on some great opportunities. But here I am now. And yeah, so I think the security part is a big deal.</p>
+          <p>And so we hear, and also negativity in this world, right? It&#x27;s great to talk about, people love talking about the negativity. I never watched the news for that reason, right? But you&#x27;re always hearing about, I think it was Coinrail we heard of, and then Bithumb just came out and said, yeah, we were hacked for 30 million. And you hear that stuff all the time. So security is a big deal, right?</p>
+          <p>What you are working on right now at Casa is awesome. It is still difficult to understand, right? The security side of it. Because if I have a Coinbase wallet and I&#x27;m depositing stuff, I feel protected. But in all reality, I&#x27;m really not, right?</p>
+          <p>Yeah, security is a lot like any of these other things. It&#x27;s a very complex topic, and you can dedicate your entire life to understanding it. You&#x27;ve been focused on security for over three years. And there are just so many different pitfalls and mistakes you can make just out of ignorance that can be catastrophic in a system like this, because there&#x27;s no one who can hold your hand and fix problems for you. As a result, I think a lot of people end up just moving their money into a trusted third party, because they figure, well, this is a custodian. They&#x27;re basically like a bank, and they have people who are thinking about security 24 7. Therefore, it&#x27;s less likely that they will screw up than I would screw up if I was handling my own security.</p>
+          <p>And so I&#x27;m seeing this trend towards custodianship. And the downside to that from a high-level view is that that&#x27;s just introducing systemic risk. And that&#x27;s why Bitcoin was created was because of the systemic risk that occurs when you have a small number of authorities that control the system. The incentives are out of whack, and eventually they&#x27;re going to screw up and do things that harm all of the users of the system. So I&#x27;m trying to push the needle back in the other direction. And my main goal is to improve the user experience and allow users to be their own bank without having to think about all of the ramifications of being your own bank.</p>
+          <p>So tell us a little bit about what you&#x27;re doing with Casa and how it works and also how people can get some information about it.</p>
+          <p>Sure. So within this crypto asset space, the keys to the kingdom are your private cryptographic keys. And so you have to safeguard them from theft, from loss, from any type of event, whether malicious or non-malicious, it could just be acts of nature that cause destruction. You have to think about every possible thing that could cause you to lose those keys. Because once you do, you can&#x27;t get your money back.</p>
+          <p>And we are trying to leverage the security properties that you get from hardware key signing devices like Trezors and Ledgers and merge that with the usability of a mobile app. And so if you&#x27;re using Casa as your vaulting solution, this is really meant to be a long term storage vault, at least the initial service we&#x27;re providing, not an everyday wallet. If you&#x27;re using it, then you&#x27;re going to have an app on your phone that you are logged into. And it allows you to manage this three out of five multi-signature wallet. And unlike most other wallets out there, all of these keys are going to be on hardware devices. Though you will have one key on your phone in the secure element for some special reasons. That&#x27;s not as catastrophic as most single key solutions, because you have to sign a transaction with three of these different sets of keys in order to do a withdrawal.</p>
+          <p>The idea is that we are protecting you from hackers and digital theft by keeping all but one of these sets of keys offline on special hardware devices. But then we&#x27;re also protecting you from other types of theft, like physical attackers or just loss due to natural disaster, because you&#x27;re going to be geographically separating these hardware devices. You might put one in a bank safety deposit box. You might put one at a trusted friend or family&#x27;s house. You might put one in a hole in the ground somewhere. But the idea being that it becomes extremely difficult to acquire enough private key material to actually create a transaction and spend out of that wallet. But then we&#x27;re also building in a lot of best practices into the software itself.</p>
+          <p>So that you don&#x27;t have to be thinking about stuff like, oh, am I checking up on the health of my keys every now and then to make sure that I&#x27;m not subject to things like bit rot or just making sure that the devices are still there and haven&#x27;t been compromised? And so we&#x27;re going to be having notifications come to you to say, you know, you need to periodically sign some sort of message to prove that you still have access to this key. And if you can&#x27;t do that, we&#x27;re going to have a very easy to use wizard where all you have to do is go buy another hardware device and you can just pop it in and we&#x27;ll do a key rotation for you so that you can bring the security of your wallet back up to that three out of five setup.</p>
+          <p>So it&#x27;s trying to make as user friendly of an experience for non-technical people as possible. And we&#x27;ve gotten a lot of interest over the past few months. I think there&#x27;s a big gap in the market here, especially because we&#x27;ve been through a few bubbles and now there&#x27;s a lot of people who have more wealth than they probably ever anticipated having. And they&#x27;re very scared of having to actually manage that wealth themselves. And we&#x27;re trying to show them that they can manage it themselves with the right tools.</p>
+          <p>Yeah, I think it&#x27;s a great service that you&#x27;re providing. And I think it makes a lot of sense because you do have, like you said, you just described it perfectly. People who probably had no idea that they were going to come into this wealth. They&#x27;re not technical. They are scared. They don&#x27;t know what to do.</p>
+          <p>Because when I think of cold storage over a Trezor or something like that, it seems like a great idea, but so many things can go wrong. What Casa seems to do is like you just said, is even if something goes wrong along the way, you&#x27;re there as this service provider to be able to help prevent any sort of catastrophic failure. Right. Because I was watching one podcast with you and a lot of people said this to you were like, look, there&#x27;s probably a few million Bitcoin that will never be accessed for a whole host of reasons. One of them is just because they either lost their password or they lost their hard drive and they&#x27;re screwed. Right. Yeah. And there&#x27;s plenty of stories, including the guy who tried to convince the city to allow him to dig up the landfill because he&#x27;s got like one hundred million dollars in Bitcoin on a hard drive somewhere.</p>
+          <p>And what I tell most people is if you want the easiest, most user friendly, high security solution right now, you go buy a Trezor or a Ledger and that&#x27;s the best that you can do. It&#x27;s pretty easy to set those up. But once you start digging into the security model around those, if you&#x27;re using them as the default single key solution, then you are probably having to worry about securing that like 12 or 24 word recovery seed. And that in and of itself becomes this security nightmare where I believe the vast majority of people are not going to be able to secure that seed and keep it redundantly stored in multiple backup locations. And it really just becomes this IT problem.</p>
+          <p>And this is a problem of human nature because I&#x27;ve met a lot of people who have been working in this crypto asset ecosystem as long, if not longer than I have. And they are prone to the exact same issues of laziness, of just not wanting to do your regular maintenance of checking your backups and making sure that everything is kosher. And I definitely feel the pain because I have an annual recurring calendar event to refresh all of my cold storage stuff and I have to spend an entire day doing that. And if it takes me an entire day, then I&#x27;m sure most people would just find it completely insane to have to go through that process and they&#x27;re just not going to bother.</p>
+          <p>Yeah, that makes sense. In a second, actually, I&#x27;d like for you to — I always say this to people — talk to me like I&#x27;m in second grade and just tell me the differences between a public and a private key in just a second. Folks, we are on with Jameson Lopp. He is the co-founder of a company called Casa. He&#x27;s been in this world for a long time. He&#x27;s a software engineer, self-proclaimed cypherpunk, very, very knowledgeable, understands this stuff. He&#x27;s ingrained in this world of not only crypto but blockchain. He&#x27;s got a huge following on Twitter. If you&#x27;d like some more information about Jameson, you can just go to lopp.net. You can also find him on Twitter at lopp and also from there you can find his company Casa and see what they&#x27;re doing. It&#x27;s pretty awesome what they&#x27;re doing. I haven&#x27;t seen a lot of companies out there that are doing as good of a job and especially with guys like Jameson behind it.</p>
+          <p>So all right, public, private key. So if you&#x27;re using a Coinbase application, you only have a public key. You don&#x27;t even have a private key. Explain to me the differences between a public and a private and why and how they interact if you could.</p>
+          <p>Yeah, for a second grader, I would say a public key is like your mailbox address and a private key is the key that actually unlocks and opens that mailbox and allows you to collect whatever has been put inside it.</p>
+          <p>That&#x27;s easy. Great. I understand it now. Okay.</p>
+          <p>So all right. But again, even with a Binance, what so where am I? So I don&#x27;t use a Trezor. So what am I going to need? What am I using a private key? I have had some crypto sent to me before that I don&#x27;t even really support with a wallet yet. But what am I using my private key?</p>
+          <p>So if you&#x27;re operating wallet software that you have actually installed on some device yourself or is a hardware device that you purchased, then that wallet software is managing the private keys. The most obvious way to know that this is the case is if when you&#x27;re setting up this hardware or software, it gives you a 12 or 24 word recovery phrase. That is the root of all of your private keys that they are then derived from algorithmically. So if you are not using software that is like that, you&#x27;re probably using some sort of third party web based custodian where they actually have the private keys on the back end and what you actually have is a complex set of IOUs and ways to interact with this third party to ask them to please sign transactions with the private keys that they&#x27;re holding on your behalf.</p>
+          <p>Okay. You know what? That was a great explanation that makes a lot of sense to me. So we&#x27;d mentioned it earlier, hacks and Casa is obviously providing a great solution for that, but what about, what&#x27;s going on with the hacks? Again, guys like me would just assume that people smarter than me are paying attention to it and doing a better job. But how come we are continuing to see these hacks? I&#x27;ve always talked about this a little bit in my basic understanding is that hacks happen all the time in banks. We just don&#x27;t hear about it as much.</p>
+          <p>Absolutely.</p>
+          <p>Can you explain that like maybe the dichotomy between the actual banking system and also even the crypto world? Is it different as far as hacking? Is the crypto world actually better as far as the per instance of hacking?</p>
+          <p>I don&#x27;t know about that, but the incentives are very different because when you&#x27;re talking about crypto assets, you&#x27;re talking about digital bearer assets where if you can get to those private keys and move them, then there&#x27;s no one in the world who has the power to claw them back. Whereas in traditional financial networks, we have heard of things like people doing wire transfers that weren&#x27;t able to get clawed back and ACH in some cases. But also in many cases, especially the credit networks, it&#x27;s very easy for them to reverse those fraudulent charges.</p>
+          <p>But I think at a higher level, we&#x27;re just talking about internet security. And the problem is, as soon as you put any device on the internet, you&#x27;ve now got a huge problem to deal with, because you basically have put a door up that you are hoping cannot be breached by anyone you don&#x27;t want to. But you&#x27;ve also put the door in a place where it&#x27;s now accessible by billions of people. And you only have to have one person who&#x27;s smart enough to figure out how to pick that lock and get inside and steal all the goodies.</p>
+          <p>So that&#x27;s why when we talk about crypto security, we talk about hot wallets and cold wallets. And really, the best security that you can get when it comes to internet security, whether we&#x27;re talking Bitcoin or crypto, or just data security in general, is take it off the internet. And that&#x27;s why if you look at the way that militaries set up their systems, they have completely separate networks that are generally not connected to the internet. They have their own military intranet. And that&#x27;s just this air gap to basically create a moat around all of their sensitive material that stops any of these internet hackers from even being able to get to it. And so that&#x27;s what we prefer to do for the ultimate secure storage in crypto.</p>
+          <p>But the kind of paradox is that if you want to spend this stuff, then at some point, you&#x27;re going to have to connect to some device that&#x27;s connected to the internet. And so that&#x27;s why we see most of the high profile hacks are happening at exchanges. And that&#x27;s because exchanges need to have automated hot wallets. And these wallets have their private keys on computers that are servers that are constantly connected to the internet.</p>
+          <p>And I got a lot of insight into this from working at BitGo for three years, because that is BitGo&#x27;s bread and butter is providing hot wallet services to companies like exchanges. And BitGo has a lot of really great policies and things that you can set to clamp down the security on these wallets. But at the end of the day, there were still customers that got hacked on occasion. And it was always due to a problem that the customer did in configuring their own internal setup. And so while BitGo is able to offer an awesome service that is protecting I don&#x27;t even know how many billion dollars worth of assets. At the end of the day, they can&#x27;t forcibly stop someone from shooting themselves in the foot.</p>
+          <p>Yeah. And then the last thing you said, I had a blockchain developer on here named Samantha Radacchia earlier, a couple months ago, and she gave the example of well, hacking or getting hacked is a lot of it is a direct reflection of how you are handling your crypto and how you&#x27;re maintaining your security.</p>
+          <p>In other words, she gave the analogy, go to an ATM in the middle of the night in South Side of Chicago or something, and you wave the money around, well, you&#x27;re probably going to get robbed. You know, posting images on Instagram of your wallet and how much money you have there is really going to be a challenge. So other than what&#x27;s going on with Casa, which, again, we&#x27;re on with Jameson Lopp. He&#x27;s one of the co-founders of a company called Casa. You can just find out what they&#x27;re doing. It&#x27;s pretty awesome.</p>
+          <p>You just go first. Just go to Jameson&#x27;s site. It&#x27;s lopp.net. You find him on Twitter as well as at @lopp and click through there. What&#x27;s right now as we talk today, I remember a few months ago or it&#x27;s been probably going on longer than that, but I got excited about the Lightning Network and then people just recently got excited about the Bitcoin Cash upgrade as far as their block sizes and transactions.</p>
+          <p>What&#x27;s right now the big thing that people should be looking forward to or paying attention to within the Bitcoin and I guess I&#x27;ll say slash Bitcoin Cash ecosystem?</p>
+          <p>Yeah, I think the most development that seems to be happening now is lightning related. I expect to see an acceleration of development on these second layer networks and proliferation of different lightning enabled apps. Of course, there will be merchant adoption and whatnot, but what&#x27;s more interesting to me when we&#x27;re talking about using Bitcoin as a payment rail or transfer mechanism is actually enabling new types of interactions that are not possible with the existing system.</p>
+          <p>So while you do hear a lot of people, especially Bitcoin Cash supporters, who get upset because they can&#x27;t buy some small retail thing with Bitcoin because the fees can potentially be a few dollars. I think it&#x27;s more groundbreaking to actually enable types of economic interaction that are like microtransactions. So that&#x27;s what we&#x27;re seeing with Satoshi&#x27;s Place, for example, that came out recently or these pay per use metered type of services where you don&#x27;t have to prepay for a monthly service or whatever. You can actually pay per pixel or pay per megabyte of bandwidth or pay for what you&#x27;re actually using. And that becomes even more interesting when you start to combine it with stuff like Internet of Things or other internet-connected devices. And I think creating an entirely new economy between internet-connected devices gets pretty exciting. And we actually see a lot of enterprise blockchain companies that are trying to do that, especially IBM.</p>
+          <p>Yeah, I saw their ad for, it was on the Masters and I was just having a watch and it was for coffee that I think was shipped from Zimbabwe and it was just, and then the end of it was IBM blockchain. I&#x27;m like, that&#x27;s awesome. And then for me on my side, what I&#x27;m trying to do as a non-tech person is I&#x27;m trying to reach the masses of those people, the average everyday person that should at least look into it. Making money is exciting for the average everyday person and I&#x27;m trying to get people excited about that. But I get excited also about how it&#x27;s changing the world and changing people&#x27;s lives in third world countries that, or even developed countries where their currency is just shit and now that they have, they can thrive.</p>
+          <p>Before I let you go, I wanted to ask you a little bit about government involvement, regulations, where are we at with that? It seems like at least the United States seems to be fairly open. I watched Cristian Carlo&#x27;s speech in early February in front of the Senate Finance Committee talking about, hey, look, we need to actually embrace this, is in essence what he said. Where do you see government regulations? You hear McAfee saying things like, well, there&#x27;s a reckoning coming because even those who launched ICOs outside of proper regulatory frameworks are going to get hammered and maybe they should, but what&#x27;s going on in the government? What do you see and how do you feel about it?</p>
+          <p>I&#x27;ve actually been surprised that there hasn&#x27;t been more of a crackdown by the SEC. But I also, on the other hand, think that it&#x27;s going to get out of their control and that people are going to start raising money and not really be touchable by various government agencies. If it actually becomes a problem, I would expect that a lot of people would just go offshore and find the jurisdiction that&#x27;s most amenable to them. And this actually kind of gets to the sovereign individual thesis. I don&#x27;t know if you&#x27;re familiar with that book.</p>
+          <p>I got to read that book. I think it was you who talked about it, right? You and your partner?</p>
+          <p>Probably. Yeah, yeah.</p>
+          <p>I definitely want to read that. Yeah, keep going. I&#x27;m sorry.</p>
+          <p>So the other thing is, ever in the early days when I was in Bitcoin, there were a lot of trolls who were saying, oh, the government will never allow this to survive. They&#x27;re going to shut you down, blah, blah, blah. And they had a potential point at the time.</p>
+          <p>But we&#x27;ve gone so far now that I actually believe that at least within the United States and possibly within many other major governments that there&#x27;s actually a lot of holders who are in positions of power. And one example of that, which I believe came out recently, is Steve Bannon actually was recently outed as being big into Bitcoin and crypto. There&#x27;s an interesting story behind that. It actually goes all the way back to World of Warcraft digital gold mining with him and Brock Pierce and some other folks. But I think that there are more people in positions of power that have already realized the value of this system and they&#x27;re now incentivized not to try to destroy it.</p>
+          <p>Yeah, I guess that&#x27;s also where you start to see the large institutional money. And then we could probably talk for hours again about how now it&#x27;s going to potentially erode the very essence of cryptocurrency as far as centralization versus decentralization.</p>
+          <p>But maybe I&#x27;ll have you back on for that, but before I let you go, any last thoughts for people listening or watching? Should they go and check out Casa? Where were you at with that? What would you leave — I guess, let me ask you this one. What would you say to somebody who is listening now, who has maybe listened to my podcast, maybe they&#x27;ve learned a little bit about crypto, they&#x27;re not in — what should they do right now?</p>
+          <p>Invest in education because this is the Wild West, because this is a set of new systems that incentivize scammers of all types. It&#x27;s very easy to get hoodwinked by marketing because you don&#x27;t have the ability or time to look at all the technical aspects of these systems that are promising the world or promising to be the next Bitcoin or even better than Bitcoin or what have you. It&#x27;s not really possible to invest too much time in education and you just need to have an extra abundance of caution in comparison to how you act in normal systems because there is no take backs, like if you make a mistake. So caution and education is really my two main things — dip your toes in, don&#x27;t just jump into the deep end because it could end in catastrophe for you.</p>
+          <p>I think that&#x27;s great advice — be cautious, be a skeptic, but also be open minded and take a look at it and if it&#x27;s not for you, then it&#x27;s not for you. But what I&#x27;ve been trying to do obviously with this podcast and some of the other things I&#x27;m doing is doing exactly what you said. Let&#x27;s invest in education, learn about it, study it and then decide whether or not you want to get it.</p>
+          <p>Why I&#x27;m super excited about it — a lot of you have heard my story, but I think right now and Jameson kind of said it earlier, I think we really are at the beginning of the beginning and the fact that we&#x27;re alive and the fact that you&#x27;re listening to this and the fact that you potentially could benefit from this, whether it be monetarily or even through the systems that are in place, it&#x27;s just an awesome time to be alive and I&#x27;m super excited. I didn&#x27;t understand this tech world. I didn&#x27;t understand Bitcoin either. But don&#x27;t let that fear and skepticism hold you back from actually getting involved in at least getting that education because that&#x27;s the first step in anything.</p>
+          <p>I always tell people, I&#x27;ve learned this before, there&#x27;s two ways to really learn something. It&#x27;s doing and it&#x27;s also teaching and I&#x27;m doing a little bit of both and I&#x27;m excited to be able to talk to guys like Jameson. Jameson, thanks so much for being my guest. Again, if you&#x27;d like some more information about Jameson Lopp, you can just go to lopp.net. He&#x27;s all over Twitter as well as at L.O.P.P. He&#x27;s got a lot of other videos, a lot of other information out there. And check out his company, Casa. It&#x27;s really awesome. I saw what they&#x27;re doing. I saw the interface. Are you live now? Can people use it?</p>
+          <p>Yeah, so the thing about Casa is that we&#x27;re starting at the top of the market and working our way down. So right now it&#x27;s primarily going to be for high net worth individuals because we&#x27;re charging $10,000 a year. This is for people who have so much to lose that they&#x27;re willing to pay for this level of security. But over time we have plans to move down market and make these software applications more configurable and more accessible and hopefully have some sort of freemium product or something like that. So, but it is available.</p>
+          <p>So if someone has a bunch of crypto that they want to protect and have a higher level of education and be able to sleep at night, they can go to you and work through the Casa app.</p>
+          <p>Yeah, so we&#x27;re starting to onboard people, actually just started this week in production. And it&#x27;s, like I said, it&#x27;s a very boutique solution. So it&#x27;s not just go to a webpage and sign up. We&#x27;re actually going to be working with you. And this level of service that you get is going to be 24-7, white glove service with dedicated support.</p>
+          <p>I love it. I think it&#x27;s a great service. I think it&#x27;s a great option. And eventually if it comes down to the masses, obviously that will make sense for you. But maybe you just stay there because there are a lot of people that do have a lot of crypto and don&#x27;t know what to do with it.</p>
+          <p>Again, so it&#x27;s been an amazing show. I&#x27;m super excited to have Jameson on. Again, if you want some more information about Jameson, you just go to lopp.net, find him on Twitter, at lop, and listen, if you&#x27;ve enjoyed this broadcast, if you&#x27;re watching right now on YouTube or if you&#x27;re watching right now also on Instagram TV, if you&#x27;re listening, if you&#x27;ve enjoyed this, if you feel as though that it&#x27;s added value, I&#x27;d ask you to like it, rate it, share it with your friends because this is valuable information especially when we have top-notch guys like Jameson Lopp on. I hope you enjoyed it. Again, my name is Michael Alden, and we&#x27;ll see you...</p>
+          </article>
+          <nav class="transcript-nav" aria-label="Transcript navigation">
+            <div class="transcript-nav-prev">&larr; Newer: <a href="/transcripts/podcasts/Software_Engineering_Daily_2.html">Casa: Crypto Wallet Security with Jameson Lopp</a></div>
+            <div class="transcript-nav-hub"><a href="/interviews.html">All Interviews</a></div>
+            <div class="transcript-nav-next">Older: <a href="/transcripts/podcasts/Crypto_Sky_Podcast.html">The Future of Bitcoin</a> &rarr;</div>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="section well">
+    <div class="container">
+      <div class="row">
+        <div class="text-left col-xs-12 col-sm-6 col-lg-6 col-md-6">
+          <div id="cse">
+            <div class="gcse-search"></div>
+          </div>
+        </div>
+        <div class="text-right col-xs-12 col-sm-6 col-lg-6 col-md-6">
+          <a href="/contact.php" aria-label="Contact Jameson" class="icon-email"></a>
+          &nbsp;
+          <a href="/pgpkey.html" target="_blank" rel="noopener" aria-label="Jameson's PGP Key" class="icon-pgp"></a>
+          &nbsp;
+          <a href="https://t.me/statoshi" target="_blank" rel="noopener" aria-label="Jameson's Telegram Account" class="icon-telegram"></a>
+          &nbsp;
+          <a href="https://keybase.io/lopp" target="_blank" rel="noopener" aria-label="Jameson's Keybase Account" class="icon-keybase"></a>
+          &nbsp;
+          <a href="https://github.com/jlopp" target="_blank" rel="noopener" aria-label="Jameson's Github Account" class="icon-github"></a>
+          &nbsp;
+          <a href="https://nostr.directory/p/lopp" target="_blank" rel="noopener" aria-label="Jameson's nostr Account" class="icon-nostr"></a>
+          &nbsp;
+          <a href="https://x.com/lopp" target="_blank" rel="noopener" aria-label="Jameson's X Account" class="icon-x"></a>
+          &nbsp;
+          <a href="https://www.reddit.com/user/statoshi/" target="_blank" rel="noopener" aria-label="Jameson's Reddit Account" class="icon-reddit"></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="text-center">
+    <div class="container">
+      <div class="row">
+        <div class="col-xs-12">
+          <p class="footer">No copyright ever. No rights reserved.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="/js/combined.js"></script>
+</body>
+</html>

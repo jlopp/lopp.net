@@ -1,38 +1,170 @@
 Options +FollowSymlinks 
 Options -MultiViews
+<IfModule mod_speling.c>
+  CheckSpelling Off
+</IfModule>
 RewriteEngine On
 RewriteBase /
 
-# Don't apply rewrite rules to the .well-known directory
+# Redirect non-www and plain HTTP to canonical https://www.lopp.net first (prevents multi-hop 301 chains)
 RewriteCond %{REQUEST_URI} !^/\.well-known/ [NC]
-
-# Handle typos, redirect from old URLs
-RewriteRule ^[b|B][i|I][t|T][c|C][o|O][i|I][n|N]\.html$ /bitcoin-information.html [R=301]
-RewriteRule ^[b|B][i|I][t|T][c|C][o|O][i|I][n|N]\.?$ /bitcoin-information.html [R=301]
-RewriteRule ^[l|L][i|I][g|G][h|H][t|T][n|N][i|I][n|N][g|G]$ /lightning-information.html [R=301]
-RewriteRule ^[l|L][i|I][g|G][h|H][t|T][n|N][i|I][n|N][g|G]\.html$ /lightning-information.html [R=301]
-
-# Redirect root domain to https (Cloudflare disabled, for HSTS preload)
-#RewriteCond %{HTTPS} off
-#RewriteCond %{HTTP_HOST} !^www\. [NC,OR]
-#RewriteCond %{HTTP:CF-Visitor} !'"scheme":"http"'
-#RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
-
-# Redirect non-www to www subdomain to enable CDN
 RewriteCond %{HTTP_HOST} !^www\. [NC,OR]
 RewriteCond %{HTTP:CF-Visitor} '"scheme":"http"'
 RewriteRule ^ https://www.lopp.net%{REQUEST_URI} [NE,R=301,L]
 
-# Hide file extensions
-RewriteRule ^contact$ https://%{HTTP_HOST}/contact.php [R=301,L]
-RewriteRule ^bitcoin-information$ /bitcoin-information.html [R=301]
+# Strip tracking query parameters (?ref=, ?utm_*, ?source=, ?amp=, ?ltclid, ?TB_iframe=)
+RewriteCond %{REQUEST_URI} !^/\.well-known/ [NC]
+RewriteCond %{QUERY_STRING} (^|&)(ref|utm_source|utm_medium|utm_campaign|utm_term|utm_content|source|amp|ltclid|TB_iframe)(=|&|$) [NC]
+RewriteCond %{REQUEST_URI} ^/$ [OR]
+RewriteCond %{REQUEST_URI} \.(html|php|pdf|txt)$ [NC]
+RewriteRule ^(.*)$ https://www.lopp.net/$1? [R=301,L]
+
+# Handle typos & legacy root URLs
+RewriteRule ^[bB][iI][tT][cC][oO][iI][nN]\.?$ https://www.lopp.net/bitcoin-information.html [R=301,L]
+RewriteRule ^[bB][iI][tT][cC][oO][iI][nN]\.html$ https://www.lopp.net/bitcoin-information.html [R=301,L]
+RewriteRule ^bitcoin-information/?$ https://www.lopp.net/bitcoin-information.html [R=301,L]
+RewriteRule ^[lL][iI][gG][hH][tT][nN][iI][nN][gG]$ https://www.lopp.net/lightning-information.html [R=301,L]
+RewriteRule ^[lL][iI][gG][hH][tT][nN][iI][nN][gG]\.html$ https://www.lopp.net/lightning-information.html [R=301,L]
+RewriteRule ^style\.css$ https://www.lopp.net/css/style.css [R=301,L]
+RewriteRule ^media-archive/bitcoin_uncensored/(.*)$ https://www.lopp.net/media-archive/uncensored/$1 [R=301,L]
+RewriteRule ^media-archive/uncensored/index\.html$ https://www.lopp.net/media-archive/uncensored/ [R=301,L]
+RewriteRule "^ +$" https://www.lopp.net/ [R=301,L]
+
+# Recover foreign backlinks that glued suffix words, particles, or punctuation onto .html URLs (without touching .html.md mirrors)
+RewriteCond %{REQUEST_URI} !\.html\.md$ [NC]
+RewriteRule ^([a-z0-9-]+\.html).+$ https://www.lopp.net/$1 [R=301,L,NE]
+RewriteCond %{REQUEST_URI} !\.html\.md$ [NC]
+RewriteRule ^(bitcoin-information/[a-z0-9-]+\.html).+$ https://www.lopp.net/$1 [R=301,L,NE]
+
+# Fix malformed PDF backlinks and legacy moved PDFs (/pdf/ -> /pdf/books/ & /pdf/theses/)
+RewriteRule ^pdf/prince-ton_bitcoin_book\.pdf$ https://www.lopp.net/pdf/princeton_bitcoin_book.pdf [R=301,L]
+RewriteRule ^pdf/princeton_bitcoin_book\.pdf[.;]+$ https://www.lopp.net/pdf/princeton_bitcoin_book.pdf [R=301,L]
+RewriteRule "^pdf/The Sovereign [\r\n]+Individual\.pdf$" "https://www.lopp.net/pdf/The Sovereign Individual.pdf" [R=301,L]
+RewriteRule ^pdf/Bitcoin\-Intrinsic\-Value\.pdf$ https://www.lopp.net/pdf/theses/Bitcoin-Intrinsic-Value-Kraken.pdf [R=301,L]
+RewriteRule ^pdf/The_Machinery_of_Freedom\.pdf$ https://www.lopp.net/pdf/books/The_Machinery_of_Freedom.pdf [R=301,L]
+RewriteRule ^pdf/A\-Little\-Bitcoin\-Goes\-A\-Long\-Way\.pdf$ https://www.lopp.net/pdf/theses/A-Little-Bitcoin-Goes-A-Long-Way.pdf [R=301,L]
+RewriteRule ^pdf/ARKInvest_Bitcoin_Part_1\.pdf$ https://www.lopp.net/pdf/theses/ARKInvest_Bitcoin_Part_1.pdf [R=301,L]
+RewriteRule ^pdf/ARKInvest_Bitcoin_Part_2\.pdf$ https://www.lopp.net/pdf/theses/ARKInvest_Bitcoin_Part_2.pdf [R=301,L]
+RewriteRule ^pdf/An\-Investor's\-Take\-on\-Cryptoassets\.pdf$ https://www.lopp.net/pdf/theses/An-Investor's-Take-on-Cryptoassets.pdf [R=301,L]
+RewriteRule ^pdf/BVI\-Macro\-Outlook\.pdf$ https://www.lopp.net/pdf/theses/BVI-Macro-Outlook.pdf [R=301,L]
+RewriteRule ^pdf/Bitcoin\-Value\-Drivers\.pdf$ https://www.lopp.net/pdf/theses/Bitcoin-Value-Drivers.pdf [R=301,L]
+RewriteRule ^pdf/Bitcoin_For_The_Open_Minded_Skeptic\.pdf$ https://www.lopp.net/pdf/theses/Bitcoin_For_The_Open_Minded_Skeptic.pdf [R=301,L]
+RewriteRule ^pdf/Bitwise\-The\-Case\-For\-Bitcoin\-In\-An\-Institutional\-Portfolio\.pdf$ https://www.lopp.net/pdf/theses/Bitwise-The-Case-For-Bitcoin-In-An-Institutional-Portfolio.pdf [R=301,L]
+RewriteRule ^pdf/Blockchain\-Investment\-Thesis\.pdf$ https://www.lopp.net/pdf/theses/Blockchain-Investment-Thesis.pdf [R=301,L]
+RewriteRule ^pdf/Fidelity\-Bitcoin\-Investment\-Thesis\.pdf$ https://www.lopp.net/pdf/theses/Fidelity-Bitcoin-Investment-Thesis.pdf [R=301,L]
+RewriteRule ^pdf/Fidelity\-Bitcoin\-Role\-Alternative\-Investment\.pdf$ https://www.lopp.net/pdf/theses/Fidelity-Bitcoin-Role-Alternative-Investment.pdf [R=301,L]
+RewriteRule ^pdf/Grayscale\-Valuing\-Bitcoin\.pdf$ https://www.lopp.net/pdf/theses/Grayscale-Valuing-Bitcoin.pdf [R=301,L]
+RewriteRule ^pdf/How\-to\-Position\-for\-the\-Rally\-in\-Bitcoin\.pdf$ https://www.lopp.net/pdf/theses/How-to-Position-for-the-Rally-in-Bitcoin.pdf [R=301,L]
+RewriteRule ^pdf/Stone\-Ridge\-2020\-Shareholder\-Letter\.pdf$ https://www.lopp.net/pdf/theses/Stone-Ridge-2020-Shareholder-Letter.pdf [R=301,L]
+RewriteRule ^pdf/bitcoin\-halving\-2020\-messari\-institutional\-thesis\.pdf$ https://www.lopp.net/pdf/theses/bitcoin-halving-2020-messari-institutional-thesis.pdf [R=301,L]
+RewriteRule ^pdf/vaneck\-digital\-assets\-\-the\-investment\-case\-for\-bitcoin\.pdf$ https://www.lopp.net/pdf/theses/vaneck-digital-assets--the-investment-case-for-bitcoin.pdf [R=301,L]
+RewriteRule ^pdf/Deflation\-and\-Liberty\.pdf$ https://www.lopp.net/pdf/books/Deflation-and-Liberty.pdf [R=301,L]
+RewriteRule ^pdf/Economics\-in\-One\-Lesson\.pdf$ https://www.lopp.net/pdf/books/Economics-in-One-Lesson.pdf [R=301,L]
+RewriteRule "^pdf/How is Fiat Money Possible\.pdf$" "https://www.lopp.net/pdf/books/How-is-Fiat-Money-Possible.pdf" [R=301,L]
+RewriteRule ^pdf/Money\-Bank\-Credit\-and\-Economic\-Cycles\.pdf$ https://www.lopp.net/pdf/books/Money-Bank-Credit-and-Economic-Cycles.pdf [R=301,L]
+RewriteRule ^pdf/sound_money_salerno\.pdf$ https://www.lopp.net/pdf/books/Money-Sound-and-Unsound.pdf [R=301,L]
+RewriteRule "^pdf/The Ethics of Money Production\.pdf$" "https://www.lopp.net/pdf/books/The-Ethics-of-Money-Production.pdf" [R=301,L]
+RewriteRule "^pdf/What Has Government Done to Our Money\.pdf$" "https://www.lopp.net/pdf/books/What-Has-Government-Done-to-Our-Money.pdf" [R=301,L]
+
+# Redirect renamed & consolidated transcripts to their canonical files
+RewriteRule ^transcripts/interviews/31_You_Need_to_Secure_Your_Bitcoin_w__Jameson_Lopp\.txt$ https://www.lopp.net/transcripts/interviews/Bitcoin_Bottom_Line-31-You_Need_to_Secure_Your_Bitcoin.html [R=301,L]
+RewriteRule ^transcripts/interviews/ATP_\-_Behind_the_Scenes_with_Jameson_Lopp\.txt$ https://www.lopp.net/transcripts/interviews/Advance_Tech_Podcast-Behind_the_Scenes_with_Jameson_Lopp.html [R=301,L]
+RewriteRule ^transcripts/interviews/An_Interview_with_Jameson_Lopp_and_Rhett_Creighton_about_Scaling_Bitcoin\.txt$ https://www.lopp.net/transcripts/interviews/Mad_Bitcoins-Scaling_Debate.html [R=301,L]
+RewriteRule ^transcripts/interviews/BTCPlusPlus\-Can_We_Filter_The_Noise\.txt$ https://www.lopp.net/transcripts/interviews/BTC_Plus_Plus-Can_We_Filter_The_Noise.html [R=301,L]
+RewriteRule ^transcripts/interviews/Best_ways_to_protect_your_privacy_with_Jameson_Lopp\.txt$ https://www.lopp.net/transcripts/interviews/Naomi_Brockwell-Best_Ways_to_Protect_Your_Privacy.html [R=301,L]
+RewriteRule ^transcripts/interviews/BitKnow_\-_Bitcoin_and_Privacy\.txt$ https://www.lopp.net/transcripts/podcasts/BitKnow_Bitcoin_and_Privacy.html [R=301,L]
+RewriteRule ^transcripts/interviews/BitKnow_Interview_\-_Jameson_Lopp_\-_CTO_of_CASA_\-_Bitcoin_and_Privacy\.txt$ https://www.lopp.net/transcripts/podcasts/BitKnow_Bitcoin_and_Privacy.html [R=301,L]
+RewriteRule ^transcripts/interviews/Bitcoin_Cypherpunk_Jameson_Lopp_Caught_His_Blackmailer\.txt$ https://www.lopp.net/transcripts/interviews/Bitcoin_Magazine-Jameson_Lopp_Caught_His_Blackmailer.html [R=301,L]
+RewriteRule ^transcripts/interviews/Bitcoin_Philosophy_for_Breakfast_with_Jameson_Lopp_and_Lamar_WIlson\.txt$ https://www.lopp.net/transcripts/podcasts/Black-Bitcoin-Billionaires-Clubhouse-Lopp.html [R=301,L]
+RewriteRule ^transcripts/interviews/Bitcoin_Stories_\-_Jameson_Lopp,_Cofounder_of_Casa_Episode_005\.txt$ https://www.lopp.net/transcripts/interviews/Bitcoin_Stories_5-Jameson_Lopp.html [R=301,L]
+RewriteRule ^transcripts/interviews/Blockchain_VC\-How_to_Protect_Your_Digital_Assets\.txt$ https://www.lopp.net/transcripts/podcasts/Blockchain-VC-Episode-6.html [R=301,L]
+RewriteRule ^transcripts/interviews/Casa_\-_Crypto_Wallet_Security_with_Jameson_Lopp\.txt$ https://www.lopp.net/transcripts/podcasts/Software_Engineering_Daily_2.html [R=301,L]
+RewriteRule ^transcripts/interviews/CryptoScam_11_\-_Ethereum_Pt_3_\-_Unscalable_Tech_w_StopAndDecrypt_and_Lopp\.txt$ https://www.lopp.net/transcripts/interviews/Cryptoscam_11-Ethereum_Unscalable_tech.html [R=301,L]
+RewriteRule ^transcripts/interviews/Cryptocurrency_Interview_\-_Jameson_Lopp\.txt$ https://www.lopp.net/transcripts/interviews/Casey_Muratori-How_Bitcoin_Works_Technically.html [R=301,L]
+RewriteRule ^transcripts/interviews/Deciphered_12_\-_Interview_with_Jameson_Lopp_and_Alena_Vranova_from_Casa\.txt$ https://www.lopp.net/transcripts/interviews/Deciphered_12_-_Casa.html [R=301,L]
+RewriteRule ^transcripts/interviews/Funky_Crypto_Podcast_EP_\-_22_Jameson_Lopp_on_Bitcoin_and_Importance_of_Personal_Privacy\.txt$ https://www.lopp.net/transcripts/interviews/Funky_Crypto_Podcast_22_-_Importance_of_Personal_Privacy.html [R=301,L]
+RewriteRule ^transcripts/interviews/Going_Parabolic_Episode_11_\-_Bitcoin_Security_with_Jameson_Lopp\.txt$ https://www.lopp.net/transcripts/interviews/Going_Parabolic_Episode_11_-_Bitcoin_Security.html [R=301,L]
+RewriteRule ^transcripts/interviews/How_I_Got_SWATTED_\-_Bitcoin_Privacy_Advocate_Jameson_Lopp\.txt$ https://www.lopp.net/transcripts/interviews/Bitcoin_Magazine-How_I_Got_SWATTED.html [R=301,L]
+RewriteRule ^transcripts/interviews/How_To_Protect_Your_Crypto_From_Getting_Hacked_\-_Jameson_lopp\.txt$ https://www.lopp.net/transcripts/interviews/Ameer_Rosic-Operational_Security.html [R=301,L]
+RewriteRule ^transcripts/interviews/How_to_Protect_Your_Digital_Assets\.txt$ https://www.lopp.net/transcripts/podcasts/Blockchain-VC-Episode-6.html [R=301,L]
+RewriteRule ^transcripts/interviews/Interview_With_Jameson_Lopp__\-_Bitcoin_\-_Privacy_Lightning_Mining_Centralisation\.txt$ https://www.lopp.net/transcripts/interviews/Inchained-Casa_Bitcoin_Privacy_Lightning.html [R=301,L]
+RewriteRule ^transcripts/interviews/Jameson_Lopp_\-_Bitcoin_Magazine_LIVE_38\.txt$ https://www.lopp.net/transcripts/interviews/Bitcoin_Magazine_38-Privacy_Tips_for_Plebs.html [R=301,L]
+RewriteRule ^transcripts/interviews/Jameson_Lopp_\-_Financial_Safety_Security_and_Bitcoin\.txt$ https://www.lopp.net/transcripts/interviews/48_Show-Opting_Out_with_Bitcoin.html [R=301,L]
+RewriteRule ^transcripts/interviews/Jameson_Lopp_\-_How_to_Protect_Your_Privacy_in_the_USA\.txt$ https://www.lopp.net/transcripts/interviews/Nomad_Capitalist_-_How_to_Protect_Your_Privacy_in_the_USA.html [R=301,L]
+RewriteRule ^transcripts/interviews/Jameson_Lopp_\-_On_Being_a_Professional_Cypherpunk\.txt$ https://www.lopp.net/transcripts/interviews/Epicenter-272-On_Being_a_Professional_Cypherpunk.html [R=301,L]
+RewriteRule ^transcripts/interviews/Jameson_Lopp_\-_Privacy_Rebooting_and_Bitcoin\.txt$ https://www.lopp.net/transcripts/podcasts/Watchman_Privacy_Episode_24_Jameson_Lopp.html [R=301,L]
+RewriteRule ^transcripts/interviews/Jameson_Lopp___Casa___Personal_Key_System\.txt$ https://www.lopp.net/transcripts/interviews/Cryptolingo-Casa_Personal_Key_System.html [R=301,L]
+RewriteRule ^transcripts/interviews/Keyfest_2021_\-_Digital_Privacy_101_\-_The_Ultimate_LoppSec\.txt$ https://www.lopp.net/transcripts/interviews/Keyfest_2021_-_The_Ultimate_Lopp-Sec.html [R=301,L]
+RewriteRule ^transcripts/interviews/Ledger_Leak_Emergency_Livestream\.txt$ https://www.lopp.net/transcripts/interviews/Andreas_Antonopolous-Ledger_Leak_Livestream.html [R=301,L]
+RewriteRule ^transcripts/interviews/Ledger_Hack_Emergency_Livestream\.txt$ https://www.lopp.net/transcripts/interviews/Andreas_Antonopolous-Ledger_Leak_Livestream.html [R=301,L]
+RewriteRule ^transcripts/interviews/Lightning_Network_with_Jameson_Lopp\.txt$ https://www.lopp.net/transcripts/interviews/Future_Gravy-Lightning_Network_with_Jameson_Lopp.html [R=301,L]
+RewriteRule ^transcripts/interviews/MCCVR_2020_\-_The_Future_of_Ethereum\.txt$ https://www.lopp.net/transcripts/interviews/MCC_VR_2020_-_The_Future_of_Ethereum.html [R=301,L]
+RewriteRule ^transcripts/interviews/Miners_and_Black_Listing\.txt$ https://www.lopp.net/transcripts/interviews/Labitconf-Miner_Censorship_Panel.html [R=301,L]
+RewriteRule ^transcripts/interviews/Opening_Minds_and_Opening_Money_Through_Opening_Technology\.txt$ https://www.lopp.net/transcripts/interviews/Nuggets_News-Opening_Minds_Opening_Money_Through_Open_Technology.html [R=301,L]
+RewriteRule ^transcripts/interviews/Pomp_Podcast_292_\-_Jameson_Lopp_on_Bitcoin_Privacy_and_Sovereignty\.txt$ https://www.lopp.net/transcripts/interviews/Pomp_Podcast_292_-_Bitcoin_Privacy_and_Sovereignty.html [R=301,L]
+RewriteRule ^transcripts/interviews/Protecting_Your_Assets_with_Jameson_Lopp\.txt$ https://www.lopp.net/transcripts/interviews/The_Wolf_of_All_Streets-Protecting_Your_Assets.html [R=301,L]
+RewriteRule ^transcripts/interviews/SLP182_Nick_Neuman_and_Jameson_Lopp_\-_The_Next_100_Million_Bitcoin_Users\.txt$ https://www.lopp.net/transcripts/interviews/SLP_182_-_The_Next_100_Million_Bitcoin_Users.html [R=301,L]
+RewriteRule ^transcripts/interviews/Segwit_2x_with_Jameson_Lopp\.txt$ https://www.lopp.net/transcripts/interviews/Future_Gravy-Segwit_2x_with_Jameson_Lopp.html [R=301,L]
+RewriteRule ^transcripts/interviews/Shoes_in_Bitcoin_29_Jameson_Lopp\.txt$ https://www.lopp.net/transcripts/interviews/Shoes_In_Bitcoin_29-Jameson_Lopp.html [R=301,L]
+RewriteRule ^transcripts/interviews/Software_Engineering_Daily\-Crypto_Wallet_Security_with_Jameson_Lopp\.txt$ https://www.lopp.net/transcripts/podcasts/Software_Engineering_Daily_2.html [R=301,L]
+RewriteRule ^transcripts/interviews/The_Future_of_Bitcoin_And_How_we_will_get_there\.txt$ https://www.lopp.net/transcripts/interviews/Ameer_Rosic-The_Future_of_Bitcoin_and_How_we_will_get_there.html [R=301,L]
+RewriteRule ^transcripts/interviews/The_Road_To_Bitcoin_Adoption\.txt$ https://www.lopp.net/transcripts/interviews/DDD_Summit-The_Road_To_Bitcoin_Adoption.html [R=301,L]
+RewriteRule ^transcripts/interviews/To_The_Moon_Episode_16\.txt$ https://www.lopp.net/transcripts/interviews/To_The_Moon_Episode_16-Jameson_Lopp.html [R=301,L]
+RewriteRule ^transcripts/interviews/Trezor_Twitter_Spaces\-Making_self\-custody_safe_with_Jameson_Lopp\.txt$ https://www.lopp.net/transcripts/interviews/Trezor_Spaces-Making_Self_Custody_Safe.html [R=301,L]
+RewriteRule ^transcripts/interviews/Watchman_Privacy_\-_Privacy_Rebooting_and_Bitcoin\.txt$ https://www.lopp.net/transcripts/podcasts/Watchman_Privacy_Episode_24_Jameson_Lopp.html [R=301,L]
+RewriteRule ^transcripts/interviews/Web_3\.0_and_Decentralisation_Stage_Live_at_CogX_2020_Day_1\.txt$ https://www.lopp.net/transcripts/interviews/CogX-Monetary_Maximalism.html [R=301,L]
+RewriteRule ^transcripts/interviews/What_is_the_Future_of_Bitcoin\.txt$ https://www.lopp.net/transcripts/interviews/Ameer_Rosic-What_is_The_Future_of_Bitcoin.html [R=301,L]
+RewriteRule ^transcripts/interviews/Why_Jameson_Lopp_burned_down_his_life_to_live_in_extreme_privacy\.txt$ https://www.lopp.net/transcripts/interviews/Blockworks-The_Key_to_Self_Sovereignty.html [R=301,L]
+RewriteRule "^transcripts/podcasts/Bitcoin Dad \- 28 \- Jameson Lopp\.txt$" "https://www.lopp.net/transcripts/podcasts/Bitcoin_Dad_-_28_-_Jameson_Lopp.html" [R=301,L]
+RewriteRule ^transcripts/podcasts/Bitcoin\-Bottom\-Line\-Jameson_Lopp\.txt$ https://www.lopp.net/transcripts/interviews/Bitcoin_Bottom_Line-31-You_Need_to_Secure_Your_Bitcoin.html [R=301,L]
+RewriteRule ^transcripts/podcasts/BitcoinPodcastLopp\.txt$ https://www.lopp.net/transcripts/podcasts/The_Bitcoin_Podcast_184-Lopp.html [R=301,L]
+RewriteRule ^transcripts/podcasts/Bitcoin_Dad_\-28\-_Jameson_Lopp\.txt$ https://www.lopp.net/transcripts/podcasts/Bitcoin_Dad_-_28_-_Jameson_Lopp.html [R=301,L]
+RewriteRule ^transcripts/podcasts/Bitcoin_Review_019\-Proof_of_Keys_Day\.txt$ https://www.lopp.net/transcripts/podcasts/Bitcoin_Review_019-Proof_of_Keys.html [R=301,L]
+RewriteRule ^transcripts/podcasts/Crypto_Voices_Jameson_Lopp\.txt$ https://www.lopp.net/transcripts/podcasts/Crypto_Voices_-_Jameson_Lopp.html [R=301,L]
+RewriteRule ^transcripts/podcasts/Lopp_Buonincontri\.txt$ https://www.lopp.net/transcripts/podcasts/DYOR_002.html [R=301,L]
+RewriteRule ^transcripts/podcasts/Noded\-0\.9\.0\-with\-Jameson\-Lopp\.txt$ https://www.lopp.net/transcripts/podcasts/Noded_0.9.0_with_Jameson_Lopp.html [R=301,L]
+RewriteRule ^transcripts/podcasts/The\-Honey\-Badger\-Diaries\-24\-Jameson\-Lopp\.txt$ https://www.lopp.net/transcripts/interviews/The_Honey_Badger_Diaries_Episode_24_-_Jameson_Lopp.html [R=301,L]
+RewriteRule ^transcripts/podcasts/What_Bitcoin_Did\.txt$ https://www.lopp.net/transcripts/podcasts/What_Bitcoin_Did_003.html [R=301,L]
+RewriteRule ^transcripts/podcasts/tabconf_lopp_final\.txt$ https://www.lopp.net/transcripts/presentations/TABConf_2019_-_The_Bitcoin_Decade.html [R=301,L]
+RewriteRule ^transcripts/presentations/Best_Practices_for_Bitcoin_Storage\.txt$ https://www.lopp.net/transcripts/presentations/LaBitConf_2021_Best_Practices_for_Bitcoin_Storage.html [R=301,L]
+RewriteRule ^transcripts/presentations/Building_On_Bitcoin_\-_Day_2\.txt$ https://www.lopp.net/transcripts/presentations/Building_Your_Own_Bank.html [R=301,L]
+RewriteRule ^transcripts/presentations/Constructing_Crypto_Castles_\-_Jameson_Lopp_and_Jeremy_Welch_\-_Cryptolina_2018\.txt$ https://www.lopp.net/transcripts/presentations/Cryptolina_2018-Constructing_Crypto_Castles.html [R=301,L]
+RewriteRule ^transcripts/presentations/Decentralized_2018_Jameson_Lopp\.txt$ https://www.lopp.net/transcripts/presentations/Decentralized_2018_Inverting_Bureacracy_With_Blockchains.html [R=301,L]
+RewriteRule ^transcripts/presentations/How_Bitcoin_works_\-__Jameson_Lopp\.txt$ https://www.lopp.net/transcripts/presentations/LaBitConf-Cryptographic_Primitives_in_Bitcoin.html [R=301,L]
+RewriteRule ^transcripts/presentations/Jameson_Lopp_\-_Beyond_Bitcoin_\-_Block_Chains_and_the_Future_of_Trustless_Computing\.txt$ https://www.lopp.net/transcripts/presentations/Beyond_Bitcoin_-_Block_Chains_and_the_Future_of_Trustless_Computing.html [R=301,L]
+RewriteRule ^transcripts/presentations/Jameson_Lopp_\-_The_Benefits_of_Coopetition_in_Adversarial_Environments\.txt$ https://www.lopp.net/transcripts/presentations/The_Benefits_of_Coopetition_in_Adversarial_Environments.html [R=301,L]
+RewriteRule ^transcripts/presentations/Jameson_Lopp_Helps_Us_Understand_Bitcoin\.txt$ https://www.lopp.net/transcripts/presentations/Nobody_Understands_Bitcoin.html [R=301,L]
+RewriteRule ^transcripts/presentations/Jameson_Lopp_at_33_Bitcoin_Milano_Meetup\.txt$ https://www.lopp.net/transcripts/presentations/Bitcoin_Milano_Meetup-BitGo_Engineering_Lessons_Learned.html [R=301,L]
+RewriteRule ^transcripts/presentations/Jameson_Lopp_on_BitGo_Ethereum_Multisig_Wallet\.txt$ https://www.lopp.net/transcripts/presentations/Boston_Ethereum_Meetup-Challenges_of_Building_Ethereum_Infrastructure.html [R=301,L]
+RewriteRule ^transcripts/presentations/Lightning_Conference_Berlin_Day1\.txt$ https://www.lopp.net/transcripts/presentations/Enterprise-Lightning-FTW.html [R=301,L]
+RewriteRule ^transcripts/presentations/TABConf_2019_\-_Riding_the_Lightning_\-_Casa_Node_Challenges_\-_Jameson_Lopp\.txt$ https://www.lopp.net/transcripts/presentations/TABConf_2019_-_Riding_the_Lightning_-_Casa_Node_Challenges.html [R=301,L]
+RewriteRule ^transcripts/presentations/The_Baltic_Honeybadger_2018_Bitcoin_conference_in_Riga,_day_1\.txt$ https://www.lopp.net/transcripts/interviews/Baltic_Honeybadger_2018_-_Bitcoin_Security_Panel.html [R=301,L]
+RewriteRule ^transcripts/presentations/The_Challenges_of_Noncustodial_Wallet_Engineering\.txt$ https://www.lopp.net/transcripts/presentations/MIT_Bitcoin_Expo_2018-The_Challenges_of_Noncustodial_Wallet_Engineering.html [R=301,L]
+RewriteRule ^transcripts/presentations/The_Growth_of_Bitcoin_2\.0_panel___Cryptolina_2015\.txt$ https://www.lopp.net/transcripts/presentations/Cryptolina_2015-The_Growth_of_Bitcoin_2.0.html [R=301,L]
+RewriteRule ^transcripts/presentations/The_challenging_road_towards_privacy_on_Bitcoin\.txt$ https://www.lopp.net/transcripts/presentations/LaBitConf_2021-The_challenging_road_towards_privacy_on_Bitcoin.html [R=301,L]
+
+# Point raw .txt transcripts to their canonical semantic .html page via HTTP Link header
+<IfModule mod_headers.c>
+  SetEnvIf Request_URI "^/transcripts/(interviews|podcasts|presentations)/([A-Za-z0-9_.-]+)\.txt$" TRANSCRIPT_CANON=https://www.lopp.net/transcripts/$1/$2.html
+  Header set Link "<%{TRANSCRIPT_CANON}e>; rel=\"canonical\"" env=TRANSCRIPT_CANON
+</IfModule>
+
+# Prevent raw video/binary backup archives and 404/thank-you pages from cluttering GSC
+<FilesMatch "\.(mkv|webm|mp4|mp3|m4a|dat|zip|asc)$">
+  Header set X-Robots-Tag "noindex"
+</FilesMatch>
+
+# Hide file extensions (redirect clean URLs to canonical .php/.html)
+RewriteCond %{REQUEST_URI} !^/\.well-known/ [NC]
+RewriteRule ^contact$ https://www.lopp.net/contact.php [R=301,L]
+RewriteCond %{REQUEST_URI} !^/\.well-known/ [NC]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME}\.html -f
-RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1\.html [R=301,L]
+RewriteRule ^(.+)$ https://www.lopp.net/$1.html [R=301,L]
 
-#Redirect index.html to / to prevent duplicate pages being indexed
-RewriteRule ^index\.html$ / [R=301]
+# Redirect index.html to / to prevent duplicate pages being indexed
+RewriteRule ^index\.html$ https://www.lopp.net/ [R=301,L]
 
 # anti-hotlinking
 RewriteCond %{HTTP_REFERER} !^$

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>An Analysis of Wrench Attacks (Litecoin Summit) — Transcript | Jameson Lopp</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="keywords" content="jameson lopp, bitcoin, transcript, presentations, cypherpunk">
+  <meta name="Robots" content="index,follow">
+  <meta name="description" content="Transcript of Jameson Lopp&#x27;s talk &quot;An Analysis of Wrench Attacks&quot; at Litecoin Summit: Jameson Lopp is our next speaker. Jameson has been building multisig...">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:description" content="Transcript of Jameson Lopp&#x27;s talk &quot;An Analysis of Wrench Attacks&quot; at Litecoin Summit: Jameson Lopp is our next speaker. Jameson has been building multisig...">
+  <meta name="twitter:title" content="An Analysis of Wrench Attacks (Litecoin Summit) — Transcript | Jameson Lopp">
+  <meta name="twitter:site" content="@lopp">
+  <meta name="twitter:creator" content="@lopp">
+  <meta name="twitter:image" content="https://i.ytimg.com/vi/bxjKAtxy6J4/hqdefault.jpg">
+
+  <meta property="og:type" content="article">
+  <meta property="og:description" content="Transcript of Jameson Lopp&#x27;s talk &quot;An Analysis of Wrench Attacks&quot; at Litecoin Summit: Jameson Lopp is our next speaker. Jameson has been building multisig...">
+  <meta property="og:image" content="https://i.ytimg.com/vi/bxjKAtxy6J4/hqdefault.jpg">
+  <meta property="og:url" content="https://www.lopp.net/transcripts/presentations/Litecoin_Summit_2025-How_to_Protect_Yourself_from_a_Wrench_Attack.html">
+  <meta property="og:title" content="An Analysis of Wrench Attacks (Litecoin Summit) — Transcript | Jameson Lopp">
+
+  <link rel="canonical" href="https://www.lopp.net/transcripts/presentations/Litecoin_Summit_2025-How_to_Protect_Yourself_from_a_Wrench_Attack.html">
+  <link rel="alternate" type="text/plain" href="https://www.lopp.net/transcripts/presentations/Litecoin_Summit_2025-How_to_Protect_Yourself_from_a_Wrench_Attack.txt" title="An Analysis of Wrench Attacks (Plain Text Transcript)">
+  <link rel="alternate" type="text/markdown" href="https://www.lopp.net/llms.txt" title="LLM Site Index (llms.txt)">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link href="https://www.google-analytics.com" rel="preconnect" crossorigin>
+  <link href="https://stats.g.doubleclick.net" rel="preconnect" crossorigin>
+
+  <style>
+  html{font-family: -apple-system,system-ui,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";-webkit-font-smoothing: subpixel-antialiased;-ms-text-size-adjust:100%}body{margin:0}footer,nav,section{display:block}a{background-color:transparent}h1{margin:.67em 0;font-size:2em}hr{height:0;-webkit-box-sizing:content-box;-moz-box-sizing:content-box;box-sizing:content-box}button,input{margin:0;font:inherit;color:inherit}button{overflow:visible}button{text-transform:none}button{-webkit-appearance:button}button::-moz-focus-inner,input::-moz-focus-inner{padding:0;border:0}input{line-height:normal}input[type=checkbox]{-webkit-box-sizing:border-box;-moz-box-sizing:border-box;box-sizing:border-box;padding:0}*{-webkit-box-sizing:border-box;-moz-box-sizing:border-box;box-sizing:border-box}*:before,*:after{-webkit-box-sizing:border-box;-moz-box-sizing:border-box;box-sizing:border-box}html{font-size:10px}body{font-family:helvetica neue,Helvetica,Arial,sans-serif;font-size:14px;line-height:1.42857143;color:#333;background-color:#fff}input,button{font-family:inherit;font-size:inherit;line-height:inherit}a{color:#337ab7;text-decoration:none}hr{margin-top:20px;margin-bottom:20px;border:0;border-top:1px solid #eee}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}h1,h2{font-family:inherit;font-weight:500;line-height:1.1;color:inherit}h1,h2{margin-top:20px;margin-bottom:10px}h1{font-size:36px}h2{font-size:30px}p{margin:0 0 10px}.text-left{text-align:left}.text-right{text-align:right}.text-center{text-align:center}ul{margin-top:0;margin-bottom:10px}.container{padding-right:15px;padding-left:15px;margin-right:auto;margin-left:auto}@media (min-width:768px){.container{width:750px}}@media (min-width:992px){.container{width:970px}}@media (min-width:1200px){.container{width:1170px}}.row{margin-right:-15px;margin-left:-15px}.col-sm-6,.col-md-6,.col-lg-6,.col-lg-8,.col-sm-10,.col-md-10,.col-lg-10,.col-xs-12,.col-sm-12,.col-md-12,.col-lg-12{position:relative;min-height:1px;padding-right:15px;padding-left:15px}.col-xs-12{float:left}.col-xs-12{width:100%}.col-xs-offset-0{margin-left:0}@media (min-width:768px){.col-sm-6,.col-sm-10,.col-sm-12{float:left}.col-sm-12{width:100%}.col-sm-10{width:83.33333333%}.col-sm-6{width:50%}.col-sm-offset-1{margin-left:8.33333333%}.col-sm-offset-0{margin-left:0}}@media (min-width:992px){.col-md-6,.col-md-10,.col-md-12{float:left}.col-md-12{width:100%}.col-md-10{width:83.33333333%}.col-md-6{width:50%}.col-md-offset-1{margin-left:8.33333333%}.col-md-offset-0{margin-left:0}}@media (min-width:1200px){.col-lg-6,.col-lg-8,.col-lg-10,.col-lg-12{float:left}.col-lg-12{width:100%}.col-lg-10{width:83.33333333%}.col-lg-8{width:66.66666667%}.col-lg-6{width:50%}.col-lg-offset-1{margin-left:8.33333333%}.col-lg-offset-0{margin-left:0}}input[type=checkbox]{margin:4px 0 0;margin-top:1px;line-height:normal}.collapse{display:none}.nav{padding-left:0;margin-bottom:0;list-style:none}.nav>li{position:relative;display:block}.nav>li>a{position:relative;display:block;padding:10px 15px}.navbar{position:relative;min-height:50px;margin-bottom:20px;border:1px solid transparent;padding-left:30px;padding-right:30px}@media (min-width:768px){.navbar{border-radius:4px}}@media (min-width:768px){.navbar-header{float:left}}.navbar-collapse{padding-right:30px;padding-left:30px;overflow-x:visible;-webkit-overflow-scrolling:touch;border-top:1px solid transparent;-webkit-box-shadow:inset 0 1px 0 rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}@media (min-width:768px){.navbar-collapse{width:auto;border-top:0;-webkit-box-shadow:none;box-shadow:none}.navbar-collapse.collapse{display:block!important;height:auto!important;padding-bottom:0;overflow:visible!important}}.container>.navbar-header,.container>.navbar-collapse{margin-right:-15px;margin-left:-15px}@media (min-width:768px){.container>.navbar-header,.container>.navbar-collapse{margin-right:0;margin-left:0}}.navbar-brand{float:left;height:50px;padding:15px;font-size:20px;line-height:20px}@media (min-width:768px){.navbar>.container .navbar-brand{margin-left:45px}}.navbar-toggle{position:relative;float:right;padding:9px 10px;margin-top:8px;margin-right:15px;margin-bottom:8px;background-color:transparent;background-image:none;border:1px solid transparent;border-radius:4px}.navbar-toggle .icon-bar{display:block;width:22px;height:2px;border-radius:1px}.navbar-toggle .icon-bar+.icon-bar{margin-top:4px}@media (min-width:768px){.navbar-toggle{display:none}}.navbar-nav{margin:7.5px -15px}.navbar-nav>li>a{padding-top:10px;padding-bottom:10px;line-height:20px}@media (min-width:768px){.navbar-nav{float:left;margin:0}.navbar-nav>li{float:left}.navbar-nav>li>a{padding-top:15px;padding-bottom:15px}}.navbar-default{background-color:#fff;border-color:#fff;text-align:center}.navbar-default .navbar-brand{color:#000;font-weight:500}.navbar-default .navbar-nav>li>a{color:#000}.navbar-default .navbar-nav>.active>a{color:#CC4C00;background-color:rgba(0,0,0,.05);font-weight:700}.navbar-default .navbar-toggle{border-color:#ddd}.navbar-default .navbar-toggle .icon-bar{background-color:#888}.navbar-default .navbar-collapse{border-color:#fff}.well{min-height:20px;padding:19px;margin-bottom:20px;background-color:#f5f5f5;border:1px solid #e3e3e3;border-radius:4px;-webkit-box-shadow:inset 0 1px 1px rgba(0,0,0,.05);box-shadow:inset 0 1px 1px rgba(0,0,0,.05)}.container:before,.container:after,.row:before,.row:after,.nav:before,.nav:after,.navbar:before,.navbar:after,.navbar-header:before,.navbar-header:after,.navbar-collapse:before,.navbar-collapse:after{display:table;content:" "}.container:after,.row:after,.nav:after,.navbar:after,.navbar-header:after,.navbar-collapse:after{clear:both}.navbar{font-weight:300;text-transform:uppercase}.navbar-brand{padding-left:0}#myDefaultNavbar1 a:link{font-weight:400}#myDefaultNavbar1 .active a:link{font-weight:700}h1{font-weight:600;text-transform:uppercase;border-bottom:solid 4px}.footer{font-size:10px}.inner-background{width:100%;height:auto;background-image:url(https://www.lopp.net/images/bkg-1.webp)}.well{font-size:11px}li a{line-height:1.8}@media (min-width:60em){li a{line-height:1.2}}a:link{color:#CC4C00;text-decoration:none;font-weight:700}a:visited{color:red;text-decoration:none}.wrapper{text-align:center}.toggle{position:relative;display:inline-block;width:120px;height:60px;margin-left:100px;padding:4px;border-radius:40px}.toggle:before,.toggle:after{content:'';display:table}.toggle:after{clear:both}.toggle-bg{position:absolute;top:-4px;left:-4px;width:100%;height:100%;background-color:#c0e6f6;border-radius:40px;border:4px solid #81c0d5}.toggle-input{position:absolute;top:0;left:0;width:100%;height:100%;border:1px solid red;border-radius:40px;z-index:2;opacity:0}.toggle-switch{position:relative;width:40px;height:40px;margin-left:60px;background-color:#f5eb42;border:4px solid #e4c74d;border-radius:50%}.toggle-switch-figure{position:absolute;bottom:-14px;left:-50px;display:block;width:80px;height:40px;border:8px solid #d4d4d2;border-radius:20px;background-color:#fff;transform:scale(.6)}.toggle-switch-figure:after{content:'';display:block;position:relative;top:-45px;right:-32px;width:25px;height:15px;border:8px solid #d4d4d2;border-radius:100%;border-right-color:transparent;border-bottom-color:transparent;transform:rotateZ(50deg);background-color:#fff}.toggle-switch-figure:before{content:'';display:block;position:relative;top:-20px;right:-5px;width:35px;height:30px;border:8px solid #d4d4d2;border-radius:100%;border-right-color:transparent;border-bottom-color:transparent;transform:rotateZ(30deg);background-color:#fff}.toggle-switch-figureAlt{content:'';position:absolute;top:5px;left:2px;width:2px;height:2px;background-color:#efeeda;border-radius:100%;border:4px solid #dee1c5;box-shadow:42px -7px 0 -2px #fcfcfc,75px -10px 0 -2px #fcfcfc,54px 4px 0 -3px #fcfcfc,83px 7px 0 -1px #fcfcfc,63px 18px 0 -3px #fcfcfc,44px 28px 0 -1px #fcfcfc,78px 23px 0 -2px #fcfcfc;transform:scale(0)}.toggle-switch-figureAlt:before{content:'';position:absolute;top:-6px;left:18px;width:7px;height:7px;background-color:#efeeda;border-radius:100%;border:4px solid #dee1c5}.toggle-switch-figureAlt:after{content:'';position:absolute;top:19px;left:15px;width:2px;height:2px;background-color:#efeeda;border-radius:100%;border:4px solid #dee1c5}
+  .transcript-breadcrumb { font-size: 13px; margin: 16px 0 6px; color: #666; }
+  .transcript-venue { font-size: 16px; margin: 4px 0 8px; }
+  .transcript-meta-bar { font-size: 13px; color: #666; margin-bottom: 18px; line-height: 1.7; }
+  .transcript-media { max-width: 680px; margin: 18px 0 26px; }
+  .transcript-audio { margin: 16px 0 24px; }
+  .transcript-body { font-size: 16px; line-height: 1.75; max-width: 78ch; margin-top: 10px; margin-bottom: 36px; }
+  .transcript-body p { margin-bottom: 1.15em; }
+  .speaker-label { color: #CC4C00; }
+  .turn-marker { color: #CC4C00; font-weight: 700; margin-right: 4px; }
+  .transcript-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 0 32px; border-top: 1px solid #e3e3e3; font-size: 14px; max-width: 78ch; }
+  </style>
+  <link rel="stylesheet" href="/css/bootstrap.css">
+  <link id="mystyle" rel="stylesheet" href="/css/style.css">
+
+  <script async src="/js/ga4.js"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-V9T1MNTG7V');
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://www.lopp.net/transcripts/presentations/Litecoin_Summit_2025-How_to_Protect_Yourself_from_a_Wrench_Attack.html#transcript",
+        "headline": "An Analysis of Wrench Attacks — Transcript",
+        "name": "An Analysis of Wrench Attacks (Litecoin Summit) — Transcript | Jameson Lopp",
+        "description": "Transcript of Jameson Lopp's talk \"An Analysis of Wrench Attacks\" at Litecoin Summit: Jameson Lopp is our next speaker. Jameson has been building multisig...",
+        "url": "https://www.lopp.net/transcripts/presentations/Litecoin_Summit_2025-How_to_Protect_Yourself_from_a_Wrench_Attack.html",
+        "author": {
+          "@type": "Person",
+          "@id": "https://www.lopp.net/#jameson-lopp",
+          "name": "Jameson Lopp",
+          "url": "https://www.lopp.net/"
+        },
+        "publisher": {
+          "@type": "Person",
+          "@id": "https://www.lopp.net/#jameson-lopp",
+          "name": "Jameson Lopp",
+          "url": "https://www.lopp.net/"
+        },
+        "inLanguage": "en",
+        "isAccessibleForFree": true,
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "wordCount": 3968,
+        "encoding": {
+          "@type": "MediaObject",
+          "contentUrl": "https://www.lopp.net/transcripts/presentations/Litecoin_Summit_2025-How_to_Protect_Yourself_from_a_Wrench_Attack.txt",
+          "encodingFormat": "text/plain"
+        },
+        "datePublished": "2025-06-22",
+        "dateModified": "2026-12-26",
+        "about": {
+          "@id": "https://www.lopp.net/transcripts/presentations/Litecoin_Summit_2025-How_to_Protect_Yourself_from_a_Wrench_Attack.html#video"
+        }
+      },
+      {
+        "@type": "VideoObject",
+        "@id": "https://www.lopp.net/transcripts/presentations/Litecoin_Summit_2025-How_to_Protect_Yourself_from_a_Wrench_Attack.html#video",
+        "name": "An Analysis of Wrench Attacks",
+        "description": "Transcript of Jameson Lopp's talk \"An Analysis of Wrench Attacks\" at Litecoin Summit: Jameson Lopp is our next speaker. Jameson has been building multisig...",
+        "thumbnailUrl": [
+          "https://i.ytimg.com/vi/bxjKAtxy6J4/hqdefault.jpg"
+        ],
+        "inLanguage": "en",
+        "uploadDate": "2025-06-22T00:00:00Z",
+        "contentUrl": "https://www.lopp.net/media-archive/presentations/Litecoin_Summit_2025-How_to_Protect_Yourself_from_a_Wrench_Attack.webm",
+        "embedUrl": "https://www.youtube.com/embed/bxjKAtxy6J4"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Jameson Lopp",
+            "item": "https://www.lopp.net/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Presentations",
+            "item": "https://www.lopp.net/presentations.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "An Analysis of Wrench Attacks",
+            "item": "https://www.lopp.net/transcripts/presentations/Litecoin_Summit_2025-How_to_Protect_Yourself_from_a_Wrench_Attack.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script async src="https://cse.google.com/cse.js?cx=02dc0a61dc7b64b05"></script>
+</head>
+
+<body>
+  <nav class="navbar navbar-default col-sm-offset-0 col-sm-12 col-md-offset-0 col-md-12 col-lg-offset-0 col-lg-12">
+    <div class="container">
+      <div class="navbar-header">
+        <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#myDefaultNavbar1" aria-expanded="false"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar"></span> <span class="icon-bar"></span> <span class="icon-bar"></span> </button>
+        <a class="navbar-brand" href="/">Jameson Lopp</a>
+      </div>
+      <div class="collapse navbar-collapse" id="myDefaultNavbar1">
+        <ul class="nav navbar-nav">
+          <li><a href="/articles.html" title="articles">Articles</a></li>
+          <li class="active"><a href="/presentations.html" title="presentations">Presentations</a></li>
+          <li><a href="/interviews.html" title="interviews">Interviews</a></li>
+          <li><a href="/projects.html" title="projects">Projects</a></li>
+          <li><a href="/bitcoin-information.html" title="bitcoin info">Bitcoin Info</a></li>
+          <li><a href="/lightning-information.html" title="lightning info">Lightning Info</a></li>
+          <li><a href="/contact.php" title="contact">Contact</a></li>
+          <li><input class="toggle-input" type="checkbox" aria-label="toggle dark mode" id="permanent"><label for="permanent"></label></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <section class="inner-background">
+    <div class="container">
+      <div class="row">
+        <div class="col-xs-12 text-left col-lg-offset-1 col-lg-10 col-md-10 col-md-offset-1 col-sm-10 col-sm-offset-1">
+          <p class="transcript-breadcrumb"><a href="/">Jameson Lopp</a> &rsaquo; <a href="/presentations.html">Presentations</a> &rsaquo; Transcript</p>
+          <h1>An Analysis of Wrench Attacks</h1>
+          <p class="transcript-venue"><strong>Litecoin Summit</strong> &middot; Presentation Transcript</p>
+          <br>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="container">
+      <div class="row">
+        <div class="col-xs-12 text-left col-lg-offset-1 col-lg-10 col-md-10 col-md-offset-1 col-sm-10 col-sm-offset-1">
+          <br>
+          <div class="transcript-meta-bar">
+            <span>3,968 words &middot; ~18 min read</span>
+            <br>
+            <a href="https://www.youtube.com/watch?v=bxjKAtxy6J4" target="_blank" rel="noopener">Watch on YouTube</a> &middot; <a href="/media-archive/presentations/Litecoin_Summit_2025-How_to_Protect_Yourself_from_a_Wrench_Attack.webm">Video Archive</a> &middot; <a href="/media-archive/presentations/Litecoin_Summit_2025-How_to_Protect_Yourself_from_a_Wrench_Attack.mp3">Audio Archive</a> &middot; <a href="/transcripts/presentations/Litecoin_Summit_2025-How_to_Protect_Yourself_from_a_Wrench_Attack.txt" title="Plain-text transcript">Raw .txt</a>
+          </div>
+          <div class="transcript-media">
+            <div class="videowrapper">
+              <div class="youtube-player" data-id="bxjKAtxy6J4"></div>
+            </div>
+          </div>
+          <article class="transcript-body">
+          <p>Jameson Lopp is our next speaker. Jameson has been building multisig wallets since 2015. In addition to Casa, he also founded Mensa&#x27;s Bitcoin special interest group. Mensa is that organization for the really smart people. I&#x27;m in it. I mean, the Facebook quiz that I took said that if I wanted to be in it, I could be in it. It was like three minutes, and after I bought their literature, they said that I could, but he actually formed Mensa&#x27;s Bitcoin special interest group.</p>
+          <p>So within the subset of people who invest in Bitcoin, there are genius-level people that have been accredited by the Mensa organization, within that subset of people, and within that subset of people, there are a special interest group of people that Jameson worked with to form this group. Is that an accurate depiction? Was that highfalutin enough? Okay. The Triangle Bitcoin and Business Meetup and several open source Bitcoin projects. He enjoys researching various aspects of the ecosystem and giving presentations about what he has learned the hard way while trying to write robust software that can withstand both adversaries and unsophisticated users, like all of you. Obviously, based on this, that&#x27;s been the theme so far. It&#x27;s like mobile devices for the people, and y&#x27;all cheer, and the Mensa people are like, &quot;These people.&quot; I&#x27;m just playing. &quot;And how to protect yourself from a wrench attack.&quot;</p>
+          <p>Please welcome Jameson Lopp. Am I saying that right? Lopp. Lopp. Okay, come on. High IQ green button. Yes, I got the last mic, so I&#x27;m good. All right, yeah.</p>
+          <p>So I&#x27;m a nerdy engineer guy, but there&#x27;s a lot of stuff about this ecosystem that&#x27;s very fascinating outside of just the technology. The humans in particular. And so I have been specializing in security for about 10 years.</p>
+          <p>And while a lot of that does have to do with the technical aspects, you know, at the end of the day, we&#x27;re all humans and we&#x27;re trying to secure these tiny amounts of data, these private keys. And doing that sounds easy on its face but is ultimately a really massive user experience challenge. And to top it all off, of everything else, now we actually have physical criminal elements that are going out and coercing people into basically bypassing all of the technical security measures that they have set up around their keys. So that&#x27;s why I just want to give a detailed analysis of the wrench attacks that we&#x27;ve been seeing. And if any of you have been paying attention on social media, you may have noticed that they seem to be happening a bit more frequently.</p>
+          <p>So what is a wrench attack? It all goes back to this xkcd from, I think, over 10 years ago. But the point being, &quot;Oh, you know, I&#x27;m a super nerdy guy and I&#x27;ve got this really fancy encryption that&#x27;s keeping all of my data protected and you&#x27;ll never get access to it.&quot; And then, of course, the common criminal just comes along and says, &quot;I just beat him with this wrench until he hands over the password and the decryption.&quot;</p>
+          <p>And so that kind of goes to show that it&#x27;s very easy to overthink the level of security that you have and completely miss a fairly obvious flaw that might be sitting right in front of you. And I think this is actually a good example of a lot of people who may have complex and convoluted technical security schemes, but ultimately they themselves and their physical body are a single point of failure, and they haven&#x27;t really thought about how to deal with that from a technical architecture. So I will say, you know, I don&#x27;t want to be the FUD guy. I think that it is important to put this all in context. Wrench attacks are probably the rarest type of attack that happens in this space. We are aware of about 230 so far, though there have definitely been more than that that have not been publicized.</p>
+          <p>But there are many, many greater more common threats that you should be worried about long before you start worrying about the wrench attack, and unless you&#x27;re standing on a stage in front of a lot of people talking about Bitcoin, crypto, security stuff, you&#x27;re probably not as much of a high-profile target for wrench attacks. But you know, if you&#x27;re thinking about what are the higher-risk things that I should be worried about, obviously trusted third parties. You should not be leaving your crypto assets on exchanges. You should be taking self-custody. That immediately gets rid of a large swath of issues. Beyond that, of course, getting your keys off of the internet protects you from probably like 95% of remote-type hacking attacks.</p>
+          <p>And these days I would say one of the more trendy up-and-coming attacks that people should be more worried about is just social engineering. And that&#x27;s because over the past 15 years we have done a great job of improving the best practices, creating new technical sophisticated security software, hardware, and other mechanisms that make it harder for a hacker to get in and just wipe you out. So what are the adversaries doing now? They&#x27;ve realized the weakest point for a lot of people in this ecosystem is their brain. This is essentially what social engineering is. It is hacking your brain to convince you to basically bypass all of your authentication and security measures and voluntarily give access to a third party or literally send your money to them.</p>
+          <p>So this is something we&#x27;re seeing a lot actually as a result of various data leaks. You may have heard about like Coinbase has had data leaks recently. A number of other exchanges and service providers are unfortunately required by governments&#x27; regulatory agencies to request and store very sensitive information, your personal information. And of course, information is very difficult to keep from flowing freely. This information ultimately tends to get leaked, passed around, and the criminals then get a hold of that and they use this to create highly targeted spear phishing and social engineering attacks. That&#x27;s what we&#x27;re seeing happen a lot today.</p>
+          <p>Now, like I said, we&#x27;re only aware of a few hundred like media and law enforcement attacks that have been corroborated by legitimate authorities, but there&#x27;s reason to believe that there have been far more. And there was actually a study by some academics at Cambridge a couple of years ago where what they did is they went out and they grabbed the entire Bitcoin Talk forum data set and they basically used AI and other search methods to try to find everyone who ever talked about something that could have been a wrench attack. And they actually found 672 posts that were talking about physical, you know, real-world attacks. That&#x27;s more than three times as many as we&#x27;re aware of that have been authenticated by media and law enforcement.</p>
+          <p>So right there off the bat, there&#x27;s reason to believe that there could very easily be three to four times as many physical attacks happening compared to what we&#x27;re actually aware of. They interviewed a number of people that would respond to their messages because they obviously wanted to better understand exactly what had happened in all of these incidents. And this is another interesting stat they came up with: of the people who did respond to them, only two out of the eleven bothered to report the attack to law enforcement. So you know, that&#x27;s another reason to believe that the attacks that we know of may only be in the like 20, 25, 30% range.</p>
+          <p>And there&#x27;s some logical reasons why people don&#x27;t go to law enforcement. For one, you&#x27;re going to start creating public records. You may end up in the media. You may end up getting even more attention, and you may end up getting attacked again. There certainly have been people who have been wrench-attacked multiple times, and also I think in general, especially in the earlier days — this may be less true today — but in the earlier days a lot of law enforcement would look at this and say, &quot;Oh, you&#x27;ve got some funny internet nerd money there. There&#x27;s nothing that we can do about this. We don&#x27;t really care. We&#x27;re not going to spend much time trying to help you out.&quot;</p>
+          <p>And this is also just consistent with a lot of types of online property crime, and for a variety of reasons, online crime can be much more difficult for law enforcement to deal with, especially if the perpetrator is in a completely separate jurisdiction. I can tell you from personal experience that when in the United States, if you&#x27;re dealing with crimes that are happening across state lines, you&#x27;re probably out of luck unless you can get federal law enforcement involved. Federal law enforcement has limited resources, and they&#x27;re probably not going to get involved unless you&#x27;re talking millions of dollars in damages or some sort of imminent life-and-death situation.</p>
+          <p>So of the attacks that we&#x27;re aware of, you can actually see some fairly obvious correlations where if you look at the years and the number of attacks, it&#x27;s roughly correlated with the price, right? So we had the massive spike in 2017, and there was a bit of a lag where then 2018 a bunch of criminals came in and started attacking people, and then we had a few years of a bear market, everybody got disinterested, including the criminals. Then we have another bull market, same thing happening. And it is noteworthy — if you see 2025 here, we&#x27;re already well on pace for the highest annual number of wrench attacks. We&#x27;re definitely going to have more than one wrench attack per week this year, and so by the end of the year, I expect that we&#x27;ll basically be at an all-time high of wrench attacks once again.</p>
+          <p>Keeping this all in perspective, compared to all of the other security issues and attacks that happen in the space, this is relatively small. What if we break it down by geography? Well, if you look at the just absolute number of attacks, the United States seems to have the most.</p>
+          <p>There&#x27;s a lot of caveats here. One, I am generally the one who is keeping track of these things. A lot of people come and contribute to the open-source repository where I keep track of them, but there is a number of different biases that are likely inherent in this data. One being that a lot of the alerts that I have set up, of course, are for English language, so if attacks are happening in other languages and they&#x27;re not getting translated, they may not matriculate around the ecosystem and eventually end up on my radar. There&#x27;s also the possibility that that just has to do with the media and what they&#x27;re looking for and picking up on, and the fact that Bitcoin and crypto adoption in the United States is really high compared to a lot of other places. And this, of course, is only absolute numbers, so I wanted to understand what happens if we look at it per capita. This actually greatly changes the landscape of what it looks like.</p>
+          <p>The security risk for wrench attacks will be — now this is kind of weird because we&#x27;re working with a really, really tiny data set, and it may be even difficult for you to see where the red is on this map, but it&#x27;s Iceland, Estonia, Madagascar, and the United Arab Emirates. Now those first three are kind of edge case aberrations because there&#x27;s only been one wrench attack in each of those countries, but they have such tiny populations that per capita it puts them at the top. UAE in particular — in particular Dubai has had nine wrench attacks, so it&#x27;s not a one-off. There is a very strong pattern of wrench attacks there with OTC trades for large amounts of cash. So Dubai is actually from a number of different perspectives very risky, only really if you&#x27;re doing these OTC trades. I will say to Dubai&#x27;s credit, it&#x27;s a very bad place to be a criminal performing these wrench attacks because Dubai has a 100% success rate in catching these criminals very quickly before they can escape the country. So there have been no known wrench attacks in Dubai where the criminals have gotten away with it.</p>
+          <p>What if we start looking at all of the different characteristics of these attacks though? While the vast majority of them are some sort of violent robbery where a perpetrator has a weapon and is basically coercing the victim into handing over their money, there&#x27;s a number of different aspects that could go along with that.</p>
+          <p>One interesting thing is that home invasions are quite common, and I suspect this is because of what I mentioned earlier with a lot of personally identifiable information, KYC information. Basically people&#x27;s home addresses tend to be very easy to find, so if you have someone who&#x27;s a known holder of digital assets, you can probably find out where they live, and most people do not have particularly hardened physical security at their house, and that&#x27;s where we end up with a large number of home invasions. Basically someone comes, knocks on the door, you open the door, and that&#x27;s game over for you.</p>
+          <p>Very similar number though of kidnappings are happening, which is basically instead of striking when someone&#x27;s at home, they are surveilling you, they&#x27;re figuring out what your movements are, and either enticing you to go somewhere where they can then entrap you and kidnap you, or just grabbing you off of the street. That&#x27;s actually happened a few times just in the past month in Paris. In fact, the Parisian authorities believe that there is one single organized crime ring that is perpetrating all of the recent kidnappings and attacks that are happening in France.</p>
+          <p>Now, as I said, OTC trades, that&#x27;s another very common thing because they&#x27;re basically going out and there&#x27;s websites of course where people are advertising their services of doing OTC trades, so they can just ring you up and say, &quot;Hey, I want to do a trade for a few hundred thousand dollars,&quot; and usually they get you to come to a hotel room where there&#x27;s no surveillance, there&#x27;s nobody watching, and that&#x27;s when they tie you up and take whatever you have. A decent number of these also involve torture. This is a particularly nasty aspect of what&#x27;s happening in this space. You may have heard about just last week I believe in New York City, there was a couple of different entrepreneurs in this space who seem to have had a business dispute with someone that they were involved with, and they enticed him to come and talk about the issue, and they basically tied him to a chair and tortured him for several weeks. And to that man&#x27;s credit, he never handed over the assets, and he eventually escaped, and those guys are currently in prison.</p>
+          <p>There are some non-violent ones: burglary, theft, sort of snatch and grab scenarios. We&#x27;ve seen stuff where people will basically get you to hand your phone to them and then they&#x27;ll move whatever assets you have available on the phone. There&#x27;s also a number of drugging attacks where people use things like scopolamine to make you highly compliant so that you will just do whatever you&#x27;re told and you don&#x27;t even need to really be coerced.</p>
+          <p>Now, what are the attackers&#x27; return on their investments? This is another thing where there&#x27;s really big caveat here because we&#x27;re already really far down into this tiny number of cases where most of them don&#x27;t get reported, and even the ones that do get reported, very few of them talk about how much value was taken. So it&#x27;s entirely plausible that these numbers are an order of magnitude smaller than they really are simply because we don&#x27;t have the information. But once again, you can see somewhat related to bull and bear market cycles. 2017, 2018, we&#x27;re aware of like seven, eight million dollars in total that were taken. In 2019 there were attacks, but none of them actually said how much was taken. But really, 2021 and on, we seem to be off to the races, and we&#x27;ve had over three — we&#x27;ve had three years with over 30 million dollars accumulated total taken by these physical attacks, and that was averaging millions of dollars per attack.</p>
+          <p>And to get even more specific, there have been several attacks right here in Vegas. Just last November, there was one attack was actually a sex worker, and she drugged a guy she was with and took $300,000 from him. And then there was another guy who&#x27;s a resident of Las Vegas, and he was putting on a crypto event, and several guys followed him home after the event, then kidnapped him, took him out to the desert, said, &quot;We&#x27;re going to kill you and leave you here unless you give us everything,&quot; and he handed $4 million over to them.</p>
+          <p>So point being, we&#x27;re in this discovery phase where the criminal element, the small number of sociopaths out there who are willing to hurt other people for their own personal gain, they&#x27;re trying to figure out, &quot;Should I rob a bank? Should I rob an armored car? Why would I go after a really hard physical target when I can probably get an order of magnitude bigger payday against a really soft target that has basically no physical security?&quot;</p>
+          <p>So also, it&#x27;s kind of interesting that it seems about 10% of these cases the attackers knew their victims. Like I said, in the New York case it was like a business dispute, so definitely be wary of who you&#x27;re hanging out with and who you&#x27;re sharing information with. You never know what someone&#x27;s situation might be. Maybe they&#x27;re incredibly in debt and owe people a bunch of money who are going to hurt them if they don&#x27;t pay them off. It&#x27;s hard to know what people&#x27;s incentives are. So if you&#x27;re telling somebody about your financial situation, especially in this space where we&#x27;re talking about digital bearer assets that are highly liquid, you probably shouldn&#x27;t tell them any details unless it&#x27;s someone that you literally trust with your life. So what&#x27;s the success rate of these attacks? Well, it&#x27;s not — it&#x27;s good for the criminals, it&#x27;s not so great for us, because we are sending a signal to these criminals that they&#x27;re going to have a high rate of success if they attack us. So amongst the 225-230 attacks that I&#x27;ve cataloged, two-thirds of them the attackers are successful. That doesn&#x27;t mean that they get away with it permanently, but at least the initial attack they get the money from the victim.</p>
+          <p>What about the justice rate? This is another potentially biased metric because the media doesn&#x27;t always follow up with whether or not these people, the perpetrators, got attacked. But at least amongst the incidents that I have looked into, 60% of the suspects in these incidents were captured. A lot of them were actually captured and they had failed in their attack. But it&#x27;s once again not very good news for us because I think we&#x27;re sending a bad signal to the criminals here. Until we start putting up more of a fight and making sure that they are failing in these attacks, I think we&#x27;re basically incentivizing criminals to harm us.</p>
+          <p>So some not-so-fun facts: very low success rate when it comes to self-defense. I see a lot of people on social media being like, &quot;Oh, I&#x27;m good, I have a gun, I would be able to stop anyone who can attack me.&quot; And of course you don&#x27;t want to have to rely upon defending yourself with a weapon. You have to sleep at night. You don&#x27;t have eyes in the back of your head unless you have like a security team of multiple people that are acting as your bodyguards. You have weaknesses, and the criminals will surveil you and they will wait for a weak moment to attack you. So that&#x27;s one reason why I think we have such a low success of self-defense.</p>
+          <p>On the bright side, only about three percent of these cases end up in murder. I think the criminals who are committing these crimes do not want a homicide charge hanging over their heads. They just want the payday. They want to get in, they want to get out, and move on. And you should be aware that they tend to pose sometimes as law enforcement, sometimes as service workers. This is usually because they want to get you to open the door to your house to do a home invasion, but in some cases it&#x27;s actual law enforcement doing this. I don&#x27;t think in the United States it has been law enforcement, but especially in like Southeast Asia, India, Pakistan area, there have been a number of corrupt cops that have performed these attacks.</p>
+          <p>So what should you do? Well, shut up. Stop flaunting your wealth. A lot of the people who are getting attacked are the like lifestyle luxury influencer types who are basically showing off walking around with million-dollar watches and stuff. Don&#x27;t do face-to-face trades. If you really have to do face-to-face trades, do it in a secure environment where there&#x27;s like public people watching and it&#x27;s not just like a private parking garage or a hotel room. Obviously don&#x27;t talk about your finances. Be aware of the risks of where you are. Know your exits. Situational awareness is important. Don&#x27;t accept food, drinks, or smokes, or anything that you&#x27;re ingesting from people you don&#x27;t trust with your life. That&#x27;s how you get drugged. And in general, just think about what does it take for you to move large amounts of your wealth. If it&#x27;s possible for you to do that very quickly in a few minutes, then you&#x27;re not doing a good job of being your own bank. You are making yourself open to coercion. And how do you get around that?</p>
+          <p>Well, that would be where I would show my own company. What we do at Casa is we help people get into distributed multisig setups where it&#x27;s intentionally very difficult to spend those funds. But just realize that with great power comes great responsibility.</p>
+          <p>So think about your home security. Like I said, a quarter of these attacks are home invasions. Don&#x27;t give out your home address if you can get away with it. Obviously KYC can make that very difficult. Hey, use some of these DEXs and swap services that they&#x27;re talking about that don&#x27;t require KYC. That&#x27;s just another reason why you should be interested in that type of functionality. And of course, don&#x27;t open the door for anyone that you&#x27;re not expecting. There&#x27;s a lot of very common physical security advice that&#x27;s out there of how you make your home less appealing and a little harder target. When it comes to physical security, one of the best things you can do is get a dog. It&#x27;s man&#x27;s best friend, but they&#x27;re also one of nature&#x27;s best security systems. So I didn&#x27;t have a ton of time to go into all the details, but I&#x27;m the paranoid security guy, so feel free to hit me up or call us up at Casa or security consultation experts, and we&#x27;re happy to talk about all of the digital and physical security issues that those of us in this space are facing. Thank you.</p>
+          </article>
+          <nav class="transcript-nav" aria-label="Transcript navigation">
+            <div class="transcript-nav-prev">&larr; Newer: <a href="/transcripts/presentations/Proton-How_to_Disappear_Online.html">How to Disappear Online</a></div>
+            <div class="transcript-nav-hub"><a href="/presentations.html">All Presentations</a></div>
+            <div class="transcript-nav-next">Older: <a href="/transcripts/presentations/OP_NEXT-Goldiblocks.html">Goldiblocks: A Dynamic Block Size Limit</a> &rarr;</div>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="section well">
+    <div class="container">
+      <div class="row">
+        <div class="text-left col-xs-12 col-sm-6 col-lg-6 col-md-6">
+          <div id="cse">
+            <div class="gcse-search"></div>
+          </div>
+        </div>
+        <div class="text-right col-xs-12 col-sm-6 col-lg-6 col-md-6">
+          <a href="/contact.php" aria-label="Contact Jameson" class="icon-email"></a>
+          &nbsp;
+          <a href="/pgpkey.html" target="_blank" rel="noopener" aria-label="Jameson's PGP Key" class="icon-pgp"></a>
+          &nbsp;
+          <a href="https://t.me/statoshi" target="_blank" rel="noopener" aria-label="Jameson's Telegram Account" class="icon-telegram"></a>
+          &nbsp;
+          <a href="https://keybase.io/lopp" target="_blank" rel="noopener" aria-label="Jameson's Keybase Account" class="icon-keybase"></a>
+          &nbsp;
+          <a href="https://github.com/jlopp" target="_blank" rel="noopener" aria-label="Jameson's Github Account" class="icon-github"></a>
+          &nbsp;
+          <a href="https://nostr.directory/p/lopp" target="_blank" rel="noopener" aria-label="Jameson's nostr Account" class="icon-nostr"></a>
+          &nbsp;
+          <a href="https://x.com/lopp" target="_blank" rel="noopener" aria-label="Jameson's X Account" class="icon-x"></a>
+          &nbsp;
+          <a href="https://www.reddit.com/user/statoshi/" target="_blank" rel="noopener" aria-label="Jameson's Reddit Account" class="icon-reddit"></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="text-center">
+    <div class="container">
+      <div class="row">
+        <div class="col-xs-12">
+          <p class="footer">No copyright ever. No rights reserved.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="/js/combined.js"></script>
+</body>
+</html>

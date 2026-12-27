@@ -3,7 +3,7 @@
 > Canonical URL: https://www.lopp.net/bitcoin-information/developer-tools.html
 > Source File on GitHub: https://github.com/jlopp/lopp.net/blob/master/bitcoin-information/developer-tools.html
 > Curation & PR Guidelines (for humans and AI agents): https://github.com/jlopp/lopp.net/blob/master/AGENTS.md
-> Last Updated: 2026-12-26
+> Last Updated: 2026-12-27
 
 There are a ton of open source tools available for developers to use in order to save a lot of time while building Bitcoin based applications. There's no need to re-invent the wheel!
 

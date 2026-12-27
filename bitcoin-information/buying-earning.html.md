@@ -41,7 +41,7 @@ If you want to use bitcoin, you have to acquire it somehow - you can exchange ot
 - [Bitcoin Invoicing](https://www.bitwage.com/freelancers/) (for freelancers)
 - [BitGigs](http://bitgigs.com/)
 - [BTC Transcript Review](https://review.btctranscripts.com/)
-- [Careers](https://www.lopp.net/bitcoin-information/careers)
+- [Careers](https://www.lopp.net/bitcoin-information/careers.html)
 - [Fountain](https://fountain.fm/) (listen to podcasts)
 - [Job Postings](https://www.reddit.com/r/Jobs4Bitcoins/)
 - [Lightning Faucet](https://lightningfaucet.com/) (earn sats via Lightning)

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Goldiblocks: A Dynamic Block Size Limit (OP_NEXT) — Transcript | Jameson Lopp</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="keywords" content="jameson lopp, bitcoin, transcript, presentations, cypherpunk">
+  <meta name="Robots" content="index,follow">
+  <meta name="description" content="Transcript of Jameson Lopp&#x27;s talk &quot;Goldiblocks: A Dynamic Block Size Limit&quot; at OP_NEXT: All right, Goldiblocks. So why am I talking about something nobody...">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:description" content="Transcript of Jameson Lopp&#x27;s talk &quot;Goldiblocks: A Dynamic Block Size Limit&quot; at OP_NEXT: All right, Goldiblocks. So why am I talking about something nobody...">
+  <meta name="twitter:title" content="Goldiblocks: A Dynamic Block Size Limit (OP_NEXT) — Transcript | Jameson Lopp">
+  <meta name="twitter:site" content="@lopp">
+  <meta name="twitter:creator" content="@lopp">
+  <meta name="twitter:image" content="https://i.ytimg.com/vi/cPPKok5luk4/hqdefault.jpg">
+
+  <meta property="og:type" content="article">
+  <meta property="og:description" content="Transcript of Jameson Lopp&#x27;s talk &quot;Goldiblocks: A Dynamic Block Size Limit&quot; at OP_NEXT: All right, Goldiblocks. So why am I talking about something nobody...">
+  <meta property="og:image" content="https://i.ytimg.com/vi/cPPKok5luk4/hqdefault.jpg">
+  <meta property="og:url" content="https://www.lopp.net/transcripts/presentations/OP_NEXT-Goldiblocks.html">
+  <meta property="og:title" content="Goldiblocks: A Dynamic Block Size Limit (OP_NEXT) — Transcript | Jameson Lopp">
+
+  <link rel="canonical" href="https://www.lopp.net/transcripts/presentations/OP_NEXT-Goldiblocks.html">
+  <link rel="alternate" type="text/plain" href="https://www.lopp.net/transcripts/presentations/OP_NEXT-Goldiblocks.txt" title="Goldiblocks: A Dynamic Block Size Limit (Plain Text Transcript)">
+  <link rel="alternate" type="text/markdown" href="https://www.lopp.net/llms.txt" title="LLM Site Index (llms.txt)">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link href="https://www.google-analytics.com" rel="preconnect" crossorigin>
+  <link href="https://stats.g.doubleclick.net" rel="preconnect" crossorigin>
+
+  <style>
+  html{font-family: -apple-system,system-ui,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";-webkit-font-smoothing: subpixel-antialiased;-ms-text-size-adjust:100%}body{margin:0}footer,nav,section{display:block}a{background-color:transparent}h1{margin:.67em 0;font-size:2em}hr{height:0;-webkit-box-sizing:content-box;-moz-box-sizing:content-box;box-sizing:content-box}button,input{margin:0;font:inherit;color:inherit}button{overflow:visible}button{text-transform:none}button{-webkit-appearance:button}button::-moz-focus-inner,input::-moz-focus-inner{padding:0;border:0}input{line-height:normal}input[type=checkbox]{-webkit-box-sizing:border-box;-moz-box-sizing:border-box;box-sizing:border-box;padding:0}*{-webkit-box-sizing:border-box;-moz-box-sizing:border-box;box-sizing:border-box}*:before,*:after{-webkit-box-sizing:border-box;-moz-box-sizing:border-box;box-sizing:border-box}html{font-size:10px}body{font-family:helvetica neue,Helvetica,Arial,sans-serif;font-size:14px;line-height:1.42857143;color:#333;background-color:#fff}input,button{font-family:inherit;font-size:inherit;line-height:inherit}a{color:#337ab7;text-decoration:none}hr{margin-top:20px;margin-bottom:20px;border:0;border-top:1px solid #eee}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}h1,h2{font-family:inherit;font-weight:500;line-height:1.1;color:inherit}h1,h2{margin-top:20px;margin-bottom:10px}h1{font-size:36px}h2{font-size:30px}p{margin:0 0 10px}.text-left{text-align:left}.text-right{text-align:right}.text-center{text-align:center}ul{margin-top:0;margin-bottom:10px}.container{padding-right:15px;padding-left:15px;margin-right:auto;margin-left:auto}@media (min-width:768px){.container{width:750px}}@media (min-width:992px){.container{width:970px}}@media (min-width:1200px){.container{width:1170px}}.row{margin-right:-15px;margin-left:-15px}.col-sm-6,.col-md-6,.col-lg-6,.col-lg-8,.col-sm-10,.col-md-10,.col-lg-10,.col-xs-12,.col-sm-12,.col-md-12,.col-lg-12{position:relative;min-height:1px;padding-right:15px;padding-left:15px}.col-xs-12{float:left}.col-xs-12{width:100%}.col-xs-offset-0{margin-left:0}@media (min-width:768px){.col-sm-6,.col-sm-10,.col-sm-12{float:left}.col-sm-12{width:100%}.col-sm-10{width:83.33333333%}.col-sm-6{width:50%}.col-sm-offset-1{margin-left:8.33333333%}.col-sm-offset-0{margin-left:0}}@media (min-width:992px){.col-md-6,.col-md-10,.col-md-12{float:left}.col-md-12{width:100%}.col-md-10{width:83.33333333%}.col-md-6{width:50%}.col-md-offset-1{margin-left:8.33333333%}.col-md-offset-0{margin-left:0}}@media (min-width:1200px){.col-lg-6,.col-lg-8,.col-lg-10,.col-lg-12{float:left}.col-lg-12{width:100%}.col-lg-10{width:83.33333333%}.col-lg-8{width:66.66666667%}.col-lg-6{width:50%}.col-lg-offset-1{margin-left:8.33333333%}.col-lg-offset-0{margin-left:0}}input[type=checkbox]{margin:4px 0 0;margin-top:1px;line-height:normal}.collapse{display:none}.nav{padding-left:0;margin-bottom:0;list-style:none}.nav>li{position:relative;display:block}.nav>li>a{position:relative;display:block;padding:10px 15px}.navbar{position:relative;min-height:50px;margin-bottom:20px;border:1px solid transparent;padding-left:30px;padding-right:30px}@media (min-width:768px){.navbar{border-radius:4px}}@media (min-width:768px){.navbar-header{float:left}}.navbar-collapse{padding-right:30px;padding-left:30px;overflow-x:visible;-webkit-overflow-scrolling:touch;border-top:1px solid transparent;-webkit-box-shadow:inset 0 1px 0 rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}@media (min-width:768px){.navbar-collapse{width:auto;border-top:0;-webkit-box-shadow:none;box-shadow:none}.navbar-collapse.collapse{display:block!important;height:auto!important;padding-bottom:0;overflow:visible!important}}.container>.navbar-header,.container>.navbar-collapse{margin-right:-15px;margin-left:-15px}@media (min-width:768px){.container>.navbar-header,.container>.navbar-collapse{margin-right:0;margin-left:0}}.navbar-brand{float:left;height:50px;padding:15px;font-size:20px;line-height:20px}@media (min-width:768px){.navbar>.container .navbar-brand{margin-left:45px}}.navbar-toggle{position:relative;float:right;padding:9px 10px;margin-top:8px;margin-right:15px;margin-bottom:8px;background-color:transparent;background-image:none;border:1px solid transparent;border-radius:4px}.navbar-toggle .icon-bar{display:block;width:22px;height:2px;border-radius:1px}.navbar-toggle .icon-bar+.icon-bar{margin-top:4px}@media (min-width:768px){.navbar-toggle{display:none}}.navbar-nav{margin:7.5px -15px}.navbar-nav>li>a{padding-top:10px;padding-bottom:10px;line-height:20px}@media (min-width:768px){.navbar-nav{float:left;margin:0}.navbar-nav>li{float:left}.navbar-nav>li>a{padding-top:15px;padding-bottom:15px}}.navbar-default{background-color:#fff;border-color:#fff;text-align:center}.navbar-default .navbar-brand{color:#000;font-weight:500}.navbar-default .navbar-nav>li>a{color:#000}.navbar-default .navbar-nav>.active>a{color:#CC4C00;background-color:rgba(0,0,0,.05);font-weight:700}.navbar-default .navbar-toggle{border-color:#ddd}.navbar-default .navbar-toggle .icon-bar{background-color:#888}.navbar-default .navbar-collapse{border-color:#fff}.well{min-height:20px;padding:19px;margin-bottom:20px;background-color:#f5f5f5;border:1px solid #e3e3e3;border-radius:4px;-webkit-box-shadow:inset 0 1px 1px rgba(0,0,0,.05);box-shadow:inset 0 1px 1px rgba(0,0,0,.05)}.container:before,.container:after,.row:before,.row:after,.nav:before,.nav:after,.navbar:before,.navbar:after,.navbar-header:before,.navbar-header:after,.navbar-collapse:before,.navbar-collapse:after{display:table;content:" "}.container:after,.row:after,.nav:after,.navbar:after,.navbar-header:after,.navbar-collapse:after{clear:both}.navbar{font-weight:300;text-transform:uppercase}.navbar-brand{padding-left:0}#myDefaultNavbar1 a:link{font-weight:400}#myDefaultNavbar1 .active a:link{font-weight:700}h1{font-weight:600;text-transform:uppercase;border-bottom:solid 4px}.footer{font-size:10px}.inner-background{width:100%;height:auto;background-image:url(https://www.lopp.net/images/bkg-1.webp)}.well{font-size:11px}li a{line-height:1.8}@media (min-width:60em){li a{line-height:1.2}}a:link{color:#CC4C00;text-decoration:none;font-weight:700}a:visited{color:red;text-decoration:none}.wrapper{text-align:center}.toggle{position:relative;display:inline-block;width:120px;height:60px;margin-left:100px;padding:4px;border-radius:40px}.toggle:before,.toggle:after{content:'';display:table}.toggle:after{clear:both}.toggle-bg{position:absolute;top:-4px;left:-4px;width:100%;height:100%;background-color:#c0e6f6;border-radius:40px;border:4px solid #81c0d5}.toggle-input{position:absolute;top:0;left:0;width:100%;height:100%;border:1px solid red;border-radius:40px;z-index:2;opacity:0}.toggle-switch{position:relative;width:40px;height:40px;margin-left:60px;background-color:#f5eb42;border:4px solid #e4c74d;border-radius:50%}.toggle-switch-figure{position:absolute;bottom:-14px;left:-50px;display:block;width:80px;height:40px;border:8px solid #d4d4d2;border-radius:20px;background-color:#fff;transform:scale(.6)}.toggle-switch-figure:after{content:'';display:block;position:relative;top:-45px;right:-32px;width:25px;height:15px;border:8px solid #d4d4d2;border-radius:100%;border-right-color:transparent;border-bottom-color:transparent;transform:rotateZ(50deg);background-color:#fff}.toggle-switch-figure:before{content:'';display:block;position:relative;top:-20px;right:-5px;width:35px;height:30px;border:8px solid #d4d4d2;border-radius:100%;border-right-color:transparent;border-bottom-color:transparent;transform:rotateZ(30deg);background-color:#fff}.toggle-switch-figureAlt{content:'';position:absolute;top:5px;left:2px;width:2px;height:2px;background-color:#efeeda;border-radius:100%;border:4px solid #dee1c5;box-shadow:42px -7px 0 -2px #fcfcfc,75px -10px 0 -2px #fcfcfc,54px 4px 0 -3px #fcfcfc,83px 7px 0 -1px #fcfcfc,63px 18px 0 -3px #fcfcfc,44px 28px 0 -1px #fcfcfc,78px 23px 0 -2px #fcfcfc;transform:scale(0)}.toggle-switch-figureAlt:before{content:'';position:absolute;top:-6px;left:18px;width:7px;height:7px;background-color:#efeeda;border-radius:100%;border:4px solid #dee1c5}.toggle-switch-figureAlt:after{content:'';position:absolute;top:19px;left:15px;width:2px;height:2px;background-color:#efeeda;border-radius:100%;border:4px solid #dee1c5}
+  .transcript-breadcrumb { font-size: 13px; margin: 16px 0 6px; color: #666; }
+  .transcript-venue { font-size: 16px; margin: 4px 0 8px; }
+  .transcript-meta-bar { font-size: 13px; color: #666; margin-bottom: 18px; line-height: 1.7; }
+  .transcript-media { max-width: 680px; margin: 18px 0 26px; }
+  .transcript-audio { margin: 16px 0 24px; }
+  .transcript-body { font-size: 16px; line-height: 1.75; max-width: 78ch; margin-top: 10px; margin-bottom: 36px; }
+  .transcript-body p { margin-bottom: 1.15em; }
+  .speaker-label { color: #CC4C00; }
+  .turn-marker { color: #CC4C00; font-weight: 700; margin-right: 4px; }
+  .transcript-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 0 32px; border-top: 1px solid #e3e3e3; font-size: 14px; max-width: 78ch; }
+  </style>
+  <link rel="stylesheet" href="/css/bootstrap.css">
+  <link id="mystyle" rel="stylesheet" href="/css/style.css">
+
+  <script async src="/js/ga4.js"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-V9T1MNTG7V');
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://www.lopp.net/transcripts/presentations/OP_NEXT-Goldiblocks.html#transcript",
+        "headline": "Goldiblocks: A Dynamic Block Size Limit — Transcript",
+        "name": "Goldiblocks: A Dynamic Block Size Limit (OP_NEXT) — Transcript | Jameson Lopp",
+        "description": "Transcript of Jameson Lopp's talk \"Goldiblocks: A Dynamic Block Size Limit\" at OP_NEXT: All right, Goldiblocks. So why am I talking about something nobody...",
+        "url": "https://www.lopp.net/transcripts/presentations/OP_NEXT-Goldiblocks.html",
+        "author": {
+          "@type": "Person",
+          "@id": "https://www.lopp.net/#jameson-lopp",
+          "name": "Jameson Lopp",
+          "url": "https://www.lopp.net/"
+        },
+        "publisher": {
+          "@type": "Person",
+          "@id": "https://www.lopp.net/#jameson-lopp",
+          "name": "Jameson Lopp",
+          "url": "https://www.lopp.net/"
+        },
+        "inLanguage": "en",
+        "isAccessibleForFree": true,
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "wordCount": 5358,
+        "encoding": {
+          "@type": "MediaObject",
+          "contentUrl": "https://www.lopp.net/transcripts/presentations/OP_NEXT-Goldiblocks.txt",
+          "encodingFormat": "text/plain"
+        },
+        "datePublished": "2025-04-21",
+        "dateModified": "2026-12-26",
+        "about": {
+          "@id": "https://www.lopp.net/transcripts/presentations/OP_NEXT-Goldiblocks.html#video"
+        }
+      },
+      {
+        "@type": "VideoObject",
+        "@id": "https://www.lopp.net/transcripts/presentations/OP_NEXT-Goldiblocks.html#video",
+        "name": "Goldiblocks: A Dynamic Block Size Limit",
+        "description": "Transcript of Jameson Lopp's talk \"Goldiblocks: A Dynamic Block Size Limit\" at OP_NEXT: All right, Goldiblocks. So why am I talking about something nobody...",
+        "thumbnailUrl": [
+          "https://i.ytimg.com/vi/cPPKok5luk4/hqdefault.jpg"
+        ],
+        "inLanguage": "en",
+        "uploadDate": "2025-04-21T00:00:00Z",
+        "contentUrl": "https://www.lopp.net/media-archive/presentations/OP_NEXT-Goldiblocks.mp4",
+        "embedUrl": "https://www.youtube.com/embed/cPPKok5luk4"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Jameson Lopp",
+            "item": "https://www.lopp.net/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Presentations",
+            "item": "https://www.lopp.net/presentations.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Goldiblocks: A Dynamic Block Size Limit",
+            "item": "https://www.lopp.net/transcripts/presentations/OP_NEXT-Goldiblocks.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script async src="https://cse.google.com/cse.js?cx=02dc0a61dc7b64b05"></script>
+</head>
+
+<body>
+  <nav class="navbar navbar-default col-sm-offset-0 col-sm-12 col-md-offset-0 col-md-12 col-lg-offset-0 col-lg-12">
+    <div class="container">
+      <div class="navbar-header">
+        <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#myDefaultNavbar1" aria-expanded="false"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar"></span> <span class="icon-bar"></span> <span class="icon-bar"></span> </button>
+        <a class="navbar-brand" href="/">Jameson Lopp</a>
+      </div>
+      <div class="collapse navbar-collapse" id="myDefaultNavbar1">
+        <ul class="nav navbar-nav">
+          <li><a href="/articles.html" title="articles">Articles</a></li>
+          <li class="active"><a href="/presentations.html" title="presentations">Presentations</a></li>
+          <li><a href="/interviews.html" title="interviews">Interviews</a></li>
+          <li><a href="/projects.html" title="projects">Projects</a></li>
+          <li><a href="/bitcoin-information.html" title="bitcoin info">Bitcoin Info</a></li>
+          <li><a href="/lightning-information.html" title="lightning info">Lightning Info</a></li>
+          <li><a href="/contact.php" title="contact">Contact</a></li>
+          <li><input class="toggle-input" type="checkbox" aria-label="toggle dark mode" id="permanent"><label for="permanent"></label></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <section class="inner-background">
+    <div class="container">
+      <div class="row">
+        <div class="col-xs-12 text-left col-lg-offset-1 col-lg-10 col-md-10 col-md-offset-1 col-sm-10 col-sm-offset-1">
+          <p class="transcript-breadcrumb"><a href="/">Jameson Lopp</a> &rsaquo; <a href="/presentations.html">Presentations</a> &rsaquo; Transcript</p>
+          <h1>Goldiblocks: A Dynamic Block Size Limit</h1>
+          <p class="transcript-venue"><strong>OP_NEXT</strong> &middot; Presentation Transcript</p>
+          <br>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="container">
+      <div class="row">
+        <div class="col-xs-12 text-left col-lg-offset-1 col-lg-10 col-md-10 col-md-offset-1 col-sm-10 col-sm-offset-1">
+          <br>
+          <div class="transcript-meta-bar">
+            <span>5,358 words &middot; ~24 min read</span>
+            <br>
+            <a href="https://www.youtube.com/watch?v=cPPKok5luk4" target="_blank" rel="noopener">Watch on YouTube</a> &middot; <a href="/media-archive/presentations/OP_NEXT-Goldiblocks.mp4">Video Archive</a> &middot; <a href="/media-archive/presentations/OP_NEXT-Goldiblocks.mp3">Audio Archive</a> &middot; <a href="/transcripts/presentations/OP_NEXT-Goldiblocks.txt" title="Plain-text transcript">Raw .txt</a>
+          </div>
+          <div class="transcript-media">
+            <div class="videowrapper">
+              <div class="youtube-player" data-id="cPPKok5luk4"></div>
+            </div>
+          </div>
+          <article class="transcript-body">
+          <p>All right, Goldiblocks. So why am I talking about something nobody wants to talk about? Mainly because I think right now nobody cares. There&#x27;s no urgency. You know, there&#x27;s no wringing of hands and gnashing of teeth over the block size. Why? Right now there&#x27;s actually not that much demand. In fact, I would argue perhaps the blocks are too large right now.</p>
+          <p>This is something I started getting a bit worried about a year or so ago. I&#x27;ve been watching the blockchain for many, many years. I watched the fee estimates. This is something I&#x27;ve opined upon many times and wrote fee estimation algorithms in my early days working on Bitcoin. And it seems to me that from all the metrics I&#x27;ve looked at, we&#x27;ve never really gotten another level of retail FOMO adoption since 2017. We&#x27;ve had a few bumps here and there, but mostly it seems like it really is the institutions, and if there is retail adoption happening, a lot of it&#x27;s going through the ETFs. So point being, there&#x27;s not been a lot of demand for block space.</p>
+          <p>We&#x27;ve seen a few fads come and go. There was like Ordinals and Runes. We did have a historically longest period of time ever around the last halving where the fees were exceeding the subsidy for something like a hundred or so blocks, and that was good. That was proof that it&#x27;s theoretically possible to have sustainable fees, at least for some period of time. But we&#x27;re still a long ways away from what I think is a long-term sustainable fee market. So those of you who were around back in 2017 or so, you should be well aware that the primary thing we were really debating back then was: do we optimize for low cost of validating the system, aka running a full node, or do we optimize for low cost of transacting? And I think it&#x27;s quite clear which of those two won out, and I think that it was a sensible move forward. But that is not the last question that needs to be answered here.</p>
+          <p>And looking at this over a very long-term perspective, I think there&#x27;s going to be a question of how do we maximize the number of people who are able to use Bitcoin in a permissionless manner. And doing so, of course, requires block space. But how do we do that without screwing up the potentially fairly delicate balance of powers that we have between the different stakeholders in the ecosystem? You know, this is why the block size debate was so contentious, is because it was also kind of a governance debate. It was a question of who holds the power in the system.</p>
+          <p>So I think, from reading reams and reams and reams of block size debate text, this is a quote that really struck me from Greg Maxwell 10 years ago:</p>
+          <p>&quot;If the system is too costly, people would be forced to trust third parties rather than independently enforcing the system&#x27;s rules,&quot; aka being able to run your own node. &quot;If the blockchain resource usage&quot; — and this is important — &quot;relative to the available technology is too great, then Bitcoin loses its competitive advantage compared to legacy systems because validation is too costly, forcing trust back into the system. This is not what we want. And if capacity is too low and our methods of transacting too inefficient, then access to the chain for dispute resolution&quot; — you know, potentially from second layers and other types of ecosystems that are anchored into Bitcoin — &quot;that will be too costly, once again pushing trust back into the system.&quot; So this is why I&#x27;ve entitled this talk &quot;Goldie Blocks,&quot; is because I really think that what Greg Maxwell pointed out is that this isn&#x27;t just a one-way problem. It is kind of a balancing act. You don&#x27;t want cost to be too low, you don&#x27;t want cost to be too high, and that is why I think all of the previous block size debates were flawed.</p>
+          <p>I think block size is the wrong question we&#x27;ve all been going around at least a number of years ago saying what should the block size be but I think that just trying to pull some static number out of a hat is always going to be wrong I think we have to ask more nuanced questions, which is how do we incentivize the efficient usage of block space which means of course that it can&#x27;t be too cheap,</p>
+          <p>but how do we incentivize development of other layers this is also where fee pressure comes in and is incentivizing people to be more efficient but how do we avoid the tragedy of the commons, which is block space is a common resource it is something that we all have to share so if it&#x27;s too cheap you can expect people are going to be putting all their JPEGs into the blockchain on the other hand how do we take advantage of technological growth and what that really means is we understand that technology is deflationary, a given type of computational resource is basically guaranteed to become cheaper over the long run over many years, and then finally how do we sustain in particular the thermodynamic security of the system, and I think the answer to all of this is and of course fees are a consequence of block space supply and demand,</p>
+          <p>and so since we&#x27;ve mostly only been talking about supply at least in the block size debate, I think that the demand component is something that was generally overlooked, and also if you&#x27;ve been around for long enough then you shouldn&#x27;t be too surprised by this, you know this meme comes up in many different areas of society but it&#x27;s true for block space as well, so we&#x27;ve had times where there were very high fees and that incentivized people to use less block space or to look for alternative solutions, maybe those were layer twos, maybe those were completely other networks,</p>
+          <p>maybe they were going back to using fiat and tradfi networks but then if we successfully increase the efficiency of block space then there will be more block space available which then creates low fees, those low fees result in people putting their JPEGs into the blockchain, and then these inefficient uses of block space once again create high fees, and I think that this is a cycle that we should pretty much expect to continue in perpetuity if nothing changes, so what&#x27;s best for miners and I&#x27;ll say like this is not by any means a highly accurate model, I&#x27;m just trying to portray the way that fees work, and so on the left this orange we have this is like a one megabyte block limit, and then red is 10 megabyte blocks, and then green is 100 megabyte blocks,</p>
+          <p>and the only point that I&#x27;m really trying to convey here is that as long as the demand which is on the x-axis here is less than the available supply then you can expect that the fees that people are paying, the fees that are collected by miners, are only going to grow linearly because people are only going to pay the minimum relay fee, which for a very long time has been like one satoshi per virtual byte, but as soon as the demand exceeds the supply of block space all of a sudden you have a fee market, you have an auction for a limited amount of block space,</p>
+          <p>and fees essentially go exponential, so if we want to be acting and operating in that higher level a robust fee market space, if we want to maximize the thermodynamic security by getting miners more fees that means blocks have to be full, there has to be an ongoing auction for block space so that the block space is only used with the most valuable economic uses, whatever that may be, if people are willing to pay for it that means that they find it economically valuable, so stated differently I think that for long term thermodynamic security it is desirable that the supply of block space be strictly less than the demand for block space.</p>
+          <p>Of course, predicting the future is very difficult. What will the demand be? As I mentioned earlier, it&#x27;s cyclical. You cannot possibly predict all the different variables that will affect demand.</p>
+          <p>So when I look back upon a lot of the Bitcoin improvement proposals for block space and block size, I think they were flawed. They tended only to look at increasing the block size. A lot of them were just pulling numbers out of a hat. These people were mostly considering short-term fixes, just kick the can down the road and then we&#x27;ll argue about the block size later when it becomes an issue again. And none of these BIPs really took economics into account. The way that they increased block size, it was generally just like, let some period of time go by and then double, triple, quadruple, just do something to increase the block size more because we expect that it&#x27;ll be cheaper from a resource standpoint and we should be able to handle it.</p>
+          <p>And so the result of that is that you&#x27;re basically going to be aborting any fee market that may develop at any point in time because you&#x27;re going to just flood so much supply into the market of block space. And also some of these BIPs were concerning because they actually gave the miners the power to potentially game the block size itself, which I think is not something that we want to do. We don&#x27;t really want to disrupt any of the current balance of power in the system. And then finally, BIP 103, I think, was the only one that actually concerned itself with safety parameters from a node operator point of view. And BIP 103 was Peter Wuille&#x27;s bandwidth increase, I think it was something like 17% per year increase on the block size.</p>
+          <p>So then we look out upon the rest of the ecosystem. There&#x27;s not a ton of networks out there that automatically adjust their block size or even have ways to easily adjust it. When I was looking out, I saw that Dash essentially has a master node voting mechanism. Ethereum in the proof-of-work phase was mainly based upon miners voting on the gas limits, and they were able to increase it if they agreed to do so. Then we have EIP 1559, which is a little bit dynamic in the sense that it has a target and then it kind of adjusts the base fee requirements for transactions up and down depending upon if the previous block was above or below the target. And then that is allowed to go up to basically double of the target of gas. I think that the validators can still vote on increasing that max, but don&#x27;t hold me to it.</p>
+          <p>Finally, Monero. Monero was particularly interesting because it is highly dynamic and it basically allows miners to increase the block size essentially if they take a penalty on the subsidy, which means that they have to increase the minimum transaction fee.</p>
+          <p>How does that work more specifically? With Monero, it looks at the median block size of the previous 100 blocks, and if that&#x27;s more than 60 kilobytes, then it allows you to create a new block that&#x27;s larger than that median block size. And then there&#x27;s basically a quadratic penalty formula that allows you to go up to as much as double the block size, but the higher you go, the more penalty the miners have to take on the subsidy, which means they have to require higher transaction fees to make up to offset that cost. So small increase is a small penalty, large increase is a much larger penalty.</p>
+          <p>And then if you try to do more than double, the block is invalid. And we can look at some charts. So here is in the red the block size and in the orange the total fees. Of course, 2017, 2018 is a bit off the charts, so we probably need to zoom in a bit more to see what some of the more recent periods look like. And you can see it tends to adjust pretty well.</p>
+          <p>Block size goes up, fees go up, block size goes down fees go down but then you zoom in even more and one of the issues that I have with this is because it&#x27;s this sliding window of just the past 100 blocks then if you essentially level out if the block size gets to be nearly flat then the fee or the penalty goes down therefore the fees go down again so it doesn&#x27;t really do a great job at sustaining fees it does a good job at buffering itself against the volatility and requiring people to pay more if we&#x27;re doing a sudden increase in the block size</p>
+          <p>so I think a little bit could be learned from this so the question that I have is can we adjust the supply of block space in response to demand and this is a really hard problem preferably we would be able to just look at the mempool and say how much mempool backlog is there and what are the fees in the mempool and so on and so forth but obviously you can&#x27;t have consensus rules based upon the mempool it&#x27;s just not going to work because there is no the mempool it&#x27;s not a guaranteed thing then as I said earlier we have to be really careful to not change the game theory of the system to not let miners potentially screw with it even more as we&#x27;ve already had several talks earlier that we&#x27;re talking about some of the terrible things that adversarial miners could already do today if they really wanted to and I think we should avoid getting into that situation and then finally we don&#x27;t want one-off edge cases to potentially create more volatility or be able to affect any sort of algorithm that we have here</p>
+          <p>so if we&#x27;re going to implement a dynamic algorithm I think we should learn from our own mistakes from other people&#x27;s mistakes especially look at difficulty adjustment algorithms I think there&#x27;s a number of parallels here we also had yesterday some talks about how there were bugs in Bitcoin&#x27;s difficulty adjustment algorithm</p>
+          <p>so we need to understand any of these dynamic adjustment algorithms need to be extremely well vetted even having off by one bugs having edge case bugs can actually create potentially catastrophic circumstances if someone decides to game them adversarially we can also look at the history of Bitcoin Cash and their dynamic adjustment algorithms for difficulty and I think they&#x27;ve they&#x27;re on like the third iteration and I think the really high level issue of the first two is basically they were trying to be too quick to adjust</p>
+          <p>and they discovered that the miners the miners discovered that created an advantage for them to basically go in and mine Bitcoin Cash for a little while come back out mine Bitcoin and go back and forth and really ping pong it around so you do have to realize that miners are going to do whatever they find is best for them not necessarily what you think is best for the network so if we&#x27;re looking at the Bitcoin block size this is when I started asking myself is it even possible like is there data in the blockchain that we can use to try to figure out what the demand for block space is so if we look at the block weight versus the fees one thing I think should be pretty clear is that as long as the actual block weight used is less than the maximum like I said earlier then fees are going to be pretty low there&#x27;s not going to be much contention for block space there&#x27;s not really going to be an auction market</p>
+          <p>so if we zoom in a bit more and this is also looking let&#x27;s see the first one is transaction fees per byte this is transaction fees per block weight as you can see there&#x27;s not really much difference between the two but once again we see if we zoom in even more when the blocks are not full fees are practically zero, one satoshi per virtual byte.</p>
+          <p>But then something changed in 2023, and I think this is around when people started putting their JPEGs, their NFTs, their other tokens and stuff into the blockchain. This is when we really started using up all of the available block space, even when sometimes the fees would stay really low. So maybe this is going to change. You can see it starts to drop off again very recently. You know, maybe that was a fad that is over.</p>
+          <p>I don&#x27;t think that we can continue expecting or assuming that blocks will not be full. And even if blocks are full, there will be times where the fees are really low just because there are now other use cases out there where people are willing to essentially bid the minimum relay amount and hope that they can use block space for some non-financial good. What if we look at block size versus mempool, which is basically the queued up demand for block space? And this is kind of what I was getting at, is these days we can&#x27;t really expect that there&#x27;s going to be a correlation between the two.</p>
+          <p>As a result, I don&#x27;t really see how looking at the block size at the previous blocks and their size is going to really allow us to have any sort of dynamic change that would allow us to create a sustainable fee market. But if we look at here is the mempool basically the Bitcoin mempool versus the Bitcoin blocks transaction fees, we can see there&#x27;s a pretty good correlation between the two, which should be somewhat obvious, right? Because mempool is basically just what&#x27;s waiting to get into blocks. So I think if we&#x27;re looking at trying to create some sort of algorithm, it really needs to be focused on what are the fees that are being collected by the miners, not what is the actual size of the blocks that are being created by the miners.</p>
+          <p>So if we&#x27;re doing that, how can we do it without changing the game theory? I think most people would agree that we don&#x27;t want to just let the miners vote on the block size. Then we have to ask ourselves, can we somehow do it based upon attributes of recent blocks and transactions? And the problem with that, of course, is that miners can stuff their blocks with whatever they want, and they&#x27;re just paying themselves their own fees, so that&#x27;s not very good game theory.</p>
+          <p>Can we fix it? I think possibly, and I&#x27;ll be interested in speaking with miners after this to see what they think, because I&#x27;m not a miner. I don&#x27;t know what other side effects this may have to your own business model or whatever.</p>
+          <p>But you know, if we don&#x27;t want miners to be able to stuff their own blocks and potentially manipulate any sort of dynamic block size algorithm, then I think we essentially need to have them pay forward the coinbase outputs. You know, whether this is the subsidy and the fees or just the fees, I don&#x27;t know that it really matters. But I think that this should be possible if we basically require those fees to be sent to some future miner with sort of an anyone-can-spend check lock time verify some point in the future, so that you&#x27;re essentially paying a random miner. And this would ensure that any fees that are going into the block are getting collected in the future, and you&#x27;re going to be collecting the fees from some miner at some point in the past. So this is kind of hand-wavy, but I&#x27;ve just been doing a little bit of modeling and was trying to figure out what are the different variables that you might want to put into a dynamic block size algorithm.</p>
+          <p>And I think that the first thing you look at is, well, are the blocks sufficiently empty? If so, that means there&#x27;s really no demand whatsoever, like we don&#x27;t even have people putting the JPEGs in the blockchain, and if so I would say look at how much weight was left over and just decrease the maximum size by that amount and keep ratcheting it down until we see that there&#x27;s some sort of market happening.</p>
+          <p>If the blocks are full, then I think you want to similar to the difficulty adjustment algorithm, basically create epochs of maybe 1,000, 2,000 blocks or so. I wouldn&#x27;t go less than 1,000 blocks, and that&#x27;s just due to the inherent volatility, the nature of the demand for block space. There are both daily and weekly cycles of demand for block space on a regular basis, and this also gets rid of some of the other volatility issues if you&#x27;re trying to adjust things too quickly.</p>
+          <p>And basically look at the trend between the previous period and the current period, and these numbers might not make much sense yet, but if the current period is less than 10 sats per weight unit, then maybe bring down the block size by just a little bit. If it&#x27;s larger than that, then I would recommend using some sort of quadratic formula to adjust the actual block size, basically between like half and 2x. And the reason that I think a quadratic formula makes sense is because of that one of the first charts that I showed where the fees don&#x27;t go up linearly. Like once you have an actual auction market for block space, the fees don&#x27;t go up linearly to demand, they really go up exponentially. So a little bit more demand actually causes the fees to get jacked up significantly, and so we should understand that and adjust with that understanding.</p>
+          <p>And then finally, you want to have some floor and ceiling safety limits and sanity checks, and what are those? That&#x27;s up for debate. I&#x27;ll have recommendations. So this is how I came to the conclusion that the 10 sats per weight unit is a pretty good indicator. This is essentially I chunked it up into 1,000 block segments over the past several years and saw that once we were well above the 10 satoshi per weight unit in fees, those were the times when there was actual decent mempool backlog, there were people actually having to bid for block space. So this is the closest thing that I&#x27;ve been able to come to so far for an approximation of figuring out when there is real demand for block space that we might then be able to use to input into some sort of adjustment.</p>
+          <p>Now what about the node operators? We don&#x27;t want to disenfranchise them either, and so this is one of the other projects I&#x27;ve been doing for many years, is checking how quickly does a node sync. And basically the right side is the older node versions, and as you go to the left it gets newer and newer, and we see that the node software is getting more and more performance, and that is good. We don&#x27;t want to disrupt that. This is another way to visualize that, is over time, over each release, is it getting faster, slower, in general, or are we kind of treading water? But as you know, the blockchain only gets larger and larger, so we want to keep being able to improve the performance of node syncing and validation, and we don&#x27;t want this chart to go up and to the right because that means it&#x27;s getting too expensive for people to operate their full nodes.</p>
+          <p>I&#x27;ve also done some research into peer bandwidth, and this is one of the more disconcerting things about the network, I think. This is mostly a result of the fact that people are running their nodes at home on residential broadband connections, which are almost always asymmetric. Your upstream is almost always incredibly tiny compared to your downstream, and so it seems like most of the nodes out there have less than 30 or so megabits per second upstream So we know that there are a number of different laws when it comes to technological advancement and progression.</p>
+          <p>Everyone&#x27;s familiar with Moore&#x27;s law, but most other computing resources have their own type of law, whether that&#x27;s around bandwidth, disk space, so on and so forth.</p>
+          <p>And I&#x27;m just putting this here because these are potential ideas, things to keep in mind if we&#x27;re looking at what should various sanity checks be. And I think James O&#x27;Beirn is going to have some discussion into some of these edge cases, and hopefully that will be able to then be integrated into my thought process as well. So here is an example of download and downstream bandwidth over the years. As we can see, that&#x27;s increasing a lot, but like I said, upstream is really what I&#x27;m more concerned about. There&#x27;s not a lot of good data out there. This is from Ookla, and what you&#x27;ll notice is from 2021 to 2022, I think they somehow significantly changed how they were actually measuring upstream bandwidth, and they seem to have wanted to hide this. Like I had to go back on the web archive in order to find some of these old charts. But suffice to say, if you look at the columns which are showing the delta year over year, it looks like 10, 15, 20 percent per year increase in overall global upstream bandwidth. I&#x27;m sure that&#x27;s not evenly distributed, but that&#x27;s the nature of technology.</p>
+          <p>So like I said, we want sanity checks on the floor and the ceiling if we were going to implement some sort of hard ceiling sanity check within the context of a dynamic block size algorithm. Currently my suggestion would be upstream bandwidth, and so it would be something as simple as saying take 50,000 block epoch, which is about a year, and every 50,000 blocks increase the max cap by 10, 15, 20, depending on what people think is safe. What is safe? This is what it would look like if we started implementing that algorithm as the hard cap. And like I said, this is the super hard cap. There would be another dynamic lower cap that would be based upon the economics and the demand for block space.</p>
+          <p>But if we did 20% per year, then by 2040 we would have like 15x the total block weight. And if we went with the more conservative 10% per year, then by 2040 it would be probably around 15, 16 million weight units, so like 4x of the current max block weight. And then of course there&#x27;s a question of do we hard fork or soft fork? It seems like with sufficient creativity, almost anything can be soft forked.</p>
+          <p>Hat tip to Jeremy Rubin for letting me know that you could do a block size increase if you just changed the Merkle root so that we have a new Merkle root in the coinbase output that you would commit all the transactions to. The downside to that is that it would essentially be even more of a blinding soft fork than the SegWit soft fork was. The SegWit soft fork only blinded nodes to SegWit transactions. They were still able to see non-SegWit transactions. A block size soft fork would blind legacy nodes to all transactions other than the coinbase transactions. They would only see the coinbase transaction in the block. They would still see other transactions in the mempool, they just wouldn&#x27;t see them getting confirmed.</p>
+          <p>This is of course always going to be one of the most contentious things to talk about, whether hard fork or soft fork is worth it. From a design space and cleanliness and technical debt perspective, a hard fork is cleaner, but that I&#x27;m sure will be up for a debate. Personally, I do think hard forks are feasible on a long enough time frame, and I&#x27;ve done some research into this into node operators and how long they tend to run their node versions for.</p>
+          <p>So here you can see because a new version of Bitcoin Core comes out about every six months, so every 25 weeks on this chart, and you can see after about three years pretty much everybody has upgraded their node. A different way of visualizing that: how many weeks does it take for 95% of Bitcoin Core nodes to stop running their current release version? And we can see usually that&#x27;s less than two years, but sometimes it&#x27;s getting up to the three year mark. So I would say a hard fork, if it&#x27;s scheduled more than three or four years in the future and of course non-contentious or not too contentious, that it should be feasible to actually pull that off without creating a chain split.</p>
+          <p>But to recap, this is a complex multi-faceted topic and there&#x27;s a lot of stakeholders who have their own interests. And my main thing is that I don&#x27;t think anyone can choose the right block size because I think this is a very dynamic market and no one can predict what the demand for block space will be. And as we continue building out more things on top of Bitcoin, the demand itself on the main chain will fluctuate.</p>
+          <p>So we have to ask ourselves: what are we really trying to do here? What are we trying to optimize for? What are the things that we&#x27;re trying to keep from breaking? What do we consider to be a healthy state of the network? How do we support thermodynamic security, but how do we also continue to incentivize innovation on other layers? Like there needs to be some cost that drives people to find efficiencies by developing on other layers, but how do we also do this while remaining constrained within safety limits so that we don&#x27;t disenfranchise node operators?</p>
+          <p>And how do we still allow ourselves to take advantage of technological advancement? I think not doing so is a real foot gun. This is basically free throughput that is given to us by an extremely diverse ecosystem of engineers and hardware developers and so on and so forth, and to just throw that out the window I think is pretty ridiculous. And then finally, and possibly controversially, I think that hard forks on a long enough time scale are probably safe. So there&#x27;s a few major things that are debatable and I think we should have conversations about, but I think in order to do something like this you have to fix the block stuffing problem by changing how the coinbase outputs are locked. Some sort of dynamic weekly or possibly longer adjustment algorithm that isn&#x27;t too volatile could be implemented, and then of course hard floor and ceiling based upon various safety limits. And if you&#x27;re going to do a hard fork, then I think it needs to be done fairly far in the future so that everyone is on the same page with their software.</p>
+          <p>So looking forward to discussing this with all of the stakeholders involved. And like I said, this is not me playing Chicken Little and saying the sky is falling and we need to do something right now. This is me looking out really, really far in the future and saying there&#x27;s a number of long-term problems that we need solutions for. And I think that the solutions are out there, we just need to figure out how to get on the same page about them. Thank you.</p>
+          </article>
+          <nav class="transcript-nav" aria-label="Transcript navigation">
+            <div class="transcript-nav-prev">&larr; Newer: <a href="/transcripts/presentations/Litecoin_Summit_2025-How_to_Protect_Yourself_from_a_Wrench_Attack.html">An Analysis of Wrench Attacks</a></div>
+            <div class="transcript-nav-hub"><a href="/presentations.html">All Presentations</a></div>
+            <div class="transcript-nav-next">Older: <a href="/transcripts/presentations/MIT_Bitcoin_Expo_2025-Bitcoin_Address_Poisoning_Attacks.html">Address Poisoning Attacks</a> &rarr;</div>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="section well">
+    <div class="container">
+      <div class="row">
+        <div class="text-left col-xs-12 col-sm-6 col-lg-6 col-md-6">
+          <div id="cse">
+            <div class="gcse-search"></div>
+          </div>
+        </div>
+        <div class="text-right col-xs-12 col-sm-6 col-lg-6 col-md-6">
+          <a href="/contact.php" aria-label="Contact Jameson" class="icon-email"></a>
+          &nbsp;
+          <a href="/pgpkey.html" target="_blank" rel="noopener" aria-label="Jameson's PGP Key" class="icon-pgp"></a>
+          &nbsp;
+          <a href="https://t.me/statoshi" target="_blank" rel="noopener" aria-label="Jameson's Telegram Account" class="icon-telegram"></a>
+          &nbsp;
+          <a href="https://keybase.io/lopp" target="_blank" rel="noopener" aria-label="Jameson's Keybase Account" class="icon-keybase"></a>
+          &nbsp;
+          <a href="https://github.com/jlopp" target="_blank" rel="noopener" aria-label="Jameson's Github Account" class="icon-github"></a>
+          &nbsp;
+          <a href="https://nostr.directory/p/lopp" target="_blank" rel="noopener" aria-label="Jameson's nostr Account" class="icon-nostr"></a>
+          &nbsp;
+          <a href="https://x.com/lopp" target="_blank" rel="noopener" aria-label="Jameson's X Account" class="icon-x"></a>
+          &nbsp;
+          <a href="https://www.reddit.com/user/statoshi/" target="_blank" rel="noopener" aria-label="Jameson's Reddit Account" class="icon-reddit"></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="text-center">
+    <div class="container">
+      <div class="row">
+        <div class="col-xs-12">
+          <p class="footer">No copyright ever. No rights reserved.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="/js/combined.js"></script>
+</body>
+</html>

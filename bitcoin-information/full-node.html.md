@@ -3,7 +3,7 @@
 > Canonical URL: https://www.lopp.net/bitcoin-information/full-node.html
 > Source File on GitHub: https://github.com/jlopp/lopp.net/blob/master/bitcoin-information/full-node.html
 > Curation & PR Guidelines (for humans and AI agents): https://github.com/jlopp/lopp.net/blob/master/AGENTS.md
-> Last Updated: 2026-12-26
+> Last Updated: 2026-12-27
 
 While managing your own keys ensures that you can't lose your money due to the negligence or maliciousness of a custodian, running a full node ensures that you can't be tricked into accepting invalid bitcoin payments. Running and using your own node gives you the strongest security model Bitcoin has to offer.
 

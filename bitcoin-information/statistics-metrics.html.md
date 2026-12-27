@@ -3,7 +3,7 @@
 > Canonical URL: https://www.lopp.net/bitcoin-information/statistics-metrics.html
 > Source File on GitHub: https://github.com/jlopp/lopp.net/blob/master/bitcoin-information/statistics-metrics.html
 > Curation & PR Guidelines (for humans and AI agents): https://github.com/jlopp/lopp.net/blob/master/AGENTS.md
-> Last Updated: 2026-12-26
+> Last Updated: 2026-12-27
 
 There are a plethora of metrics that can be observed about the system in order to gauge its adoption and use.
 

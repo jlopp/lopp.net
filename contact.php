@@ -35,7 +35,7 @@
   <link rel="stylesheet" href="/css/bootstrap.css">
   <link id="mystyle" rel="stylesheet" href="/css/style.css">
 
-  <script src="js/jquery-3.5.0.slim.min.js"></script>
+  <script src="js/jquery-3.5.1.slim.min.js"></script>
   <script>
 
     function sha256(ascii) {
@@ -376,7 +376,7 @@ NjT4rMUesCnjTVHVM9KXvMemwAhhYbM=
         },
         "inLanguage": "en",
         "license": "https://creativecommons.org/publicdomain/zero/1.0/",
-        "dateModified": "2026-12-26"
+        "dateModified": "2026-12-27"
       },
       {
         "@type": "BreadcrumbList",
@@ -410,12 +410,12 @@ NjT4rMUesCnjTVHVM9KXvMemwAhhYbM=
       <a class="navbar-brand" href="/">Jameson Lopp</a> </div>
       <div class="collapse navbar-collapse" id="myDefaultNavbar1">
         <ul class="nav navbar-nav">
-          <li><a href="articles" title="articles">Articles</a></li>
-          <li><a href="presentations" title="presentations">Presentations</a></li>
-          <li><a href="interviews" title="interviews">Interviews</a></li>
-          <li><a href="projects" title="projects">Projects</a></li>
-          <li><a href="bitcoin-information" title="bitcoin info">Bitcoin Info</a></li>
-          <li><a href="lightning-information" title="lightning info">Lightning Info</a></li>
+          <li><a href="articles.html" title="articles">Articles</a></li>
+          <li><a href="presentations.html" title="presentations">Presentations</a></li>
+          <li><a href="interviews.html" title="interviews">Interviews</a></li>
+          <li><a href="projects.html" title="projects">Projects</a></li>
+          <li><a href="bitcoin-information.html" title="bitcoin info">Bitcoin Info</a></li>
+          <li><a href="lightning-information.html" title="lightning info">Lightning Info</a></li>
           <li class="active"><a href="#" title="contact">Contact<span class="sr-only">(current)</span></a></li>
           <li><input class="toggle-input" type="checkbox" aria-label="toggle dark mode" id="permanent"><label for="permanent"></label></li>
         </ul>
@@ -430,7 +430,7 @@ NjT4rMUesCnjTVHVM9KXvMemwAhhYbM=
         <h1>Contact</h1>
         <p>My goal is to spread knowledge of cryptographic systems and liberating technologies.</p>
         <br>
-        <p>Do you have a question about Bitcoin? Please check my <a href="/bitcoin-information">educational resources</a> first.</p>
+        <p>Do you have a question about Bitcoin? Please check my <a href="/bitcoin-information.html">educational resources</a> first.</p>
       </div>
     </div>
   </div>
@@ -473,9 +473,9 @@ NjT4rMUesCnjTVHVM9KXvMemwAhhYbM=
           </div>
         </div>
         <div class="text-right col-xs-12 col-sm-6 col-lg-6 col-md-6">
-          <a href="/contact" aria-label="Contact Jameson" class="icon-email"></a>
+          <a href="/contact.php" aria-label="Contact Jameson" class="icon-email"></a>
           &nbsp;
-          <a href="/pgpkey" target="_blank" rel="noopener" aria-label="Jameson's PGP Key" class="icon-pgp"></a>
+          <a href="/pgpkey.html" target="_blank" rel="noopener" aria-label="Jameson's PGP Key" class="icon-pgp"></a>
           &nbsp;
           <a href="https://t.me/statoshi" target="_blank" rel="noopener" aria-label="Jameson's Telegram Account" class="icon-telegram"></a>
           &nbsp;

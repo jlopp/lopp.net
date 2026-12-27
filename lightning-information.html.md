@@ -3,7 +3,7 @@
 > Canonical URL: https://www.lopp.net/lightning-information.html
 > Source File on GitHub: https://github.com/jlopp/lopp.net/blob/master/lightning-information.html
 > Curation & PR Guidelines (for humans and AI agents): https://github.com/jlopp/lopp.net/blob/master/AGENTS.md
-> Last Updated: 2026-12-26
+> Last Updated: 2026-12-27
 
 The Lightning Network is being developed as a means of making bitcoin payments faster, cheaper, and more private. It's still experimental and reckless to use for large amounts of money. The goal of this page is to provide an index of curated high quality educational resources and information about the network to make it easier to educate yourself.
 

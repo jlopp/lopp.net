@@ -3,7 +3,7 @@
 > Canonical URL: https://www.lopp.net/bitcoin-information/art-music.html
 > Source File on GitHub: https://github.com/jlopp/lopp.net/blob/master/bitcoin-information/art-music.html
 > Curation & PR Guidelines (for humans and AI agents): https://github.com/jlopp/lopp.net/blob/master/AGENTS.md
-> Last Updated: 2026-12-26
+> Last Updated: 2026-12-27
 
 Artists have been creating Bitcoin themed works in a variety of mediums since the early days of this technology.
 
