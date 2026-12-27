@@ -22,6 +22,8 @@
   <meta property="og:url" content="https://www.lopp.net/contact.php">
   <meta property="og:title" content="Contact Jameson Lopp">
 
+  <link rel="canonical" href="https://www.lopp.net/contact.php">
+  <link rel="alternate" type="text/markdown" href="https://www.lopp.net/llms.txt" title="LLM Site Index (llms.txt)">
   <link rel="shortcut icon" href="/favicon.ico">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   <link href="https://www.google-analytics.com" rel="preconnect" crossorigin>
@@ -356,15 +358,42 @@ NjT4rMUesCnjTVHVM9KXvMemwAhhYbM=
 
     gtag('config', 'G-V9T1MNTG7V');
   </script>
-  <script type = "application/ld+json">
+  <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [{
-        "@type": "ListItem",
-        "position": "1",
-        "name": "Contact Jameson Lopp",
-        "item": "https://www.lopp.net/contact"
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://www.lopp.net/contact.php#webpage",
+        "name": "Jameson Lopp :: Contact",
+        "description": "Contact form for reaching Jameson Lopp.",
+        "url": "https://www.lopp.net/contact.php",
+        "author": {
+          "@type": "Person",
+          "@id": "https://www.lopp.net/#jameson-lopp",
+          "name": "Jameson Lopp",
+          "url": "https://www.lopp.net/"
+        },
+        "inLanguage": "en",
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "dateModified": "2026-12-26"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Jameson Lopp",
+            "item": "https://www.lopp.net/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Jameson Lopp :: Contact",
+            "item": "https://www.lopp.net/contact.php"
+          }
+        ]
       }
     ]
   }

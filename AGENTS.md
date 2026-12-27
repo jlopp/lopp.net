@@ -90,7 +90,7 @@ All resource pages share the same template. Follow it exactly.
 3. Insert an `<li>` in alphabetical position within the section's `<ul>`.
 4. Match the exact markup above (`target="_blank" rel="noopener"`).
 5. The description text after the link must be no more than 40 characters long.
-6. No `sitemap.xml` change is needed — it lists pages, not individual links.
+6. Run `python3 scripts/validate_resources.py --check-urls` to verify markup, deduplication, and URL reachability (and optionally `python3 scripts/generate_ai_index.py` to refresh `.md` mirrors, `llms.txt`, and `catalog.json`).
 7. Commit with a message naming the resource and the page/section it went into.
 
 ### Common pitfalls

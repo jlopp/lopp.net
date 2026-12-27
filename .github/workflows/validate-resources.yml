@@ -1,0 +1,33 @@
+name: "Validate Resource Submissions"
+
+on:
+  pull_request:
+    branches: [master]
+    paths:
+      - "bitcoin-information/**"
+      - "lightning-information.html"
+      - "scripts/validate_resources.py"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-resources:
+    name: Validate AGENTS.md Curation & Markup Rules
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install BeautifulSoup4
+        run: pip install beautifulsoup4
+
+      - name: Run AGENTS.md Resource Validator
+        run: python3 scripts/validate_resources.py --base "origin/${{ github.base_ref }}" --check-urls
