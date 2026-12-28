@@ -23,7 +23,7 @@ Because Bitcoin is an open collaborative project, discussing current events and 
 - [Delving Bitcoin Forum](https://delvingbitcoin.org/)
 - [List of IRC Channels](https://en.bitcoin.it/wiki/IRC_channels)
 - [Nostr](https://nostr.directory/)
-- [X / Twitter](https://www.lopp.net/bitcoin-information/twitter.html)
+- [Social Media Lists](https://www.lopp.net/bitcoin-information/twitter.html)
 
 ---
 

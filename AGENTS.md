@@ -342,8 +342,12 @@ seminar groups worldwide. Regional meetup sections = recurring local in-person
 Bitcoin meetup groups (permanent physical co-working spaces belong on
 `careers.html` "Physical Community Spaces").
 
-**[twitter.html](bitcoin-information/twitter.html)** — Sections: X Lists.
-Guidance: Only curated X/Twitter *lists*, not individual accounts.
+**[twitter.html](bitcoin-information/twitter.html)** — Sections: X (Twitter)
+Lists & Directories; Nostr Follow Packs & Directories; Bluesky Starter Packs &
+Feeds; YouTube Channel Directories; Substack & LinkedIn Lists; Reddit Community
+Directories; Mastodon & Fediverse Lists; GitHub & Contributor Directories.
+Guidance: Only curated *lists*, follow packs, starter packs, and multi-person
+directories of reputable Bitcoin voices — never individual social accounts.
 
 **[online-offline-classes.html](bitcoin-information/online-offline-classes.html)**
 — Sections: Non-technical Online Classes; Technical Online Classes; Technical

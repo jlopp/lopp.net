@@ -183,8 +183,8 @@ SEO_META_OVERRIDES: dict[str, dict[str, str]] = {
         "og_slug": "events",
     },
     "bitcoin-information/twitter.html": {
-        "title": "Curated Bitcoin X (Twitter) Lists: Core Devs & Researchers | Lopp",
-        "description": "Filter out social media noise with curated X (Twitter) lists tracking active Bitcoin Core contributors, protocol researchers, and high-signal analysts.",
+        "title": "Curated Bitcoin Social Media Lists: X, Nostr, Bluesky & YouTube | Lopp",
+        "description": "Follow reputable Bitcoin developers, researchers, and educators via curated lists and starter packs across X (Twitter), Nostr, Bluesky, YouTube, Reddit, and GitHub.",
         "og_slug": "twitter",
     },
     "bitcoin-information/online-offline-classes.html": {
@@ -280,7 +280,7 @@ GUIDE_CARD_INFO: dict[str, tuple[str, str]] = {
     "bitcoin-information/news.html": ("Bitcoin News & Newsletters", "Signal-focused news sites & Optech-style newsletters"),
     "bitcoin-information/discussion-forums.html": ("Forums & Mailing Lists", "Bitcoin-Dev, Delving Bitcoin, StackExchange & Nostr"),
     "bitcoin-information/events.html": ("Conferences, BitDevs & Meetups", "Global Bitcoin events, Socratic Seminars & local groups"),
-    "bitcoin-information/twitter.html": ("Curated Bitcoin X Lists", "Filtered lists of Core developers & researchers"),
+    "bitcoin-information/twitter.html": ("Bitcoin Social Media Lists", "Curated lists across X, Nostr, Bluesky, YouTube & GitHub"),
     "bitcoin-information/online-offline-classes.html": ("Bitcoin Courses & Bootcamps", "Structured online classes, residencies & quizzes"),
     "bitcoin-information/careers.html": ("Bitcoin Jobs & Dev Grants", "Job boards, internships, open-source grants & hubs"),
     "bitcoin-information/charity.html": ("Bitcoin Charities & Grants", "Verified BTC-accepting nonprofits & developer funding"),
