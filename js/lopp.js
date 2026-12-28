@@ -78,9 +78,13 @@ function applyDarkLightMode() {
   var styleEl = document.getElementById("mystyle");
   if (!styleEl) return;
 
+  var curHref = styleEl.getAttribute("href") || "";
+  var queryIdx = curHref.indexOf("?");
+  var querySuffix = queryIdx !== -1 ? curHref.slice(queryIdx) : "";
+
   if (currentClass == "dark") {
-    if (styleEl.getAttribute("href") == "/css/style.css") {
-      styleEl.setAttribute("href", "/css/dark.css");
+    if (curHref.indexOf("/css/style.css") === 0) {
+      styleEl.setAttribute("href", "/css/dark.css" + querySuffix);
     }
     // only important for setting state on initial page load for pages with a toggle button
     const toggle = document.querySelector('.toggle-input');
@@ -88,8 +92,8 @@ function applyDarkLightMode() {
       toggle.checked = true;
     }
   } else {
-    if (styleEl.getAttribute("href") == "/css/dark.css") {
-      styleEl.setAttribute("href", "/css/style.css");
+    if (curHref.indexOf("/css/dark.css") === 0) {
+      styleEl.setAttribute("href", "/css/style.css" + querySuffix);
     }
   }
 }
@@ -291,7 +295,9 @@ function initArchiveFilters() {
         var el = grid.children[i];
         if (el.classList.contains('archive-empty')) continue;
         var text = (el.textContent || '').toLowerCase();
-        var yearMatch = text.match(/\b(20\d{2})\b/);
+        var dateEl = el.querySelector('.date');
+        var dateText = dateEl ? (dateEl.textContent || '') : '';
+        var yearMatch = dateText.match(/\b(20\d{2})\b/) || text.match(/\b(20\d{2})\b/);
         var mediaType = el.classList.contains('vid') ? 'vid' : (el.classList.contains('audio') ? 'audio' : 'article');
         cards.push({
           el: el,
@@ -309,8 +315,8 @@ function initArchiveFilters() {
       var emptyEl = null;
 
       var activeType = 'all';
-      var activeYear = 'all';
-      var query = '';
+      var activeYear = yearSelect ? (yearSelect.value || 'all') : 'all';
+      var query = searchInput ? (searchInput.value || '') : '';
 
       function applyFilters() {
         var visible = 0;
@@ -347,10 +353,13 @@ function initArchiveFilters() {
       }
 
       if (searchInput) {
-        searchInput.addEventListener('input', function () {
+        var onSearchChange = function () {
           query = searchInput.value || '';
           applyFilters();
-        });
+        };
+        searchInput.addEventListener('input', onSearchChange);
+        searchInput.addEventListener('search', onSearchChange);
+        searchInput.addEventListener('keyup', onSearchChange);
       }
 
       for (var b = 0; b < typeBtns.length; b++) {
@@ -367,10 +376,16 @@ function initArchiveFilters() {
       }
 
       if (yearSelect) {
-        yearSelect.addEventListener('change', function () {
+        var onYearChange = function () {
           activeYear = yearSelect.value || 'all';
           applyFilters();
-        });
+        };
+        yearSelect.addEventListener('change', onYearChange);
+        yearSelect.addEventListener('input', onYearChange);
+      }
+
+      if (query || activeYear !== 'all') {
+        applyFilters();
       }
     })(toolbars[t]);
   }
