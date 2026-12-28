@@ -75,9 +75,12 @@ function applyDarkLightMode() {
     currentClass = document.cookie.split(";")[0].split("=")[1];
   }
 
+  var styleEl = document.getElementById("mystyle");
+  if (!styleEl) return;
+
   if (currentClass == "dark") {
-    if (document.getElementById("mystyle").getAttribute("href") == "/css/style.css") {
-      document.getElementById("mystyle").setAttribute("href", "/css/dark.css");
+    if (styleEl.getAttribute("href") == "/css/style.css") {
+      styleEl.setAttribute("href", "/css/dark.css");
     }
     // only important for setting state on initial page load for pages with a toggle button
     const toggle = document.querySelector('.toggle-input');
@@ -85,8 +88,8 @@ function applyDarkLightMode() {
       toggle.checked = true;
     }
   } else {
-    if (document.getElementById("mystyle").getAttribute("href") == "/css/dark.css") {
-      document.getElementById("mystyle").setAttribute("href", "/css/style.css");
+    if (styleEl.getAttribute("href") == "/css/dark.css") {
+      styleEl.setAttribute("href", "/css/style.css");
     }
   }
 }
@@ -272,4 +275,157 @@ if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', initPageNav);
 } else {
   initPageNav();
+}
+
+/* Client-side archive search & filtering for articles, interviews, and presentations */
+function initArchiveFilters() {
+  var toolbars = document.querySelectorAll('.archive-toolbar');
+  for (var t = 0; t < toolbars.length; t++) {
+    (function (toolbar) {
+      var targetSel = toolbar.getAttribute('data-archive-target');
+      var grid = targetSel ? document.querySelector(targetSel) : null;
+      if (!grid) return;
+
+      var cards = [];
+      for (var i = 0; i < grid.children.length; i++) {
+        var el = grid.children[i];
+        if (el.classList.contains('archive-empty')) continue;
+        var text = (el.textContent || '').toLowerCase();
+        var yearMatch = text.match(/\b(20\d{2})\b/);
+        var mediaType = el.classList.contains('vid') ? 'vid' : (el.classList.contains('audio') ? 'audio' : 'article');
+        cards.push({
+          el: el,
+          text: text,
+          year: yearMatch ? yearMatch[1] : '',
+          type: mediaType
+        });
+      }
+
+      var total = cards.length;
+      var searchInput = toolbar.querySelector('.archive-search-input');
+      var typeBtns = toolbar.querySelectorAll('.archive-filter-btn[data-filter-type]');
+      var yearSelect = toolbar.querySelector('.archive-year-select');
+      var countEl = toolbar.querySelector('.archive-count');
+      var emptyEl = null;
+
+      var activeType = 'all';
+      var activeYear = 'all';
+      var query = '';
+
+      function applyFilters() {
+        var visible = 0;
+        var q = query.trim().toLowerCase();
+        for (var c = 0; c < cards.length; c++) {
+          var item = cards[c];
+          var matchType = (activeType === 'all') || (item.type === activeType);
+          var matchYear = (activeYear === 'all') || (item.year === activeYear);
+          var matchQuery = !q || (item.text.indexOf(q) !== -1);
+
+          if (matchType && matchYear && matchQuery) {
+            item.el.style.display = '';
+            visible++;
+          } else {
+            item.el.style.display = 'none';
+          }
+        }
+
+        if (countEl) {
+          countEl.textContent = 'Showing ' + visible + ' of ' + total;
+        }
+
+        if (visible === 0) {
+          if (!emptyEl) {
+            emptyEl = document.createElement('div');
+            emptyEl.className = 'archive-empty';
+            emptyEl.textContent = 'No matching entries found. Try clearing your search or filter.';
+            grid.appendChild(emptyEl);
+          }
+          emptyEl.style.display = '';
+        } else if (emptyEl) {
+          emptyEl.style.display = 'none';
+        }
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener('input', function () {
+          query = searchInput.value || '';
+          applyFilters();
+        });
+      }
+
+      for (var b = 0; b < typeBtns.length; b++) {
+        (function (btn) {
+          btn.addEventListener('click', function () {
+            for (var k = 0; k < typeBtns.length; k++) {
+              typeBtns[k].classList.remove('active');
+            }
+            btn.classList.add('active');
+            activeType = btn.getAttribute('data-filter-type') || 'all';
+            applyFilters();
+          });
+        })(typeBtns[b]);
+      }
+
+      if (yearSelect) {
+        yearSelect.addEventListener('change', function () {
+          activeYear = yearSelect.value || 'all';
+          applyFilters();
+        });
+      }
+    })(toolbars[t]);
+  }
+}
+
+/* 1-click Copy PGP Key button */
+function initPgpCopy() {
+  var btn = document.getElementById('copy-pgp-btn');
+  if (!btn || btn.dataset.bound) return;
+  btn.dataset.bound = '1';
+  btn.addEventListener('click', function () {
+    var targetSel = btn.getAttribute('data-copy-target');
+    var target = targetSel ? document.querySelector(targetSel) : null;
+    if (!target) return;
+    var keyText = (target.textContent || '').trim();
+    var originalLabel = btn.textContent;
+
+    function showCopied() {
+      btn.textContent = 'Copied to Clipboard!';
+      setTimeout(function () {
+        btn.textContent = originalLabel;
+      }, 2200);
+    }
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(keyText).then(showCopied).catch(function () {
+        fallbackCopy(keyText, showCopied);
+      });
+    } else {
+      fallbackCopy(keyText, showCopied);
+    }
+  });
+
+  function fallbackCopy(text, cb) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      if (cb) cb();
+    } catch (e) {}
+    document.body.removeChild(ta);
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', function () {
+    initArchiveFilters();
+    initPgpCopy();
+  });
+} else {
+  initArchiveFilters();
+  initPgpCopy();
 }

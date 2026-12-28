@@ -726,16 +726,16 @@ def render_transcript_html_page(
 
   <style>
   {critical_css}
-  .transcript-breadcrumb {{ font-size: 13px; margin: 16px 0 6px; color: #666; }}
+  .transcript-breadcrumb {{ font-size: 13px; margin: 16px 0 6px; color: #555; }}
   .transcript-venue {{ font-size: 16px; margin: 4px 0 8px; }}
-  .transcript-meta-bar {{ font-size: 13px; color: #666; margin-bottom: 18px; line-height: 1.7; }}
-  .transcript-media {{ max-width: 680px; margin: 18px 0 26px; }}
-  .transcript-audio {{ margin: 16px 0 24px; }}
-  .transcript-body {{ font-size: 16px; line-height: 1.75; max-width: 78ch; margin-top: 10px; margin-bottom: 36px; }}
+  .transcript-meta-bar {{ font-size: 13px; color: #555; margin: 0 auto 18px; line-height: 1.7; max-width: 74ch; }}
+  .transcript-media {{ max-width: 680px; margin: 18px auto 26px; }}
+  .transcript-audio {{ max-width: 74ch; margin: 16px auto 24px; }}
+  .transcript-body {{ font-size: 16px; line-height: 1.75; max-width: 74ch; margin: 10px auto 36px; }}
   .transcript-body p {{ margin-bottom: 1.15em; }}
   .speaker-label {{ color: #CC4C00; }}
   .turn-marker {{ color: #CC4C00; font-weight: 700; margin-right: 4px; }}
-  .transcript-nav {{ display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 0 32px; border-top: 1px solid #e3e3e3; font-size: 14px; max-width: 78ch; }}
+  .transcript-nav {{ display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 0 32px; border-top: 1px solid #e3e3e3; font-size: 14px; max-width: 74ch; margin: 0 auto; }}
   </style>
   <link rel="stylesheet" href="/css/bootstrap.css">
   <link id="mystyle" rel="stylesheet" href="/css/style.css">
@@ -755,7 +755,7 @@ def render_transcript_html_page(
 </head>
 
 <body>
-  <nav class="navbar navbar-default col-sm-offset-0 col-sm-12 col-md-offset-0 col-md-12 col-lg-offset-0 col-lg-12">
+  <nav class="navbar navbar-default">
     <div class="container">
       <div class="navbar-header">
         <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#myDefaultNavbar1" aria-expanded="false"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar"></span> <span class="icon-bar"></span> <span class="icon-bar"></span> </button>
@@ -778,7 +778,7 @@ def render_transcript_html_page(
   <section class="inner-background">
     <div class="container">
       <div class="row">
-        <div class="col-xs-12 text-left col-lg-offset-1 col-lg-10 col-md-10 col-md-offset-1 col-sm-10 col-sm-offset-1">
+        <div class="col-xs-12 text-left col-sm-10 col-sm-offset-1 col-md-10 col-md-offset-1 col-lg-8 col-lg-offset-2">
           <p class="transcript-breadcrumb"><a href="/">Jameson Lopp</a> &rsaquo; <a href="/{hub_page}">{hub_label}</a> &rsaquo; Transcript</p>
           <h1>{html.escape(headline)}</h1>
 {venue_subtitle}          <br>
@@ -789,7 +789,7 @@ def render_transcript_html_page(
   <section>
     <div class="container">
       <div class="row">
-        <div class="col-xs-12 text-left col-lg-offset-1 col-lg-10 col-md-10 col-md-offset-1 col-sm-10 col-sm-offset-1">
+        <div class="col-xs-12 text-left col-sm-10 col-sm-offset-1 col-md-10 col-md-offset-1 col-lg-8 col-lg-offset-2">
           <br>
           <div class="transcript-meta-bar">
             <span>{word_count:,} words &middot; ~{reading_minutes} min read</span>

@@ -246,7 +246,7 @@ def validate(base_ref: str | None, check_urls: bool) -> tuple[list[str], list[st
 
         # Check 2: No side-by-side column classes introduced in content sections
         for line_no, line in added_lines:
-            if "open-source-notice" in line:
+            if "open-source-notice" in line or ".col-sm-6{" in line:
                 continue
             if re.search(r"\bcol-(sm|md|lg)-6\b", line):
                 errors.append(

@@ -3,7 +3,7 @@
 > Canonical URL: https://www.lopp.net/bitcoin-information/data-anchor.html
 > Source File on GitHub: https://github.com/jlopp/lopp.net/blob/master/bitcoin-information/data-anchor.html
 > Curation & PR Guidelines (for humans and AI agents): https://github.com/jlopp/lopp.net/blob/master/AGENTS.md
-> Last Updated: 2026-12-27
+> Last Updated: 2026-12-28
 
 Bitcoin's blockchain can be used for more than just transfers of BTC between peers. It can also be used to create an immutable timestamped record of small amounts of data, which enables other protocols and applications to make use of Bitcoin's security properties.
 
@@ -17,6 +17,7 @@ Bitcoin's blockchain can be used for more than just transfers of BTC between pee
 
 ## View Data Anchors (`#view_data`)
 
+- [Bitcoin Footnotes](https://bitcoinfootnotes.com/) (view embedded data)
 - [BitcoinStrings](https://bitcoinstrings.com/) (view embedded data)
 - [Ciro's Inscription Museum](https://cirosantilli.com/cool-data-embedded-in-the-bitcoin-blockchain-split) (selected highlights)
 - [Written in Bitcoin](https://writteninbitcoin.com/en) (searchable archive of all embedded data since 2009)

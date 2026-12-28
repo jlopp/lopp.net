@@ -3,7 +3,7 @@
 > Canonical URL: https://www.lopp.net/bitcoin-information/twitter.html
 > Source File on GitHub: https://github.com/jlopp/lopp.net/blob/master/bitcoin-information/twitter.html
 > Curation & PR Guidelines (for humans and AI agents): https://github.com/jlopp/lopp.net/blob/master/AGENTS.md
-> Last Updated: 2025-04-08
+> Last Updated: 2026-12-28
 
 While social networks are rarely the best medium for nuanced technical debate, curated follow lists, starter packs, and contributor directories make it easy to filter out noise and follow reputable Bitcoin developers, researchers, and educators across every major platform.
 

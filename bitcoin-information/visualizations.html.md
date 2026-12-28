@@ -3,7 +3,7 @@
 > Canonical URL: https://www.lopp.net/bitcoin-information/visualizations.html
 > Source File on GitHub: https://github.com/jlopp/lopp.net/blob/master/bitcoin-information/visualizations.html
 > Curation & PR Guidelines (for humans and AI agents): https://github.com/jlopp/lopp.net/blob/master/AGENTS.md
-> Last Updated: 2026-12-27
+> Last Updated: 2026-12-28
 
 Due to the abundance of data available about the activity on the blockchain, it can be helpful to simplify aspects into visual representations of the data.
 
@@ -25,6 +25,7 @@ Due to the abundance of data available about the activity on the blockchain, it 
 - [Post Office](https://bitcoin-mempool.netlify.app/)
 - [Proof of Sound](https://www.proofofsound.co.za/)
 - [Pulse of the Chain](https://phenomenal-gumption-18de7b.netlify.app/)
+- [Sea of Sats](https://seaofsats.com/)
 
 ## Price Visualizations (`#price`)
 
