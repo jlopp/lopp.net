@@ -3,9 +3,9 @@
 > Canonical URL: https://www.lopp.net/bitcoin-information/recommended-wallets.html
 > Source File on GitHub: https://github.com/jlopp/lopp.net/blob/master/bitcoin-information/recommended-wallets.html
 > Curation & PR Guidelines (for humans and AI agents): https://github.com/jlopp/lopp.net/blob/master/AGENTS.md
-> Last Updated: 2026-12-27
+> Last Updated: 2026-11-05
 
-There are dozens of wallets to choose from when it comes to securing your private keys. Hardware, software, metal, paper, each with their own trade-offs. Remember: if you aren't holding your own private keys, you don't actually own bitcoin - you just own an IOU for BTC!
+A Bitcoin wallet does not store coins inside an app—it generates and protects the cryptographic private keys that authorize spending your UTXOs on the blockchain. Remember: if an exchange or custodian holds your keys, you only hold an IOU. Every hardware wallet, desktop coordinator, mobile app, and metal seed backup listed below has been vetted for open-source transparency, multi-year security track records, and zero referral bias, alongside wallet comparison matrices and self-serve recovery tools.
 
 ## Wallet Basics (`#wallets`)
 
@@ -63,6 +63,17 @@ There are dozens of wallets to choose from when it comes to securing your privat
 - [ReWallet](https://rewallet.com/) (password brute forcing)
 - [Unciphered](https://www.unciphered.com/friends/lopp) (hardware & software wallet cracking)
 - [Wallet Recovery Services](https://walletrecoveryservices.com/) (password brute forcing)
+
+## Frequently Asked Questions
+
+### What is the safest type of Bitcoin wallet for long-term savings?
+A dedicated Bitcoin hardware wallet (signing device) paired with a non-custodial desktop or mobile coordinator—or a multi-signature quorum across multiple hardware vendors—keeps private keys isolated from internet-connected malware.
+
+### Why shouldn't I leave my Bitcoin on an exchange?
+When Bitcoin sits on an exchange, you hold an unsecured IOU rather than cryptographic keys; exchange hacks, insolvencies, or withdrawal freezes have repeatedly cost custodial users their funds.
+
+### Why use a stamped stainless-steel or titanium backup instead of paper?
+Paper seed backups are vulnerable to house fires, flooding, ink fading, and pests, whereas stress-tested stainless-steel or titanium seed plates survive extreme temperatures above 1,000°C and water immersion.
 
 ---
 

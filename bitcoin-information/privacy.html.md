@@ -5,7 +5,7 @@
 > Curation & PR Guidelines (for humans and AI agents): https://github.com/jlopp/lopp.net/blob/master/AGENTS.md
 > Last Updated: 2026-12-27
 
-Bitcoin is not an anonymous cryptocurrency - there are many ways that you may unintentionally leak information that could be used to identify your activity on the network. Understanding the common risks can help you mitigate them with privacy preserving software and best practices.
+Bitcoin is pseudonymous rather than anonymous by default: every transaction is permanently recorded on a public ledger where chain-analysis heuristics cluster reused addresses, KYC exchange withdrawals, and change outputs. Preserving financial privacy requires deliberate operational habits—labeling UTXOs, avoiding address reuse, broadcasting over Tor through your own full node, and using collaborative CoinJoin or PayJoin tooling where appropriate. Below are vetted Bitcoin privacy guides, coin-mixing software, encrypted messengers, and digital opsec tools.
 
 ## Bitcoin Privacy Guides (`#guides`)
 
@@ -87,6 +87,14 @@ Bitcoin is not an anonymous cryptocurrency - there are many ways that you may un
 - [SMS Activation Service](https://sms-activation-service.com/en/)
 - [SMSPool](https://www.smspool.net/)
 - [Textverified](https://www.textverified.com/)
+
+## Frequently Asked Questions
+
+### Is Bitcoin anonymous by default?
+No. Every Bitcoin transaction is broadcast publicly and stored permanently on-chain; reusing addresses or combining KYC and non-KYC UTXOs allows chain-analysis firms to trace balances and spending.
+
+### What are the highest-impact steps to improve my Bitcoin privacy?
+Generate a fresh receive address for every payment, label and segregate UTXOs with wallet coin control, connect your wallet exclusively to your own Tor-enabled full node, and avoid posting addresses publicly.
 
 ---
 

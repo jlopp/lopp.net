@@ -3,9 +3,9 @@
 > Canonical URL: https://www.lopp.net/bitcoin-information/getting-started.html
 > Source File on GitHub: https://github.com/jlopp/lopp.net/blob/master/bitcoin-information/getting-started.html
 > Curation & PR Guidelines (for humans and AI agents): https://github.com/jlopp/lopp.net/blob/master/AGENTS.md
-> Last Updated: 2026-12-27
+> Last Updated: 2026-11-15
 
-Bitcoin is a revolutionary system that is quite complex and has a steep learning curve. Make sure you have a decent grasp of the system before you store a significant amount of value in it. If you make a critical mistake such as losing your keys or sending your money to a scammer, no one can fix it!
+Bitcoin combines public-key cryptography, distributed networking, proof-of-work consensus, and monetary economics into a system with no customer support desk or chargebacks. Before storing meaningful wealth, take time to learn how transactions, wallets, and recovery seeds work—or start with our illustrated beginner's guide. If you make a critical mistake such as losing your keys or sending your money to a scammer, no one can fix it! The resources below walk through your first steps, plain-English visual explainers, Satoshi Nakamoto's original 2008 whitepaper (with annotations and translations), rebuttals to common misconceptions, and essays on why sound, permissionless money matters.
 
 ## First Steps (`#steps`)
 
@@ -42,7 +42,7 @@ Bitcoin is a revolutionary system that is quite complex and has a steep learning
 ## The Whitepaper (`#whitepaper`)
 
 - [The Bitcoin Whitepaper](https://www.lopp.net/pdf/bitcoin.pdf) written by Satoshi Nakamoto
-- [The Bitcoin Whitepaper](http://fermatslibrary.com/s/bitcoin) with annotations
+- [The Bitcoin Whitepaper](https://fermatslibrary.com/s/bitcoin) with annotations
 - [The Bitcoin Whitepaper](https://www.youtube.com/watch?v=2u2x4T5HfsY) read out loud
 - [36+ Translations of the Whitepaper](https://bitcoin.org/en/bitcoin-paper)
 - [Whitepaper Errata](https://gist.github.com/harding/dabea3d83c695e6b937bf090eddf2bb3) (known issues)
@@ -87,6 +87,17 @@ Bitcoin is a revolutionary system that is quite complex and has a steep learning
 - [Why Bitcoin is Different](https://medium.com/@jimmysong/why-bitcoin-is-different-e17b813fd947)
 - [Bitcoin is Worse is Better](https://www.gwern.net/Bitcoin-is-Worse-is-Better)
 - [Why Bitcoin Matters for Freedom](https://hackernoon.com/alex-gladstein-on-why-bitcoin-matters-for-freedom-63b31e79a40e)
+
+## Frequently Asked Questions
+
+### Do I have to buy a whole bitcoin to get started?
+No. Each bitcoin is divisible into 100,000,000 smaller units called satoshis (sats), so you can buy, receive, or test self-custody with just a few dollars' worth of BTC.
+
+### What happens if I lose my Bitcoin recovery seed phrase or send BTC to a scammer?
+Bitcoin transactions are irreversible and no company or administrator can reset your private keys. Writing down your 12- or 24-word recovery seed offline and verifying wallet backups before depositing significant funds is essential.
+
+### Who controls the Bitcoin network?
+No CEO, government, or foundation controls Bitcoin. Consensus rules are enforced independently by tens of thousands of user-operated full nodes running open-source software worldwide.
 
 ---
 

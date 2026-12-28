@@ -3,24 +3,27 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta charset="utf-8">
   <title>Jameson Lopp :: Contact</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="keywords" content="jameson, lopp, bitcoin, crypto, cypherpunk">
-  <meta name="Robots" content="index,follow">
+  <meta name="Robots" content="index,follow,max-image-preview:large,max-snippet:-1">
   <meta name="description" content="Contact form for reaching Jameson Lopp.">
 
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:description" content="Contact Jameson Lopp">
-  <meta name="twitter:title" content="Jameson Lopp's Contact Information">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:description" content="Contact form for reaching Jameson Lopp.">
+  <meta name="twitter:title" content="Jameson Lopp :: Contact">
   <meta name="twitter:site" content="@lopp">
   <meta name="twitter:creator" content="@lopp">
-  <meta name="twitter:image" content="https://www.lopp.net/images/avatar.jpg">
+  <meta name="twitter:image" content="https://www.lopp.net/images/og/home.png">
 
   <meta property="og:type" content="website">
-  <meta property="og:description" content="Contact Jameson Lopp">
-  <meta property="og:image" content="https://www.lopp.net/images/avatar.jpg">
+  <meta property="og:description" content="Contact form for reaching Jameson Lopp.">
+  <meta property="og:image" content="https://www.lopp.net/images/og/home.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:url" content="https://www.lopp.net/contact.php">
-  <meta property="og:title" content="Contact Jameson Lopp">
+  <meta property="og:title" content="Jameson Lopp :: Contact">
 
   <link rel="canonical" href="https://www.lopp.net/contact.php">
   <link rel="alternate" type="text/markdown" href="https://www.lopp.net/llms.txt" title="LLM Site Index (llms.txt)">
@@ -367,6 +370,7 @@ NjT4rMUesCnjTVHVM9KXvMemwAhhYbM=
         "@id": "https://www.lopp.net/contact.php#webpage",
         "name": "Jameson Lopp :: Contact",
         "description": "Contact form for reaching Jameson Lopp.",
+        "image": "https://www.lopp.net/images/og/home.png",
         "url": "https://www.lopp.net/contact.php",
         "author": {
           "@type": "Person",
@@ -376,7 +380,7 @@ NjT4rMUesCnjTVHVM9KXvMemwAhhYbM=
         },
         "inLanguage": "en",
         "license": "https://creativecommons.org/publicdomain/zero/1.0/",
-        "dateModified": "2026-12-27"
+        "dateModified": "2026-03-22"
       },
       {
         "@type": "BreadcrumbList",

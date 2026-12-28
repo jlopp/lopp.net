@@ -3,7 +3,7 @@
 > Canonical URL: https://www.lopp.net/bitcoin-information.html
 > Source Directory on GitHub: https://github.com/jlopp/lopp.net/tree/master/bitcoin-information
 > Curation & PR Guidelines: https://github.com/jlopp/lopp.net/blob/master/AGENTS.md
-> Last Updated: 2026-12-27
+> Last Updated: 2026-12-24
 
 A comprehensive, open-source directory of curated educational Bitcoin resources maintained by Jameson Lopp.
 

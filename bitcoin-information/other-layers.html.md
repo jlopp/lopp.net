@@ -3,9 +3,9 @@
 > Canonical URL: https://www.lopp.net/bitcoin-information/other-layers.html
 > Source File on GitHub: https://github.com/jlopp/lopp.net/blob/master/bitcoin-information/other-layers.html
 > Curation & PR Guidelines (for humans and AI agents): https://github.com/jlopp/lopp.net/blob/master/AGENTS.md
-> Last Updated: 2026-12-27
+> Last Updated: 2026-12-20
 
-Bitcoin's base layer is intentionally limited in its functionality and throughput in order to preserve highly valued attributes of the network such as independent verification and censorship resistance. In order to achieve better scalability, privacy, and versatility, developers build desired functionality as new layers of technology that anchor onto Bitcoin.
+Bitcoin's base layer intentionally prioritizes decentralization, auditability, and conservative consensus rules over high transaction throughput or expressive smart contracts. To unlock instant payments, programmable covenants, privacy, and higher scale, engineers build layered protocols anchored to Bitcoin's security. This catalog maps every major Layer-2 family—including federated and drivechain sidechains, Statechains, BitVM, Discreet Log Contracts (DLCs), validity rollups, Chaumian ecash mints, and cross-chain bridges.
 
 ## Lightning Network (`#lightning`)
 
@@ -108,6 +108,14 @@ Bitcoin's base layer is intentionally limited in its functionality and throughpu
 - [Interlay](https://www.interlay.io/)
 - [Threshold](https://threshold.network/)
 - [Wrapped Bitcoin](https://wbtc.network/)
+
+## Frequently Asked Questions
+
+### Why doesn't Bitcoin scale all payments directly on the base layer?
+Keeping base-layer block size and validation costs bounded ensures ordinary users can run full nodes on consumer hardware—preserving Bitcoin's censorship resistance while higher-throughput layers handle everyday volume.
+
+### How do sidechains, statechains, and Chaumian ecash differ in trust assumptions?
+Lightning avoids custodians via punishment/eltoo channels; federated sidechains (Liquid) and Chaumian ecash mints (Cashu, Fedimint) trade custodial federation trust for strong privacy and UX; BitVM and validity rollups aim to minimize trust via on-chain verification.
 
 ---
 

@@ -3,7 +3,7 @@
 > Canonical URL: https://www.lopp.net/bitcoin-information/news.html
 > Source File on GitHub: https://github.com/jlopp/lopp.net/blob/master/bitcoin-information/news.html
 > Curation & PR Guidelines (for humans and AI agents): https://github.com/jlopp/lopp.net/blob/master/AGENTS.md
-> Last Updated: 2026-12-27
+> Last Updated: 2026-12-23
 
 It can be tricky to find objective reporting in the crypto space, as many "news" sites are pay-to-play or are owned by people with vested interests in certain projects. These sites tend to feature high quality content and are not known for publishing paid press releases as news.
 
@@ -11,7 +11,7 @@ It can be tricky to find objective reporting in the crypto space, as many "news"
 
 - [BeInCrypto](https://beincrypto.com/)
 - [Bitcoin Magazine](https://bitcoinmagazine.com/)
-- [Bitcoin News](http://bitcoinnews.com/)
+- [Bitcoin News](https://bitcoinnews.com/)
 - [Bitcoin Optech Newsletter](https://bitcoinops.org/en/newsletters/)
 - [BTC Times](https://www.btctimes.com/)
 - [Coindesk](http://www.coindesk.com/)

@@ -3,9 +3,9 @@
 > Canonical URL: https://www.lopp.net/bitcoin-information/technical-resources.html
 > Source File on GitHub: https://github.com/jlopp/lopp.net/blob/master/bitcoin-information/technical-resources.html
 > Curation & PR Guidelines (for humans and AI agents): https://github.com/jlopp/lopp.net/blob/master/AGENTS.md
-> Last Updated: 2026-12-27
+> Last Updated: 2026-12-23
 
-If you're a developer who wants to really understand how Bitcoin works under the hood, this documentation will get you up to speed.
+For software engineers, protocol researchers, and auditors studying how Bitcoin works under the hood, primary technical references beat second-hand summaries. This hub indexes canonical protocol specifications, Bitcoin Improvement Proposals (BIPs), Bitcoin Optech engineering references, structured technical courses, Miniscript and covenant design proposals, Bitcoin Core PR review clubs, peer-reviewed academic papers, and post-quantum cryptography analyses.
 
 ## Technical Resources (`#resources`)
 
@@ -20,7 +20,7 @@ If you're a developer who wants to really understand how Bitcoin works under the
 - [Bitcoin Dev Notes](https://web.archive.org/web/20210304004149/http://bitcoinbook.dev/) (Philip)
 - [Bitcoin Optech](https://bitcoinops.org/en/topics/)
 - [Crypto Primitives tutorials](https://www.youtube.com/watch?v=KXUTUhERJUE&list=PLmL13yqb6OxdEgSoua2WuqHKBuIqvll0x)
-- [Bitcoin Ninja](http://bitcoin.ninja/)
+- [Bitcoin Ninja](https://bitcoin.ninja/)
 - [Bitcoin Protocol Reference](https://www.lopp.net/pdf/Bitcoin_Developer_Reference.pdf)
 - [Bitcoin Stack Exchange](https://bitcoin.stackexchange.com/) (Technical Q & A)
 - [The Bitcoin Wiki](https://en.bitcoin.it/wiki/Main_Page)
@@ -29,8 +29,8 @@ If you're a developer who wants to really understand how Bitcoin works under the
 - [How the Bitcoin Protocol Actually Works](https://web.archive.org/web/20251227134605/https://michaelnielsen.org/ddi/how-the-bitcoin-protocol-actually-works/)
 - [How Taproot Actually Works](https://www.learnbitcoin.com/rabbit-hole/how-taproot-works) (key path, script path, Schnorr, Tapscript)
 - [Learning Bitcoin from the Command Line](https://github.com/BlockchainCommons/Learning-Bitcoin-from-the-Command-Line)
-- [Intro to Bitcoin for Developers](http://davidederosa.com/basic-blockchain-programming/)
-- [A Peek Under Bitcoin's Hood](http://www.samlewis.me/2017/06/a-peek-under-bitcoins-hood/)
+- [Intro to Bitcoin for Developers](https://davidederosa.com/basic-blockchain-programming/)
+- [A Peek Under Bitcoin's Hood](https://www.samlewis.me/2017/06/a-peek-under-bitcoins-hood/)
 - [How to Parse the Bitcoin Blockchain](https://codesuppository.blogspot.jp/2014/01/how-to-parse-bitcoin-blockchain.html)
 - [OP_CAT Resources](https://github.com/sCrypt-Inc/awesome-op-cat/blob/master/README.md)
 - [Opcodes Explained](https://opcodeexplained.com/) (dev reference)
@@ -41,7 +41,7 @@ If you're a developer who wants to really understand how Bitcoin works under the
 - [Technical Search Engine](https://bitcoinsearch.xyz/)
 - [Tour of Bitcoin in Python](https://karpathy.github.io/2021/06/21/blockchain/)
 - [Try Bitcoin](https://trybitcoin.satsie.dev/) (interactive intro)
-- [Using the Raw Bitcoin Protocol](http://www.righto.com/2014/02/bitcoins-hard-way-using-raw-bitcoin.html)
+- [Using the Raw Bitcoin Protocol](https://www.righto.com/2014/02/bitcoins-hard-way-using-raw-bitcoin.html)
 - [Utreexo](https://dci.mit.edu/utreexo)
 - [ZeroSync](https://www.zerosync.org/)
 - [Zines about Bitcoin](https://satsie.dev/zines)
@@ -66,7 +66,7 @@ If you're a developer who wants to really understand how Bitcoin works under the
 
 ## Miniscript Resources (`#miniscript`)
 
-- [Miniscript](http://bitcoin.sipa.be/miniscript/)
+- [Miniscript](https://bitcoin.sipa.be/miniscript/)
 - [Minsc](https://min.sc/) (scripting language)
 - [Optech News Coverage](https://bitcoinops.org/en/topics/miniscript/)
 - [Policy Builder](https://miniscript.fun/)
@@ -117,7 +117,7 @@ If you're a developer who wants to really understand how Bitcoin works under the
 - [Cross Input Signature Aggregation Research](https://cisaresearch.org/)
 - [Hard Fork Research](https://bitcoinhardforkresearch.github.io/)
 - [MIT Cryptocurrency Research](https://mitcryptocurrencyresearch.substack.com/)
-- [Ledger](http://ledgerjournal.org) (peer reviewed journal)
+- [Ledger](https://ledgerjournal.org) (peer reviewed journal)
 - [Soft Fork Comparisons](https://bitcoin.softforks.org/)
 - [UW Bitcoin Research Institute](https://www.uwyo.edu/philrelig/bitcoin.html)
 
@@ -136,6 +136,14 @@ If you're a developer who wants to really understand how Bitcoin works under the
 - [Wicked's Quantum Dashboard](https://wickedsmartbitcoin.com/quantum_exposure)
 - [BTC Migration Kit's BIP 362 Wallet Check](https://btcmigrationkit.com/)
 - [Which Coins Are Quantum-Exposed? (49-Second Animated Explainer)](https://pennyops.github.io/explainers/quantum/)
+
+## Frequently Asked Questions
+
+### What are BIPs (Bitcoin Improvement Proposals)?
+BIPs are standardized design documents proposing new Bitcoin protocol features, wallet standards (such as BIP32/39/84/86), or peer-to-peer layer specifications for community technical review.
+
+### How can software engineers start contributing to Bitcoin Core?
+Join the weekly Bitcoin Core PR Review Club, build Bitcoin Core from source, study developer notes in the repository, and review open pull requests—code review is the highest-leverage contribution bottleneck.
 
 ---
 

@@ -149,8 +149,18 @@ RewriteRule ^transcripts/presentations/The_challenging_road_towards_privacy_on_B
   Header set Link "<%{TRANSCRIPT_CANON}e>; rel=\"canonical\"" env=TRANSCRIPT_CANON
 </IfModule>
 
-# Prevent raw video/binary backup archives and 404/thank-you pages from cluttering GSC
+# Prevent raw video/binary backup archives, Wayback capture sub-assets, and 404/thank-you pages from cluttering GSC
 <FilesMatch "\.(mkv|webm|mp4|mp3|m4a|dat|zip|asc)$">
+  Header set X-Robots-Tag "noindex"
+</FilesMatch>
+<IfModule mod_headers.c>
+  SetEnvIf Request_URI "^/bitcoin-information/Bitcoin-Explained_files/" WAYBACK_SUBASSET=1
+  Header set X-Robots-Tag "noindex, nofollow" env=WAYBACK_SUBASSET
+</IfModule>
+
+# Block internal repository tooling, git metadata, and dev files from public web crawl
+RewriteRule ^(?:\.git|node_modules|scripts|resource-hunter)(?:/|$) - [R=404,L]
+<FilesMatch "^(?:package(?:-lock)?\.json|check_links\.py|AGENTS\.md|CONTRIBUTING\.md|README\.md)$">
   Header set X-Robots-Tag "noindex"
 </FilesMatch>
 
@@ -165,11 +175,6 @@ RewriteRule ^(.+)$ https://www.lopp.net/$1.html [R=301,L]
 
 # Redirect index.html to / to prevent duplicate pages being indexed
 RewriteRule ^index\.html$ https://www.lopp.net/ [R=301,L]
-
-# anti-hotlinking
-RewriteCond %{HTTP_REFERER} !^$
-RewriteCond %{HTTP_REFERER} !^https?://www\.lopp\.net [NC]
-RewriteRule \.(jpg|jpeg|png|gif)$ /images/2girls.gif [L]
 
 AddType x-mapp-php5 .php
 AddType image/x-icon .ico

@@ -3,9 +3,9 @@
 > Canonical URL: https://www.lopp.net/bitcoin-information/developer-tools.html
 > Source File on GitHub: https://github.com/jlopp/lopp.net/blob/master/bitcoin-information/developer-tools.html
 > Curation & PR Guidelines (for humans and AI agents): https://github.com/jlopp/lopp.net/blob/master/AGENTS.md
-> Last Updated: 2026-12-27
+> Last Updated: 2026-12-25
 
-There are a ton of open source tools available for developers to use in order to save a lot of time while building Bitcoin based applications. There's no need to re-invent the wheel!
+Building secure Bitcoin software means relying on battle-tested, peer-reviewed open-source primitives rather than rolling custom cryptography or transaction parsers. This directory organizes essential Bitcoin developer infrastructure: blockchain RPC and indexing APIs, Electrum server implementations, PSBT and descriptor utilities, interactive Bitcoin Script debuggers, multi-language SDKs (Rust, C++, Python, Go, TypeScript), signet/testnet faucets, and message verification tools.
 
 ## Blockchain Querying (`#indexers`)
 
@@ -39,7 +39,7 @@ There are a ton of open source tools available for developers to use in order to
 ## Developer Tools (`#dev_tools`)
 
 - [Awesome Extensive Tools List](https://github.com/igorbarinov/awesome-bitcoin)
-- [Bitcoin Projects Search Engine](http://www.bitcoinprojects.net/)
+- [Bitcoin Projects Search Engine](https://www.bitcoinprojects.net/)
 - [Bitcoin TUI](https://github.com/janb84/bitcoin-tui) (terminal UI for nodes)
 - [Blockstream Satellite](https://blockstream.com/satellite/) (send & receive data)
 - [Hardware Wallet Interface](https://hwi.readthedocs.io/en/stable/) (Bitcoin Core hardware signer interface)
@@ -149,6 +149,14 @@ There are a ton of open source tools available for developers to use in order to
 - [Check Message](https://checkmsg.org/)
 - [hal](https://github.com/stevenroose/hal/) (command line)
 - [Verify Message](https://www.verifybitcoinmessage.com/)
+
+## Frequently Asked Questions
+
+### Should I test Bitcoin applications on Testnet, Signet, or Regtest?
+Use Regtest for fast deterministic local unit tests, Signet for predictable multi-party staging without block storms, and Testnet4 for public peer-to-peer integration testing.
+
+### What is a PSBT (Partially Signed Bitcoin Transaction)?
+Defined in BIP174 and BIP370, PSBT is an interoperable binary/base64 format that lets wallets, air-gapped hardware signers, and multisig coordinators construct and sign transactions safely across devices.
 
 ---
 

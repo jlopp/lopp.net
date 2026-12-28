@@ -3,9 +3,9 @@
 > Canonical URL: https://www.lopp.net/bitcoin-information/books.html
 > Source File on GitHub: https://github.com/jlopp/lopp.net/blob/master/bitcoin-information/books.html
 > Curation & PR Guidelines (for humans and AI agents): https://github.com/jlopp/lopp.net/blob/master/AGENTS.md
-> Last Updated: 2026-12-27
+> Last Updated: 2026-12-20
 
-These books go into great detail about various aspects of Bitcoin or ideas that are foundational to its value and operation.
+Long-form books remain the highest-signal way to master Bitcoin's multidisciplinary foundations across cryptography, distributed systems, Austrian monetary economics, and cypherpunk history. This curated reading list organizes essential titles by audience and lens—starting with accessible non-technical introductions, chronicling the origins and blocksize wars of Bitcoin, exploring sound money and individual freedom, and diving deep into protocol engineering, Script, and Lightning development.
 
 ## Non-technical Books (`#nontechnical`)
 
@@ -40,7 +40,7 @@ These books go into great detail about various aspects of Bitcoin or ideas that 
 - [Pay Attention to Bitcoin](https://www.amazon.com/dp/B0D7K7GGTV)
 - [The Philosophy of Bitcoin](https://www.amazon.com/Philosophy-Bitcoin-%C3%81lvaro-D-Mar%C3%ADa/dp/B0C2SCKYFS/)
 - [Principles of Bitcoin](https://www.amazon.com/Principles-Bitcoin-Technology-Economics-Philosophy/dp/023122012X/)
-- [Resistance Money](http://resistance.money/) : A Philosophical Case for Bitcoin
+- [Resistance Money](https://resistance.money/) : A Philosophical Case for Bitcoin
 - [Truth Decay - How Bitcoin Fixes This](https://www.amazon.com/Truth-Decay-Bitcoin-Unveiling-Financial/dp/1916337708)
 - [Q&A about Bitcoin](https://www.amazon.com/about-Bitcoin-blockchain-concept-definition/dp/1697134785/) (for beginners & advanced users)
 - [Why Buy Bitcoin?](https://www.amazon.com/Why-Buy-Bitcoin-Investing-Tomorrow/dp/1733219609/)
@@ -62,6 +62,14 @@ These books go into great detail about various aspects of Bitcoin or ideas that 
 ## Technical Books (`#technical`)
 
 - [List of all Technical Books](https://www.lopp.net/bitcoin-information/technical-resources.html#books)
+
+## Frequently Asked Questions
+
+### Which Bitcoin book should I read first if I'm non-technical?
+Accessible starting points include Inventing Bitcoin by Yan Pritzker, The Bullish Case for Bitcoin by Vijay Boyapati, Layered Money by Nik Bhatia, and Broken Money by Lyn Alden.
+
+### Which books are best for software engineers learning the Bitcoin protocol?
+Mastering Bitcoin (3rd Edition), Programming Bitcoin by Jimmy Song, Grokking Bitcoin by Kalle Rosenbaum, and Learning Bitcoin from the Command Line provide hands-on protocol and cryptographic depth.
 
 ---
 

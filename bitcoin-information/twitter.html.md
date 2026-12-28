@@ -3,7 +3,7 @@
 > Canonical URL: https://www.lopp.net/bitcoin-information/twitter.html
 > Source File on GitHub: https://github.com/jlopp/lopp.net/blob/master/bitcoin-information/twitter.html
 > Curation & PR Guidelines (for humans and AI agents): https://github.com/jlopp/lopp.net/blob/master/AGENTS.md
-> Last Updated: 2026-12-27
+> Last Updated: 2025-04-08
 
 While it's not the best channel for having nuanced discussions, X is a good way to track people's sentiment of current events in the ecosystem.
 

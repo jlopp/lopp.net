@@ -3,9 +3,9 @@
 > Canonical URL: https://www.lopp.net/bitcoin-information/history.html
 > Source File on GitHub: https://github.com/jlopp/lopp.net/blob/master/bitcoin-information/history.html
 > Curation & PR Guidelines (for humans and AI agents): https://github.com/jlopp/lopp.net/blob/master/AGENTS.md
-> Last Updated: 2026-12-27
+> Last Updated: 2026-11-05
 
-Bitcoin didn't simply appear out of thin air - it was built upon decades of work and came after many failed digital currency projects. Understanding how we got here will help you understand where we're going.
+Bitcoin did not emerge in a vacuum in 2008—it synthesized four decades of cypherpunk research across public-key cryptography, Hashcash proof-of-work, b-money, Bit Gold, and failed centralized e-cash experiments. Studying primary historical archives explains why Bitcoin's governance resists protocol capture today. Explore interactive timelines, mailing-list and IRC logs, complete Satoshi Nakamoto writings, books, archives of the SegWit/blocksize and spam debates, and exchange hack post-mortems.
 
 ## The History of Bitcoin (`#history`)
 
@@ -20,7 +20,7 @@ Bitcoin didn't simply appear out of thin air - it was built upon decades of work
 - [Dead Altcoins](https://99bitcoins.com/deadcoins/)
 - [An Examination of 2008 Draft Bitcoin Code](https://medium.com/@Fiach_dubh/1-99-billion-bitcoin-not-21-million-fad9f5550659)
 - [A History of Bitcoin Maximalism](https://blog.lopp.net/history-of-bitcoin-maximalism/)
-- [Historical Literature](http://nakamotoinstitute.org/literature/) (work that preceded Bitcoin)
+- [Historical Literature](https://nakamotoinstitute.org/literature/) (work that preceded Bitcoin)
 - [History of Narratives](https://medium.com/@nic__carter/visions-of-bitcoin-4b7b7cbcd24c)
 - [History from Cypherpunks to JP Morgan](https://www.youtube.com/watch?v=apYieuvnUaE)
 - [History of Development](https://b10c.me/blog/004-the-incomplete-history-of-bitcoin-development/)
@@ -51,7 +51,7 @@ Bitcoin didn't simply appear out of thin air - it was built upon decades of work
 
 ## Satoshi Nakamoto (`#satoshi`)
 
-- [Complete Writings of Satoshi Nakamoto](http://satoshi.nakamotoinstitute.org/)
+- [Complete Writings of Satoshi Nakamoto](https://satoshi.nakamotoinstitute.org/)
 - [Original Announcement Email Thread](https://www.mail-archive.com/search?l=cryptography%40metzdowd.com&q=subject:%22Bitcoin+P2P+e%5C-cash+paper%22&o=oldest&f=1)
 - [Satoshi Emails with Martti Malmi](https://mmalmi.github.io/satoshi/)
 - [Satoshi Emails with Mike Hearn](https://plan99.net/~mike/satoshi-emails/thread1.html)
@@ -66,7 +66,7 @@ Bitcoin didn't simply appear out of thin air - it was built upon decades of work
 - [The Blocksize War](https://www.amazon.com/dp/B08YQMC2WM)
 - [The Book of Satoshi](https://www.bookofsatoshi.com/)
 - [Digital Gold](https://www.amazon.com/Digital-Gold-Bitcoin-Millionaires-Reinvent-ebook/dp/B01D8KFX9Q/)
-- [The Genesis Book](http://thegenesisbook.com) (prehistory)
+- [The Genesis Book](https://thegenesisbook.com) (prehistory)
 - [Kicking the Hornet's Nest](https://www.amazon.com/Kicking-Hornets-Nest-Complete-Cryptocurrency/dp/1304040534)
 - [Silk Road Takedown](https://www.amazon.com/Silk-Road-Takedown-Curtis-Green/dp/1729436889/)
 
@@ -104,6 +104,14 @@ Bitcoin didn't simply appear out of thin air - it was built upon decades of work
 - [Value Overflow Incident](https://en.bitcoin.it/wiki/Value_overflow_incident) (2010 consensus bug & rollback)
 - [Timeline of Exchange Hacks](https://cryptosec.info/exchange-hacks/)
 - [Timeline of Hardware Wallet Hacks](https://thecharlatan.ch/List-Of-Hardware-Wallet-Hacks/)
+
+## Frequently Asked Questions
+
+### When was Bitcoin launched by Satoshi Nakamoto?
+Satoshi Nakamoto published the Bitcoin whitepaper on October 31, 2008 on the Cryptography Mailing List and mined the Genesis Block (Block 0) on January 3, 2009.
+
+### What was the Bitcoin Blocksize / Scaling War (2015–2017)?
+It was a pivotal governance conflict in which Bitcoin users and node operators rejected corporate-backed hard-fork blocksize increases (XT, Classic, SegWit2x) in favor of backwards-compatible SegWit and layered scaling.
 
 ---
 

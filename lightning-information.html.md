@@ -3,9 +3,9 @@
 > Canonical URL: https://www.lopp.net/lightning-information.html
 > Source File on GitHub: https://github.com/jlopp/lopp.net/blob/master/lightning-information.html
 > Curation & PR Guidelines (for humans and AI agents): https://github.com/jlopp/lopp.net/blob/master/AGENTS.md
-> Last Updated: 2026-12-27
+> Last Updated: 2026-12-20
 
-The Lightning Network is being developed as a means of making bitcoin payments faster, cheaper, and more private. It's still experimental and reckless to use for large amounts of money. The goal of this page is to provide an index of curated high quality educational resources and information about the network to make it easier to educate yourself.
+The Lightning Network is a decentralized Layer-2 payment channel protocol built on top of Bitcoin to enable instant, sub-cent, high-throughput, and more private transactions without trusting custodians. Because channel liquidity, watchtowers, and online key management introduce operational trade-offs distinct from cold storage, keep large savings on Bitcoin's base layer while educating yourself. This directory indexes nearly 300 vetted resources across 34 categories—including BOLT specifications, LND and Core Lightning node tools, non-custodial mobile and desktop wallets, liquidity providers, explorers, and peer-reviewed security research.
 
 ## Getting Started (`#getting_started`)
 
@@ -45,7 +45,7 @@ The Lightning Network is being developed as a means of making bitcoin payments f
 
 ## Developer Documentation (`#docs`)
 
-- [LND Developer Documentation](http://dev.lightning.community/)
+- [LND Developer Documentation](https://dev.lightning.community/)
 - [LN Engineering Documentation](https://docs.lightning.engineering/)
 - [Eclair API Reference](https://acinq.github.io/eclair/)
 - [Core Lightning Plugin Development](https://docs.corelightning.org/docs/plugin-development)
@@ -83,7 +83,7 @@ The Lightning Network is being developed as a means of making bitcoin payments f
 - [Lightning Vault](https://github.com/bolt-observer/lightning-vault) (AWS secrets manager)
 - [Integration Testing Framework](https://github.com/cdecker/lightning-integration)
 - [Protocol Test Suite](https://github.com/rustyrussell/lnprototest)
-- [Java LND client](http://www.lightningj.org/)
+- [Java LND client](https://www.lightningj.org/)
 - [NodeJS LND gRPC library](https://www.npmjs.com/package/bitcoin-lightning-nodejs)
 - [PHP Core Lightning client](https://github.com/thorie7912/lightning-php)
 - [PHP LND Client](https://github.com/lnpay/php-lnd-grpc)
@@ -234,7 +234,7 @@ The Lightning Network is being developed as a means of making bitcoin payments f
 ## Applications (`#apps`)
 
 - [Alby Apps Directory](https://getalby.com/discover)
-- [Lapps Directory](http://dev.lightning.community/lapps/index.html)
+- [Lapps Directory](https://dev.lightning.community/lapps/index.html)
 - [SMS 4 Sats](https://sms4sats.com/)
 - [Stablesats](https://stablesats.com/) (send USD via LN)
 
@@ -407,6 +407,17 @@ The Lightning Network is being developed as a means of making bitcoin payments f
 - [Comprehensive code repository list](https://github.com/electric-capital/crypto-ecosystems) (./run.sh export -e Lightning)
 - [Lightning Engineering](https://docs.lightning.engineering/community-resources/resource-list)
 - [Messari](https://messari.io/resource/lightning-network)
+
+## Frequently Asked Questions
+
+### How does the Bitcoin Lightning Network achieve instant, low-fee payments?
+Lightning participants lock Bitcoin into multi-signature payment channels on-chain and exchange signed balance updates off-chain in milliseconds, settling back to the Bitcoin blockchain only when channels open, splice, or close.
+
+### What is the difference between custodial and non-custodial Lightning wallets?
+Custodial wallets hold keys and channels on your behalf—creating counterparty loss risk—whereas non-custodial Lightning wallets (such as Phoenix, Zeus, Breez, or a wallet paired to your own LND/CLN node) keep you in control of your spending keys.
+
+### Do I need a Bitcoin full node to run a routing Lightning node?
+Yes. Implementations like LND, Core Lightning (CLN), and Eclair watch the Bitcoin blockchain via a trusted full node so they can detect channel opens, force-closes, and justice transactions without relying on third parties.
 
 ---
 

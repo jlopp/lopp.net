@@ -3,9 +3,9 @@
 > Canonical URL: https://www.lopp.net/bitcoin-information/block-explorers.html
 > Source File on GitHub: https://github.com/jlopp/lopp.net/blob/master/bitcoin-information/block-explorers.html
 > Curation & PR Guidelines (for humans and AI agents): https://github.com/jlopp/lopp.net/blob/master/AGENTS.md
-> Last Updated: 2026-12-27
+> Last Updated: 2026-12-23
 
-Explorers provide us with a view of the entire blockchain, enabling us to see the aggregate flow of money and also letting you drill down into specific transactions.
+Bitcoin block explorers index blocks, mempool queues, addresses, and UTXO histories so anyone can verify transaction confirmations, fee rates, and script details. Keep in mind that querying your wallet addresses on a public web explorer leaks your IP address and links those addresses together—for private lookups, self-host one of the open-source explorers below against your own full node. Also included are chain-analysis research portals and raw transaction broadcast tools.
 
 ## Block Explorers (`#explorers`)
 
@@ -49,6 +49,14 @@ Explorers provide us with a view of the entire blockchain, enabling us to see th
 ## Other Tools (`#search`)
 
 - [BTCParser](https://btcparser.com/) (wallet monitors)
+
+## Frequently Asked Questions
+
+### Does looking up my Bitcoin address on a public block explorer hurt my privacy?
+Yes. Public web explorers can correlate your IP address, browser fingerprint, and every address you query in the same session; use Tor Browser or run an open-source explorer like Mempool or BTC RPC Explorer on your own node.
+
+### How many confirmations make a Bitcoin transaction final?
+One confirmation shows inclusion in a mined block (~10 minutes), three confirmations suffice for everyday amounts, and six confirmations (~1 hour) are the classic benchmark for high-value settlements.
 
 ---
 

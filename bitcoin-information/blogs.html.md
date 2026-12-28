@@ -3,7 +3,7 @@
 > Canonical URL: https://www.lopp.net/bitcoin-information/blogs.html
 > Source File on GitHub: https://github.com/jlopp/lopp.net/blob/master/bitcoin-information/blogs.html
 > Curation & PR Guidelines (for humans and AI agents): https://github.com/jlopp/lopp.net/blob/master/AGENTS.md
-> Last Updated: 2026-12-27
+> Last Updated: 2026-12-20
 
 Long-form thought pieces will often go into far greater detail than you'll find via other mediums.
 
@@ -18,12 +18,12 @@ Long-form thought pieces will often go into far greater detail than you'll find 
 - [Chris Burniske](https://medium.com/@cburniske)
 - [Dan Held](https://www.danheld.com/)
 - [Eric Wall](https://ercwl.medium.com/)
-- [Fred Wilson](http://avc.com/?s=bitcoin)
+- [Fred Wilson](https://avc.com/?s=bitcoin)
 - [Gigi](https://dergigi.com/)
 - [Hivemind.vc](https://hivemind.vc/writings/)
 - [Hugo Nguyen](https://hugonguyen.medium.com/)
 - [JP Koning](https://jpkoning.blogspot.ca/search/label/bitcoin)
-- [The Memory Pool](http://nakamotoinstitute.org/mempool/) (Satoshi Nakamoto Institute)
+- [The Memory Pool](https://nakamotoinstitute.org/mempool/) (Satoshi Nakamoto Institute)
 - [Nakamoto](https://nakamoto.com/)
 - [Nic Carter](https://niccarter.info/)
 - [Resistance Money](https://www.resistance.money/)
@@ -34,9 +34,9 @@ Long-form thought pieces will often go into far greater detail than you'll find 
 - [Tuur Demeester](https://tuurdemeester.medium.com/)
 - [Unchained Capital](https://unchained-capital.com/blog/)
 - [Uncommon Core](https://uncommoncore.co/)
-- [Unenumerated](http://unenumerated.blogspot.com/) (Nick Szabo)
+- [Unenumerated](https://unenumerated.blogspot.com/) (Nick Szabo)
 - [Vijay Boyapati](https://vijayboyapati.medium.com/)
-- [Willy Woo](http://woobull.com/)
+- [Willy Woo](https://woobull.com/)
 
 ## Technical (`#technical`)
 
@@ -75,7 +75,7 @@ Long-form thought pieces will often go into far greater detail than you'll find 
 - [Oleg Andreev](http://blog.oleganza.com/)
 - [Peter Todd](https://petertodd.org/)
 - [Sjors Provoost](https://sprovoost.nl/)
-- [Truthcoin](http://www.truthcoin.info/archive/) (Paul Sztorc)
+- [Truthcoin](https://www.truthcoin.info/archive/) (Paul Sztorc)
 - [waxwing](https://reyify.com/blog)
 - [Wladimir van der Laan](https://laanwj.github.io/)
 

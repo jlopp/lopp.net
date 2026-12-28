@@ -3,9 +3,9 @@
 > Canonical URL: https://www.lopp.net/bitcoin-information/full-node.html
 > Source File on GitHub: https://github.com/jlopp/lopp.net/blob/master/bitcoin-information/full-node.html
 > Curation & PR Guidelines (for humans and AI agents): https://github.com/jlopp/lopp.net/blob/master/AGENTS.md
-> Last Updated: 2026-12-27
+> Last Updated: 2026-12-20
 
-While managing your own keys ensures that you can't lose your money due to the negligence or maliciousness of a custodian, running a full node ensures that you can't be tricked into accepting invalid bitcoin payments. Running and using your own node gives you the strongest security model Bitcoin has to offer.
+Holding your own private keys prevents custodial insolvency, while running your own Bitcoin full node ensures no miner, server, or third party can trick your wallet into accepting invalid or inflated BTC—and prevents light-client servers from spying on all your addresses. Pairing a hardware wallet with your own Bitcoin Core node delivers the strongest security and privacy model available. Below you'll find educational guides, maintained node implementations, web dashboards, DIY Raspberry Pi and mini-PC build guides, and turnkey node hardware.
 
 ## Running a Node (`#running`)
 
@@ -70,6 +70,17 @@ While managing your own keys ensures that you can't lose your money due to the n
 - [mako](https://github.com/chjj/mako)
 - [Parity Bitcoin](https://github.com/paritytech/parity-bitcoin)
 - [Zebra BTC](https://github.com/preston-evans98/zebra-btc)
+
+## Frequently Asked Questions
+
+### Does running a Bitcoin full node earn mining rewards?
+No. Proof-of-work miners expend electricity on ASIC hardware to propose new blocks, whereas running a full node costs minimal bandwidth and power and rewards you with direct trustless verification and stronger wallet privacy.
+
+### What hardware do I need to run a Bitcoin Core full node?
+A modern mini-PC, Raspberry Pi 5, or spare desktop with at least 8 GB of RAM, a 2 TB NVMe SSD (or pruned storage starting around 10 GB), and an unmetered internet connection can sync and maintain a full node.
+
+### How do I connect my hardware wallet to my own full node?
+Wallets such as Sparrow Wallet, Specter, and Electrum connect directly to Bitcoin Core over RPC or via a personal Electrum server (Electrs or Fulcrum) so address lookups never touch public servers.
 
 ---
 

@@ -3,7 +3,7 @@
 > Canonical URL: https://www.lopp.net/bitcoin-information/governance.html
 > Source File on GitHub: https://github.com/jlopp/lopp.net/blob/master/bitcoin-information/governance.html
 > Curation & PR Guidelines (for humans and AI agents): https://github.com/jlopp/lopp.net/blob/master/AGENTS.md
-> Last Updated: 2026-12-27
+> Last Updated: 2026-05-17
 
 The (lack of) governance of Bitcoin is highly misunderstood because it's informal and inverted in comparision to all traditional models of governance.
 

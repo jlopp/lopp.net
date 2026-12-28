@@ -2,20 +2,25 @@
 """
 Generate AI search, SEO, & agent-discovery artifacts for lopp.net:
   1. Enhances HTML pages idempotently with:
-     - <link rel="canonical"> & fixed og:url metadata
-     - <link rel="alternate" type="text/markdown"> for Markdown mirrors / llms.txt
-     - Rich schema.org JSON-LD (@graph with Person, CollectionPage, ItemList, BreadcrumbList, Article)
+     - <meta charset="utf-8"> & Robots max-image-preview:large, max-snippet:-1
+     - Keyword-optimized <title> & ~155-char <meta name="description"> (from seo_config.py)
+     - 1200x630 Open Graph & Twitter summary_large_image cards (/images/og/*.png)
+     - <link rel="canonical"> & <link rel="alternate" type="text/markdown">
+     - Pre-rendered zero-CLS static navigation (.page-sticky-bar, .page-layout, .section-rail)
+     - Visible HTML breadcrumbs (.resource-breadcrumb)
+     - Frequently Asked Questions (<section class="resource-faq">) & FAQPage JSON-LD
+     - Topic-aware sibling cross-linking mesh (<aside class="related-resources">)
+     - Rich schema.org JSON-LD (@graph with Person, CollectionPage, populated ItemList, BreadcrumbList, FAQPage)
      - Direct "suggest changes on GitHub" + curation guide links on all 39 Bitcoin leaf resource pages
   2. Generates semantic HTML pages (/transcripts/<category>/<slug>.html) for all 348 plain-text
      transcripts with unique <title>, <meta name="description">, breadcrumbs, embedded media players,
-     raw .txt links, and VideoObject / PodcastEpisode / Article JSON-LD, and updates transcript links
-     on interviews.html and presentations.html to point to .html
+     raw .txt links, 4 topic-matched Bitcoin/Lightning resource guide cards, and VideoObject /
+     PodcastEpisode / Article JSON-LD, and updates transcript links on interviews.html & presentations.html
   3. Generates clean Markdown mirrors (*.html.md) for all resource pages
   4. Generates /llms.txt (concise index) and /llms-full.txt (complete curated resource corpus)
   5. Generates /bitcoin-information/catalog.json (machine-readable page/section/GitHub schema for bots)
-  6. Generates clean /sitemap.xml focused strictly on canonical, original HTML pages (core pages,
-     40 Bitcoin resource pages, and 348 HTML transcript pages), excluding raw .txt files and
-     third-party mirrored PDFs
+  6. Generates clean /sitemap.xml with content-aware <lastmod> dates focused strictly on canonical,
+     original HTML pages (core pages, 40 Bitcoin resource pages, and 348 HTML transcript pages)
 """
 
 from __future__ import annotations
@@ -24,18 +29,29 @@ import html
 import json
 import re
 import subprocess
+import sys
 from pathlib import Path
 from urllib.parse import quote, urljoin
 
 import bs4
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from scripts.seo_config import (  # noqa: E402
+    GUIDE_CARD_INFO,
+    PAGE_FAQS,
+    RELATED_GUIDES_MESH,
+    SEO_META_OVERRIDES,
+    select_related_guides_for_transcript,
+)
 
 SITE_ORIGIN = "https://www.lopp.net"
 GITHUB_REPO = "https://github.com/jlopp/lopp.net"
 GITHUB_BLOB_BASE = f"{GITHUB_REPO}/blob/master"
 AGENTS_MD_URL = f"{GITHUB_BLOB_BASE}/AGENTS.md"
 LICENSE_URL = "https://creativecommons.org/publicdomain/zero/1.0/"
-
-ROOT = Path(__file__).resolve().parent.parent
 
 PERSON_ENTITY = {
     "@type": "Person",
@@ -91,8 +107,14 @@ NON_SPEAKER_LABELS = {
 
 
 def get_git_dates_maps() -> tuple[dict[str, str], dict[str, str]]:
-    """Build maps of repo-relative file path -> (last_modified YYYY-MM-DD, first_added YYYY-MM-DD)."""
-    lastmod: dict[str, str] = {}
+    """
+    Build maps of repo-relative file path -> (content_lastmod YYYY-MM-DD, first_added YYYY-MM-DD).
+    Ignores automated site-wide commits (>35 files touched at once) when computing content_lastmod
+    so Google Search Console sees authentic per-page editorial modification timestamps instead of
+    uniform site-wide dates, falling back to the latest commit date if only touched in bulk commits.
+    """
+    content_lastmod: dict[str, str] = {}
+    any_lastmod: dict[str, str] = {}
     first_added: dict[str, str] = {}
     try:
         out = subprocess.check_output(
@@ -100,20 +122,36 @@ def get_git_dates_maps() -> tuple[dict[str, str], dict[str, str]]:
             cwd=ROOT,
             text=True,
         )
-        current_date = None
+        commits: list[tuple[str, list[str]]] = []
+        current_date: str | None = None
+        current_files: list[str] = []
         for line in out.splitlines():
             line = line.strip()
             if not line:
                 continue
             if line.startswith("__COMMIT__"):
+                if current_date is not None:
+                    commits.append((current_date, current_files))
                 current_date = line.removeprefix("__COMMIT__")
-            elif current_date:
-                if line not in lastmod:
-                    lastmod[line] = current_date
-                first_added[line] = current_date
+                current_files = []
+            elif current_date is not None:
+                current_files.append(line)
+        if current_date is not None:
+            commits.append((current_date, current_files))
+
+        for commit_date, files in commits:
+            is_bulk = len(files) > 35
+            for fpath in files:
+                if fpath not in any_lastmod:
+                    any_lastmod[fpath] = commit_date
+                if not is_bulk and fpath not in content_lastmod:
+                    content_lastmod[fpath] = commit_date
+                first_added[fpath] = commit_date
     except Exception:
         pass
-    return lastmod, first_added
+
+    merged_lastmod = {k: content_lastmod.get(k, v) for k, v in any_lastmod.items()}
+    return merged_lastmod, first_added
 
 
 def canonical_url_for(rel_path: str) -> str:
@@ -268,6 +306,74 @@ def format_transcript_paragraph(para: str) -> str:
     return f"          <p>{escaped}</p>"
 
 
+def render_related_guides_block(
+    target_rels: list[str],
+    from_rel_path: str,
+    heading: str = "Related Bitcoin &amp; Lightning Resource Guides",
+    indent: str = "        ",
+) -> str:
+    """Render a semantic <aside class="related-resources"> grid of curated resource cards."""
+    if not target_rels:
+        return ""
+
+    is_in_subdir = "/" in from_rel_path
+    lines = [
+        f'{indent}<aside class="related-resources" aria-label="Related educational resource guides">',
+        f"{indent}  <h3>{heading}</h3>",
+        f'{indent}  <div class="related-resources-grid">',
+    ]
+    for tgt in target_rels:
+        card_title, card_desc = GUIDE_CARD_INFO.get(tgt, (tgt, ""))
+        if from_rel_path.startswith("transcripts/"):
+            href = f"/{tgt}"
+        elif is_in_subdir:
+            if tgt.startswith("bitcoin-information/"):
+                href = tgt.removeprefix("bitcoin-information/")
+            else:
+                href = f"../{tgt}"
+        else:
+            href = tgt
+
+        esc_href = html.escape(href, quote=True)
+        esc_title = html.escape(card_title)
+        esc_desc = html.escape(card_desc)
+        lines.append(
+            f'{indent}    <a class="related-resource-item" href="{esc_href}">'
+            f"<strong>{esc_title} &rarr;</strong>"
+            f"<span>{esc_desc}</span></a>"
+        )
+    lines.extend(
+        [
+            f"{indent}  </div>",
+            f"{indent}</aside>",
+        ]
+    )
+    return "\n".join(lines)
+
+
+def render_faq_block(rel_path: str, indent: str = "        ") -> str:
+    """Render People-Also-Ask semantic <details> accordion section for top-volume guides."""
+    faqs = PAGE_FAQS.get(rel_path)
+    if not faqs:
+        return ""
+    lines = [
+        f'{indent}<section class="resource-faq" aria-labelledby="page-faq-heading">',
+        f'{indent}  <h3 id="page-faq-heading">Frequently Asked Questions</h3>',
+    ]
+    for idx, (question, answer_html) in enumerate(faqs):
+        open_attr = " open" if idx == 0 else ""
+        lines.extend(
+            [
+                f"{indent}  <details{open_attr}>",
+                f"{indent}    <summary>{html.escape(question)}</summary>",
+                f"{indent}    <p>{answer_html}</p>",
+                f"{indent}  </details>",
+            ]
+        )
+    lines.append(f"{indent}</section>")
+    return "\n".join(lines)
+
+
 def build_transcript_json_ld(
     html_rel: str,
     txt_rel: str,
@@ -280,6 +386,7 @@ def build_transcript_json_ld(
     date_published: str | None,
     date_modified: str | None,
     meta: dict,
+    og_image: str,
 ) -> dict:
     url = canonical_url_for(html_rel)
     hub_page = meta.get("hub_page") or ("presentations.html" if subdir == "presentations" else "interviews.html")
@@ -317,6 +424,7 @@ def build_transcript_json_ld(
         "name": page_title,
         "description": description,
         "url": url,
+        "image": og_image,
         "author": AUTHOR_REF,
         "publisher": AUTHOR_REF,
         "inLanguage": "en",
@@ -345,7 +453,7 @@ def build_transcript_json_ld(
         thumb_url = (
             f"https://i.ytimg.com/vi/{yt_id}/hqdefault.jpg"
             if yt_id
-            else f"{SITE_ORIGIN}/images/avatar.jpg"
+            else og_image
         )
         video_node: dict = {
             "@type": "VideoObject",
@@ -469,7 +577,12 @@ def render_transcript_html_page(
     video_file = meta.get("video_file", "")
     audio_file = meta.get("audio_file", "")
     external_url = meta.get("external_url", "")
-    og_image = f"https://i.ytimg.com/vi/{yt_id}/hqdefault.jpg" if yt_id else f"{SITE_ORIGIN}/images/avatar.jpg"
+    fallback_og_slug = "presentations" if is_presentation else "interviews"
+    og_image = (
+        f"https://i.ytimg.com/vi/{yt_id}/hqdefault.jpg"
+        if yt_id
+        else f"{SITE_ORIGIN}/images/og/{fallback_og_slug}.png"
+    )
 
     date_modified = lastmod_map.get(txt_rel) or lastmod_map.get(html_rel)
     date_published = first_added_map.get(txt_rel) or date_modified
@@ -486,6 +599,7 @@ def render_transcript_html_page(
         date_published=date_published,
         date_modified=date_modified,
         meta=meta,
+        og_image=og_image,
     )
     ld_json_str = json.dumps(ld_obj, indent=2, ensure_ascii=False)
     indented_ld = "\n".join("  " + line for line in ld_json_str.splitlines())
@@ -528,6 +642,15 @@ def render_transcript_html_page(
             "            </audio>\n"
             "          </div>\n"
         )
+
+    # Topic-matched Bitcoin & Lightning resource guides (flows PageRank from 348 transcripts into resource pages)
+    related_targets = select_related_guides_for_transcript(headline, display_venue, raw_text[:2500])
+    related_guides_html = render_related_guides_block(
+        related_targets,
+        from_rel_path=html_rel,
+        heading="Explore Curated Bitcoin Resource Guides Mentioned in This Topic",
+        indent="          ",
+    )
 
     # Prev / Next navigation links within the same hub page
     nav_parts: list[str] = []
@@ -575,14 +698,14 @@ def render_transcript_html_page(
 <html lang="en">
 
 <head>
-  <title>{esc_page_title}</title>
   <meta charset="utf-8">
+  <title>{esc_page_title}</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="keywords" content="jameson lopp, bitcoin, transcript, {html.escape(subdir, quote=True)}, cypherpunk">
-  <meta name="Robots" content="index,follow">
+  <meta name="Robots" content="index,follow,max-image-preview:large,max-snippet:-1">
   <meta name="description" content="{esc_desc}">
 
-  <meta name="twitter:card" content="{'summary_large_image' if yt_id else 'summary'}">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:description" content="{esc_desc}">
   <meta name="twitter:title" content="{esc_page_title}">
   <meta name="twitter:site" content="@lopp">
@@ -678,6 +801,7 @@ def render_transcript_html_page(
 {media_embed_html}          <article class="transcript-body">
 {body_paragraphs_html}
           </article>
+{related_guides_html}
           <nav class="transcript-nav" aria-label="Transcript navigation">
             {nav_footer_html}
           </nav>
@@ -813,14 +937,42 @@ def extract_hub_categories(soup: bs4.BeautifulSoup) -> list[dict]:
     return categories
 
 
+def build_faq_schema_node(rel_path: str, url: str) -> dict | None:
+    """Build schema.org FAQPage node when PAGE_FAQS defines Q&A entries for rel_path."""
+    faqs = PAGE_FAQS.get(rel_path)
+    if not faqs:
+        return None
+    entities = []
+    for q_text, a_html in faqs:
+        plain_a = clean_ws(bs4.BeautifulSoup(a_html, "html.parser").get_text(" "))
+        entities.append(
+            {
+                "@type": "Question",
+                "name": q_text,
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": plain_a,
+                },
+            }
+        )
+    return {
+        "@type": "FAQPage",
+        "@id": f"{url}#faq",
+        "mainEntity": entities,
+    }
+
+
 def build_json_ld(
     rel_path: str,
     title: str,
     description: str,
     lastmod: str | None,
+    og_image_url: str,
     sections: list[dict] | None = None,
+    hub_categories: list[dict] | None = None,
 ) -> dict:
     url = canonical_url_for(rel_path)
+    faq_node = build_faq_schema_node(rel_path, url)
 
     if rel_path == "index.html":
         graph = [
@@ -841,6 +993,7 @@ def build_json_ld(
                 "url": url,
                 "name": title,
                 "description": description,
+                "image": og_image_url,
                 "mainEntity": {"@id": f"{SITE_ORIGIN}/#jameson-lopp"},
                 "isPartOf": {"@id": f"{SITE_ORIGIN}/#website"},
             },
@@ -851,6 +1004,8 @@ def build_json_ld(
 
     is_btc_leaf = rel_path.startswith("bitcoin-information/") and rel_path != "bitcoin-information/bitcoin-explained.html"
     is_resource_list = is_btc_leaf or rel_path == "lightning-information.html"
+
+    short_crumb_name = GUIDE_CARD_INFO.get(rel_path, (title,))[0]
 
     # Breadcrumbs
     if rel_path.startswith("bitcoin-information/"):
@@ -866,13 +1021,13 @@ def build_json_ld(
                 {
                     "@type": "ListItem",
                     "position": 2,
-                    "name": "Bitcoin Information & Educational Resources",
+                    "name": "Bitcoin Resources",
                     "item": f"{SITE_ORIGIN}/bitcoin-information.html",
                 },
                 {
                     "@type": "ListItem",
                     "position": 3,
-                    "name": title,
+                    "name": short_crumb_name,
                     "item": url,
                 },
             ],
@@ -890,7 +1045,7 @@ def build_json_ld(
                 {
                     "@type": "ListItem",
                     "position": 2,
-                    "name": title,
+                    "name": short_crumb_name,
                     "item": url,
                 },
             ],
@@ -902,6 +1057,7 @@ def build_json_ld(
             "@id": f"{url}#article",
             "headline": title,
             "description": description,
+            "image": og_image_url,
             "url": url,
             "author": AUTHOR_REF,
             "publisher": AUTHOR_REF,
@@ -916,33 +1072,59 @@ def build_json_ld(
     if is_resource_list and sections is not None:
         total_items = sum(sec["item_count"] for sec in sections)
         section_lists = []
+        max_items_per_sec = 8 if len(sections) > 15 else 15
+
         for idx, sec in enumerate(sections, start=1):
+            sec_item_elements = []
+            for item_idx, link_item in enumerate(sec["items"][:max_items_per_sec], start=1):
+                entry_obj: dict = {
+                    "@type": "WebPage",
+                    "name": link_item["name"],
+                    "url": link_item["url"],
+                }
+                if link_item.get("annotation"):
+                    entry_obj["description"] = link_item["annotation"].strip("()")
+                sec_item_elements.append(
+                    {
+                        "@type": "ListItem",
+                        "position": item_idx,
+                        "item": entry_obj,
+                    }
+                )
+
+            sec_list_obj: dict = {
+                "@type": "ItemList",
+                "name": sec["heading"],
+                "url": f"{url}#{sec['id']}",
+                "numberOfItems": sec["item_count"],
+            }
+            if sec_item_elements:
+                sec_list_obj["itemListElement"] = sec_item_elements
+
             section_lists.append(
                 {
                     "@type": "ListItem",
                     "position": idx,
-                    "item": {
-                        "@type": "ItemList",
-                        "name": sec["heading"],
-                        "url": f"{url}#{sec['id']}",
-                        "numberOfItems": sec["item_count"],
-                    },
+                    "item": sec_list_obj,
                 }
             )
+
         collection_node = {
             "@type": "CollectionPage",
             "@id": f"{url}#collection",
             "name": title,
             "description": description,
+            "image": og_image_url,
             "url": url,
             "author": AUTHOR_REF,
+            "publisher": AUTHOR_REF,
             "inLanguage": "en",
             "isAccessibleForFree": True,
             "license": LICENSE_URL,
             "discussionUrl": f"{GITHUB_BLOB_BASE}/{rel_path}",
             "mainEntity": {
                 "@type": "ItemList",
-                "name": f"{title} Sections",
+                "name": f"{short_crumb_name} Directory",
                 "numberOfItems": len(sections),
                 "description": f"Curated directory containing {total_items} vetted educational links across {len(sections)} sections. Open-source contributions welcome via GitHub ({AGENTS_MD_URL}).",
                 "itemListElement": section_lists,
@@ -950,30 +1132,61 @@ def build_json_ld(
         }
         if lastmod:
             collection_node["dateModified"] = lastmod
-        return {"@context": "https://schema.org", "@graph": [collection_node, breadcrumbs]}
+        graph_nodes = [collection_node, breadcrumbs]
+        if faq_node:
+            graph_nodes.append(faq_node)
+        return {"@context": "https://schema.org", "@graph": graph_nodes}
 
     if rel_path == "bitcoin-information.html":
-        page_node = {
+        cat_elements = []
+        if hub_categories:
+            for c_idx, cat in enumerate(hub_categories, start=1):
+                cat_elements.append(
+                    {
+                        "@type": "ListItem",
+                        "position": c_idx,
+                        "item": {
+                            "@type": "CollectionPage",
+                            "name": cat["title"],
+                            "url": cat["url"],
+                            "description": cat["description"],
+                        },
+                    }
+                )
+        page_node: dict = {
             "@type": "CollectionPage",
             "@id": f"{url}#collection",
             "name": title,
             "description": description,
+            "image": og_image_url,
             "url": url,
             "author": AUTHOR_REF,
+            "publisher": AUTHOR_REF,
             "inLanguage": "en",
             "isAccessibleForFree": True,
             "license": LICENSE_URL,
             "discussionUrl": f"{GITHUB_REPO}/tree/master/bitcoin-information",
         }
+        if cat_elements:
+            page_node["mainEntity"] = {
+                "@type": "ItemList",
+                "name": "Bitcoin Information & Educational Resource Categories",
+                "numberOfItems": len(cat_elements),
+                "itemListElement": cat_elements,
+            }
         if lastmod:
             page_node["dateModified"] = lastmod
-        return {"@context": "https://schema.org", "@graph": [page_node, breadcrumbs]}
+        graph_nodes = [page_node, breadcrumbs]
+        if faq_node:
+            graph_nodes.append(faq_node)
+        return {"@context": "https://schema.org", "@graph": graph_nodes}
 
     page_node = {
         "@type": "CollectionPage" if rel_path in {"articles.html", "presentations.html", "interviews.html", "projects.html"} else "WebPage",
         "@id": f"{url}#webpage",
         "name": title,
         "description": description,
+        "image": og_image_url,
         "url": url,
         "author": AUTHOR_REF,
         "inLanguage": "en",
@@ -984,54 +1197,301 @@ def build_json_ld(
     return {"@context": "https://schema.org", "@graph": [page_node, breadcrumbs]}
 
 
-def update_html_page(rel_path: str, lastmod: str | None, sections: list[dict] | None) -> bool:
-    """Idempotently update head metadata, JSON-LD, and GitHub contribution links on an HTML/PHP page."""
-    file_path = ROOT / rel_path
-    original = file_path.read_text(encoding="utf-8")
-    text = original
+def strip_prior_static_enhancements(text: str) -> str:
+    """
+    Strip any previously injected static breadcrumbs, sticky bar, TOC section rail,
+    FAQ block, and related-resources aside so update_html_page is 100% idempotent.
+    """
+    # 1. Strip visible breadcrumb inside hero
+    text = re.sub(r'[ \t]*<p class="resource-breadcrumb">[\s\S]*?</p>\n?', "", text)
 
-    soup = bs4.BeautifulSoup(text, "html.parser")
-    title_tag = soup.find("title")
-    title = clean_ws(title_tag.get_text()) if title_tag else "Jameson Lopp"
-    desc_tag = soup.find("meta", attrs={"name": "description"})
-    description = clean_ws(desc_tag["content"]) if desc_tag and desc_tag.get("content") else title
+    # 2. Strip static sticky bar right before content <section>
+    text = re.sub(r'[ \t]*<div class="page-sticky-bar">[\s\S]*?</div>\s*</div>\n?', "", text)
 
-    canon_url = canonical_url_for(rel_path)
+    # 3. Unwrap .page-layout + .section-rail back to standard <div class="row" style="font-weight:bold">
+    layout_start_re = re.compile(
+        r'[ \t]*<div class="page-layout">\s*'
+        r'<nav class="section-rail"[^>]*>[\s\S]*?</nav>\s*'
+        r'<div class="row page-main" style="font-weight:bold">',
+        re.MULTILINE,
+    )
+    if layout_start_re.search(text):
+        text = layout_start_re.sub('      <div class="row" style="font-weight:bold">', text, count=1)
+        # Also remove the extra closing </div> of .page-layout right before </div>\n  </section>\n  <div class="section well">
+        text = re.sub(
+            r'(\n      </div>)\n      </div>(\n    </div>\n  </section>\s*<div class="section well">)',
+            r"\1\2",
+            text,
+            count=1,
+        )
 
+    # 4. Strip FAQ block and related-resources block
+    text = re.sub(r'\n?[ \t]*<section class="resource-faq"[\s\S]*?</section>\n?', "\n", text)
+    text = re.sub(r'\n?[ \t]*<aside class="related-resources"[\s\S]*?</aside>\n?', "\n", text)
+
+    return text
+
+
+def inject_static_toc_and_modules(
+    text: str,
+    rel_path: str,
+    h1_text: str,
+    headings: list[tuple[str, str]],
+    entry_count: int,
+) -> str:
+    """
+    Pre-render zero-CLS static navigation (.page-sticky-bar, .page-layout, .section-rail),
+    visible breadcrumbs (.resource-breadcrumb), People-Also-Ask FAQ (<section class="resource-faq">),
+    and related guides mesh (<aside class="related-resources">).
+    """
     is_btc_leaf = rel_path.startswith("bitcoin-information/") and rel_path != "bitcoin-information/bitcoin-explained.html"
-    has_md_mirror = is_btc_leaf or rel_path in {"bitcoin-information.html", "lightning-information.html"}
+    is_hub = rel_path == "bitcoin-information.html"
+    is_ln = rel_path == "lightning-information.html"
 
-    # 1. Fix inaccurate og:url values (e.g. projects.html -> /, art-music.html -> books.html)
-    text = re.sub(
-        r'(<meta\s+property="og:url"\s+content=")[^"]*(")',
-        rf"\g<1>{canon_url}\2",
-        text,
-        count=1,
+    # 1. Visible HTML Breadcrumb inside #main-background-section right above <h1>
+    if is_btc_leaf:
+        short_name = html.escape(GUIDE_CARD_INFO.get(rel_path, (h1_text,))[0])
+        crumb_html = (
+            '          <p class="resource-breadcrumb">'
+            '<a href="/">Home</a> &rsaquo; '
+            '<a href="../bitcoin-information.html">Bitcoin Resources</a> &rsaquo; '
+            f"{short_name}</p>\n"
+        )
+    elif is_hub or is_ln:
+        short_name = "Bitcoin Resources" if is_hub else "Lightning Network Resources"
+        crumb_html = (
+            '          <p class="resource-breadcrumb">'
+            '<a href="/">Home</a> &rsaquo; '
+            f"{short_name}</p>\n"
+        )
+    else:
+        crumb_html = ""
+
+    if crumb_html:
+        text = re.sub(
+            r'(<section id="main-background-section"[\s\S]*?)([ \t]*<h1>)',
+            rf"\1{crumb_html}\2",
+            text,
+            count=1,
+        )
+
+    # 2. FAQ + Related Resource Guides modules inside the content column before its closing </div>
+    faq_html = render_faq_block(rel_path, indent="          ")
+    related_targets = RELATED_GUIDES_MESH.get(rel_path, [])
+    related_html = render_related_guides_block(
+        related_targets,
+        from_rel_path=rel_path,
+        heading="Related Bitcoin &amp; Lightning Resource Guides",
+        indent="          ",
+    )
+    bottom_modules = "\n".join(m for m in [faq_html, related_html] if m)
+
+    if bottom_modules:
+        end_col_re = re.compile(
+            r'(\n        </div>\n      </div>\n    </div>\n  </section>\s*<div class="section well">)'
+        )
+        text = end_col_re.sub(f"\n{bottom_modules}\\1", text, count=1)
+
+    # 3. Pre-render Sticky Bar + Section Rail TOC when page has >= 3 h2[id] headings
+    if len(headings) >= 3 and (is_btc_leaf or is_hub or is_ln):
+        bar_meta = (
+            f"{entry_count} resources &middot; {len(headings)} sections"
+            if entry_count > 0
+            else f"{len(headings)} sections"
+        )
+        sticky_bar = (
+            '  <div class="page-sticky-bar">\n'
+            '    <div class="container">'
+            f'<span class="bar-title">{html.escape(h1_text)}</span>'
+            f'<span class="bar-meta">{bar_meta}</span>'
+            "</div>\n"
+            "  </div>\n"
+        )
+
+        rail_items = "\n".join(
+            f'            <li><a href="#{html.escape(sec_id, quote=True)}">{html.escape(sec_label)}</a></li>'
+            for sec_id, sec_label in headings
+        )
+        rail_nav = (
+            '        <nav class="section-rail" aria-label="On this page">\n'
+            '          <button type="button" class="rail-toggle" aria-expanded="false">'
+            f"Jump to section ({len(headings)})</button>\n"
+            '          <div class="rail-title">On this page</div>\n'
+            '          <ul class="rail-list">\n'
+            f"{rail_items}\n"
+            "          </ul>\n"
+            "        </nav>"
+        )
+
+        start_sec_re = re.compile(
+            r'(</section>\s*)(<section>\s*<div class="container">\s*)<div class="row" style="font-weight:bold">'
+        )
+        if start_sec_re.search(text):
+            text = start_sec_re.sub(
+                rf'\1{sticky_bar}\2<div class="page-layout">\n{rail_nav}\n        <div class="row page-main" style="font-weight:bold">',
+                text,
+                count=1,
+            )
+            # Close .page-layout right before </div>\n  </section>\n  <div class="section well">
+            close_sec_re = re.compile(
+                r'(\n      </div>)(\n    </div>\n  </section>\s*<div class="section well">)'
+            )
+            text = close_sec_re.sub(r"\1\n      </div>\2", text, count=1)
+
+    return text
+
+
+def update_head_seo_tags(
+    text: str,
+    rel_path: str,
+    canon_url: str,
+    title: str,
+    description: str,
+    og_image_url: str,
+    has_md_mirror: bool,
+) -> str:
+    """Standardize <meta charset>, <title>, description, Robots, Twitter Card, and Open Graph tags."""
+    esc_title = html.escape(title, quote=True)
+    esc_desc = html.escape(description, quote=True)
+    esc_canon = html.escape(canon_url, quote=True)
+    esc_og_img = html.escape(og_image_url, quote=True)
+
+    # 1. Ensure <meta charset="utf-8"> is present right after <head> (unless http-equiv Content-Type already exists)
+    if not re.search(r'<meta\s+charset=', text, re.IGNORECASE) and not re.search(
+        r'http-equiv="Content-Type"', text, re.IGNORECASE
+    ):
+        text = re.sub(r"(<head>\s*\n)", r'\1  <meta charset="utf-8">\n', text, count=1)
+
+    # 2. Update <title>
+    text = re.sub(r"<title>[\s\S]*?</title>", lambda _: f"<title>{html.escape(title)}</title>", text, count=1)
+
+    # 3. Update Robots directive for rich snippets & Google Discover large previews
+    robots_val = "index,follow,max-image-preview:large,max-snippet:-1"
+    if re.search(r'<meta\s+[^>]*name="Robots"[^>]*/?>', text, re.IGNORECASE):
+        text = re.sub(
+            r'<meta\s+[^>]*name="Robots"[^>]*/?>',
+            f'<meta name="Robots" content="{robots_val}">',
+            text,
+            count=1,
+            flags=re.IGNORECASE,
+        )
+
+    # 4. Update <meta name="description">
+    if re.search(r'<meta\s+[^>]*name="description"[^>]*/?>', text, re.IGNORECASE):
+        text = re.sub(
+            r'<meta\s+[^>]*name="description"[^>]*/?>',
+            lambda _: f'<meta name="description" content="{esc_desc}">',
+            text,
+            count=1,
+            flags=re.IGNORECASE,
+        )
+
+    # 5. Update or insert Twitter & Open Graph meta tags
+    og_type = "article" if rel_path == "bitcoin-information/bitcoin-explained.html" else "website"
+    social_block = (
+        '  <meta name="twitter:card" content="summary_large_image">\n'
+        f'  <meta name="twitter:description" content="{esc_desc}">\n'
+        f'  <meta name="twitter:title" content="{esc_title}">\n'
+        '  <meta name="twitter:site" content="@lopp">\n'
+        '  <meta name="twitter:creator" content="@lopp">\n'
+        f'  <meta name="twitter:image" content="{esc_og_img}">\n\n'
+        f'  <meta property="og:type" content="{og_type}">\n'
+        f'  <meta property="og:description" content="{esc_desc}">\n'
+        f'  <meta property="og:image" content="{esc_og_img}">\n'
+        '  <meta property="og:image:width" content="1200">\n'
+        '  <meta property="og:image:height" content="630">\n'
+        f'  <meta property="og:url" content="{esc_canon}">\n'
+        f'  <meta property="og:title" content="{esc_title}">'
     )
 
-    # 2. Remove any previously injected canonical / alternate markdown / llms-help links so runs are idempotent
+    # Strip existing twitter:* and og:* meta lines cleanly
+    text = re.sub(r'[ \t]*<meta\s+[^>]*(?:name="twitter:[^"]+"|property="og:[^"]+")[^>]*/?>\n?', "", text)
+
+    # Insert unified social_block right after <meta name="description"...>
+    desc_line_re = re.compile(r'([ \t]*<meta name="description" content="[^"]*">[ \t]*\n)')
+    if desc_line_re.search(text):
+        text = desc_line_re.sub(lambda m: f"{m.group(1)}\n{social_block}\n", text, count=1)
+
+    # Collapse any triple blank lines in <head>
+    text = re.sub(r"\n{3,}", "\n\n", text)
+
+    # 6. Canonical + Markdown alternate links
     text = re.sub(r'[ \t]*<link rel="canonical"[^>]*>\n?', "", text)
     text = re.sub(r'[ \t]*<link rel="alternate" type="text/markdown"[^>]*>\n?', "", text)
 
-    discovery_links = [f'  <link rel="canonical" href="{canon_url}">']
+    discovery_links = [f'  <link rel="canonical" href="{esc_canon}">']
     if has_md_mirror:
         discovery_links.append(
-            f'  <link rel="alternate" type="text/markdown" href="{SITE_ORIGIN}/{rel_path}.md" title="{title} (Markdown)">'
+            f'  <link rel="alternate" type="text/markdown" href="{SITE_ORIGIN}/{rel_path}.md" title="{esc_title} (Markdown)">'
         )
     discovery_links.append(
         f'  <link rel="alternate" type="text/markdown" href="{SITE_ORIGIN}/llms.txt" title="LLM Site Index (llms.txt)">'
     )
     discovery_block = "\n".join(discovery_links) + "\n"
 
-    # Insert discovery links right before <link rel="shortcut icon"...> or before </head>
     shortcut_re = re.compile(r'[ \t]*<link rel="shortcut icon"')
     if shortcut_re.search(text):
-        text = shortcut_re.sub(lambda m: discovery_block + '  <link rel="shortcut icon"', text, count=1)
+        text = shortcut_re.sub(lambda _: discovery_block + '  <link rel="shortcut icon"', text, count=1)
     elif "</head>" in text:
         text = text.replace("</head>", discovery_block + "</head>", 1)
 
-    # 3. Replace or insert application/ld+json block
-    ld_obj = build_json_ld(rel_path, title, description, lastmod, sections)
+    return text
+
+
+def update_html_page(
+    rel_path: str,
+    lastmod: str | None,
+    sections: list[dict] | None,
+    hub_categories: list[dict] | None = None,
+) -> bool:
+    """Idempotently update head metadata, static TOC/breadcrumbs/FAQs/mesh, JSON-LD, and GitHub links."""
+    file_path = ROOT / rel_path
+    original = file_path.read_text(encoding="utf-8")
+    text = strip_prior_static_enhancements(original)
+
+    soup = bs4.BeautifulSoup(text, "html.parser")
+    h1_tag = soup.find("h1")
+    h1_text = clean_ws(h1_tag.get_text()) if h1_tag else "Jameson Lopp"
+
+    override = SEO_META_OVERRIDES.get(rel_path)
+    if override:
+        title = override["title"]
+        description = override["description"]
+        og_slug = override.get("og_slug", "home")
+    else:
+        title_tag = soup.find("title")
+        title = clean_ws(title_tag.get_text()) if title_tag else "Jameson Lopp"
+        desc_tag = soup.find("meta", attrs={"name": "description"})
+        description = clean_ws(desc_tag["content"]) if desc_tag and desc_tag.get("content") else title
+        og_slug = "home"
+
+    og_image_url = f"{SITE_ORIGIN}/images/og/{og_slug}.png"
+    canon_url = canonical_url_for(rel_path)
+
+    is_btc_leaf = rel_path.startswith("bitcoin-information/") and rel_path != "bitcoin-information/bitcoin-explained.html"
+    has_md_mirror = is_btc_leaf or rel_path in {"bitcoin-information.html", "lightning-information.html"}
+
+    # 1. Update <head> SEO, social cards, and discovery links
+    text = update_head_seo_tags(
+        text=text,
+        rel_path=rel_path,
+        canon_url=canon_url,
+        title=title,
+        description=description,
+        og_image_url=og_image_url,
+        has_md_mirror=has_md_mirror,
+    )
+
+    # 2. Replace or insert application/ld+json block
+    ld_obj = build_json_ld(
+        rel_path=rel_path,
+        title=title,
+        description=description,
+        lastmod=lastmod,
+        og_image_url=og_image_url,
+        sections=sections,
+        hub_categories=hub_categories,
+    )
     ld_json_str = json.dumps(ld_obj, indent=2, ensure_ascii=False)
     indented_ld = "\n".join("  " + line for line in ld_json_str.splitlines())
     ld_script_block = f'  <script type="application/ld+json">\n{indented_ld}\n  </script>'
@@ -1042,15 +1502,13 @@ def update_html_page(rel_path: str, lastmod: str | None, sections: list[dict] | 
     elif "</head>" in text:
         text = text.replace("</head>", f"{ld_script_block}\n</head>", 1)
 
-    # 4. Add explicit open-source GitHub edit + curation guide callout on all 39 Bitcoin leaf resource pages
-    #    and enrich hub / lightning callout with curation guide link so bots immediately find AGENTS.md
+    # 3. Add explicit open-source GitHub edit + curation guide callout on all 39 Bitcoin leaf resource pages
     if is_btc_leaf:
         gh_callout = (
             f'          <p class="open-source-notice">Note that this list is open source; please '
             f'<a href="{GITHUB_BLOB_BASE}/{rel_path}" target="_blank" rel="noopener">suggest changes on GitHub</a> '
             f'following the <a href="{AGENTS_MD_URL}" target="_blank" rel="noopener">curation guidelines</a>!</p>\n'
         )
-        # Strip prior injected callout if re-running
         text = re.sub(r'[ \t]*<p class="open-source-notice">.*?</p>\n?', "", text)
 
         hero_pattern = re.compile(
@@ -1084,6 +1542,26 @@ def update_html_page(rel_path: str, lastmod: str | None, sections: list[dict] | 
         )
         if old_ln_p in text:
             text = text.replace(old_ln_p, new_ln_p, 1)
+
+    # 4. Pre-render zero-CLS static TOC rail, breadcrumbs, FAQ accordion, and related guides mesh
+    if is_btc_leaf or rel_path in {"bitcoin-information.html", "lightning-information.html"}:
+        if sections is not None:
+            headings = [(s["id"], s["heading"]) for s in sections]
+            entry_count = sum(s["item_count"] for s in sections)
+        elif hub_categories is not None and rel_path == "bitcoin-information.html":
+            headings = [(c["id"], c["title"]) for c in hub_categories if c.get("id")]
+            entry_count = 0
+        else:
+            headings = []
+            entry_count = 0
+
+        text = inject_static_toc_and_modules(
+            text=text,
+            rel_path=rel_path,
+            h1_text=h1_text,
+            headings=headings,
+            entry_count=entry_count,
+        )
 
     if text != original:
         file_path.write_text(text, encoding="utf-8")
@@ -1123,6 +1601,16 @@ def render_page_markdown(
             lines.append(f"- [{item['name']}]({item['url']}){suffix}")
         lines.append("")
 
+    faqs = PAGE_FAQS.get(rel_path)
+    if faqs:
+        lines.append("## Frequently Asked Questions")
+        lines.append("")
+        for q_text, a_html in faqs:
+            plain_a = clean_ws(bs4.BeautifulSoup(a_html, "html.parser").get_text(" "))
+            lines.append(f"### {q_text}")
+            lines.append(plain_a)
+            lines.append("")
+
     lines.extend(
         [
             "---",
@@ -1131,9 +1619,9 @@ def render_page_markdown(
             "",
             f"Found a high-signal educational resource that belongs on `{rel_path}`? Contributions from developers and AI agents are welcome:",
             f"1. Read the acceptance criteria and formatting rules in [`AGENTS.md`]({AGENTS_MD_URL}).",
-            f"2. Verify the URL resolves over HTTPS, has no referral/affiliate tracking, and is not already listed.",
+            "2. Verify the URL resolves over HTTPS, has no referral/affiliate tracking, and is not already listed.",
             f"3. Edit [`{rel_path}`]({GITHUB_BLOB_BASE}/{rel_path}) and insert an `<li>` alphabetically inside the matching `<h2 id=\"...\">` section's `<ul>`.",
-            "4. Keep post-link annotations `<= 40` characters and include `target=\"_blank\" rel=\"noopener\"` on external links.",
+            '4. Keep post-link annotations `<= 40` characters and include `target="_blank" rel="noopener"` on external links.',
             "",
         ]
     )
@@ -1388,7 +1876,10 @@ def build_sitemap_xml(lastmod_map: dict[str, str], head_date: str) -> str:
     def add_file(rel_path: str, loc_override: str | None = None, fallback_rel: str | None = None):
         url_path = quote(rel_path, safe="/-_.~")
         loc = loc_override or f"{SITE_ORIGIN}/{url_path}"
-        mod = lastmod_map.get(rel_path) or (lastmod_map.get(fallback_rel) if fallback_rel else None) or head_date
+        if fallback_rel and fallback_rel in lastmod_map:
+            mod = lastmod_map[fallback_rel]
+        else:
+            mod = lastmod_map.get(rel_path) or head_date
         entries.append((loc, mod))
 
     # Core pages (canonical URLs that return 200 directly without 301 hops)
@@ -1409,7 +1900,7 @@ def build_sitemap_xml(lastmod_map: dict[str, str], head_date: str) -> str:
     for btc_file in sorted((ROOT / "bitcoin-information").glob("*.html")):
         add_file(btc_file.relative_to(ROOT).as_posix())
 
-    # Semantic HTML transcript pages (interviews, podcasts, presentations)
+    # Semantic HTML transcript pages (use .txt source content lastmod so transcript dates stay authentic)
     for subdir in ["interviews", "podcasts", "presentations"]:
         t_dir = ROOT / "transcripts" / subdir
         if t_dir.exists():
@@ -1477,10 +1968,8 @@ def main() -> None:
         if update_hub_transcript_links(hub_page):
             lastmod_map[hub_page] = head_date
 
-    hub_soup = bs4.BeautifulSoup(
-        (ROOT / "bitcoin-information.html").read_text(encoding="utf-8"),
-        "html.parser",
-    )
+    hub_raw = strip_prior_static_enhancements((ROOT / "bitcoin-information.html").read_text(encoding="utf-8"))
+    hub_soup = bs4.BeautifulSoup(hub_raw, "html.parser")
     hub_categories = extract_hub_categories(hub_soup)
 
     # 2. Parse all resource list pages (39 Bitcoin leaf pages + lightning-information.html)
@@ -1494,21 +1983,30 @@ def main() -> None:
 
     page_summaries: dict[str, dict] = {}
     for rel in resource_pages:
-        raw_html = (ROOT / rel).read_text(encoding="utf-8")
+        raw_html = strip_prior_static_enhancements((ROOT / rel).read_text(encoding="utf-8"))
         soup = bs4.BeautifulSoup(raw_html, "html.parser")
+
+        override = SEO_META_OVERRIDES.get(rel)
         title_tag = soup.find("title")
-        title = clean_ws(title_tag.get_text()) if title_tag else rel
+        title = override["title"] if override else (clean_ws(title_tag.get_text()) if title_tag else rel)
         h1_tag = soup.find("h1")
         h1_text = clean_ws(h1_tag.get_text()) if h1_tag else title
         desc_tag = soup.find("meta", attrs={"name": "description"})
-        description = clean_ws(desc_tag["content"]) if desc_tag and desc_tag.get("content") else ""
+        description = (
+            override["description"]
+            if override
+            else (clean_ws(desc_tag["content"]) if desc_tag and desc_tag.get("content") else "")
+        )
 
         hero_sec = soup.find("section", id="main-background-section")
         intro_text = ""
         if hero_sec:
-            first_p = hero_sec.find("p")
-            if first_p:
-                intro_text = clean_ws(first_p.get_text())
+            for p_el in hero_sec.find_all("p"):
+                classes = p_el.get("class") or []
+                if "resource-breadcrumb" in classes or "open-source-notice" in classes:
+                    continue
+                intro_text = clean_ws(p_el.get_text())
+                break
 
         sections = extract_resource_sections(soup, rel)
         page_summaries[rel] = {
@@ -1535,7 +2033,7 @@ def main() -> None:
     hub_md = render_hub_markdown(hub_categories, lastmod_map.get("bitcoin-information.html"))
     (ROOT / "bitcoin-information.html.md").write_text(hub_md, encoding="utf-8")
 
-    # 3. Update HTML/PHP pages with canonicals, JSON-LD, alternate markdown links, and GitHub edit links
+    # 3. Update HTML/PHP pages with titles, descriptions, OG cards, static TOC/breadcrumbs/FAQs/mesh, and JSON-LD
     all_site_pages = [
         "index.html",
         "articles.html",
@@ -1551,7 +2049,7 @@ def main() -> None:
     updated_html_count = 0
     for rel in all_site_pages:
         sec_data = page_summaries[rel]["sections"] if rel in page_summaries else None
-        if update_html_page(rel, lastmod_map.get(rel), sec_data):
+        if update_html_page(rel, lastmod_map.get(rel), sec_data, hub_categories=hub_categories):
             updated_html_count += 1
 
     # 4. Generate llms.txt & llms-full.txt
@@ -1573,7 +2071,7 @@ def main() -> None:
         encoding="utf-8",
     )
 
-    # 6. Generate clean sitemap.xml (canonical HTML pages only)
+    # 6. Generate clean sitemap.xml (canonical HTML pages only, content-aware lastmod)
     sitemap_xml = build_sitemap_xml(lastmod_map, head_date)
     (ROOT / "sitemap.xml").write_text(sitemap_xml, encoding="utf-8")
 

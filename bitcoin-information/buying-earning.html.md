@@ -5,7 +5,7 @@
 > Curation & PR Guidelines (for humans and AI agents): https://github.com/jlopp/lopp.net/blob/master/AGENTS.md
 > Last Updated: 2026-12-27
 
-If you want to use bitcoin, you have to acquire it somehow - you can exchange other money for BTC or you can earn it by selling goods & services.
+Whether you exchange fiat currency for BTC, set up automated dollar-cost averaging (DCA), or earn satoshis directly for goods, services, and remote work, choosing a reputable counterparty is critical—and withdrawing purchased coins promptly to your own non-custodial wallet eliminates exchange insolvency risk. Every venue below meets strict multi-year reputation criteria with zero affiliate links, covering regulated spot exchanges, privacy-preserving peer-to-peer markets, DCA services, sats-back rewards, escrow tools, and retirement accounts.
 
 ## Buying Bitcoins (`#buying`)
 
@@ -33,13 +33,13 @@ If you want to use bitcoin, you have to acquire it somehow - you can exchange ot
 - [Mycelium Local Trader](https://mycelium.com/lt/help.html)
 - [Peach](https://peachbitcoin.com/)
 - [Remitano](https://remitano.com/)
-- [Robosats](http://unsafe.templeofsats.org/)
+- [Robosats](https://unsafe.templeofsats.org/)
 - [Vexl](https://vexl.it/)
 
 ## Earning Bitcoins (`#earning`)
 
 - [Bitcoin Invoicing](https://www.bitwage.com/freelancers/) (for freelancers)
-- [BitGigs](http://bitgigs.com/)
+- [BitGigs](https://bitgigs.com/)
 - [BTC Transcript Review](https://review.btctranscripts.com/)
 - [Careers](https://www.lopp.net/bitcoin-information/careers.html)
 - [Fountain](https://fountain.fm/) (listen to podcasts)
@@ -87,7 +87,7 @@ If you want to use bitcoin, you have to acquire it somehow - you can exchange ot
 ## Lending Bitcoins (`#lending`)
 
 - [Bitfinex](https://www.bitfinex.com/posts/555)
-- [Crypto.com](http://crypto.com/)
+- [Crypto.com](https://crypto.com/)
 - [Hodl Hodl](https://lend.hodlhodl.com/) (non-custodial p2p lending)
 - [inlock](https://inlock.io/)
 - [Ledn](https://ledn.io/)
@@ -121,6 +121,17 @@ If you want to use bitcoin, you have to acquire it somehow - you can exchange ot
 - [iTrustCapital](https://www.itrustcapital.com/)
 - [Ultimate Bitcoin IRA](https://broadfinancial.com/self-directed-ira-comparison/)
 - [Unchained IRA](https://unchained.com/bitcoin-ira/)
+
+## Frequently Asked Questions
+
+### What is the safest way to buy Bitcoin regularly?
+Dollar-cost averaging (DCA)—buying a fixed amount on a recurring schedule and automatically withdrawing UTXOs in reasonable chunk sizes to your own hardware wallet—reduces timing stress and exchange custody risk.
+
+### How can I acquire Bitcoin without invasive KYC identity databases?
+You can earn BTC directly for goods, freelance work, or open-source grants, buy in person at local Bitcoin meetups, or trade peer-to-peer on non-custodial platforms such as Bisq, RoboSats, Hodl Hodl, or Peach.
+
+### Why consolidate small DCA withdrawals carefully?
+Withdrawing tiny amounts daily creates dozens of small UTXOs that become expensive to spend during high-fee markets; batching withdrawals into larger UTXOs (for example 0.005–0.01+ BTC) keeps future transaction fees low.
 
 ---
 

@@ -3,9 +3,9 @@
 > Canonical URL: https://www.lopp.net/bitcoin-information/security.html
 > Source File on GitHub: https://github.com/jlopp/lopp.net/blob/master/bitcoin-information/security.html
 > Curation & PR Guidelines (for humans and AI agents): https://github.com/jlopp/lopp.net/blob/master/AGENTS.md
-> Last Updated: 2026-12-27
+> Last Updated: 2026-11-19
 
-Managing private keys securely in order to "be your own bank" can involve some complex processes if you want to protect against every possible threat. There's also a balance against making it so complex that you lose access to your own keys - keep it as simple as possible!
+Being your own bank requires defending against two opposite failure modes at once: theft by remote attackers or physical coercion, and accidental self-lockout from over-engineered backups or lost passphrases. Effective Bitcoin security pairs offline key generation, PGP-verified wallet software, fire- and corrosion-resistant seed backups, and multi-signature quorum architectures for larger holdings. Explore operational security guides, cold storage walkthroughs, signature verification tutorials, historical vulnerability disclosures, and documented scam patterns below.
 
 ## General Security (`#general`)
 
@@ -50,7 +50,7 @@ Managing private keys securely in order to "be your own bank" can involve some c
 - [Guided SingleSig Wallet Setup](https://bitcoin-safe.org/en/knowledge/setup-singlesig-wallet/) Bitcoin-Safe
 - [Bitkey](https://bitkey.io/) (bootable image for airgapped usage)
 - [DIY Multisig Guide](https://btcguide.github.io/)
-- [Electrum Cold Storage Guide](http://docs.electrum.org/en/latest/coldstorage.html)
+- [Electrum Cold Storage Guide](https://docs.electrum.org/en/latest/coldstorage.html)
 - [Glacier](https://glacierprotocol.org/)
 - [Gregersen-Gono Standard](https://www.lopp.net/pdf/gregersen-gono-cryptocurrency-storage-white-paper.pdf) (cold storage protocol)
 - [HODL Guides](https://github.com/DriftwoodPalace/guides)
@@ -84,6 +84,17 @@ Managing private keys securely in order to "be your own bank" can involve some c
 - [Bitcoin Abuse](https://www.bitcoinabuse.com/) (scammer addresses)
 - [Crypto Scam DB](https://cryptoscamdb.org/) (list of known scams)
 - [Scam Alert](https://scam-alert.io/) (scammer addresses)
+
+## Frequently Asked Questions
+
+### When does a multi-signature (multisig) Bitcoin setup make sense?
+Once your Bitcoin holdings represent life-changing savings, a 2-of-3 or 3-of-5 multisig quorum across geographically separated keys eliminates every single point of failure—protecting against both theft of one key and loss of one backup.
+
+### Why should I verify PGP signatures before installing wallet software?
+Verifying the developer's cryptographic PGP signature and SHA-256 checksum confirms the installer has not been tampered with via DNS hijacking, phishing clones, or compromised download mirrors.
+
+### Should I memorize my seed phrase (brainwallet) instead of writing it down?
+Never rely solely on human memory: traumatic head injuries, stress, or inheritance needs routinely turn brainwallets into permanent loss, and human-chosen passphrases often have dangerously low entropy.
 
 ---
 

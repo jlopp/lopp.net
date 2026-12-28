@@ -3,7 +3,7 @@
 > Canonical URL: https://www.lopp.net/bitcoin-information/podcasts.html
 > Source File on GitHub: https://github.com/jlopp/lopp.net/blob/master/bitcoin-information/podcasts.html
 > Curation & PR Guidelines (for humans and AI agents): https://github.com/jlopp/lopp.net/blob/master/AGENTS.md
-> Last Updated: 2026-12-27
+> Last Updated: 2026-12-20
 
 A great way to keep up with current events, quality podcasts can provide high signal / low noise, easily digestible information.
 
@@ -42,7 +42,7 @@ A great way to keep up with current events, quality podcasts can provide high si
 - [Citizen Bitcoin](https://citizenbitcoin.simplecast.com/)
 - [The Coin Pod](https://open.spotify.com/show/5raGruI7FqmwCKY0l2sSuR)
 - [Coin Stories](https://podcasts.apple.com/us/podcast/coin-stories/id1569130932)
-- [Crypto 101](http://crypto101podcast.com/)
+- [Crypto 101](https://crypto101podcast.com/)
 - [Crypto Voices](https://www.porkopolis.io/podcast/)
 - [Flirting with Bitcoin](https://www.flirtingwithbitcoin.com/)
 - [Fun with Bitcoin](https://anchor.fm/funwithbitcoin)
@@ -60,12 +60,12 @@ A great way to keep up with current events, quality podcasts can provide high si
 - [Stephan Livera Podcast](https://stephanlivera.com/)
 - [Swan Signal](https://swansignalpodcast.com/episodes)
 - [The Bitcoin Story](https://open.spotify.com/show/6Gz3hBc6WbMg7tlPA7C7Sk)
-- [The Biz](http://thebiz.pro)
+- [The Biz](https://thebiz.pro)
 - [The Charlie Shrem Show](https://www.untoldstories.com/episodes/)
 - [The Sat Standard](https://tftc.io/the-sat-standard/)
 - [This Week in Bitcoin](https://www.thisweekinbitcoin.show/)
 - [Truth for the Commoner](https://www.tftc.io/tag/podcasts/)
-- [Unchained](http://unchainedpodcast.com/)
+- [Unchained](https://unchainedpodcast.com/)
 - [Ungovernable Network](https://ungovernable.network/listen/)
 - [Unscrypted](https://aantonop.com/unscrypted/)
 - [What Bitcoin Did](https://www.whatbitcoindid.com/)

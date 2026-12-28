@@ -3,7 +3,7 @@
 > Canonical URL: https://www.lopp.net/bitcoin-information/statistics-metrics.html
 > Source File on GitHub: https://github.com/jlopp/lopp.net/blob/master/bitcoin-information/statistics-metrics.html
 > Curation & PR Guidelines (for humans and AI agents): https://github.com/jlopp/lopp.net/blob/master/AGENTS.md
-> Last Updated: 2026-12-27
+> Last Updated: 2026-12-23
 
 There are a plethora of metrics that can be observed about the system in order to gauge its adoption and use.
 
@@ -14,7 +14,7 @@ There are a plethora of metrics that can be observed about the system in order t
 - [ChainQuery Reports](https://chainquery.com/reports)
 - [Dumplings](https://github.com/nopara73/Dumplings/) - Coinjoin stats
 - [Mainnet.observer Transaction Stats](https://mainnet.observer/)
-- [OP_RETURN Stats](http://opreturn.org/)
+- [OP_RETURN Stats](https://opreturn.org/)
 - [Payment Stats](https://transactionfee.info/charts/)
 - [Provably Lost Bitcoin](https://bitcoin-supply.com/)
 - [Stale / Orphan Blocks](https://bitcoin-data.github.io/stale-blocks/)
@@ -29,8 +29,8 @@ There are a plethora of metrics that can be observed about the system in order t
 - [Bitdis Node Counts](https://bitdis.org/)
 - [BitMEX Research Peer Counts](https://www.bitnod.es/)
 - [DNS Seeder Node Analysis](https://willcl-ark.github.io/dnsseedrs/)
-- [Non-Listening Node Software Estimates](http://luke.dashjr.org/programs/bitcoin/files/charts/software.html)
-- [Historical Node Counts](http://luke.dashjr.org/programs/bitcoin/files/charts/historical.html)
+- [Non-Listening Node Software Estimates](https://luke.dashjr.org/programs/bitcoin/files/charts/software.html)
+- [Historical Node Counts](https://luke.dashjr.org/programs/bitcoin/files/charts/historical.html)
 - [DSN Network Stats](https://dsn.kastel.kit.edu/bitcoin/)
 - [FIBRE Network Stats](https://stats.bitcoinfibre.org/public-dashboards/ad821364f8044d6991e4047d527bc01e)
 - [Joehoe's Mempool Size Stats](https://jochen-hoenicke.de/queue/#2h)
@@ -38,7 +38,7 @@ There are a plethora of metrics that can be observed about the system in order t
 - [Mempool.space](https://mempool.space/) future block predictions
 - [Mining Pool Observer](https://miningpool.observer/)
 - [Node Census](https://census.yonson.dev/) (supported features)
-- [Statoshi.info](http://statoshi.info/) - realtime Bitcoin node stats
+- [Statoshi.info](https://statoshi.info/) - realtime Bitcoin node stats
 - [Stats Archive](https://github.com/bitcoin-data/bitcoin-stats-archive)
 
 ## Miscellaneous Metrics (`#stats`)

@@ -3,9 +3,9 @@
 > Canonical URL: https://www.lopp.net/bitcoin-information/mining.html
 > Source File on GitHub: https://github.com/jlopp/lopp.net/blob/master/bitcoin-information/mining.html
 > Curation & PR Guidelines (for humans and AI agents): https://github.com/jlopp/lopp.net/blob/master/AGENTS.md
-> Last Updated: 2026-12-27
+> Last Updated: 2026-12-02
 
-Mining is an important aspect of Bitcoin's security - timestamping batches of transactions and making it expensive to reverse transactions that have been confirmed. These days the time, skills, and capital investment required to mine profitably is out of reach for most hobbyists.
+Proof-of-work mining anchors digital scarcity to real-world energy expenditure, ordering transactions chronologically and making historical ledger rewrites economically prohibitive. While industrial ASIC efficiency and electricity economics make large-scale mining capital-intensive, home pleb mining, Stratum V2 template decentralization, and residential heat reuse have grown rapidly. Below are vetted mining calculators, hardware and pool guides, peer-reviewed energy studies, and candid warnings on high-risk cloud-mining contracts.
 
 ## Mining Info (`#info`)
 
@@ -20,10 +20,10 @@ Mining is an important aspect of Bitcoin's security - timestamping batches of tr
 - [Mining pool hashrate distribution](https://blockchain.info/pools)
 - [Mining Research](https://hashrateindex.com/research)
 - [Mining pool stats](https://miningpoolstats.stream/bitcoin)
-- [Inhibiting a Covert Attack on the Bitcoin POW Function](http://www.mail-archive.com/bitcoin-dev@lists.linuxfoundation.org/msg05055.html) (Gregory Maxwell)
+- [Inhibiting a Covert Attack on the Bitcoin POW Function](https://www.mail-archive.com/bitcoin-dev@lists.linuxfoundation.org/msg05055.html) (Gregory Maxwell)
 - [Mining Simulator](https://yogh.io/mine/)
-- [Organ of Corti](http://organofcorti.blogspot.co.uk/) (mining / network analysis blog)
-- [Satoshi Blocks](http://satoshiblocks.info/) (allegedly mined by Satoshi)
+- [Organ of Corti](https://organofcorti.blogspot.co.uk/) (mining / network analysis blog)
+- [Satoshi Blocks](https://satoshiblocks.info/) (allegedly mined by Satoshi)
 - [Solo Block Record](https://sololuck.io/legends) (blocks won by home solo miners since 2022, open dataset)
 - [Stratum Pool Monitor](https://stratum.work/)
 - [Stratum V1 Specification](https://web.archive.org/web/20150307191254/http://mining.bitcoin.cz/stratum-mining)
@@ -35,7 +35,7 @@ Mining is an important aspect of Bitcoin's security - timestamping batches of tr
 - [bitaxe](https://bitaxe.org/) (open source ASIC)
 - [bitaxe fleet](https://github.com/masaruytch/bitaxe-fleet) (dashboard software)
 - [Getting Started Guide](https://www.bitcoinmining.com/)
-- [Bitcoin Mining the Hard Way](http://www.righto.com/2014/02/bitcoin-mining-hard-way-algorithms.html) (Ken Shirriff, byte-level walkthrough)
+- [Bitcoin Mining the Hard Way](https://www.righto.com/2014/02/bitcoin-mining-hard-way-algorithms.html) (Ken Shirriff, byte-level walkthrough)
 - [Braiins](https://braiins.com/os-firmware) (open source mining software)
 - [Mining Hardware Profitability Calculator](https://www.nicehash.com/profitability-calculator)
 - [Solo Mining Probability Calculator](https://bennet.org/resources/solo-mining-calculator/)
@@ -81,6 +81,14 @@ Mining is an important aspect of Bitcoin's security - timestamping batches of tr
 - [On Stake and Consensus](https://www.lopp.net/pdf/On-Stake-and-Consensus.pdf)
 - [Why Uncle Sam Loves Proof of Stake](https://medium.com/@bendavenport/a-stake-to-the-heart-57fcd8ec323b)
 - [Work is Timeless, Stake is Not](https://hugonguyen.medium.com/work-is-timeless-stake-is-not-554c4450ce18)
+
+## Frequently Asked Questions
+
+### Are cloud mining contracts a safe way to mine Bitcoin?
+Almost never. Cloud mining has historically been plagued by Ponzi schemes and unfavorable fee structures where operators keep upside and pass hardware depreciation onto retail buyers.
+
+### Can individuals still mine Bitcoin at home?
+Yes—particularly when repurposing ASIC waste heat to warm homes, garages, or water heaters, or running open-source solo/pleb miners with decentralized Stratum V2 pool protocols.
 
 ---
 

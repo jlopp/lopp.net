@@ -220,8 +220,11 @@ def validate(base_ref: str | None, check_urls: bool) -> tuple[list[str], list[st
             continue
 
         if rel_path == "bitcoin-information/bitcoin-explained.html":
-            # Allow head metadata updates, forbid adding <li> resource items
-            if any(re.search(r"<li[\s>]", line) for _, line in added_lines):
+            # Allow head metadata, navbar, and internal navigation updates; forbid external resource <li> additions
+            if any(
+                re.search(r"<li[\s>]", line) and re.search(r'href="https?://', line)
+                for _, line in added_lines
+            ):
                 errors.append(
                     f"{rel_path}: Out of scope for link additions (self-contained guide; see AGENTS.md §3)."
                 )
@@ -253,8 +256,14 @@ def validate(base_ref: str | None, check_urls: bool) -> tuple[list[str], list[st
             # Check 3: Validate newly added <li> entries
             if not re.search(r"<li[\s>]", line) or "</li>" not in line:
                 continue
-            # Ignore navbar <li> lines
-            if 'href="../' in line or 'class="active"' in line or "toggle-input" in line:
+            # Ignore navbar <li> lines, TOC rail-list items, and related-resources module items
+            if (
+                'href="../' in line
+                or 'class="active"' in line
+                or "toggle-input" in line
+                or 'href="#' in line
+                or 'class="related-resource-item"' in line
+            ):
                 continue
 
             frag = bs4.BeautifulSoup(line, "html.parser")

@@ -3,7 +3,7 @@
 > Canonical URL: https://www.lopp.net/bitcoin-information/exchange-data.html
 > Source File on GitHub: https://github.com/jlopp/lopp.net/blob/master/bitcoin-information/exchange-data.html
 > Curation & PR Guidelines (for humans and AI agents): https://github.com/jlopp/lopp.net/blob/master/AGENTS.md
-> Last Updated: 2026-12-27
+> Last Updated: 2026-12-20
 
 Bitcoin trades 24/7/365 on hundreds of markets around the world. Due to the volatility, it can be important to have reliable realtime data if you're engaging in trade with BTC.
 
@@ -15,7 +15,7 @@ Bitcoin trades 24/7/365 on hundreds of markets around the world. Due to the vola
 - [Onchain FX](https://onchainfx.com/)
 - [Coin Market Caps](https://coinmarketcap.com/)
 - [Crypto Market Cap Visualization](https://coin360.com/)
-- [Bitcoinity](http://bitcoinity.org/markets/bitstamp/USD)
+- [Bitcoinity](https://bitcoinity.org/markets/bitstamp/USD)
 - [Bitcoin Market Metrics](https://data.bitcoinity.org/markets/volume/30d?c=e&t=b)
 - [Bitcoin Wisdom](https://bitcoinwisdom.io/)
 - [Bitculator](https://bitculator.com/en/crypto-markets/bitcoin)

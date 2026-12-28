@@ -36,7 +36,7 @@ Due to the complexity of the financial system and the variety of use cases for B
 - [Value Drivers](https://www.lopp.net/pdf/theses/Bitcoin-Value-Drivers.pdf) (Bitstamp)
 - [Valuing Bitcoin](https://www.lopp.net/pdf/theses/Grayscale-Valuing-Bitcoin.pdf) (Grayscale)
 - [VanEyk's Investment Case for Bitcoin](https://www.lopp.net/pdf/theses/vaneck-digital-assets--the-investment-case-for-bitcoin.pdf)
-- [Why Bitcoin](http://www.brianrast.com/single-post/2019/09/09/Why-Bitcoin)
+- [Why Bitcoin](https://www.brianrast.com/single-post/2019/09/09/Why-Bitcoin)
 
 ## Corporate Treasuries (`#corporate`)
 

@@ -3,7 +3,7 @@
 > Canonical URL: https://www.lopp.net/bitcoin-information/discussion-forums.html
 > Source File on GitHub: https://github.com/jlopp/lopp.net/blob/master/bitcoin-information/discussion-forums.html
 > Curation & PR Guidelines (for humans and AI agents): https://github.com/jlopp/lopp.net/blob/master/AGENTS.md
-> Last Updated: 2026-12-27
+> Last Updated: 2025-01-09
 
 Because Bitcoin is an open collaborative project, discussing current events and ideas for improving the ecosystem are crucial to its evolution.
 

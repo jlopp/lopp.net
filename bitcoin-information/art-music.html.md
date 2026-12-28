@@ -3,7 +3,7 @@
 > Canonical URL: https://www.lopp.net/bitcoin-information/art-music.html
 > Source File on GitHub: https://github.com/jlopp/lopp.net/blob/master/bitcoin-information/art-music.html
 > Curation & PR Guidelines (for humans and AI agents): https://github.com/jlopp/lopp.net/blob/master/AGENTS.md
-> Last Updated: 2026-12-27
+> Last Updated: 2026-12-23
 
 Artists have been creating Bitcoin themed works in a variety of mediums since the early days of this technology.
 
@@ -25,11 +25,11 @@ Artists have been creating Bitcoin themed works in a variety of mediums since th
 - [Nanu Berks](https://www.nanuberks.com/)
 - [Nelly Baksht](https://artbynelly.com/buy-crypto-art/)
 - [Pascal Boyart](https://en.pboy-art.com/)
-- [Satoshi Gallery](http://www.satoshigallery.com/)
+- [Satoshi Gallery](https://www.satoshigallery.com/)
 - [Sovereign Remnant](https://sovereignremnant.com/)
 - [tommy](https://www.tommy.studio/)
 - [Trevor Jones](https://www.trevorjonesart.com/)
-- [Von Bitcoin Art](http://www.vonbitcoinart.com/)
+- [Von Bitcoin Art](https://www.vonbitcoinart.com/)
 - [Yellowsubtab](https://linktr.ee/Yellowsubtab)
 - [Yonat Voks](https://www.yonatvaks.com/)
 

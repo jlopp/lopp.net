@@ -3,7 +3,7 @@
 > Canonical URL: https://www.lopp.net/bitcoin-information/tax-accounting.html
 > Source File on GitHub: https://github.com/jlopp/lopp.net/blob/master/bitcoin-information/tax-accounting.html
 > Curation & PR Guidelines (for humans and AI agents): https://github.com/jlopp/lopp.net/blob/master/AGENTS.md
-> Last Updated: 2026-12-27
+> Last Updated: 2026-12-09
 
 Volatility, regulatory complexities, and poor account reporting in wallet software can make bitcoin tax accounting a nightmare. A variety of services have sprung up to help ingest transaction and trade information in order to simplify calculation of capital gains taxes.
 

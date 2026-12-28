@@ -3,7 +3,7 @@
 > Canonical URL: https://www.lopp.net/bitcoin-information/charity.html
 > Source File on GitHub: https://github.com/jlopp/lopp.net/blob/master/bitcoin-information/charity.html
 > Curation & PR Guidelines (for humans and AI agents): https://github.com/jlopp/lopp.net/blob/master/AGENTS.md
-> Last Updated: 2026-12-27
+> Last Updated: 2026-12-20
 
 One of the many benefits of a censorship resistant peer to peer currency is the ability to send money directly to those who are most in need, regardless of their physical location.
 
@@ -22,10 +22,10 @@ One of the many benefits of a censorship resistant peer to peer currency is the 
 - [Fidelity Donor Advised Funds](https://www.fidelitycharitable.org/giving-account/what-you-can-donate/donating-bitcoin-to-charity.html)
 - [GiveDirectly](https://www.givedirectly.org/)
 - [Make a Wish](https://worldwish.org/donate_crypto/)
-- [Multidisciplinary Association for Psychedelic Studies](http://www.maps.org/donate-redirect/cryptocurrency)
+- [Multidisciplinary Association for Psychedelic Studies](https://www.maps.org/donate-redirect/cryptocurrency)
 - [Pathways to Education](https://www.pathwaystoeducation.ca/donate-bitcoin)
 - [Students for Liberty](https://studentsforliberty.org/donate/)
-- [War Child](http://warchild.ca/donate/)
+- [War Child](https://warchild.ca/donate/)
 
 ## Bitcoin Developer Grants (`#developers`)
 

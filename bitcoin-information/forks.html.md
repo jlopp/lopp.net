@@ -3,7 +3,7 @@
 > Canonical URL: https://www.lopp.net/bitcoin-information/forks.html
 > Source File on GitHub: https://github.com/jlopp/lopp.net/blob/master/bitcoin-information/forks.html
 > Curation & PR Guidelines (for humans and AI agents): https://github.com/jlopp/lopp.net/blob/master/AGENTS.md
-> Last Updated: 2026-12-27
+> Last Updated: 2026-12-20
 
 Because no authority controls Bitcoin, no one can stop motivated people from creating slightly modified copies of the protocol. However, it's incredibly difficult to overcome Bitcoin's network effect and convince people to switch to a different protocol.
 
@@ -15,7 +15,7 @@ Because no authority controls Bitcoin, no one can stop motivated people from cre
 
 ## All Bitcoin Forks (`#forks`)
 
-- [Find coins on Bitcoin forks](http://www.findmycoins.ninja/)
+- [Find coins on Bitcoin forks](https://www.findmycoins.ninja/)
 
 ---
 

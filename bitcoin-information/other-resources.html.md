@@ -3,7 +3,7 @@
 > Canonical URL: https://www.lopp.net/bitcoin-information/other-resources.html
 > Source File on GitHub: https://github.com/jlopp/lopp.net/blob/master/bitcoin-information/other-resources.html
 > Curation & PR Guidelines (for humans and AI agents): https://github.com/jlopp/lopp.net/blob/master/AGENTS.md
-> Last Updated: 2026-12-27
+> Last Updated: 2026-12-20
 
 While this site attempts to be as comprehensive as possible, you may find other resources compiled by the maintainers of these other lists.
 

@@ -64,7 +64,7 @@ The investment of capital and other resources into the Bitcoin ecosystem grows e
 - [BTC Frontier Fund](https://www.btcfrontier.fund/)
 - [Castle Island Ventures](https://www.castleisland.vc/)
 - [Ego Death Capital](https://egodeath.capital/)
-- [El Zonte Capital](http://www.elzontecapital.com/)
+- [El Zonte Capital](https://www.elzontecapital.com/)
 - [Epoch VC](https://epochvc.wordpress.com/)
 - [Fulgur Ventures](https://fulgur.ventures/)
 - [HCM Capital](https://hcm.capital/)
