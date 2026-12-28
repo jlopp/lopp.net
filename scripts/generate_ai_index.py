@@ -9,7 +9,6 @@ Generate AI search, SEO, & agent-discovery artifacts for lopp.net:
      - Pre-rendered zero-CLS static navigation (.page-sticky-bar, .page-layout, .section-rail)
      - Visible HTML breadcrumbs (.resource-breadcrumb)
      - Frequently Asked Questions (<section class="resource-faq">) & FAQPage JSON-LD
-     - Topic-aware sibling cross-linking mesh (<aside class="related-resources">)
      - Rich schema.org JSON-LD (@graph with Person, CollectionPage, populated ItemList, BreadcrumbList, FAQPage)
      - Direct "suggest changes on GitHub" + curation guide links on all 39 Bitcoin leaf resource pages
   2. Generates semantic HTML pages (/transcripts/<category>/<slug>.html) for all 348 plain-text
@@ -42,7 +41,6 @@ if str(ROOT) not in sys.path:
 from scripts.seo_config import (  # noqa: E402
     GUIDE_CARD_INFO,
     PAGE_FAQS,
-    RELATED_GUIDES_MESH,
     SEO_META_OVERRIDES,
     select_related_guides_for_transcript,
 )
@@ -1241,8 +1239,7 @@ def inject_static_toc_and_modules(
 ) -> str:
     """
     Pre-render zero-CLS static navigation (.page-sticky-bar, .page-layout, .section-rail),
-    visible breadcrumbs (.resource-breadcrumb), People-Also-Ask FAQ (<section class="resource-faq">),
-    and related guides mesh (<aside class="related-resources">).
+    visible breadcrumbs (.resource-breadcrumb), and People-Also-Ask FAQ (<section class="resource-faq">).
     """
     is_btc_leaf = rel_path.startswith("bitcoin-information/") and rel_path != "bitcoin-information/bitcoin-explained.html"
     is_hub = rel_path == "bitcoin-information.html"
@@ -1275,22 +1272,14 @@ def inject_static_toc_and_modules(
             count=1,
         )
 
-    # 2. FAQ + Related Resource Guides modules inside the content column before its closing </div>
+    # 2. FAQ module inside the content column before its closing </div>
     faq_html = render_faq_block(rel_path, indent="          ")
-    related_targets = RELATED_GUIDES_MESH.get(rel_path, [])
-    related_html = render_related_guides_block(
-        related_targets,
-        from_rel_path=rel_path,
-        heading="Related Bitcoin &amp; Lightning Resource Guides",
-        indent="          ",
-    )
-    bottom_modules = "\n".join(m for m in [faq_html, related_html] if m)
 
-    if bottom_modules:
+    if faq_html:
         end_col_re = re.compile(
             r'(\n        </div>\n      </div>\n    </div>\n  </section>\s*<div class="section well">)'
         )
-        text = end_col_re.sub(f"\n{bottom_modules}\\1", text, count=1)
+        text = end_col_re.sub(f"\n{faq_html}\\1", text, count=1)
 
     # 3. Pre-render Sticky Bar + Section Rail TOC when page has >= 3 h2[id] headings
     if len(headings) >= 3 and (is_btc_leaf or is_hub or is_ln):
