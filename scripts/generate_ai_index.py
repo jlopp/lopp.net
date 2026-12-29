@@ -436,9 +436,9 @@ def build_transcript_json_ld(
         },
     }
     if date_published:
-        article_node["datePublished"] = date_published
+        article_node["datePublished"] = f"{date_published}T00:00:00Z"
     if date_modified:
-        article_node["dateModified"] = date_modified
+        article_node["dateModified"] = f"{date_modified}T00:00:00Z"
 
     graph: list[dict] = [article_node]
 
@@ -497,7 +497,7 @@ def build_transcript_json_ld(
                 "name": venue,
             }
         if upload_date:
-            podcast_node["datePublished"] = upload_date
+            podcast_node["datePublished"] = f"{upload_date}T00:00:00Z"
         article_node["about"] = {"@id": f"{url}#episode"}
         graph.append(podcast_node)
 
@@ -971,6 +971,8 @@ def build_json_ld(
 ) -> dict:
     url = canonical_url_for(rel_path)
     faq_node = build_faq_schema_node(rel_path, url)
+    if lastmod:
+        lastmod = f"{lastmod}T00:00:00Z"
 
     if rel_path == "index.html":
         graph = [
