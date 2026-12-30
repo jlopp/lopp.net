@@ -12,7 +12,7 @@ Checks enforced on newly added lines / modified resource files:
   1. bitcoin-explained.html is not modified as a link list (out of scope per AGENTS.md).
   2. No new resource HTML pages created unilaterally in bitcoin-information/.
   3. No multi-column Bootstrap layout classes (col-sm-6, col-md-6, col-lg-6) reintroduced in content rows.
-  4. No new <h2> sections added unilaterally (comparing against base ref).
+  4. No new <h2> sections added unilaterally, and each section links to its own ID.
   5. Every newly added <li> resource entry has:
      - valid <a> with non-empty href and non-empty title attribute
      - target="_blank" and rel="noopener" on external http(s) links
@@ -90,9 +90,7 @@ def is_resource_file(rel_path: str) -> bool:
 
 def git_diff_added_lines(base_ref: str | None) -> dict[str, list[tuple[int, str]]]:
     """Return map of changed resource file -> list of (line_no, added_line_text)."""
-    cmd = ["git", "diff", "--unified=0"]
-    if base_ref:
-        cmd.append(f"{base_ref}...HEAD")
+    cmd = ["git", "diff", "--unified=0", f"{base_ref}...HEAD" if base_ref else "HEAD"]
     cmd.extend(["--", "bitcoin-information/*.html", "lightning-information.html"])
 
     out = subprocess.check_output(cmd, cwd=ROOT, text=True)
@@ -235,7 +233,7 @@ def validate(base_ref: str | None, check_urls: bool) -> tuple[list[str], list[st
         base_soup = bs4.BeautifulSoup(base_content, "html.parser")
         base_urls_in_file = collect_base_urls_for_file(base_content)
 
-        # Check 1: No new <h2> section IDs added unilaterally
+        # Check 1: Preserve section IDs and their permalinks
         base_h2_ids = {h2.get("id") for h2 in base_soup.find_all("h2") if h2.get("id")}
         curr_h2_ids = {h2.get("id") for h2 in current_soup.find_all("h2") if h2.get("id")}
         new_h2 = curr_h2_ids - base_h2_ids
@@ -243,6 +241,13 @@ def validate(base_ref: str | None, check_urls: bool) -> tuple[list[str], list[st
             errors.append(
                 f"{rel_path}: New <h2> section(s) {sorted(new_h2)} added. Do not create new sections unilaterally (AGENTS.md §2)."
             )
+
+        for heading in current_soup.select("h2[id]"):
+            fragment = f"#{heading['id']}"
+            if not heading.find("a", href=fragment):
+                errors.append(
+                    f"{rel_path}:{heading.sourceline}: Section heading must link to {fragment} (AGENTS.md §2)."
+                )
 
         # Check 2: No side-by-side column classes introduced in content sections
         for line_no, line in added_lines:
