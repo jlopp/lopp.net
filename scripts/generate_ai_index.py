@@ -29,6 +29,7 @@ import json
 import re
 import subprocess
 import sys
+from datetime import datetime
 from pathlib import Path
 from urllib.parse import quote, urljoin
 
@@ -104,51 +105,162 @@ NON_SPEAKER_LABELS = {
 }
 
 
+LD_JSON_SCRIPT_RE = re.compile(
+    r'<script\s+type\s*=\s*"application/ld\+json">[\s\S]*?</script>',
+    re.IGNORECASE,
+)
+_GIT_BLOB_CACHE: dict[tuple[str, str], str | None] = {}
+
+
+def git_blob_text(rev: str, rel_path: str) -> str | None:
+    """Return UTF-8 file contents at a git revision, or None if the path is absent."""
+    key = (rev, rel_path)
+    if key in _GIT_BLOB_CACHE:
+        return _GIT_BLOB_CACHE[key]
+    try:
+        data = subprocess.check_output(
+            ["git", "show", f"{rev}:{rel_path}"],
+            cwd=ROOT,
+            stderr=subprocess.DEVNULL,
+        )
+        text = data.decode("utf-8")
+    except (subprocess.CalledProcessError, UnicodeDecodeError):
+        text = None
+    _GIT_BLOB_CACHE[key] = text
+    return text
+
+
+def normalize_page_for_lastmod(rel_path: str, text: str) -> str:
+    """
+    Strip generator-owned markup so lastmod reflects editorial page changes.
+
+    JSON-LD (including dateModified), sticky resource counts, TOC rails, breadcrumbs,
+    FAQ blocks, and related-resource modules are rewritten by generate_ai_index.py
+    and must not advance dateModified / Last Updated on their own.
+    """
+    if not rel_path.endswith((".html", ".php")):
+        return text
+    text = LD_JSON_SCRIPT_RE.sub("", text)
+    return strip_prior_static_enhancements(text)
+
+
+def is_generated_transcript_html(rel_path: str) -> bool:
+    return rel_path.startswith("transcripts/") and rel_path.endswith(".html")
+
+
+def commit_change_is_editorial(commit_sha: str, parent_sha: str | None, rel_path: str) -> bool:
+    """Return True when a commit changed more than generator-owned markup in rel_path."""
+    if is_generated_transcript_html(rel_path) or not rel_path.endswith((".html", ".php")):
+        return True
+    new_text = git_blob_text(commit_sha, rel_path)
+    old_text = git_blob_text(parent_sha, rel_path) if parent_sha else None
+    if new_text is None or old_text is None:
+        return True
+    return normalize_page_for_lastmod(rel_path, new_text) != normalize_page_for_lastmod(rel_path, old_text)
+
+
+def apply_worktree_editorial_lastmod(lastmod_map: dict[str, str]) -> None:
+    """If the working tree has editorial HTML/PHP edits vs HEAD, stamp those pages with today's date."""
+    today = datetime.now().strftime("%Y-%m-%d")
+    try:
+        out = subprocess.check_output(
+            ["git", "diff", "HEAD", "--name-only"],
+            cwd=ROOT,
+            text=True,
+        )
+    except subprocess.CalledProcessError:
+        return
+    for rel_path in out.splitlines():
+        rel_path = rel_path.strip()
+        if is_generated_transcript_html(rel_path) or not rel_path.endswith((".html", ".php")):
+            continue
+        path = ROOT / rel_path
+        if not path.is_file():
+            continue
+        head_text = git_blob_text("HEAD", rel_path)
+        work_text = path.read_text(encoding="utf-8")
+        if head_text is None or normalize_page_for_lastmod(rel_path, head_text) != normalize_page_for_lastmod(
+            rel_path, work_text
+        ):
+            lastmod_map[rel_path] = today
+
+
 def get_git_dates_maps() -> tuple[dict[str, str], dict[str, str]]:
     """
     Build maps of repo-relative file path -> (content_lastmod YYYY-MM-DD, first_added YYYY-MM-DD).
     Ignores automated site-wide commits (>35 files touched at once) when computing content_lastmod
     so Google Search Console sees authentic per-page editorial modification timestamps instead of
-    uniform site-wide dates, falling back to the latest commit date if only touched in bulk commits.
+    uniform site-wide dates. Also ignores HTML/PHP commits whose only diff is generator-owned
+    markup (JSON-LD, dateModified, sticky counts, TOC/FAQ chrome). Falls back to the latest
+    editorial commit, then the latest commit date, if a path was only touched in bulk or
+    generator-only commits.
     """
     content_lastmod: dict[str, str] = {}
+    editorial_lastmod: dict[str, str] = {}
     any_lastmod: dict[str, str] = {}
     first_added: dict[str, str] = {}
     try:
         out = subprocess.check_output(
-            ["git", "log", "--format=__COMMIT__%cs", "--name-only"],
+            ["git", "log", "--format=__COMMIT__%H%x09%cs%x09%P", "--name-only"],
             cwd=ROOT,
             text=True,
         )
-        commits: list[tuple[str, list[str]]] = []
+        commits: list[tuple[str, str, str | None, list[str]]] = []
+        current_sha: str | None = None
         current_date: str | None = None
+        current_parent: str | None = None
         current_files: list[str] = []
         for line in out.splitlines():
-            line = line.strip()
-            if not line:
+            if not line.strip():
                 continue
             if line.startswith("__COMMIT__"):
-                if current_date is not None:
-                    commits.append((current_date, current_files))
-                current_date = line.removeprefix("__COMMIT__")
+                if current_sha is not None and current_date is not None:
+                    commits.append((current_sha, current_date, current_parent, current_files))
+                parts = line.removeprefix("__COMMIT__").split("\t")
+                current_sha = parts[0]
+                current_date = parts[1] if len(parts) > 1 else ""
+                parents = parts[2] if len(parts) > 2 else ""
+                current_parent = parents.split()[0] if parents.strip() else None
                 current_files = []
-            elif current_date is not None:
-                current_files.append(line)
-        if current_date is not None:
-            commits.append((current_date, current_files))
+            elif current_sha is not None:
+                current_files.append(line.strip())
+        if current_sha is not None and current_date is not None:
+            commits.append((current_sha, current_date, current_parent, current_files))
 
-        for commit_date, files in commits:
+        for commit_sha, commit_date, parent_sha, files in commits:
             is_bulk = len(files) > 35
             for fpath in files:
                 if fpath not in any_lastmod:
                     any_lastmod[fpath] = commit_date
-                if not is_bulk and fpath not in content_lastmod:
-                    content_lastmod[fpath] = commit_date
                 first_added[fpath] = commit_date
+                needs_editorial = fpath not in editorial_lastmod
+                needs_content = (not is_bulk) and fpath not in content_lastmod
+                if not needs_editorial and not needs_content:
+                    continue
+                if not commit_change_is_editorial(commit_sha, parent_sha, fpath):
+                    continue
+                if needs_editorial:
+                    editorial_lastmod[fpath] = commit_date
+                if needs_content:
+                    content_lastmod[fpath] = commit_date
     except Exception:
         pass
 
-    merged_lastmod = {k: content_lastmod.get(k, v) for k, v in any_lastmod.items()}
+    merged_lastmod = {
+        path: content_lastmod.get(path) or editorial_lastmod.get(path) or date
+        for path, date in any_lastmod.items()
+    }
+    apply_worktree_editorial_lastmod(merged_lastmod)
+    # Transcript HTML pages are generated from .txt sources; keep their lastmod tied to the source text.
+    for subdir in ("interviews", "podcasts", "presentations"):
+        t_dir = ROOT / "transcripts" / subdir
+        if not t_dir.exists():
+            continue
+        for txt_file in t_dir.glob("*.txt"):
+            html_rel = f"transcripts/{subdir}/{txt_file.stem}.html"
+            txt_rel = txt_file.relative_to(ROOT).as_posix()
+            if txt_rel in merged_lastmod:
+                merged_lastmod[html_rel] = merged_lastmod[txt_rel]
     return merged_lastmod, first_added
 
 

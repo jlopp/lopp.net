@@ -3,7 +3,7 @@
 > Canonical URL: https://www.lopp.net/bitcoin-information/mining.html
 > Source File on GitHub: https://github.com/jlopp/lopp.net/blob/master/bitcoin-information/mining.html
 > Curation & PR Guidelines (for humans and AI agents): https://github.com/jlopp/lopp.net/blob/master/AGENTS.md
-> Last Updated: 2026-12-31
+> Last Updated: 2026-12-30
 
 Proof-of-work mining anchors digital scarcity to real-world energy expenditure, ordering transactions chronologically and making historical ledger rewrites economically prohibitive. While industrial ASIC efficiency and electricity economics make large-scale mining capital-intensive, home pleb mining, Stratum V2 template decentralization, and residential heat reuse have grown rapidly. Below are vetted mining calculators, hardware and pool guides, peer-reviewed energy studies, and candid warnings on high-risk cloud-mining contracts.
 
