@@ -31,12 +31,17 @@ Machine-readable indexes are also available if you are building or prompting an 
    - `title`: Required non-empty page/author/project title.
    - `target="_blank" rel="noopener"`: Mandatory on all external links.
    - Optional text after `</a>`: Must be **40 characters or fewer**.
-4. **Validate your changes locally:**
+4. **Install the pre-commit hook once per clone** so validation and index regeneration run automatically on `git commit`:
+   ```bash
+   ./scripts/install_hooks.sh
+   ```
+5. **Validate your changes locally:**
    ```bash
    python3 scripts/validate_resources.py --check-urls
    ```
-5. **(Optional) Refresh generated Markdown/LLM indexes:**
+   The pre-commit hook runs `python3 scripts/validate_resources.py` without live URL checks. Still run `--check-urls` before opening a pull request.
+6. **Refresh generated Markdown/LLM indexes** if you are committing without the hook:
    ```bash
    python3 scripts/generate_ai_index.py
    ```
-6. **Open a Pull Request** filling out the PR template with a clear explanation of why the resource is substantially better or fills an uncovered niche.
+7. **Open a Pull Request** filling out the PR template with a clear explanation of why the resource is substantially better or fills an uncovered niche.

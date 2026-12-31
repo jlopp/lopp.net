@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+# Validate resource-list changes, then regenerate AI/SEO indexes before each commit.
+#
+# Install once per clone:
+#   ./scripts/install_hooks.sh
+#
+# Bypass with: git commit --no-verify
+
+set -euo pipefail
+
+ROOT="$(git rev-parse --show-toplevel)"
+cd "$ROOT"
+
+if ! command -v python3 >/dev/null 2>&1; then
+  echo "pre-commit: python3 is required to run scripts/validate_resources.py and scripts/generate_ai_index.py" >&2
+  exit 1
+fi
+
+if ! python3 -c "import bs4" >/dev/null 2>&1; then
+  echo "pre-commit: BeautifulSoup4 is required (pip install beautifulsoup4)" >&2
+  exit 1
+fi
+
+# Validation and generation both read the working tree. Unstaged tracked edits
+# would make the checks (and regenerated files) diverge from the commit.
+if ! git diff --quiet; then
+  echo "pre-commit: unstaged tracked changes are present." >&2
+  echo "Stage or stash them so validation and index generation match the commit:" >&2
+  git diff --name-only >&2
+  exit 1
+fi
+
+echo "pre-commit: running scripts/validate_resources.py"
+if [[ "${LOPP_VALIDATE_CHECK_URLS:-}" == "1" ]]; then
+  python3 scripts/validate_resources.py --check-urls
+else
+  python3 scripts/validate_resources.py
+fi
+
+echo "pre-commit: running scripts/generate_ai_index.py"
+python3 scripts/generate_ai_index.py
+
+# Stage regenerated tracked files so the commit includes fresh indexes.
+if ! git diff --quiet; then
+  echo "pre-commit: staging files updated by scripts/generate_ai_index.py"
+  git diff --name-only
+  git add -u
+fi
+
+# Stage newly generated artifacts (Markdown mirrors, transcript HTML, indexes).
+while IFS= read -r path; do
+  [[ -z "$path" ]] && continue
+  case "$path" in
+    *.html.md|bitcoin-information/*.html.md|bitcoin-information/catalog.json|llms.txt|llms-full.txt|sitemap.xml|transcripts/*/*.html)
+      echo "pre-commit: staging new generated file $path"
+      git add -- "$path"
+      ;;
+  esac
+done < <(git ls-files --others --exclude-standard)
+
+exit 0

@@ -3,7 +3,7 @@
 > Canonical URL: https://www.lopp.net/bitcoin-information/full-node.html
 > Source File on GitHub: https://github.com/jlopp/lopp.net/blob/master/bitcoin-information/full-node.html
 > Curation & PR Guidelines (for humans and AI agents): https://github.com/jlopp/lopp.net/blob/master/AGENTS.md
-> Last Updated: 2026-12-20
+> Last Updated: 2026-12-31
 
 Holding your own private keys prevents custodial insolvency, while running your own Bitcoin full node ensures no miner, server, or third party can trick your wallet into accepting invalid or inflated BTC—and prevents light-client servers from spying on all your addresses. Pairing a hardware wallet with your own Bitcoin Core node delivers the strongest security and privacy model available. Below you'll find educational guides, maintained node implementations, web dashboards, DIY Raspberry Pi and mini-PC build guides, and turnkey node hardware.
 
@@ -19,7 +19,9 @@ Holding your own private keys prevents custodial insolvency, while running your 
 
 - [Bitcoin Core](https://bitcoin.org/en/download)
 - [Blockcore](https://github.com/block-core/blockcore/releases)
+- [bloodmoney](https://github.com/mutatrum/bloodmoney)
 - [BTCD](https://github.com/btcsuite/btcd)
+- [elo](https://elo.lorenzo.sh/)
 - [exnode](https://github.com/brunoerg/exnode)
 - [Floresta](https://github.com/vinteumorg/floresta)
 - [Gocoin](https://gocoin.pl/)

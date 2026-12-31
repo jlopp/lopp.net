@@ -33,4 +33,10 @@ After adding or removing links, regenerate the Markdown mirrors, `llms.txt`, `ca
 python3 scripts/generate_ai_index.py
 ```
 
+Install the repo pre-commit hook once per clone to run that generator and `scripts/validate_resources.py` automatically on each commit:
+
+```bash
+./scripts/install_hooks.sh
+```
+
 <img src="/images/resources.png" alt="Bitcoin Resources Overview">

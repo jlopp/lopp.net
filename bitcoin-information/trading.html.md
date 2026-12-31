@@ -3,7 +3,7 @@
 > Canonical URL: https://www.lopp.net/bitcoin-information/trading.html
 > Source File on GitHub: https://github.com/jlopp/lopp.net/blob/master/bitcoin-information/trading.html
 > Curation & PR Guidelines (for humans and AI agents): https://github.com/jlopp/lopp.net/blob/master/AGENTS.md
-> Last Updated: 2026-12-23
+> Last Updated: 2026-12-29
 
 WARNING: a great way to lose your bitcoins is by playing the trading game as an amatuer! Just as you should not invest more into BTC than you can afford to lose, neither should you trade more BTC than you are willing to lose.
 
@@ -37,6 +37,7 @@ WARNING: a great way to lose your bitcoins is by playing the trading game as an 
 - [An Overview of Cryptocurrencies](https://hackernoon.com/all-you-need-to-know-about-cryptocurrencies-an-overview-for-the-savvy-investor-bdc035b14982)
 - [BitcoinMarkets Reddit community](https://www.reddit.com/r/BitcoinMarkets/)
 - [OTC Trading Desks](https://cointastical.medium.com/bitcoin-crypto-otc-trading-desks-7f77276c6dc)
+- [Tickdesk Liquidation Price Calculator](https://tickdesk.trade/en/liquidation-price-calculator) (isolated and cross, with formulas)
 - [Whale Calls](http://whalecalls.io) (large market movements)
 
 ## Trading Bots (`#bots`)

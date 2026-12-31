@@ -3,7 +3,7 @@
 > Canonical URL: https://www.lopp.net/bitcoin-information/block-explorers.html
 > Source File on GitHub: https://github.com/jlopp/lopp.net/blob/master/bitcoin-information/block-explorers.html
 > Curation & PR Guidelines (for humans and AI agents): https://github.com/jlopp/lopp.net/blob/master/AGENTS.md
-> Last Updated: 2026-12-23
+> Last Updated: 2026-12-30
 
 Bitcoin block explorers index blocks, mempool queues, addresses, and UTXO histories so anyone can verify transaction confirmations, fee rates, and script details. Keep in mind that querying your wallet addresses on a public web explorer leaks your IP address and links those addresses together—for private lookups, self-host one of the open-source explorers below against your own full node. Also included are chain-analysis research portals and raw transaction broadcast tools.
 
@@ -46,7 +46,7 @@ Bitcoin block explorers index blocks, mempool queues, addresses, and UTXO histor
 - [Orbit](https://github.com/s0md3v/Orbit)
 - [TRM Labs](https://www.trmlabs.com/)
 
-## Other Tools (`#search`)
+## Other Tools (`#tools`)
 
 - [BTCParser](https://btcparser.com/) (wallet monitors)
 

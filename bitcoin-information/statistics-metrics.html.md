@@ -3,7 +3,7 @@
 > Canonical URL: https://www.lopp.net/bitcoin-information/statistics-metrics.html
 > Source File on GitHub: https://github.com/jlopp/lopp.net/blob/master/bitcoin-information/statistics-metrics.html
 > Curation & PR Guidelines (for humans and AI agents): https://github.com/jlopp/lopp.net/blob/master/AGENTS.md
-> Last Updated: 2026-12-23
+> Last Updated: 2026-12-30
 
 There are a plethora of metrics that can be observed about the system in order to gauge its adoption and use.
 
@@ -25,6 +25,7 @@ There are a plethora of metrics that can be observed about the system in order t
 ## Node Statistics (`#node_stats`)
 
 - [21.ninja Node Counts](https://21.ninja/)
+- [ASmap Dashboard](https://dashboard.asmap.org/) (Bitcoin Core peer diversity)
 - [BTC Node Counts](https://btcnodes.io/)
 - [Bitdis Node Counts](https://bitdis.org/)
 - [BitMEX Research Peer Counts](https://www.bitnod.es/)

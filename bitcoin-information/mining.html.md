@@ -3,7 +3,7 @@
 > Canonical URL: https://www.lopp.net/bitcoin-information/mining.html
 > Source File on GitHub: https://github.com/jlopp/lopp.net/blob/master/bitcoin-information/mining.html
 > Curation & PR Guidelines (for humans and AI agents): https://github.com/jlopp/lopp.net/blob/master/AGENTS.md
-> Last Updated: 2026-12-02
+> Last Updated: 2026-12-30
 
 Proof-of-work mining anchors digital scarcity to real-world energy expenditure, ordering transactions chronologically and making historical ledger rewrites economically prohibitive. While industrial ASIC efficiency and electricity economics make large-scale mining capital-intensive, home pleb mining, Stratum V2 template decentralization, and residential heat reuse have grown rapidly. Below are vetted mining calculators, hardware and pool guides, peer-reviewed energy studies, and candid warnings on high-risk cloud-mining contracts.
 
@@ -35,11 +35,13 @@ Proof-of-work mining anchors digital scarcity to real-world energy expenditure, 
 - [bitaxe](https://bitaxe.org/) (open source ASIC)
 - [bitaxe fleet](https://github.com/masaruytch/bitaxe-fleet) (dashboard software)
 - [Getting Started Guide](https://www.bitcoinmining.com/)
+- [Bitcoin Mining Calculator](https://www.simplemining.io/bitcoin-mining-calculator) (hosting costs, tax savings, live data)
 - [Bitcoin Mining the Hard Way](https://www.righto.com/2014/02/bitcoin-mining-hard-way-algorithms.html) (Ken Shirriff, byte-level walkthrough)
 - [Braiins](https://braiins.com/os-firmware) (open source mining software)
 - [Mining Hardware Profitability Calculator](https://www.nicehash.com/profitability-calculator)
 - [Solo Mining Probability Calculator](https://bennet.org/resources/solo-mining-calculator/)
 - [Mining Hardware Profitability Calculator 2](https://www.coinwarz.com/mining/bitcoin/calculator)
+- [Mining Payback Calculator](https://roi.fyi/crypto/mining-calculator/) (break-even power price, halving)
 - [Mining Software Reviews](https://bitcoinminingsoftware.com/)
 - [Difficulty Estimator](https://newhedge.io/terminal/bitcoin/difficulty-estimator)
 - [PoW Networks relative profitability](https://www.coinwarz.com/cryptocurrency)
