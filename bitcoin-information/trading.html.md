@@ -3,7 +3,7 @@
 > Canonical URL: https://www.lopp.net/bitcoin-information/trading.html
 > Source File on GitHub: https://github.com/jlopp/lopp.net/blob/master/bitcoin-information/trading.html
 > Curation & PR Guidelines (for humans and AI agents): https://github.com/jlopp/lopp.net/blob/master/AGENTS.md
-> Last Updated: 2026-12-29
+> Last Updated: 2026-12-31
 
 WARNING: a great way to lose your bitcoins is by playing the trading game as an amatuer! Just as you should not invest more into BTC than you can afford to lose, neither should you trade more BTC than you are willing to lose.
 
@@ -11,6 +11,7 @@ WARNING: a great way to lose your bitcoins is by playing the trading game as an 
 
 - [Algoros Halving Cycles](https://algoros.ai/tools/halving-cycles/) - compare all halving cycles side by side
 - [Bitcoin Bottom Score](https://bitcoinbottom.app) - on-chain market cycle tracker
+- [Bitcoin Opportunity Score](https://www.bitcoinreversal.com/bitcoin-opportunity-score/)
 - [BitInfoCharts](https://bitinfocharts.com/) (coin statistics)
 - [Block Horizon](https://charts.blockhorizon.io/charts)
 - [BTC500](https://btc500.net/bitcoin-500-day-cycle) - 500-day cycle dashboard
@@ -19,6 +20,7 @@ WARNING: a great way to lose your bitcoins is by playing the trading game as an 
 - [CoinGecko](https://www.coingecko.com/en) (coin statistics)
 - [Comparisons of coins, exchanges, wallets](https://www.cryptocompare.com/)
 - [CORE Trading Liquidation Heatmap](https://coretrading.ai/liquidation-heatmap) - live BTC liquidations by price and time
+- [Cryptonabs](https://cryptonabs.com/) (live BTC/USDT order-book depth)
 - [Digitalik's Charts](https://digitalik.net/btc/)
 - [Global Futures Charts](https://coinalyze.net/futures-data/global-charts/bitcoin/)
 - [Kumocast](https://www.kumocast.io/bitcoin-price-prediction) (price predictions)

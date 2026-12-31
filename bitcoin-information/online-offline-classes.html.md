@@ -3,7 +3,7 @@
 > Canonical URL: https://www.lopp.net/bitcoin-information/online-offline-classes.html
 > Source File on GitHub: https://github.com/jlopp/lopp.net/blob/master/bitcoin-information/online-offline-classes.html
 > Curation & PR Guidelines (for humans and AI agents): https://github.com/jlopp/lopp.net/blob/master/AGENTS.md
-> Last Updated: 2026-12-28
+> Last Updated: 2026-12-31
 
 If you're looking for structured sets of lecture materials and challenges, one of the many online courses may be helpful. Most of the online courses are free or fairly low cost.
 
