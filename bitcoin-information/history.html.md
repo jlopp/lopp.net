@@ -3,7 +3,7 @@
 > Canonical URL: https://www.lopp.net/bitcoin-information/history.html
 > Source File on GitHub: https://github.com/jlopp/lopp.net/blob/master/bitcoin-information/history.html
 > Curation & PR Guidelines (for humans and AI agents): https://github.com/jlopp/lopp.net/blob/master/AGENTS.md
-> Last Updated: 2026-11-05
+> Last Updated: 2027-01-01
 
 Bitcoin did not emerge in a vacuum in 2008—it synthesized four decades of cypherpunk research across public-key cryptography, Hashcash proof-of-work, b-money, Bit Gold, and failed centralized e-cash experiments. Studying primary historical archives explains why Bitcoin's governance resists protocol capture today. Explore interactive timelines, mailing-list and IRC logs, complete Satoshi Nakamoto writings, books, archives of the SegWit/blocksize and spam debates, and exchange hack post-mortems.
 
@@ -69,6 +69,7 @@ Bitcoin did not emerge in a vacuum in 2008—it synthesized four decades of cyph
 - [The Genesis Book](https://thegenesisbook.com) (prehistory)
 - [Kicking the Hornet's Nest](https://www.amazon.com/Kicking-Hornets-Nest-Complete-Cryptocurrency/dp/1304040534)
 - [Silk Road Takedown](https://www.amazon.com/Silk-Road-Takedown-Curtis-Green/dp/1729436889/)
+- [Ultimate Catastrophe](https://faketoshi.co.uk/ultimate-catastrophe/) (Mt. Gox)
 
 ## Scaling Debate (`#scaling`)
 
