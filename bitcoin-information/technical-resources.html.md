@@ -3,7 +3,7 @@
 > Canonical URL: https://www.lopp.net/bitcoin-information/technical-resources.html
 > Source File on GitHub: https://github.com/jlopp/lopp.net/blob/master/bitcoin-information/technical-resources.html
 > Curation & PR Guidelines (for humans and AI agents): https://github.com/jlopp/lopp.net/blob/master/AGENTS.md
-> Last Updated: 2026-12-23
+> Last Updated: 2027-01-01
 
 For software engineers, protocol researchers, and auditors studying how Bitcoin works under the hood, primary technical references beat second-hand summaries. This hub indexes canonical protocol specifications, Bitcoin Improvement Proposals (BIPs), Bitcoin Optech engineering references, structured technical courses, Miniscript and covenant design proposals, Bitcoin Core PR review clubs, peer-reviewed academic papers, and post-quantum cryptography analyses.
 
@@ -127,12 +127,13 @@ For software engineers, protocol researchers, and auditors studying how Bitcoin 
 - [BIP-360](https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki)
 - [BIP-361](https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki)
 - [Chaincode's Quantum Report](https://chaincode.com/bitcoin-post-quantum.pdf)
+- [Chainquery Quantum Dashboard](https://chainquery.com/reports/quantum-exposure)
 - [ECDSA Cracking Status](https://www.ecdsa.fail/)
 - [Jameson Lopp's Quantum Essays](https://blog.lopp.net/against-quantum-recovery-of-bitcoin/)
 - [Nic Carter's Quantum Essays](https://murmurationstwo.substack.com/p/bitcoin-and-the-quantum-problem-part)
 - [Presidio Bitcoin's Quantum Readiness Tracker](https://github.com/presidiobtc/bitcoin-quantum)
 - [Roasbeef's Quantum Work Tracker](https://gist.github.com/Roasbeef/563f173fe44e2005e003a082716e586f)
-- [Chainquery Quantum Dashboard](https://chainquery.com/reports/quantum-exposure)
+- [State of Post-Quantum Cryptography for Bitcoin](https://pqc.rocks/)
 - [Wicked's Quantum Dashboard](https://wickedsmartbitcoin.com/quantum_exposure)
 - [BTC Migration Kit's BIP 362 Wallet Check](https://btcmigrationkit.com/)
 - [Which Coins Are Quantum-Exposed? (49-Second Animated Explainer)](https://pennyops.github.io/explainers/quantum/)
