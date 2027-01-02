@@ -3,15 +3,15 @@
 > Canonical URL: https://www.lopp.net/bitcoin-information/developer-tools.html
 > Source File on GitHub: https://github.com/jlopp/lopp.net/blob/master/bitcoin-information/developer-tools.html
 > Curation & PR Guidelines (for humans and AI agents): https://github.com/jlopp/lopp.net/blob/master/AGENTS.md
-> Last Updated: 2026-12-25
+> Last Updated: 2027-01-02
 
 Building secure Bitcoin software means relying on battle-tested, peer-reviewed open-source primitives rather than rolling custom cryptography or transaction parsers. This directory organizes essential Bitcoin developer infrastructure: blockchain RPC and indexing APIs, Electrum server implementations, PSBT and descriptor utilities, interactive Bitcoin Script debuggers, multi-language SDKs (Rust, C++, Python, Go, TypeScript), signet/testnet faucets, and message verification tools.
 
 ## Blockchain Querying (`#indexers`)
 
-- [Bitcoin Research Kit](https://github.com/bitcoinresearchkit/brk)
 - [Bitcore](https://github.com/bitpay/bitcore) (wallet & node infrastructure)
 - [Bitiodine](https://github.com/mikispag/bitiodine) Cluster Analysis
+- [Bitview](https://github.com/bitvieworg/bitview) (formerly Bitcoin Research Kit)
 - [Blockbook](https://github.com/trezor/blockbook) wallet indexing service
 - [BlockSci](https://github.com/citp/BlockSci) high performance query engine
 - [Fast Dat](https://github.com/bitcoinjs/fast-dat-parser) blockchain parser
