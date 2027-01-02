@@ -112,6 +112,42 @@ LD_JSON_SCRIPT_RE = re.compile(
 _GIT_BLOB_CACHE: dict[tuple[str, str], str | None] = {}
 
 
+def prefetch_git_blobs(revisions: list[str], paths: list[str]) -> None:
+    """Warm the lastmod cache once per commit, retaining git show as a fallback."""
+    keys = [(rev, path) for path in paths for rev in revisions
+            if (rev, path) not in _GIT_BLOB_CACHE and "\n" not in path]
+    if len(keys) < 2:
+        return
+    # --batch frames each blob by its byte count, even for multiline UTF-8.
+    requests = "".join(f"{rev}:{path}\n" for rev, path in keys)
+    try:
+        data = subprocess.check_output(
+            ["git", "cat-file", "--batch"], cwd=ROOT, input=requests.encode("utf-8"),
+            stderr=subprocess.DEVNULL,
+        )
+        offset = 0
+        for key in keys:
+            end = data.index(b"\n", offset)
+            header = data[offset:end]
+            offset = end + 1
+            if header.endswith(b" missing"):
+                _GIT_BLOB_CACHE[key] = None
+                continue
+            _, kind, size = header.split()
+            end = offset + int(size)
+            if data[end:end + 1] != b"\n":
+                return
+            if kind == b"blob":
+                try:
+                    _GIT_BLOB_CACHE[key] = data[offset:end].decode("utf-8")
+                except UnicodeDecodeError:
+                    _GIT_BLOB_CACHE[key] = None
+            offset = end + 1
+    except (subprocess.CalledProcessError, ValueError):
+        # Uncached entries will still use the existing single-file reader.
+        return
+
+
 def git_blob_text(rev: str, rel_path: str) -> str | None:
     """Return UTF-8 file contents at a git revision, or None if the path is absent."""
     key = (rev, rel_path)
@@ -229,6 +265,12 @@ def get_git_dates_maps() -> tuple[dict[str, str], dict[str, str]]:
 
         for commit_sha, commit_date, parent_sha, files in commits:
             is_bulk = len(files) > 35
+            pages = [
+                path for path in files
+                if path.endswith((".html", ".php")) and not is_generated_transcript_html(path)
+                and (path not in editorial_lastmod or (not is_bulk and path not in content_lastmod))
+            ]
+            prefetch_git_blobs([commit_sha, parent_sha] if parent_sha else [commit_sha], pages)
             for fpath in files:
                 if fpath not in any_lastmod:
                     any_lastmod[fpath] = commit_date
